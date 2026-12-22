@@ -4,8 +4,9 @@
  * (_includes/sidebar_tree.html) and fetched here, so that 2,700 pages do not
  * each carry a copy. From it this script builds
  *   - the sidebar: one collapsible block per chapter, the current one open,
- *     with a filter over all pages of the section; on a function reference
- *     page only the methods of the page's own class,
+ *     with a filter over all pages; in the guide the chapters are grouped into
+ *     the sections Start, Concepts and Tasks; on a function reference page
+ *     only the methods of the page's own class,
  *   - the breadcrumbs above the title,
  *   - the previous and next page of the chapter at the foot,
  * and from the page itself the "On this page" list of its headings.
@@ -155,7 +156,7 @@
     return strip(item.url) === here || (item.type === 'group' && item.items.some(holds));
   }
 
-  function renderChapters(chapters) {
+  function renderChapters(chapters, attr) {
     tree.textContent = '';
     function appendItems(ul, items) {
       items.forEach(function (item) {
@@ -182,7 +183,7 @@
       appendItems(ul, item.items); d.appendChild(ul);
       return d;
     }
-    chapters.forEach(function (ch) { tree.appendChild(block(ch, 'data-chapter')); });
+    chapters.forEach(function (ch) { tree.appendChild(block(ch, attr || 'data-chapter')); });
   }
 
   function renderClass(chapters) {
@@ -221,39 +222,30 @@
   }
 
   // documentation: sections (Start, Concepts, Tasks) hold chapters, which hold
-  // pages. Only the section of the current page is shown; a chapter page lists
-  // its pages.
-  function renderSection(sections, sec) {
+  // pages. All sections are shown, the one of the current page is open.
+  function renderGuide(sections) {
     // case studies: the worked examples of a chapter, listed after its pages
     var cases = window.MX_CASES || {};
     sections.forEach(function (s) {
       s.items.forEach(function (c) {
-        c.cases = (cases[strip(c.url)] || []).map(function (x) { return { title: x.title, url: x.page + '.html', isCase: true }; });
+        c.type = 'group';
+        c.items = (c.items || []).concat((cases[strip(c.url)] || []).map(function (x) { return { title: x.title, url: x.page + '.html', isCase: true }; }));
       });
     });
-    var holds = function (c) {
-      return strip(c.url) === here || (c.items || []).concat(c.cases || []).some(function (i) { return strip(i.url) === here; });
-    };
+    renderChapters(sections, 'data-section');
+    document.getElementById('mx-side-filter').placeholder = 'Filter the guide';
+  }
+
+  // the breadcrumbs of a guide page, its neighbours in the chapter and, on a
+  // chapter page, the list of its pages
+  function guideTrail(sections, sec) {
     var section = sections.find(function (s) { return strip(s.url) === here || s.items.some(holds); });
-    if (!section) { renderChapters(sections); return; }
-    var chapters = section.items.map(function (c) { return { title: c.title, url: c.url, items: (c.items || []).concat(c.cases) }; });
-    renderChapters(chapters);
-    var head = el('div', { class: 'mx-side-class' });
-    head.appendChild(link({ title: section.title, url: section.url }, 'mx-side-sectionname'));
-    tree.insertBefore(head, tree.firstChild);
-    document.getElementById('mx-side-filter').placeholder = 'Filter ' + section.title;
-    var ch = chapters.find(holds);
+    if (!section) { return; }
+    var ch = section.items.find(holds);
     var trail = [{ title: sec[0], url: sec[1] }, { title: section.title, url: section.url }];
     if (ch && strip(ch.url) !== here) { trail.push({ title: ch.title, url: ch.url }); }
     crumbs(trail);
     if (ch && strip(ch.url) === here) { listChapter(ch); } else if (ch) { nextPrev(ch.items); }
-  }
-
-  function renderSectionTree(sections) {
-    var saveCrumbs = crumbs, saveList = listChapter, saveNP = nextPrev;
-    crumbs = function () {}; listChapter = function () {}; nextPrev = function () {};
-    renderSection(sections, [null, null]);
-    crumbs = saveCrumbs; listChapter = saveList; nextPrev = saveNP;
   }
 
   // the pages of a chapter, on the chapter's own page
@@ -285,10 +277,17 @@
         d.querySelectorAll('li').forEach(function (li) { li.hidden = false; });
       }
     });
+    // a cleared filter leaves every block as it was before the search
     tree.querySelectorAll('details').forEach(function (d) {
       var any = d.querySelectorAll('li:not([hidden])').length > 0;
       d.hidden = q && !any;
-      if (q && any) { d.open = true; }
+      if (q) {
+        if (!d.hasAttribute('data-was')) { d.setAttribute('data-was', d.open ? 'open' : 'closed'); }
+        if (any) { d.open = true; }
+      } else if (d.hasAttribute('data-was')) {
+        d.open = d.getAttribute('data-was') === 'open';
+        d.removeAttribute('data-was');
+      }
     });
   }
 
@@ -339,8 +338,7 @@
         renderChapters(parts);
         filterBox.placeholder = 'Filter the reference';
       } else {
-        renderChapters(parts.map(function (s) { return { title: s.title, url: s.url, items: s.items.map(function (c) { return { title: c.title, url: c.url }; }) }; }));
-        filterBox.placeholder = 'Filter the chapters';
+        renderGuide(parts);
       }
     });
   }
@@ -371,7 +369,8 @@
           nextPrevOnce(f.cls.items);
         }
       } else if (name === 'documentation_sidebar') {
-        if (again) { renderSectionTree(chapters); } else { renderSection(chapters, sec); }
+        renderGuide(chapters);
+        if (!again) { guideTrail(chapters, sec); }
       } else {
         renderChapters(chapters);
         var ch = chapters.find(function (c) { return strip(c.url) === here || c.items.some(function (i) { return strip(i.url) === here; }); });
