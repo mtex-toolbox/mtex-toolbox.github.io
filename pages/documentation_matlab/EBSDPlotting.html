@@ -113,7 +113,15 @@ plot(ebsd('Forsterite'),colors)
 </center>
 <p>The nearly uniform patches are grains with similar orientations. Red means that the crystallographic \(c\) axis is near the specimen normal. Green marks the \(a\) axis and blue the \(b\) axis. Intermediate directions are blended according to the key.</p>
 <p>One IPF map still does not encode the full orientation because it tracks only one fixed specimen direction. The colour is a choice, not a measurement, and another key can make the same data look different. <a href="EBSDIPFMap.html">IPF Maps</a> explains those choices. <a href="EBSDAdvancedMaps.html">Advanced Plotting</a> covers keys that answer questions other than "which direction points where".</p>
-<h2 id="13">Two maps in one figure</h2>
+<p>The flag <code class="language-plaintext highlighter-rouge">'ipfz'</code> is the short form of this map. It colours every phase with its own key for specimen z, and <code class="language-plaintext highlighter-rouge">'ipfx'</code> and <code class="language-plaintext highlighter-rouge">'ipfy'</code> select the other specimen axes.</p>
+{% highlight matlab %}
+plot(ebsd,'ipfz')
+{% endhighlight %}
+<center class="mtex-figure">
+{% include inline_image.html file="EBSDPlotting_08.png" %}
+</center>
+<p>Forsterite appears exactly as above. Enstatite and diopside now carry the colours of their own keys, and the <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements stay white.</p>
+<h2 id="14">Two maps in one figure</h2>
 <p>Different maps combine by drawing subsets of the data on top of each other. The option <code class="language-plaintext highlighter-rouge">'faceAlpha'</code> makes the upper layer transparent so that the lower one remains visible.</p>
 {% highlight matlab %}
 plot(ebsd,ebsd.bc)
@@ -124,10 +132,10 @@ plot(ebsd('Forsterite'),colors,'faceAlpha',0.5)
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
-{% include inline_image.html file="EBSDPlotting_08.png" %}
+{% include inline_image.html file="EBSDPlotting_09.png" %}
 </center>
 <p>The band contrast supplies the boundaries and the surface detail, the orientation colours distinguish the grains, and neither layer hides the other.</p>
-<h2 id="15">Further reading</h2>
+<h2 id="16">Further reading</h2>
 <p>
 <a href="https://doi.org/10.1007/978-0-387-88136-2">Schwartz et al. (eds.), Electron Backscatter Diffraction in Materials Science</a>, 2nd ed. (2009). This textbook gives the experimental and analytical background to EBSD measurements and orientation imaging.</p>
 <p>

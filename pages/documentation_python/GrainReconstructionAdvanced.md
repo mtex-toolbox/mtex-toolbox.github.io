@@ -90,7 +90,7 @@ Option and criterion object give identical grain ids: 1
 MTEX supplies `gbcAngle`, `gbcSoft`, `gbcCustom`, `gbcVariants`, and `gbcFMC`. The
 default is `gbcAngle`. The [basic page](GrainReconstruction_py.html) uses `gbcFMC` for
 deformed microstructures. The criterion `gbcVariants` separates variant ids during
-[parent grain reconstruction](MaParentGrainReconstruction_py.html). The three remaining
+[parent grain reconstruction](MaParentGrainReconstruction.html). The three remaining
 alternatives are developed here.
 
 ## Phase-dependent thresholds
@@ -130,7 +130,7 @@ print(f"Forsterite grains: uniform 10 degree = {len(grainsUniform['Forsterite'])
 ```
 
 ```text
-Forsterite grains: uniform 10 degree = 56; phase-dependent = 63
+Forsterite grains: uniform 10 degree = 53; phase-dependent = 62
 ```
 
 The printed counts show that the lower forsterite threshold splits that phase more
@@ -200,7 +200,7 @@ print(f'Full-orientation grains: {len(grainsA)}; c-axis grains: {len(grainsC)}')
 ```
 
 ```text
-Full-orientation grains: 73; c-axis grains: 70
+Full-orientation grains: 59; c-axis grains: 57
 ```
 
 The flag `antipodal` is passed to `angle`. It makes the c-axis an axis rather than a
@@ -282,7 +282,7 @@ print(f'Elapsed time is {time.time() - t:.3f} seconds.')
 ```
 
 ```text
-Elapsed time is 12.693 seconds.
+Elapsed time is 0.479 seconds.
 ```
 
 ## Diagnose the `notIndexed` regions first
@@ -301,10 +301,10 @@ notIndexedGrains
 
 ```text
 grain2d (y↑→x)
-  size: 1064
-  Phase  Grains              Mineral     Color  Symmetry  Crystal reference frame
-  0      1064 (3229 pixels)  notIndexed
-  boundary segments: 7456, inner: 0, triple points: 807
+  size: 302
+  Phase  Grains             Mineral     Color  Symmetry  Crystal reference frame
+  0      302 (2197 pixels)  notIndexed
+  boundary segments: 4262, inner: 0, triple points: 805
 ```
 
 Pixel counts give a first scale estimate. The equivalent-circle radius of a region with
@@ -317,7 +317,7 @@ print(f'median pixels: {np.median(numPixel):g}, 99th percentile: {np.nanquantile
 ```
 
 ```text
-median pixels: 1, 99th percentile: 31.85, maximum: 355, maximum equivalent radius in pixels: 10.63
+median pixels: 2, 99th percentile: 87.82, maximum: 368, maximum equivalent radius in pixels: 10.82
 ```
 
 The table shows that most areas are isolated failed measurements, while a few are

@@ -34,7 +34,7 @@ ebsd['M'].CS = ebsd['M'].CS.properGroup()
 
 # compute and smooth the grains
 grains = calcGrains(ebsd, threshold=5 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 CS = grains.CS
 
 # %% [markdown]
@@ -43,7 +43,7 @@ CS = grains.CS
 # MATLAB, where these two are grains 57 and 58.
 
 # %%
-plot(grains, grains.meanOrientation, ipfDirection=zvector, micronbar='off')
+plot(grains, ipfDirection=zvector, micronbar='off')
 
 hold(True)
 plot(grains[[42, 46]].boundary, edgeColor='w', lineWidth=2)
@@ -272,7 +272,7 @@ gB = grains.boundary['Magnesium', 'Magnesium']
 isTwinning = angle(gB.misorientation, twinning) < 5 * degree
 
 # plot the grains and highlight candidate twin boundaries
-plot(grains, grains.meanOrientation, ipfDirection=zvector, micronbar='off')
+plot(grains, ipfDirection=zvector, micronbar='off')
 hold(True)
 plot(gB[isTwinning], edgeColor='w', lineWidth=2)
 hold(False)
@@ -413,4 +413,4 @@ plotPF(childVariants, Miller([[1, 0, -1, 0], [1, 1, -2, 0], [0, 0, 0, 1]], CS_He
 # whole distribution of misorientations, represented as a density rather than a list, is
 # the [Misorientation Distribution Function](https://mtex-toolbox.github.io/MisorientationDistributionFunction_py.html).
 # Applying a parent-to-child relationship throughout a map leads to
-# [Parent Grain Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html).
+# [Parent Grain Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html).

@@ -62,7 +62,7 @@ them; a cell the lattice does not allow is refused unless check=False.
 
 | `lattice` | latticeType, the lattice system |
 | `abc` | the lengths a, b, c of the cell |
-| `abg` | the angles alpha, beta, gamma of the cell, in radians; by default those of the lattice |
+| `abg` | the angles alpha, beta, gamma of the cell, in radians; by default those of the lattice. A trigonal, hexagonal or orthogonal lattice keeps its own and ignores those given, also with check=False, so that rounded angles give its exact axes |
 
 ## Keywords
 
@@ -81,5 +81,5 @@ them; a cell the lattice does not allow is refused unless check=False.
 
 [crystalFrame](crystalFrame_index_py.html), [reciprocalAxes](reciprocalAxes_py.html), [CrystalReferenceSystem](CrystalReferenceSystem_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/frames/crystalaxes.py#L147">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/frames/crystalaxes.py#L153">source</a></font>
 {% endraw %}

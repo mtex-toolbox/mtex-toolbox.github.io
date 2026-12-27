@@ -50,6 +50,16 @@ Coloured by the orientation.
 <div class="mx-form" markdown="1">
 
 ```python
+plot(ebsd, ipfDirection=zvector)
+```
+
+Every phase by its inverse pole figure key along z.
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
 plot(ebsd, at=(5, None, 10))
 ```
 
@@ -96,5 +106,5 @@ meaning here; one plane of voxels is drawn as a map by plot(ebsd.slice(...)).
 
 MATLAB's [EBSD3.plot](EBSD3.plot.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/volumeplot.py#L122">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/volumeplot.py#L123">source</a></font>
 {% endraw %}

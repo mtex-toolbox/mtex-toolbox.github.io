@@ -39,7 +39,7 @@ csAus = ebsd('Aus').CS;
 
 % Segment and smooth the grains.
 [grains,ebsd] = calcGrains(ebsd,'angle',5*degree,'minPixel',2);
-grains = smoothBoundary(grains,4);
+grains = smoothBoundary(grains);
 {% endhighlight %}
 
 {% highlight plaintext %}
@@ -59,7 +59,7 @@ ebsd = EBSDsquare (y↑→x, row↑→col)
 <h2 id="2">Inspect the retained parent phase</h2>
 <p>The map colours bcc measurements by the crystal direction parallel to the selected specimen direction. This is inverse pole figure colouring. Retained austenite grains are blue, and the grey lines are grain boundaries.</p>
 {% highlight matlab %}
-plot(ebsd('Fe'),ebsd('Fe').orientations)
+plot(ebsd('Fe'),'ipfz')
 hold on
 plot(grains.boundary,'lineWidth',2,'lineColor','gray')
 plot(grains('Aus'),'FaceColor','blue','DisplayName','Austenite')
@@ -75,7 +75,7 @@ plot(ebsd('Aus').orientations,'axisAngle')
 {% endhighlight %}
 
 {% highlight plaintext %}
-plot 2000 random orientations out of 34651 given orientations
+plot 2000 random orientations out of 35196 given orientations
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="MartensiteVariants_02.png" %}
@@ -157,9 +157,9 @@ fitKS = mean(angle(mori,KS)) ./ degree
 
 {% highlight plaintext %}
 fitKS =
-    3.9349
+    3.9373
 {% endhighlight %}
-<p>The ideal KS relationship has a mean deviation of 3.93 degrees from the measured rotations.</p>
+<p>The ideal KS relationship has a mean deviation of 3.94 degrees from the measured rotations.</p>
 <h2 id="11">Fit the orientation relationship from a known parent</h2>
 <p>Because the parent orientation is known here, a robust <a href="orientation.mean.html"><code class="language-plaintext highlighter-rouge">mean</code></a> of all measured parent-to-child misorientations is a direct candidate for a better OR.</p>
 {% highlight matlab %}
@@ -180,10 +180,10 @@ p2cMean = misorientation (Austenite → Ferrite, bcc)
  
   Bunge Euler angles in degree
     phi1     Phi    phi2
-  109.08 8.19426 206.902
+  109.06 8.19041 206.924
  
 fitMean =
-    2.4910
+    2.4941
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="MartensiteVariants_05.png" %}
@@ -216,12 +216,12 @@ p2cIter = misorientation (Austenite → Ferrite, bcc)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  177.287 98.0148 43.6465
+  177.602 98.2436 43.8194
  
 fitIter =
-    2.4926
+    2.5177
 {% endhighlight %}
-<p>The OR computed only from child-to-child misorientations fits the measured parent-to-child rotations with a mean deviation of 2.49 degrees. It fits about as well as the robust mean.</p>
+<p>The OR computed only from child-to-child misorientations fits the measured parent-to-child rotations with a mean deviation of 2.52 degrees. It fits about as well as the robust mean.</p>
 <p>This agreement is the important check before the OR is used for classification.</p>
 <h2 id="15">Assign variant, packet, and Bain group IDs</h2>
 <p>A <a href="ParentChildVariants.html">variant</a> is one crystallographically equivalent child orientation predicted from a single parent orientation by a known OR. A variant ID identifies one member of that ordered set.</p>
@@ -238,7 +238,7 @@ plotPDF(childOri,variantColor,hBcc,'MarkerSize',5);
 {% endhighlight %}
 
 {% highlight plaintext %}
-I'm plotting 208 random orientations out of 5225 given orientations
+I'm plotting 208 random orientations out of 5065 given orientations
   You can specify the number of points by the option "points".
   The option "all" ensures that all data are plotted
 {% endhighlight %}
@@ -251,7 +251,7 @@ plot(childOri,variantColor,'axisAngle')
 {% endhighlight %}
 
 {% highlight plaintext %}
-plot 2000 random orientations out of 5225 given orientations
+plot 2000 random orientations out of 5065 given orientations
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="MartensiteVariants_07.png" %}
@@ -333,7 +333,7 @@ plot(grains('Fe'),bainColor)
 </ul>
 </div>
 <h2 id="23">Next</h2>
-<p>Continue with <a href="TiBetaReconstruction.html">Parent Beta Reconstruction</a> to use a fitted orientation relationship and variant consistency to recover a parent-grain map when only the child phase remains.</p>
+<p>Continue with <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> to recover the parent grains of a steel in which only the child phase remains.</p>
 </div>
 </body>
 </html>

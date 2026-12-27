@@ -211,7 +211,7 @@ fibrePercent
   I'm plotting 1000 random orientations out of 152345 given orientations
   You can specify the number of points by the option "points".
   The option "all" ensures that all data are plotted
-10.6804
+24.8009
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDAdvancedMaps-12.png"></center>

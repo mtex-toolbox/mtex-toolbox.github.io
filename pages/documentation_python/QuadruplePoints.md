@@ -29,9 +29,9 @@ split into three-segment junctions. The grid contact on this page is instead a
 digital-topology ambiguity introduced by sampling. In three dimensions, a physical
 quadruple point has a different meaning.
 
-The `removeQuadruplePoints` option to [calcGrains](EBSD.calcGrains_py.html) resolves this
-ambiguity during reconstruction. This page assumes the reconstruction concepts
-introduced in [Grain Reconstruction](GrainReconstruction_py.html).
+[calcGrains](EBSD.calcGrains_py.html) resolves this ambiguity during reconstruction, and
+`removeQuadruplePoints=False` keeps the four-way contacts. This page assumes the
+reconstruction concepts introduced in [Grain Reconstruction](GrainReconstruction_py.html).
 
 ```python
 import numpy as np
@@ -78,12 +78,12 @@ cannot say which diagonal should be connected.
 
 ## Reconstruct without resolving the junction
 
-Ordinary reconstruction closes the oriented ring at the diagonal contact. It then treats
-the identity-oriented interior and exterior as separate grains, so the map contains
-three grains rather than two.
+With the quadruple points kept, the reconstruction closes the oriented ring at the
+diagonal contact. It then treats the identity-oriented interior and exterior as separate
+grains, so the map contains three grains rather than two.
 
 ```python
-grainsWithQuadruple = calcGrains(ebsd, angle=10 * degree)
+grainsWithQuadruple = calcGrains(ebsd, angle=10 * degree, removeQuadruplePoints=False)
 
 print(f'ordinary reconstruction: {len(grainsWithQuadruple)} grains')
 
@@ -105,12 +105,13 @@ segments end at the same vertex.
 
 ## Resolve the junction during reconstruction
 
-The `removeQuadruplePoints` option selects the other diagonal. It keeps the like-oriented
-interior and exterior connected; the ring pixels were already connected to each other
+By default `calcGrains` joins the diagonal pair whose pixels lie in two grains the
+criterion connects, so that joining them merges the grains: here the like-oriented
+interior and exterior, since the ring pixels were already connected to each other
 elsewhere. The expected two grains remain.
 
 ```python
-grains = calcGrains(ebsd, angle=10 * degree, removeQuadruplePoints=True)
+grains = calcGrains(ebsd, angle=10 * degree)
 
 print(f'resolved reconstruction: {len(grains)} grains')
 print(f'total boundary length: {np.sum(grainsWithQuadruple.boundary.segLength):g} before, '
@@ -126,33 +127,31 @@ hold(False)
 
 ```text
 resolved reconstruction: 2 grains
-total boundary length: 52 before, 52 after
+total boundary length: 52 before, 51.6635 after
 strict triple points: 0
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/QuadruplePoints-5.png"></center>
 
-The interior outline has joined the exterior network, while the boundary segments and
-their total length are unchanged. Only their connectivity at the critical vertex
-differs.
-
-The option replaces the four-segment vertex with two coincident three-segment junctions.
-In this two-grain example they are not strict *triple points*, because a triple point
+The interior outline has joined the exterior network. The four-segment vertex has become
+two three-segment junctions a quarter of a pixel apart, each moved an eighth of a pixel
+into the wedge of the cell it was not joined to, so the two joined pixels meet along a
+narrow neck and the total boundary length changes by a fraction of a pixel. In this
+two-grain example the junctions are not strict *triple points*, because a triple point
 must separate three distinct real grains. See [Triple Points](TriplePoints_py.html) for
-that distinction.
+that distinction. A contact whose both diagonals the criterion separates stays a
+quadruple point.
 
-## Separate the coincident junctions for display
+## Smooth the opened contact
 
-The two replacement junctions initially have identical coordinates.
-[smoothBoundary](grain2d.smoothBoundary_py.html) normally fixes every junction. Its
-`moveTriplePoints` option releases every interior junction, despite the narrower name,
-and lets the two points move apart.
-
-A [taubinFilter](taubinFilter_py.html) suppresses the pixel staircase while limiting the
-systematic area loss of Laplacian smoothing.
+[smoothBoundary](grain2d.smoothBoundary_py.html) moves every interior junction within the
+square of the pixel centres around it, so the neck widens into a smooth waist. Its default
+[taubinFilter](taubinFilter_py.html) suppresses the pixel staircase while limiting the
+systematic area loss of Laplacian smoothing, and every grain is given its measured area
+back afterwards.
 
 ```python
-grains = smoothBoundary(grains, taubinFilter(), moveTriplePoints=True)
+grains = smoothBoundary(grains)
 
 grainColors = colorKey.orientation2color(grains.meanOrientation)
 plot(grains, grainColors, lineWidth=2, micronbar='off')
@@ -160,8 +159,8 @@ plot(grains, grainColors, lineWidth=2, micronbar='off')
 
 <center class="mtex-figure"><img class="inline" src="figures/python/QuadruplePoints-6.png"></center>
 
-The coincident contact has opened into a narrow neck. Smoothing has moved the geometry
-for display; it did not perform the topological correction.
+The contact has opened into a waist. Smoothing moves the geometry; the topological
+correction was made in the reconstruction.
 
 ## Curvature at the opened contact
 

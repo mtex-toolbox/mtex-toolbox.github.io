@@ -41,8 +41,9 @@ from mtex import *
 # import artificial grain shapes
 grains = mtexdata('testgrains')
 
-# select and smooth the convex, concave, and enclosing shapes inside the background grain
-grains = smoothBoundary(grains['id', list(range(2, 16))], 10)
+# select and smooth the convex, concave, and enclosing shapes inside the background grain;
+# the curvature estimate needs a vertex at every pixel corner, so no simplification
+grains = smoothBoundary(grains['id', list(range(2, 16))], simplify=False)
 ```
 
 ## Colour a Boundary by Curvature
@@ -117,12 +118,12 @@ turnsBeforeAfterFlip
 ```
 
 ```text
-array([-1.0255,  1.0255])
+array([-1.2054,  1.2054])
 ```
 
-The normalized sums are about -1.02 and 1.02. Reversing the walk changes only the sign.
-A smooth simple closed curve has a total turning of $$\pm 2\pi$$; the small offset here
-comes from the discrete approximation.
+The normalized sums are about -1.16 and 1.16. Reversing the walk changes only the sign.
+A smooth simple closed curve has a total turning of $$\pm 2\pi$$; the offset here comes
+from the discrete approximation.
 
 ## Curvature With Respect to a Specific Grain
 
@@ -218,7 +219,7 @@ grains, then orient the chosen boundary relative to its grain. An
 ```python
 ebsd = mtexdata('titanium')
 grains = calcGrains(ebsd)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains, simplify=False)
 
 # compute the IPF colours explicitly to keep the published output quiet
 indexed = ebsd['indexed']
@@ -256,8 +257,9 @@ mean curvature of the boundary surface in three dimensions. A single section doe
 reveal the surface away from that plane.
 
 The result also inherits the spatial resolution and segmentation of the EBSD map.
-Boundary smoothing suppresses the grid staircase but moves and resamples the trace, so
-the smoothing choice is part of the measurement rather than a cosmetic plotting choice.
+Boundary smoothing suppresses the grid staircase but moves the trace and merges its
+segments, so the smoothing choice is part of the measurement rather than a cosmetic
+plotting choice.
 
 ## The Maths Behind the Three-Point Curvature
 
@@ -301,7 +303,7 @@ The sign is set by the walk direction, as the numerical check above showed.
 ## Next
 
 Continue with [Grain Boundary Smoothing](GrainSmoothing_py.html) to choose how the
-reconstructed pixel staircase is simplified, resampled, and smoothed.
+reconstructed pixel staircase is smoothed and simplified.
 
 ## Technical Details
 
@@ -314,7 +316,7 @@ MATLAB's `testgrains` is a stored map of forty artificial shapes; this port draw
 map of fifteen, so the page follows grain 4 where the MATLAB page follows grain 2, and
 the enclosed grain is 5 inside the ring-shaped 3 rather than 23 and 31; the arc length
 profile is of grain 13 where MATLAB's is of grain 15. The total turning of grain 4 is
-∓1.0244 for MATLAB's ∓1.0199 of grain 2, and two of the first hundred segments are
+∓1.1617 for MATLAB's ∓1.01 of grain 2, and two of the first hundred segments are
 undefined in both. `testgrains.mat` holds one MATLAB grain object, which the port does
 not read. The enclosed grains 5 and 7 have larger ids than their rings 3 and 2, so the
 loop draws them last and the red of their own convex boundaries lies over the blue the

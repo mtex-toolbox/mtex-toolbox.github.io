@@ -24,7 +24,7 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>Grain segmentation correctly identifies a twin domain as a grain: it is a phase-homogeneous, spatially connected region of EBSD measurements. For an analysis of the grain before twinning, however, that domain belongs to its host. Merging removes the selected internal boundaries and reconstructs this parent-grain footprint.</p>
-<p>In parent-phase reconstruction, merging is the second of two distinct steps. The child grains are first transformed to candidate parent orientations and only then merged where those candidates are compatible. See <a href="GrainGraphBasedReconstruction.html">Grain Graph Based Reconstruction</a> for that complete workflow.</p>
+<p>In parent-phase reconstruction, merging is the second of two distinct steps. The child grains are first transformed to candidate parent orientations and only then merged where those candidates are compatible. See <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> for that complete workflow.</p>
 <p>This page uses deformation twins in magnesium. It assumes familiarity with <a href="GrainReconstruction.html">grain reconstruction</a>, <a href="SelectingGrains.html">grain IDs</a>, and <a href="BoundaryMisorientations.html">boundary misorientations</a>.</p>
 {% highlight matlab %}
 close all;
@@ -35,13 +35,10 @@ mtexdata twins silent
 
 % reconstruct and smooth the grains
 [grains,ebsd] = calcGrains(ebsd,'angle',5*degree,'minPixel',3);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 grains = grains('indexed');
 
-% compute the mean-orientation colours without printing a colour-key notice
-colorKey = ipfColorKey(grains);
-grainColor = colorKey.orientation2color(grains.meanOrientation);
-plot(grains,grainColor)
+plot(grains,'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainMerge_01.png" %}
@@ -78,17 +75,17 @@ hold off
 twinBoundary = grainBoundary (y↑→x)
  
  Segments  length  mineral 1  mineral 2
-     1406  356 µm  Magnesium  Magnesium
+      749  365 µm  Magnesium  Magnesium
 boundarySummary =
-  1×3 table
+  1x3 table
     MgMgSegments    candidateTwinSegments    percent
     ____________    _____________________    _______
-        2696                1406             52.151
+        1294                 749             57.883
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainMerge_02.png" %}
 </center>
-<p>The white traces follow the narrow lamellae. With this boundary sampling, 1406 of 2696 magnesium-to-magnesium segments pass the five-degree test. A segment count is not a count of physical twins, and smoothing or resampling the same traces can change it. The tolerance is also an analyst choice: these are candidate twin boundaries, not proof of the mechanism or of which side is the parent. <a href="TwinningBoundaries.html">Inferring Twin Boundaries</a> develops those limitations.</p>
+<p>The white traces follow the narrow lamellae. With this boundary sampling, 749 of 1294 magnesium-to-magnesium segments pass the five-degree test. A segment count is not a count of physical twins, and smoothing the same traces can change it. The tolerance is also an analyst choice: these are candidate twin boundaries, not proof of the mechanism or of which side is the parent. <a href="TwinningBoundaries.html">Inferring Twin Boundaries</a> develops those limitations.</p>
 <h2 id="5">Merging along selected boundaries</h2>
 <p> <a href="grain2d.merge.html"><code class="language-plaintext highlighter-rouge">merge</code></a> joins the grains on both sides of every supplied boundary. It treats the selected boundaries as connections in a graph and merges each connected component. The operation is therefore transitive: if A is joined to B and B to C, all three become one grain. One false connecting boundary can consequently fuse a much larger parent than expected.</p>
 {% highlight matlab %}
@@ -106,15 +103,15 @@ hold off
 
 {% highlight plaintext %}
 mergeSummary =
-  1×2 table
+  1x2 table
     grainsBefore    grainsAfter
     ____________    ___________
-         91             28
+         89             28
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainMerge_03.png" %}
 </center>
-<p>The 91 segmented grains have become 28 merged grains. Black lines are the reconstructed parent-grain outlines. Each white trace that no longer has a black line on it is now internal to one merged grain.</p>
+<p>The 89 segmented grains have become 28 merged grains. Black lines are the reconstructed parent-grain outlines. Each white trace that no longer has a black line on it is now internal to one merged grain.</p>
 <h2 id="7">Keeping track of the child grains</h2>
 <p>The second output, <code class="language-plaintext highlighter-rouge">parentId</code>, has one entry for every grain in <code class="language-plaintext highlighter-rouge">grains</code>. <code class="language-plaintext highlighter-rouge">parentId(k)</code> is the ID of the merged grain that contains <code class="language-plaintext highlighter-rouge">grains(k)</code>. This is the same kind of bookkeeping that <code class="language-plaintext highlighter-rouge">ebsd.grainId</code> provides between measurements and grains; it is a mapping of persistent IDs, not a list position.</p>
 {% highlight matlab %}
@@ -134,22 +131,17 @@ childs = grains(parentId == selectedParentId)
 childs = grain2d (y↑→x)
  
  Phase  Grains  Pixels    Mineral  Symmetry         Color
-     1       9     456  Magnesium     6/mmm  LightSkyBlue
+     1       4    1571  Magnesium     6/mmm  LightSkyBlue
  
- boundary segments: 200 (56 µm)
+ boundary segments: 103 (75 µm)
  inner boundary segments: 0 (0 µm)
- triple points: 15
+ triple points: 10
  
  Id   Phase   Pixels      meanRotation      GOS
- 11       1       18   (132°,46°,215°)   0.0093
- 15       1        7   (66°,157°,185°)   0.0081
- 22       1       94    (29°,68°,224°)    0.016
- 24       1        6    (31°,69°,225°)     0.02
- 26       1       56   (63°,154°,181°)    0.011
- 33       1       26    (30°,70°,224°)    0.013
- 35       1        4   (58°,152°,237°)    0.012
- 36       1      125    (30°,67°,224°)    0.015
- 37       1      120   (67°,158°,185°)    0.018
+  5       1        3   (115°,16°,219°)   0.0041
+ 27       1       15   (114°,15°,218°)   0.0071
+ 30       1      126   (115°,16°,218°)   0.0074
+ 41       1     1427     (4°,80°,195°)    0.011
 {% endhighlight %}
 <h2 id="9">Which child domains are twins</h2>
 <p>Merging establishes which domains belong together. It does not identify the original host or the twin. One simple rule works while twins occupy less area than their host: cluster each parent's child orientations and label the largest orientation cluster by area as the original grain.</p>
@@ -191,7 +183,7 @@ hold off
 
 {% highlight plaintext %}
 twinAreaPercent =
-   16.6397
+   16.8266
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainMerge_04.png" %}
@@ -244,10 +236,10 @@ gosSummary = table(nnz(weightedGOS > unweightedGOS),length(mergedGrains),...
 
 {% highlight plaintext %}
 gosSummary =
-  1×3 table
+  1x3 table
     weightedValueHigher    parents    maximumIncreaseDegree
     ___________________    _______    _____________________
-            14               28              0.58077
+            14               28              0.57625
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainMerge_06.png" %}
@@ -258,12 +250,11 @@ gosSummary =
 {% highlight matlab %}
 targetMergedGrain = mergedGrains('id',22);
 staleMeasurements = ebsd(targetMergedGrain);
-staleColor = colorKey.orientation2color(staleMeasurements.orientations);
 
 close all
 plot(targetMergedGrain.boundary,'linewidth',2)
 hold on
-plot(staleMeasurements,staleColor)
+plot(staleMeasurements,'ipfz')
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
@@ -279,11 +270,10 @@ ebsd_merged('indexed').grainId = ...
   parentId(grains.id2ind(ebsd('indexed').grainId));
 
 correctedMeasurements = ebsd_merged(targetMergedGrain);
-correctedColor = colorKey.orientation2color(correctedMeasurements.orientations);
 {% endhighlight %}
 <p>The same lookup now returns the measurements inside the outline. Updating <code class="language-plaintext highlighter-rouge">grainId</code> is essential whenever subsequent EBSD analysis uses the merged grains.</p>
 {% highlight matlab %}
-plot(correctedMeasurements,correctedColor)
+plot(correctedMeasurements,'ipfz')
 hold on
 plot(targetMergedGrain.boundary,'linewidth',3)
 hold off
@@ -302,7 +292,7 @@ hold off
 </ul>
 </div>
 <h2 id="18">Next</h2>
-<p>Continue with <a href="TwinningBoundaries.html">Inferring Twin Boundaries</a> when the twin law must be inferred from the data. For a phase transformation, see <a href="GrainGraphBasedReconstruction.html">Grain Graph Based Reconstruction</a> for the transform-then-merge workflow.</p>
+<p>Continue with <a href="TwinningBoundaries.html">Inferring Twin Boundaries</a> when the twin law must be inferred from the data. For a phase transformation, see <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> for the transform-then-merge workflow.</p>
 </div>
 </body>
 </html>

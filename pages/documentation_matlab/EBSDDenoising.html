@@ -24,7 +24,7 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>Every measured orientation has uncertainty. Some errors are systematic: an incorrect pattern centre or reference frame can bias a whole map in a related way. A filter cannot discover that bias from the map alone. Check the setup as described in <a href="EBSDReferenceFrame.html">Reference Frames</a> before treating point-to-point variation as noise.</p>
-<p>Random errors appear instead as scatter between nearby measurements. This page reduces that scatter while trying to preserve real orientation gradients and abrupt changes inside grains. Filling measurements whose phase is <code class="language-plaintext highlighter-rouge">notIndexed</code> is a different operation; see <a href="EBSDFilling.html">Filling Missing Data</a>.</p>
+<p>Random errors appear instead as scatter between nearby measurements. This page reduces that scatter while trying to preserve real orientation gradients and abrupt changes inside grains. <code class="language-plaintext highlighter-rouge">smooth</code> also fills the <code class="language-plaintext highlighter-rouge">notIndexed</code> pixels inside the grains, which <a href="EBSDFilling.html">Filling Missing Data</a> explains; the option <code class="language-plaintext highlighter-rouge">'fill',false</code> leaves them as they are.</p>
 <p>The examples assume that you can reconstruct grains and read an orientation map. Those steps are introduced in <a href="GrainReconstruction.html">Grain Reconstruction</a> and <a href="EBSDIPFMap.html">IPF Maps</a>. A quantitative comparison of the filters and their effect on KAM and GND calculations is given by <a href="https://doi.org/10.1107/S1600576719009075">Hielscher et al. (2019)</a>.</p>
 <h2 id="2">Making the noise visible</h2>
 <p>The example is a map of deformed magnesium. Its plotting convention is set explicitly so that the specimen frame does not depend on the current MTEX session.</p>
@@ -37,14 +37,11 @@ mtexdata twins silent
 [grains,ebsd] = calcGrains(ebsd,'angle',10*degree,'minPixel',5);
 
 % smooth grain boundaries
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
-% consider only indexed data
-ebsd = ebsd('indexed');
-
-% plot the orientation map
-ipfKey = ipfColorKey(ebsd.CS.properGroup);
-plot(ebsd,ipfKey.orientation2color(ebsd.orientations))
+% plot the orientation map of the indexed pixels
+ipfKey = ipfColorKey(ebsd('indexed').CS.properGroup);
+plot(ebsd('indexed'),ipfKey.orientation2color(ebsd('indexed').orientations))
 
 % and on top the grain boundaries
 hold on
@@ -58,15 +55,15 @@ hold off
 <p>A more sensitive view compares every orientation with the original mean orientation of its grain. Hue represents the misorientation axis and saturation represents its angle. This colour scheme follows <a href="https://doi.org/10.1016/j.ultramic.2017.06.021">Thomsen et al. (2017)</a>.</p>
 {% highlight matlab %}
 % use the original grain means as reference orientations
-grainMean = grains(ebsd.grainId).meanOrientation;
+grainMean = grains(ebsd('indexed').grainId).meanOrientation;
 colorKey = axisAngleColorKey;
 colorKey.oriRef = grainMean;
 
 % keep one colour scale for every comparison on this page
-rawDeviation = angle(ebsd.orientations,grainMean);
+rawDeviation = angle(ebsd('indexed').orientations,grainMean);
 colorKey.maxAngle = quantile(rawDeviation,0.8);
 
-plot(ebsd,colorKey.orientation2color(ebsd.orientations))
+plot(ebsd('indexed'),colorKey.orientation2color(ebsd('indexed').orientations))
 hold on
 plot(grains.boundary,'linewidth',2)
 hold off

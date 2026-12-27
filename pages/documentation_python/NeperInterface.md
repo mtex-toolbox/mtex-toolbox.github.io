@@ -131,9 +131,9 @@ print(grains)
 
 ```text
 grain3d (y↑→x)
-  Phase  Grains           Mineral  Color         Symmetry  Crystal reference frame
-  1      100 (volume 32)  Quartz   LightSkyBlue  321       Quartz
-  boundary faces: 643
+  Phase  Grains            Mineral  Color         Symmetry  Crystal reference frame
+  1      1000 (volume 32)  Quartz   LightSkyBlue  321       Quartz
+  boundary faces: 7131
 ```
 
 To prescribe every orientation rather than sample the ODF internally, use
@@ -147,7 +147,7 @@ stored geometry and orientations. The ODF controls grain orientations, not a
 boundary-normal distribution or a constitutive law.
 
 ```python
-plot(grains, grains.meanOrientation, micronbar='off', edgeAlpha=0.1)
+plot(grains, ipfDirection=zvector, micronbar='off', edgeAlpha=0.1)
 how2plot = plottingConvention.default3D
 setCamera(how2plot)
 ```
@@ -194,22 +194,22 @@ grains224 = grains.slice(N[2], A)
 print(grains224)
 
 newMtexFigure(layout=[1, 3], figSize='large')
-plot(grains001, grains001.meanOrientation, micronbar='off')
+plot(grains001, ipfDirection=zvector, micronbar='off')
 mtexTitle('normal || specimen z')
 nextAxis()
-plot(grains1_10, grains1_10.meanOrientation, micronbar='off')
+plot(grains1_10, ipfDirection=zvector, micronbar='off')
 mtexTitle('normal || (1,-1,0)')
 nextAxis()
-plot(grains224, grains224.meanOrientation, micronbar='off')
+plot(grains224, ipfDirection=zvector, micronbar='off')
 mtexTitle('normal || (2,2,4)')
 ```
 
 ```text
 grain2d (y↑→x)
-  size: 49
-  Phase  Grains          Mineral  Color         Symmetry  Crystal reference frame
-  1      49 (49 pixels)  Quartz   LightSkyBlue  321       Quartz
-  boundary segments: 150, inner: 0, triple points: 72
+  size: 222
+  Phase  Grains            Mineral  Color         Symmetry  Crystal reference frame
+  1      222 (222 pixels)  Quartz   LightSkyBlue  321       Quartz
+  boundary segments: 669, inner: 0, triple points: 393
   properties       : Id3d
 ```
 
@@ -228,9 +228,9 @@ that produced it.
 ```python
 inPlane = grains.intersected(N[0], A)
 
-plot(grains001, grains001.meanOrientation, micronbar='off')
+plot(grains001, ipfDirection=zvector, micronbar='off')
 hold(True)
-plot(grains[inPlane], grains[inPlane].meanOrientation, faceAlpha=0.55, edgeAlpha=0.1)
+plot(grains[inPlane], ipfDirection=zvector, faceAlpha=0.55, edgeAlpha=0.1)
 hold(False)
 setCamera(how2plot)
 ```

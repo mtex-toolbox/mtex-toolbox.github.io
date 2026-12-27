@@ -1,5 +1,5 @@
 ---
-title: "grain2d.smooth"
+title: 'grain2d.smooth'
 
 sidebar: function_reference_sidebar
 permalink: grain2d.smooth.html
@@ -26,8 +26,8 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>constraint laplacian smoothing of grain boundaries</p>
 <p>Deprecated. Renamed to grain2d/smoothBoundary. Note that EBSD/smooth means something else entirely - it denoises orientations, not geometry.</p>
-<p>smoothBoundary does more than smooth ever did: it removes the pixel staircase with simplifyBoundary and resamples with refineBoundary before smoothing at all. Those two steps change the number of boundary segments and move the grain areas, so a script written against smooth would silently get different numbers out. It is therefore forwarded with both of them switched off, which is exactly what smooth used to compute.</p>
-<p>Call <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> directly to get the full three steps, and to choose the smoothing algorithm.</p>
+<p>It is forwarded to smoothBoundary with a <a href="laplaceFilter.html"><code class="language-plaintext highlighter-rouge">laplaceFilter</code></a> built from the same arguments and without the simplification, which would change the number of boundary segments.</p>
+<p>Call <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> directly to simplify the boundary as well, and to choose the smoothing algorithm.</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
@@ -36,7 +36,7 @@ grains = smooth(grains,varargin)
 </div>
 <h2 id="4">See also</h2>
 <p>
-<a href="grain2d.smoothBoundary.html">grain2d.smoothBoundary</a> <a href="grain2d.simplifyBoundary.html">grain2d.simplifyBoundary</a> <a href="grain2d.refineBoundary.html">grain2d.refineBoundary</a>
+<a href="grain2d.smoothBoundary.html">grain2d.smoothBoundary</a> <a href="grain2d.simplifyBoundary.html">grain2d.simplifyBoundary</a> <a href="laplaceFilter.html">laplaceFilter</a>
 </p>
 </div>
 </body>

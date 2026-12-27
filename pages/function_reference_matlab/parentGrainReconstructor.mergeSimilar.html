@@ -25,10 +25,26 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>merge neighboring grains with similar orientation</p>
+<p>After <a href="parentGrainReconstructor.calcParentFromRegionEnergy.html">calcParentFromRegionEnergy</a> neighbouring grains are similar when they belong to one family and to one member of its host, the labels <code class="language-plaintext highlighter-rouge">job.familyId</code> and <code class="language-plaintext highlighter-rouge">job.grains.twinId</code>, and they merge into the host and twin domains; the orientation of a domain is the mean of the orientations of its grains, weighted by their pixels. Otherwise, or with the option <code class="language-plaintext highlighter-rouge">threshold</code>, they are similar when their misorientation is below the threshold.</p>
+<p>With the option <code class="language-plaintext highlighter-rouge">minPixel</code> a merged grain of fewer pixels is noise, as in <a href="EBSD.calcGrains.html">calcGrains</a>: its child grains are removed from the job, their pixels become notIndexed, and the neighbouring grains grow over them before they are merged. A parent grain cut in two by a scratch so becomes one again. This draws the outlines of all grains anew and has to be the first merge.</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 job.mergeSimilar('threshold',5*degree)
+{% endhighlight %}
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+job.mergeSimilar('threshold',5*degree,'minPixel',25,'alpha',12)
+{% endhighlight %}
+<p>Remove parent grains of fewer than 25 pixels.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromRegionEnergy
+job.mergeSimilar
 {% endhighlight %}
 </div>
 <h2 id="4">Input</h2>
@@ -52,7 +68,23 @@ job.mergeSimilar('threshold',5*degree)
             <tt>threshold</tt>
          </td>
          <td>
-            <tt>misorientation angle up to which grains are merged</tt>
+            <tt>misorientation angle up to which grains are merged (default 5 degree)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>minPixel</tt>
+         </td>
+         <td>
+            <tt>minimum number of pixels of a merged grain (default 0)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>alpha</tt>
+         </td>
+         <td>
+            <tt>with |minPixel|, the distance in pixels the grains grow over the noise from each side (default 3.1)</tt>
          </td>
       </tr>
    </table>
@@ -78,10 +110,26 @@ job.mergeSimilar('threshold',5*degree)
       </tr>
       <tr>
          <td width="100px">
+            <tt>job.grainsPrior, job.ebsdPrior</tt>
+         </td>
+         <td>
+            <tt>with |minPixel| without the noise</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
             <tt>job.grains.clusterSize</tt>
          </td>
          <td>
             <tt>number of child grains</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.familyId, job.grains.twinId</tt>
+         </td>
+         <td>
+            <tt>of every merged grain</tt>
          </td>
       </tr>
    </table>

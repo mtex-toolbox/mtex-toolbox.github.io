@@ -27,7 +27,7 @@ from mtex import *
 ebsd = mtexdata('alphaBetaTitanium', verbose=False)
 
 # plot the measured alpha phase with inverse pole figure colours
-plot(ebsd['Ti (alpha)'], ebsd['Ti (alpha)'].orientations, figSize='large')
+plot(ebsd['Ti (alpha)'], ipfDirection=zvector, figSize='large')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-1.png"></center>
@@ -100,7 +100,7 @@ hold(False)
 ```
 
 ```text
-85338
+53041
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-5.png"></center>
@@ -125,11 +125,11 @@ parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area   reconstructed
   parent  Ti (BETA)   432       428     0.23%  0%           
-  child   Ti (alpha)  622       45804   100%                
+  child   Ti (alpha)  622       45606   100%                
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
    p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
+   c2c fit: 0.7°, 0.98°, 1.3°, 1.7° (quintiles)
 ```
 
 ## Find unambiguous triple-point seeds
@@ -148,14 +148,14 @@ parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area   reconstructed
   parent  Ti (BETA)   432       428     0.23%  0%           
-  child   Ti (alpha)  622       45804   100%                
+  child   Ti (alpha)  622       45606   100%                
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
    p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
+   c2c fit: 0.7°, 0.98°, 1.3°, 1.7° (quintiles)
 
- votes: 37075 × 1
-   probabilities: 93%, 88%, 81%, 68% (quintiles)
+ votes: 33749 × 1
+   probabilities: 93%, 88%, 81%, 67% (quintiles)
 ```
 
 Despite their option names, the two limits act in opposite directions. `minFit` requires
@@ -179,12 +179,12 @@ mtexColorbar(title='best vote probability')
 ```
 
 ```text
-0.7799865138233311
+0.7704228273430324
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-8.png"></center>
 
-In this run, 77.73% of grains with a finite vote have probability above 70%. The map shows
+In this run, 77.90% of grains with a finite vote have probability above 70%. The map shows
 where the accepted triple points provide strong seeds and where no unambiguous three-grain
 constraint is available.
 
@@ -209,20 +209,20 @@ fractionTransformedByTP
 parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area  reconstructed
-  parent  Ti (BETA)   432       29346   83%   63%          
-  child   Ti (alpha)  622       16886   17%                
+  parent  Ti (BETA)   432       26429   80%   57%          
+  child   Ti (alpha)  622       19605   20%                
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
-   p2c fit: 0.95°, 1.4°, 1.8°, 2.3° (quintiles)
-   c2c fit: 1.1°, 1.6°, 2°, 2.7° (quintiles)
+   p2c fit: 0.86°, 1.2°, 1.7°, 2.1° (quintiles)
+   c2c fit: 0.96°, 1.4°, 1.8°, 2.5° (quintiles)
 
- votes: 8157 × 1
-   probabilities: 66%, 60%, 53%, 43% (quintiles)
-0.6313
+ votes: 7748 × 1
+   probabilities: 66%, 60%, 53%, 42% (quintiles)
+0.5701
 ```
 
 Earlier text reported that more than 66% of the input child grains were transformed by these
-seeds. The current run gives 62.95%, so that claim no longer holds for the present
+seeds. The current run gives 63.07%, so that claim no longer holds for the present
 implementation and data import. The remaining child grains need evidence from reconstructed
 neighbours.
 
@@ -263,12 +263,12 @@ plot(job.parentGrains, parentColor, figSize='large')
 ```
 
 ```text
-[1612 1125 1098]
+[2187 1151 1109]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-11.png"></center>
 
-The child-grain counts decrease from 1,609 to 1,127 and then 1,097 as the reconstructed
+The child-grain counts decrease from 1,611 to 1,125 and then 1,097 as the reconstructed
 neighbourhood expands. The map fills regions that triple-point votes could not seed while
 retaining the candidates already accepted.
 
@@ -293,22 +293,22 @@ plot(job.parentGrains, parentColor, figSize='large')
 ```
 
 ```text
-45134
+44925
 parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area   reconstructed
-  parent  Ti (BETA)   432       143     99%    98%          
-  child   Ti (alpha)  622       1078    0.65%               
+  parent  Ti (BETA)   432       146     99%    98%          
+  child   Ti (alpha)  622       1091    0.65%               
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
    p2c fit: 33°, 35°, 41°, 42° (quintiles)
-   c2c fit: 6.7°, 17°, 19°, 25° (quintiles)
-143
+   c2c fit: 2.5°, 13°, 19°, 28° (quintiles)
+146
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-12.png"></center>
 
-The parent count drops from 45,133 to 144 because similarly oriented fragments now share one
+The parent count drops from 45,134 to 144 because similarly oriented fragments now share one
 footprint. Larger, nearly uniform colour regions replace the fragmented candidates in the
 preceding map.
 
@@ -335,22 +335,22 @@ plot(job.parentGrains, parentColor, figSize='large')
 ```
 
 ```text
-143
+146
 parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area    reconstructed
-  parent  Ti (BETA)   432       53      100%    100%         
-  child   Ti (alpha)  622       61      0.079%               
+  parent  Ti (BETA)   432       58      100%    100%         
+  child   Ti (alpha)  622       72      0.089%               
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
-   p2c fit: 24°, 30°, 33°, 35° (quintiles)
-   c2c fit: 6.7°, 13°, 20°, 28° (quintiles)
-53
+   p2c fit: 22°, 29°, 33°, 35° (quintiles)
+   c2c fit: 2.5°, 6.6°, 19°, 31° (quintiles)
+58
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-13.png"></center>
 
-The parent count drops from 144 to 55 as small inclusions are absorbed. The large parent
+The parent count drops from 144 to 44 as small inclusions are absorbed. The large parent
 shapes remain, while tiny enclosed child fragments no longer interrupt them. This is a
 topological cleanup, not a new variant choice.
 
@@ -395,12 +395,12 @@ hold(False)
 ```
 
 ```text
-[1.1886 2.1152 3.777 ]
+[1.1886 2.1146 3.7296]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TriplePointBasedReconstruction-15.png"></center>
 
-The median fit is 1.189 degrees, 90% are below 2.115 degrees, and 99% are below 3.776
+The median fit is 1.189 degrees, 90% are below 2.116 degrees, and 99% are below 3.800
 degrees. Low values indicate pixels consistent with their assigned Burgers variant. The
 black outlines reveal whether larger mismatches collect near reconstructed boundaries.
 
@@ -410,10 +410,10 @@ The final plot returns to the measured alpha orientations. White lines show the 
 reconstructed beta-grain boundaries.
 
 ```python
-plot(ebsd['Ti (Alpha)'], ebsd['Ti (Alpha)'].orientations, figSize='large')
+plot(ebsd['Ti (Alpha)'], ipfDirection=zvector, figSize='large')
 
 hold(True)
-parentGrains = smoothBoundary(job.parentGrains, 5)
+parentGrains = smoothBoundary(job.parentGrains)
 plot(parentGrains.boundary, lineWidth=3, lineColor='white')
 hold(False)
 ```

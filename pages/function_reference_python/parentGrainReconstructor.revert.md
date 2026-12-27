@@ -51,7 +51,7 @@ Undo specific grains.
 
 The grains named, a mask or positions into job.grains, or grains, are given back the phase
 and the orientation of their prior grains; a grain merged of several comes apart into them,
-the others stay merged. The votes and the variant graph are dropped.
+the others stay merged. The votes, the variant graph and the families are dropped.
 
 ## Input
 
@@ -78,5 +78,5 @@ parentGrainReconstructor.revert(self, ind=None)
 
 MATLAB's [parentGrainReconstructor.revert](parentGrainReconstructor.revert.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1064">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1368">source</a></font>
 {% endraw %}

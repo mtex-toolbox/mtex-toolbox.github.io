@@ -26,41 +26,41 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>turn the pixel staircase of a grain boundary into a smooth curve</p>
 <h2 id="3">Description</h2>
-<p>EBSD data is measured on a regular grid, so a grain boundary comes out of calcGrains as a staircase of pixel edges - every segment runs along one of the grid axes, whatever direction the boundary actually has. This is repaired in three steps</p>
+<p>EBSD data is measured on a regular grid, so a grain boundary comes out of calcGrains as a staircase of pixel edges - every segment runs along one of the grid axes, whatever direction the boundary actually has. This is repaired in two steps</p>
 <div>
 <ol>
-<li> <a href="grain2d.simplifyBoundary.html"><code class="language-plaintext highlighter-rouge">simplifyBoundary</code></a> drops every vertex whose removal moves the boundary by less than <code class="language-plaintext highlighter-rouge">epsilon</code>. A staircase is never further than <code class="language-plaintext highlighter-rouge">d/sqrt(2)</code> from the straight line it approximates, <code class="language-plaintext highlighter-rouge">d</code> being the pixel spacing, so that is the tolerance which removes the grid and nothing else</li>
-<li> <a href="grain2d.refineBoundary.html"><code class="language-plaintext highlighter-rouge">refineBoundary</code></a> resamples what is left at equal arc length <code class="language-plaintext highlighter-rouge">delta</code>, which gives the smoothing evenly spaced degrees of freedom that are no longer tied to the grid</li>
-<li>the smoothing itself, by default a constrained Laplacian applied <code class="language-plaintext highlighter-rouge">iter</code> times</li>
+<li>the vertices are smoothed, by default by <code class="language-plaintext highlighter-rouge">iter</code> pairs of <a href="taubinFilter.html"><code class="language-plaintext highlighter-rouge">taubinFilter</code></a> steps. After every step each vertex of a pixel edge is moved back into its cell - the square of the four pixel centres around it, the triangle of three on a hexagonal grid - shrunk by <code class="language-plaintext highlighter-rouge">d/20</code>, <code class="language-plaintext highlighter-rouge">d</code> being the pixel spacing. So the boundary passes every pixel it was measured next to on the side it was measured on, and a triple point stays within half a step of where it was. A loose end stays put</li>
+<li>every grain is given its measured area back: its vertices move along the gradient of the area by what the linearised area asks for, a few times, each time held in the cells again. A grain of a few pixels, which the filter shrinks to a fraction, ends with the area it was measured with</li>
+<li> <a href="grain2d.simplifyBoundary.html"><code class="language-plaintext highlighter-rouge">simplifyBoundary</code></a> drops every vertex whose removal moves the boundary by less than <code class="language-plaintext highlighter-rouge">epsilon</code>, <code class="language-plaintext highlighter-rouge">d/10</code> by default, unless that would bring one of those pixel centres closer than <code class="language-plaintext highlighter-rouge">d/20</code> to the boundary or put it on the other side; a grain of fewer than 14 vertices keeps every one of them</li>
 </ol>
 </div>
-<p>Which algorithm performs the last step is decided by a <a href="boundaryFilter.html"><code class="language-plaintext highlighter-rouge">boundaryFilter</code></a>
+<p>Which algorithm performs the first step is decided by a <a href="boundaryFilter.html"><code class="language-plaintext highlighter-rouge">boundaryFilter</code></a>
 </p>
 <div>
 <ul>
-<li> <a href="laplaceFilter.html"><code class="language-plaintext highlighter-rouge">laplaceFilter</code></a> - the default, repeated local averaging. Shrinks, and its knob is an iteration count rather than a length</li>
-<li> <a href="taubinFilter.html"><code class="language-plaintext highlighter-rouge">taubinFilter</code></a> - follows every smoothing pass by a slightly larger unshrinking pass, so the area is given back</li>
+<li> <a href="taubinFilter.html"><code class="language-plaintext highlighter-rouge">taubinFilter</code></a> - the default, follows every smoothing pass by a slightly larger unshrinking pass, so small grains keep their area</li>
+<li> <a href="laplaceFilter.html"><code class="language-plaintext highlighter-rouge">laplaceFilter</code></a> - repeated local averaging, which shrinks every convex grain</li>
 <li> <a href="curvatureFilter.html"><code class="language-plaintext highlighter-rouge">curvatureFilter</code></a> - one sparse solve instead of an iteration, stated as a smoothing <b>length</b> and therefore independent both of the iteration count and of the step size of the map</li>
 <li> <a href="huberFilter.html"><code class="language-plaintext highlighter-rouge">huberFilter</code></a> - the same, but with an l^1/l^2 penalty that keeps a genuinely faceted boundary faceted</li>
 </ul>
 </div>
-<p>Both tolerances are derived from the median segment length <b>before</b> the first step - afterwards the median is the length of the straightened runs, not the pixel spacing.</p>
-<p>Neither of the first two steps is cosmetic. Simplifying alone leaves a curve as a handful of long chords, and smoothing those cuts the corners off the polygon they form - a circle of 15 pixel radius loses 14% of its area over 25 iterations, against 0.4% for the full three steps. Smoothing alone leaves the boundary directions of a straight boundary scattered around the grid axes.</p>
-<p>Junctions - triple points, quadruple points, and the vertices where the inner boundary ends on the outer one - stay exactly where they are throughout, unless <code class="language-plaintext highlighter-rouge">moveTriplePoints</code> is given. When grains were segmented using alphaShapes, all grains next to holes have outer boundary.</p>
-<p>Note that the first two steps change the number of boundary segments. A segment that no longer runs between a specific pair of pixels gets the <code class="language-plaintext highlighter-rouge">gB.ebsdId</code> 0, as the outer boundary has; where the pixel pairs are analysed, switch the steps off with <code class="language-plaintext highlighter-rouge">'noSimplify'</code> and <code class="language-plaintext highlighter-rouge">'noRefine'</code> to keep them all.</p>
+<p>The pixel edges are those with a nonzero <code class="language-plaintext highlighter-rouge">gB.pixelDist</code>, which <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> records. Grains built otherwise have none; then only the junctions are held within half a step.</p>
+<p>The outer boundary is smoothed as well, but its junctions and the corners of its convex hull stay fixed unless <code class="language-plaintext highlighter-rouge">moveOuterBoundary</code> is given, so the map keeps its extent.</p>
+<p>The second step changes the number of boundary segments. A segment that no longer runs between a specific pair of pixels gets the <code class="language-plaintext highlighter-rouge">gB.ebsdId</code> 0, as the outer boundary has; where the pixel pairs are analysed, switch it off with <code class="language-plaintext highlighter-rouge">'noSimplify'</code> to keep them all.</p>
+<p>Smoothing moves the vertices off the pixel corners, so afterwards no segment is a pixel edge any more. Smoothing a second time then holds only the junctions; for a smoother boundary raise <code class="language-plaintext highlighter-rouge">iter</code> instead.</p>
 <h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 grains = smoothBoundary(grains)
 grains = smoothBoundary(grains,iter)
-grains = smoothBoundary(grains,iter,'noSimplify','noRefine')
-grains = smoothBoundary(grains,iter,'simplify',epsilon,'refine',delta)
+grains = smoothBoundary(grains,iter,'noSimplify')
+grains = smoothBoundary(grains,iter,'simplify',epsilon)
 {% endhighlight %}
 </div>
 
 <div class="mx-form">
 {% highlight matlab %}
-grains = smoothBoundary(grains,taubinFilter)
+grains = smoothBoundary(grains,taubinFilter(40))
 grains = smoothBoundary(grains,curvatureFilter('smoothingLength',3))
 {% endhighlight %}
 </div>
@@ -80,7 +80,7 @@ grains = smoothBoundary(grains,curvatureFilter('smoothingLength',3))
             <tt>iter</tt>
          </td>
          <td>
-            <tt>number of smoothing iterations (default: 1)</tt>
+            <tt>number of Taubin pairs (default: 20)</tt>
          </td>
       </tr>
       <tr>
@@ -101,15 +101,7 @@ grains = smoothBoundary(grains,curvatureFilter('smoothingLength',3))
             <tt>simplify</tt>
          </td>
          <td>
-            <tt>Douglas-Peucker tolerance (default: d/sqrt(2))</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>refine</tt>
-         </td>
-         <td>
-            <tt>resampling length (default: d)</tt>
+            <tt>Douglas-Peucker tolerance (default: d/10)</tt>
          </td>
       </tr>
       <tr>
@@ -117,23 +109,7 @@ grains = smoothBoundary(grains,curvatureFilter('smoothingLength',3))
             <tt>noSimplify</tt>
          </td>
          <td>
-            <tt>do not simplify the boundary first</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>noRefine</tt>
-         </td>
-         <td>
-            <tt>do not resample the boundary</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>moveTriplePoints</tt>
-         </td>
-         <td>
-            <tt>do not exclude triple/quadruple points from smoothing</tt>
+            <tt>do not simplify the boundary</tt>
          </td>
       </tr>
       <tr>
@@ -141,52 +117,7 @@ grains = smoothBoundary(grains,curvatureFilter('smoothingLength',3))
             <tt>moveOuterBoundary</tt>
          </td>
          <td>
-            <tt>do not exclude outer boundary from smoothing</tt>
-         </td>
-      </tr>
-      <tr>
-         <td colspan="2">
-            <tt>The remaining options configure the default laplaceFilter and have no meaning for the other filters</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>second_order, S2</tt>
-         </td>
-         <td>
-            <tt>second order smoothing</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>rate</tt>
-         </td>
-         <td>
-            <tt>default smoothing kernel</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>gauss</tt>
-         </td>
-         <td>
-            <tt>Gaussian smoothing kernel</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>exp</tt>
-         </td>
-         <td>
-            <tt>exponential smoothing kernel</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>umbrella</tt>
-         </td>
-         <td>
-            <tt>umbrella smoothing kernel</tt>
+            <tt>let the junctions and hull corners of the outer boundary move</tt>
          </td>
       </tr>
    </table>

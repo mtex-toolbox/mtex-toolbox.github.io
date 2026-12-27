@@ -85,7 +85,7 @@ plot(ebsd,ebsd.bc)
 mtexColorMap black2white
 
 hold on
-plot(ebsd('Forsterite'),ebsd('Forsterite').orientations,'faceAlpha',0.5)
+plot(ebsd('Forsterite'),'ipfz','faceAlpha',0.5)
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
@@ -99,7 +99,7 @@ ebsdF = ebsd('Forsterite');
 
 alpha = min(ebsdF.bc ./ mean(ebsdF.bc), 1);
 
-plot(ebsdF,ebsdF.orientations,'faceAlpha',alpha,'figSize','large')
+plot(ebsdF,'ipfz','faceAlpha',alpha,'figSize','large')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="TransparencyDemo_06.png" %}
@@ -109,14 +109,13 @@ plot(ebsdF,ebsdF.orientations,'faceAlpha',alpha,'figSize','large')
 <p>Grain maps use the same <code class="language-plaintext highlighter-rouge">'faceAlpha'</code> option. MTEX also weights a grain's transparency by its colour. Light-coloured grains consequently become more transparent than dark-coloured grains. The <code class="language-plaintext highlighter-rouge">'translucent'</code> option is a synonym for <code class="language-plaintext highlighter-rouge">'faceAlpha'</code>.</p>
 {% highlight matlab %}
 grains = calcGrains(ebsd,'angle',10*degree);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 plot(ebsd,ebsd.bc)
 mtexColorMap black2white
 
 hold on
-plot(grains('Forsterite'),grains('Forsterite').meanOrientation,...
-  'faceAlpha',0.5)
+plot(grains('Forsterite'),'ipfz','faceAlpha',0.5)
 hold off
 {% endhighlight %}
 <center class="mtex-figure">

@@ -44,7 +44,7 @@ minPixel = 10
 grains = calcGrains(ebsd, angle=segAngle, minPixel=minPixel)
 
 # preserve the segment-to-pixel relation needed below
-grains = smoothBoundary(grains, 4, simplify=False, refine=False)
+grains = smoothBoundary(grains, simplify=False)
 
 # draw the forsterite grains and the complete boundary network
 plot(grains['Fo'], faceColor=[0.75, 0.82, 0.90], micronbar='off', figSize='large')
@@ -57,10 +57,9 @@ hold(False)
 # the black lines are all boundary segments in the cropped map. The analysis below uses
 # only boundaries between two forsterite grains.
 #
-# The [smoothBoundary](https://mtex-toolbox.github.io/grain2d.smoothBoundary_py.html) flags `simplify=False` and `refine=False` are
-# important here. Simplification and refinement change which segments lie between specific
-# pixel pairs. Their `ebsdId` values can then no longer supply the two orientations used
-# below.
+# The [smoothBoundary](https://mtex-toolbox.github.io/grain2d.smoothBoundary_py.html) flag `simplify=False` is important here.
+# Simplification merges segments, and a merged segment no longer lies between a specific
+# pixel pair. Its `ebsdId` values can then no longer supply the two orientations used below.
 
 # %% [markdown]
 # ## The misorientation angle along a boundary
@@ -153,9 +152,9 @@ print(f'Changes above 30 degrees when angle <= 105: {np.count_nonzero(isLargeSte
       f'of {np.count_nonzero(isLowerAngleStep)}')
 
 # %% [markdown]
-# The median step is about half a degree. Above 105 degrees, roughly one adjacent step in
-# sixteen turns the axis by more than 30 degrees. At or below 105 degrees, about one in a
-# thousand does so. Most abrupt changes in the map therefore lie on the darkest red
+# The median step is about half a degree. Above 105 degrees, 8 of 129 adjacent steps turn
+# the axis by more than 30 degrees, or about one in 16. At or below 105 degrees, only 1 of
+# 983 steps does so. Most abrupt changes in the map therefore lie on the darkest red
 # boundary runs. The printed counts quantify that visual association.
 #
 # The minimum angle remains stable when the minimizing representative changes, but the

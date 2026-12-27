@@ -69,7 +69,7 @@ separating its pieces.
 
 ## Used on
 
-[Grains3DBoundaries](Grains3DBoundaries_py.html), [BoundaryIntersections](BoundaryIntersections_py.html)
+[Grains3DBoundaries](Grains3DBoundaries_py.html), [BoundaryIntersections](BoundaryIntersections_py.html), [GrainSmoothing](GrainSmoothing_py.html), [GrainSmoothingAdvanced](GrainSmoothingAdvanced_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L997">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L1003">source</a></font>
 {% endraw %}

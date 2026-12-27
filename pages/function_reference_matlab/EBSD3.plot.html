@@ -49,6 +49,14 @@ plot(ebsd('phaseName'),ebsd('phaseName').orientation)
 
 <div class="mx-form">
 {% highlight matlab %}
+plot(ebsd,'ipfz')
+plot(ebsd,'ipfDirection',vector3d(1,1,0))
+{% endhighlight %}
+<p>Colorize every phase by its ipf key for the direction x, y or z.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
 oM = ipfColorKey(ebsd('phaseName'))
 color = oM.orientation2color(ebsd('phaseName').orientations);
 plot(ebsd('phaseName'),color)
@@ -66,7 +74,7 @@ plot(ebsd(badMAD),'faceColor','black,'DisplayName','bad values')
 
 <div class="mx-form">
 {% highlight matlab %}
-plot(ebsd,ebsd.orientation,'region',[xmin, xmax, ymin, ymax])
+plot(ebsd,'ipfz','region',[xmin, xmax, ymin, ymax])
 {% endhighlight %}
 <p>Plot a subregion.</p>
 </div>
@@ -123,6 +131,14 @@ plot(ebsd,ebsd.orientation,'region',[xmin, xmax, ymin, ymax])
 <h2 id="6">Flags</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>ipfx, ipfy, ipfz</tt>
+         </td>
+         <td>
+            <tt>colorize the orientations by the ipf key for this direction</tt>
+         </td>
+      </tr>
       <tr>
          <td width="100px">
             <tt>points</tt>

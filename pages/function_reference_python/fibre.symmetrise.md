@@ -38,9 +38,11 @@ The distinct ones of a single fibre.
 
 ## Description
 
-The equivalent fibres run from s * o1 * inv(g) about g * h, over the elements s of the
-specimen group and g of the crystal group. MATLAB's second output, the number of distinct
-ones, is f.multiplicity().
+There is one equivalent fibre for every element g of the crystal point group and s of the
+specimen point group, about g * h through s * r: for rotations it runs from s * o1 * inv(g),
+for an improper element, which maps h onto -(-g) h, from the rotation -g turned by a half
+turn about an axis normal to h (on the specimen side normal to s * r), so that an arc keeps
+its length. MATLAB's second output, the number of distinct ones, is f.multiplicity().
 
 ## Input
 
@@ -62,5 +64,5 @@ ones, is f.multiplicity().
 
 MATLAB's [fibre.symmetrise](fibre.symmetrise.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/fibre.py#L286">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/fibre.py#L290">source</a></font>
 {% endraw %}

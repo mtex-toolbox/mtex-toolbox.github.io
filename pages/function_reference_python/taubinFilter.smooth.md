@@ -19,10 +19,10 @@ ones kept; mu has to be negative
 <div class="mx-form" markdown="1">
 
 ```python
-taubinFilter.smooth(self, V, net, h)
+taubinFilter.smooth(self, V, net, h, project=_keep)
 ```
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L188">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L206">source</a></font>
 {% endraw %}

@@ -47,7 +47,7 @@ ebsd['M'].CS = ebsd['M'].CS.properGroup()
 
 # compute and smooth the grains
 grains = calcGrains(ebsd, threshold=5 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 CS = grains.CS
 ```
 
@@ -56,7 +56,7 @@ orientation a grain-boundary misorientation. The port numbers the grains differe
 MATLAB, where these two are grains 57 and 58.
 
 ```python
-plot(grains, grains.meanOrientation, ipfDirection=zvector, micronbar='off')
+plot(grains, ipfDirection=zvector, micronbar='off')
 
 hold(True)
 plot(grains[[42, 46]].boundary, edgeColor='w', lineWidth=2)
@@ -251,7 +251,7 @@ coincidenceMori
 
 ```text
 misorientation (Magnesium → Magnesium)
-  (0001) || (011̅0)   [11̅00] || [0001]
+  (0001) || (011̅0)   [112̅0] || [21̅1̅0]
 ```
 
 It is a rotation by exactly $$90^\circ$$ about a prism axis.
@@ -376,7 +376,7 @@ gB = grains.boundary['Magnesium', 'Magnesium']
 isTwinning = angle(gB.misorientation, twinning) < 5 * degree
 
 # plot the grains and highlight candidate twin boundaries
-plot(grains, grains.meanOrientation, ipfDirection=zvector, micronbar='off')
+plot(grains, ipfDirection=zvector, micronbar='off')
 hold(True)
 plot(gB[isTwinning], edgeColor='w', lineWidth=2)
 hold(False)
@@ -398,7 +398,7 @@ twinLengthFraction
 ```
 
 ```text
-0.4910
+0.4954
 ```
 
 ## Reading a Population of Misorientations
@@ -553,5 +553,5 @@ The next page explains [Grain Exchange Symmetry](MisorientationGrainExchangeSym_
 whole distribution of misorientations, represented as a density rather than a list, is
 the [Misorientation Distribution Function](MisorientationDistributionFunction_py.html).
 Applying a parent-to-child relationship throughout a map leads to
-[Parent Grain Reconstruction](MaParentGrainReconstruction_py.html).
+[Parent Grain Reconstruction](MaParentGrainReconstruction.html).
 {% endraw %}

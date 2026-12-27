@@ -34,12 +34,24 @@ label = scaleBarOn(mP, location='ne', length=500, color='w', background='k')
 
 </div>
 
+<div class="mx-form" markdown="1">
+
+```python
+label = scaleBarOn(mP, fontSize=10)
+```
+
+The length written in 10 points, the box to match.
+
+</div>
+
 ## Description
 
 Every map plot draws one unless micronbar=False, so this is what to call to draw one into a
 map plot without, or to draw it again elsewhere; it replaces the bar the map plot had. The
 length is a round number near fraction of the width of the map, in a unit that keeps it
-readable (nm, um, mm).
+readable (nm, um, mm), and no wider than the axes above it, drawn as triadGeometry lays them
+out: arrows with their names beyond the heads, the axis along the view named at their
+crossing.
 
 ## Input
 
@@ -57,6 +69,7 @@ readable (nm, um, mm).
 | `background` | `'w'` | the colour of the box |
 | `alpha` | `0.75` | the opacity of the box |
 | `length` | `None` | the length of the bar in the map's unit instead of a round one |
+| `fontSize` | `None` | the size in points of the length written, the box and the axes scaled with it; by default they follow the size of the map on the screen |
 
 ## Output
 
@@ -66,5 +79,5 @@ readable (nm, um, mm).
 
 [EBSD.plot](EBSD.plot_py.html), [scaleBar](scaleBar_py.html), [EBSDPlotting](EBSDPlotting_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L1248">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L1254">source</a></font>
 {% endraw %}

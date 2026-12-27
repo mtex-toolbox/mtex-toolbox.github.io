@@ -18,10 +18,10 @@ the vertices after iter steps of local averaging at the rate lambda_ / 2, the fi
 <div class="mx-form" markdown="1">
 
 ```python
-laplaceFilter.smooth(self, V, net, h)
+laplaceFilter.smooth(self, V, net, h, project=_keep)
 ```
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L162">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L180">source</a></font>
 {% endraw %}

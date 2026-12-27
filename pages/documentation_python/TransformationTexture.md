@@ -218,8 +218,8 @@ print(textureIndexSampled, textureIndexDirect)
 ```
 
 ```text
-1.0000000000000002 1.0000000001483556
-3.455212210841728 17.450888551586935
+1.0000000000000002 1.000000000148356
+3.45521221084173 17.450888551586893
 ```
 
 Both means print as 1.0000, confirming that the ODFs are normalized. The sampled and direct

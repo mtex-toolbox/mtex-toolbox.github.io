@@ -16,5 +16,5 @@ the centroid of the area, holes taken off, as a framed point
 
 MATLAB's [grain2d.centroid](grain2d.centroid.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L244">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L293">source</a></font>
 {% endraw %}

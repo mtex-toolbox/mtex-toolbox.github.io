@@ -33,15 +33,11 @@ ebsd = EBSD.load([mtexDataPath filesep 'EBSD' filesep ...
   'DC06_2uniax.ang'],'setting',2);
 
 [grains,ebsd] = calcGrains(ebsd,'angle',2.5*degree,'minPixel',6);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 {% endhighlight %}
 <p>An inverse pole figure (IPF) key colors each indexed orientation by the crystal direction parallel to specimen \(y\). The boundaries provide the spatial context for the orientation changes used below.</p>
 {% highlight matlab %}
-ipfKey = ipfHSVKey(ebsd);
-ipfKey.ipfDirection = yvector;
-
-plot(ebsd,ipfKey.orientation2color(ebsd.orientations), ...
-  'refFrame','on','figSize','medium')
+plot(ebsd,'ipfy','refFrame','on','figSize','medium')
 hold on
 plot(grains.boundary,'linewidth',2)
 hold off
@@ -66,11 +62,11 @@ hold off
 <center class="mtex-figure">
 {% include inline_image.html file="GND_02.png" %}
 </center>
-<p>The pixel-scale color speckle is the symptom to notice. A <code class="language-plaintext highlighter-rouge">l1TVFilter</code> reduces that noise while the <code class="language-plaintext highlighter-rouge">'fill'</code> option uses the grain partition to prevent smoothing across grain boundaries.</p>
+<p>The pixel-scale color speckle is the symptom to notice. A <code class="language-plaintext highlighter-rouge">l1TVFilter</code> reduces that noise. It smooths each grain separately, so no orientation is carried across a grain boundary.</p>
 {% highlight matlab %}
 F = l1TVFilter;
 F.alpha = 1.25;
-ebsd = smooth(ebsd,F,'fill',grains);
+ebsd = smooth(ebsd,F,grains);
 
 axisKey.oriRef = grains(ebsd('indexed').grainId).meanOrientation;
 plot(ebsd('indexed'), ...
@@ -137,9 +133,9 @@ ans = curvatureTensor (y←↑x)
   rank: 2 (3 × 3)
  
  *10^-5
-   6.88 -21.63    NaN
-  10.41 -57.76    NaN
-  65.15 -22.39    NaN
+   6.91 -21.37    NaN
+  10.49 -57.58    NaN
+  65.37 -21.96    NaN
 ans =
    101    51
 {% endhighlight %}
@@ -182,9 +178,9 @@ ans = dislocationDensityTensor (y←↑x)
   rank: 2 (3 × 3)
  
  *10^-5
-    NaN  10.41  65.15
- -21.63    NaN -22.39
-    NaN    NaN  50.89
+    NaN  10.49  65.37
+ -21.37    NaN -21.96
+    NaN    NaN  50.66
 {% endhighlight %}
 <p>This tensor remains incomplete because the map contains no derivative normal to its plane. MTEX can recover the \((3,3)\) entry from the two known diagonal curvature components, but the other missing entries remain <code class="language-plaintext highlighter-rouge">NaN</code>.</p>
 <h2 id="17">Rotate the candidate systems</h2>
@@ -236,18 +232,18 @@ ans = dislocationDensityTensor (y←↑x)
   rank: 2 (3 × 3)
  
  *10^-5
-  62.51  10.41  65.15
- -21.63  -2.13 -22.39
-  14.11  -3.76  50.89
+  62.12  10.49  65.37
+ -21.37  -2.38 -21.96
+  14.04  -3.83  50.66
  
 ans = dislocationDensityTensor (y←↑x)
   unit: 1/um     
   rank: 2 (3 × 3)
  
  *10^-5
-    NaN  10.41  65.15
- -21.63    NaN -22.39
-    NaN    NaN  50.89
+    NaN  10.49  65.37
+ -21.37    NaN -21.96
+    NaN    NaN  50.66
 {% endhighlight %}
 <p>The fitted tensor is complete because the chosen dislocation population supplies the components that EBSD cannot measure directly. Converting it back gives a complete fitted curvature tensor.</p>
 {% highlight matlab %}
@@ -279,9 +275,9 @@ ans = curvatureTensor (y←↑x)
   rank: 2 (3 × 3)
  
  *10^-5
-   6.88 -21.63  14.11
-  10.41 -57.76  -3.76
-  65.15 -22.39  -4.75
+   6.91 -21.37  14.04
+  10.49 -57.58  -3.83
+  65.37 -21.96  -4.54
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GND_06.png" %}

@@ -49,8 +49,7 @@ Searched over fewer lattice cells.
 ## Description
 
 The candidates are the sites of the lattice cells within reach of ij in either index; the
-nearest of them to q is returned, NO_PIXEL when there is none. calcGrains asks this for the
-corners of a not indexed pixel to find the grain that absorbs it.
+nearest of them to q is returned, NO_PIXEL when there is none.
 
 ## Input
 
@@ -70,7 +69,7 @@ corners of a not indexed pixel to find the grain that absorbs it.
 
 ## See also
 
-[calcGrains](EBSD.calcGrains_py.html)
+[decompose](decompose_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L79">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L98">source</a></font>
 {% endraw %}

@@ -368,11 +368,14 @@ volume5Percent
 ```
 
 ```text
-7.2535
+34.3039
 ```
 
-The result is about 58 percent within $$5^\circ$$ of the fibre it was built on. At the
-$$10^\circ$$ kernel halfwidth, the numerical tube integral reaches unity.
+The result is about 34 percent within $$5^\circ$$ of the fibre it was built on. The tube
+is the union of the tubes about every pair of an equivalent of h and one of r under the
+point groups, which overlap; the inversion of the orthorhombic specimen frame adds the
+fibre of h || -r, which no rotation reaches. A uniform texture would already put 23
+percent into it. At the $$10^\circ$$ kernel halfwidth the share grows to
 
 ```python
 volume10Percent = 100 * volume(odf, betaFull, 10 * degree)
@@ -380,13 +383,11 @@ volume10Percent
 ```
 
 ```text
-25.9752
+80.8306
 ```
 
-The second result is 100 percent to the precision printed. It does not mean the ODF is a
-zero-width line or vanishes at $$10^\circ$$. [fibreVolume](SO3Fun.fibreVolume_py.html)
-discretises the tube and clips its numerical estimate at 1, so the displayed percentage
-can be exactly 100.
+about 81 percent. [fibreVolume](SO3Fun.fibreVolume_py.html) divides every point of the
+tube among the copies that hold it, so the overlap counts once.
 
 ## The Maths Behind Pole Figures
 

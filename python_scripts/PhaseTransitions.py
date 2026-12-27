@@ -86,7 +86,7 @@ plotPF(oriChild, Miller(0, 0, 1, csChild), markerSize=8, figSize='small')
 # measured OR and assigns variant, packet, and Bain group IDs.
 #
 # Two complete reconstructions follow. [Parent Beta Phase Reconstruction](https://mtex-toolbox.github.io/TiBetaReconstruction_py.html)
-# treats titanium, and [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html)
+# treats titanium, and [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html)
 # treats steel. Start with the material system closest to your own.
 #
 # [Transformation Texture](https://mtex-toolbox.github.io/TransformationTexture_py.html) asks the forward question: given a
@@ -97,7 +97,7 @@ plotPF(oriChild, Miller(0, 0, 1, csChild), markerSize=8, figSize='small')
 # compatibility. [Triple Point Based Reconstruction](https://mtex-toolbox.github.io/TriplePointBasedReconstruction_py.html)
 # uses the stronger constraint where three grains meet.
 # [Low Level Reconstruction](https://mtex-toolbox.github.io/LowLevelParentGrainReconstruction_py.html) and
-# [Low Level Reconstruction 2](https://mtex-toolbox.github.io/MaParentGrainReconstructionAdvanced_py.html) show the individual
+# [Low Level Reconstruction 2](https://mtex-toolbox.github.io/MaParentGrainReconstructionAdvanced.html) show the individual
 # steps for cases the automatic workflow handles poorly.
 #
 # The chapter ends with [Fitting the Orientation Relationship](https://mtex-toolbox.github.io/OrientationRelationshipFit_py.html),

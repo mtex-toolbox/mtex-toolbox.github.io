@@ -33,7 +33,7 @@ csAus = ebsd['Aus'].CS
 
 # segment and smooth the grains
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=2)
-grains = smoothBoundary(grains, 4)
+grains = smoothBoundary(grains)
 
 # %% [markdown]
 # ## Inspect the retained parent phase
@@ -43,7 +43,7 @@ grains = smoothBoundary(grains, 4)
 # the grey lines are grain boundaries.
 
 # %%
-plot(ebsd['Fe'], ebsd['Fe'].orientations)
+plot(ebsd['Fe'], ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=2, lineColor='gray')
 plot(grains['Aus'], faceColor='blue', displayName='Austenite')

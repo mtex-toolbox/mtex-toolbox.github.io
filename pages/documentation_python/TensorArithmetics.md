@@ -226,7 +226,7 @@ inner
 ```
 
 ```text
-array([2.4646, 0.9053, 2.4056])
+array([2.3171, 2.4661, 1.7965])
 ```
 
 ## Rank 2 matrix operations
@@ -240,7 +240,7 @@ d
 ```
 
 ```text
-array([-0.0089, -0.0124,  0.2494])
+array([ 0.1018, -0.0633, -0.1377])
 ```
 
 ## Rotating a tensor

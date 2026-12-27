@@ -78,5 +78,5 @@ page.
 
 MATLAB's [grain3Boundary.plot](grain3Boundary.plot.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/volumeplot.py#L91">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/volumeplot.py#L92">source</a></font>
 {% endraw %}

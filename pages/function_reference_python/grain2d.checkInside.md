@@ -27,5 +27,5 @@ grain2d.checkInside(self, xy)
 
 MATLAB's [grain2d.checkInside](grain2d.checkInside.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L178">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L221">source</a></font>
 {% endraw %}

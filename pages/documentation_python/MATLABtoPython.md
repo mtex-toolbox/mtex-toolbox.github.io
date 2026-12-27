@@ -198,8 +198,8 @@ ebsd.grainId[0:5]
 array([[ 1,  1,  1, ..., 47, 47, 47],
        [ 1,  1,  1, ..., 47, 47, 47],
        [ 1,  1,  1, ...,  0, 47, 47],
-       [ 1,  1,  1, ..., 46,  0,  0],
-       [ 1,  1,  1, ...,  0, 58,  0]], dtype=int32)
+       [ 1,  1,  1, ...,  0,  0,  0],
+       [ 1,  1,  1, ...,  0, 58, 58]], dtype=int32)
 ```
 
 Because the map is changed, compare two reconstructions on copies:
@@ -353,7 +353,7 @@ print(ebsd.shape, ebsd['indexed'].shape)
 ```
 
 ```text
-(336, 732) (226906,)
+(336, 732) (229046,)
 ```
 
 ## Where to find help

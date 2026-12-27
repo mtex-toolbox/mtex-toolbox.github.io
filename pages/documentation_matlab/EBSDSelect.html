@@ -93,8 +93,7 @@ ans = EBSD (y↑→x)
 <p>Plotting a phase selection uses the ordinary plot command.</p>
 {% highlight matlab %}
 close all;
-plot(ebsd('Forsterite'),ebsd('Forsterite').orientations, ...
-  'ipfDirection',zvector);
+plot(ebsd('Forsterite'),'ipfz');
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDSelect_02.png" %}
@@ -201,7 +200,7 @@ setColorRange([0 1.2]);
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDSelect_07.png" %}
 </center>
-<p>The yellow speckles have gone, because every measurement above 0.8&deg; was removed. Those 881 positions are now empty and render as background.</p>
+<p>The yellow speckles have gone, because every measurement above 0.8&deg; was removed. Those 881 positions are now empty and render as background. Marking them instead, <code class="language-plaintext highlighter-rouge">ebsdRegion(ebsdRegion.mad &gt; 0.8) = 'notIndexed'</code>, keeps their positions and other properties. For <a href="EBSDFilling.html">filling</a> the two are the same.</p>
 <p>The deep blue patches are still there, and that is the point to take from this figure. This threshold does <b>not</b> remove notIndexed points: they have no fit to report, so their <code class="language-plaintext highlighter-rouge">mad</code> is stored as 0 and passes every smaller-than test. All 4052 notIndexed points are still in the map above.</p>
 <p>Dropping them is a separate phase selection. The deliberate output below shows how many indexed measurements remain.</p>
 {% highlight matlab %}

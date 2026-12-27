@@ -16,5 +16,5 @@ the perimeter of the disc of the same area, 2 pi times the equivalent radius
 
 MATLAB's [grain2d.equivalentPerimeter](grain2d.equivalentPerimeter.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L258">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L307">source</a></font>
 {% endraw %}

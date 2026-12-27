@@ -100,7 +100,7 @@ Oriented normals: 6 Antipodal axes: 3
 Unit Cartesian normals: [[ 1.  0.  0.]
  [-1. -0. -0.]
  [-0. -1.  0.]
- [ 0.  1.  0.]
+ [ 0.  1. -0.]
  [-0.  0.  1.]
  [ 0. -0. -1.]]
 ```

@@ -38,12 +38,8 @@ ebsd = ebsd('indexed');
 % reconstruct the grain structure
 [grains,ebsd] = calcGrains(ebsd,'angle',10*degree,'minPixel',5);
 
-% use one colour key for every orientation map on this page
-ipfKey = ipfColorKey(ebsd('Fo'));
-foColor = ipfKey.orientation2color(ebsd('Fo').orientations);
-
 % plot the orientation map of the Forsterite phase
-plot(ebsd('Fo'),foColor)
+plot(ebsd('Fo'),'ipfz')
 
 hold on
 plot(grains.boundary,'linewidth',1.5)
@@ -53,7 +49,7 @@ hold off
 {% include inline_image.html file="EBSDPseudoSymmetry_01.png" %}
 </center>
 <p>The second output of <code class="language-plaintext highlighter-rouge">calcGrains</code> assigns the per-measurement property <code class="language-plaintext highlighter-rouge">ebsd.grainId</code>. The cleanup uses it to connect every orientation with its reconstructed grain.</p>
-<p>At this scale the pseudo symmetry is invisible. The correction at the end of this page moves 275 of the 152345 forsterite measurements, under two tenths of a percent, and it does so in patches of a few dozen pixels sitting inside much larger host grains. The rest of this page therefore finds those patches by their misorientation, and zooms into one of them once they are known.</p>
+<p>At this scale the pseudo symmetry is invisible. The correction at the end of this page moves 225 of the 152345 forsterite measurements, under two tenths of a percent, and it does so in patches of a few dozen pixels sitting inside much larger host grains. The rest of this page therefore finds those patches by their misorientation, and zooms into one of them once they are known.</p>
 <p>The boundaries have deliberately <b>not</b> been smoothed. Since <code class="language-plaintext highlighter-rouge">cleanUpPseudoSym</code> decides from their raggedness, smoothing must be applied after the correction and not before.</p>
 <h2 id="3">Detecting the Pseudo Symmetry</h2>
 <p>When the pseudo symmetry is not known beforehand, look for it in the distribution of boundary misorientations. Olivine suggests a rotation near 60 degrees, so select those boundaries and plot the distribution of their rotational axes.</p>
@@ -90,7 +86,7 @@ gB = gB(any(angle(gB.misorientation,psSym) < 2*degree,2))
 gB = grainBoundary (y↑→x)
  
  Segments   length   mineral 1   mineral 2
-      143  7534 µm  Forsterite  Forsterite
+      156  6541 µm  Forsterite  Forsterite
 {% endhighlight %}
 
 {% highlight matlab %}
@@ -99,8 +95,7 @@ region = [27300 1900 1000 700];
 
 % plot the orientation map of this region
 ebsdS = ebsd(inpolygon(ebsd,region));
-foColor = ipfKey.orientation2color(ebsdS('Fo').orientations);
-plot(ebsdS('Fo'),foColor)
+plot(ebsdS('Fo'),'ipfz')
 
 % overlay all boundaries and highlight the matching ones
 hold on
@@ -166,13 +161,12 @@ fprintf('%d measurements changed orientation\n',numChanged);
 {% endhighlight %}
 
 {% highlight plaintext %}
-275 measurements changed orientation
+225 measurements changed orientation
 {% endhighlight %}
 <p>Plot the same region again to check the correction spatially.</p>
 {% highlight matlab %}
 ebsdS = ebsdC(inpolygon(ebsdC,region));
-foColor = ipfKey.orientation2color(ebsdS('Fo').orientations);
-plot(ebsdS('Fo'),foColor)
+plot(ebsdS('Fo'),'ipfz')
 
 hold on
 plot(grainsC.boundary,'linewidth',1.5)

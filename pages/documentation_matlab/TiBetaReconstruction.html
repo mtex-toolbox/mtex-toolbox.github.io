@@ -22,14 +22,19 @@ To make changes, update the MATLAB code and republish this document.
     edit page</a></font>
 <div>
 <!--introduction-->
-<p>This page reconstructs the former beta-grain map of a titanium alloy from a nearly complete alpha-phase EBSD map. It continues the Burgers-variant example in <a href="ParentChildVariants.html">Parent and Child Variants</a> and uses the reconstruction ideas prepared by <a href="MartensiteVariants.html">Martensite Variants</a>.</p>
+<p>On cooling, the cubic beta phase of a titanium alloy transforms almost completely into the hexagonal alpha phase. This page recovers the former beta grains from an EBSD map of the alpha phase. It follows the steps of <a href="MaParentGrainReconstruction.html">Martensite Parent Grain Reconstruction</a>. Beta titanium is reconstructed without annealing twins, so the pixel step that separates them is left out:</p>
+<div>
+<ol>
+<li>check that the orientation relationship (OR) fits the map,</li>
+<li>give every alpha grain the parent orientation its neighbours agree with,</li>
+<li>merge the grains that share a parent orientation and remove the noise.</li>
+</ol>
+</div>
 <!--/introduction-->
 {% highlight matlab %}
 mtexdata alphaBetaTitanium
 
-% Plot the measured alpha phase with inverse pole figure colours.
-plot(ebsd('Ti (alpha)'),ebsd('Ti (alpha)').orientations,...
-  'figSize','large')
+plot(ebsd('Ti (alpha)'),'ipfz','figSize','large')
 {% endhighlight %}
 
 {% highlight plaintext %}
@@ -49,300 +54,164 @@ ebsd = EBSDsquare (y↓→x, row↓→col)
 <center class="mtex-figure">
 {% include inline_image.html file="TiBetaReconstruction_01.png" %}
 </center>
-<p>The map contains 99.8% alpha titanium and 0.2% beta titanium among its indexed measurements. The goal is to recover the original beta phase.</p>
+<p>Alpha grains of related colours form large blocks, the former beta grains. The colour alone does not tell where one beta grain ends and the next one begins.</p>
+<p>A little beta titanium is left in the map.</p>
 {% highlight matlab %}
-phaseFraction = 100 .* ...
-  [length(ebsd('Ti (alpha)')),length(ebsd('Ti (beta)'))] ./ ...
-  length(ebsd('indexed'))
+betaPercent = 100 * length(ebsd('Ti (beta)')) / length(ebsd('indexed'))
 {% endhighlight %}
 
 {% highlight plaintext %}
-phaseFraction =
-   99.7653    0.2347
+betaPercent =
+    0.2347
 {% endhighlight %}
-<p>The former beta-grain structure is almost visible by eye. Groups of alpha regions with related colours form larger blocks, but colour alone does not decide which regions came from the same beta grain.</p>
-<h2 id="4">Set the parent-to-child relationship</h2>
-<p>We use the Burgers OR introduced on the first page. It aligns a beta \((110)\) plane with an alpha \((0001)\) plane and a beta \([1\bar{1}1]\) direction with an alpha \([\bar{2}110]\) direction.</p>
+<h2 id="3">Segment the alpha grains</h2>
+<p>Alpha grains of different beta grains may have similar orientations. The small threshold of 1.5 degrees keeps them apart, since the reconstruction cannot separate what the segmentation has joined. The option <code class="language-plaintext highlighter-rouge">'minPixel'</code> removes grains of a single pixel, which are mostly wrongly indexed. The outlines are smoothed because the reconstruction uses the length of the boundaries.</p>
 {% highlight matlab %}
-beta2alpha = orientation.Burgers(...
-  ebsd('Ti (beta)').CS,ebsd('Ti (alpha)').CS)
+[grains,ebsd] = calcGrains(ebsd,'threshold',1.5*degree,'minPixel',2);
+grains = smoothBoundary(grains);
 {% endhighlight %}
-
-{% highlight plaintext %}
-beta2alpha = misorientation (Ti (BETA) → Ti (alpha))
- 
- (110) || (0001)   [11̅1] || [2̅110]
-{% endhighlight %}
-<p>Every parent grain reconstruction method expects the OR in the parent-to-child direction. Passing its inverse would make all candidate parent orientations wrong even though their number still looked plausible.</p>
-<h2 id="6">Segment the child grains</h2>
-<p>A grain is a phase-homogeneous, spatially connected region of EBSD pixels produced by segmentation. A small angular threshold keeps alpha regions from different beta grains separate at this stage.</p>
-{% highlight matlab %}
-[grains,ebsd] = calcGrains(ebsd,'threshold',1.5*degree,...
-  'removeQuadruplePoints');
-{% endhighlight %}
-<p>The 1.5-degree threshold is deliberately small. If two alpha orientations from different beta grains were merged now, reconstruction could not separate them later.</p>
-<h2 id="8">Set up the reconstruction job</h2>
-<p>A <a href="parentGrainReconstructor.parentGrainReconstructor.html"><code class="language-plaintext highlighter-rouge">parentGrainReconstructor</code></a> stores the input, the current reconstruction, and the relation between them. Assigning <code class="language-plaintext highlighter-rouge">p2c</code> tells it which phase is the parent and which phase is the child.</p>
+<h2 id="4">Set up the reconstruction job</h2>
+<p>The Burgers OR aligns a beta \((110)\) plane with an alpha \((0001)\) plane and a beta \([1\bar{1}1]\) direction with an alpha \([\bar{2}110]\) direction. The job expects it as the misorientation from the parent to the child phase.</p>
 {% highlight matlab %}
 job = parentGrainReconstructor(ebsd,grains);
-job.p2c = beta2alpha
+job.p2c = orientation.Burgers(job.csParent,job.csChild)
 {% endhighlight %}
 
 {% highlight plaintext %}
 job = parentGrainReconstructor
  
- phase   mineral     symmetry  grains  area   reconstructed
- parent  Ti (BETA)   432       428     0.23%  0%           
- child   Ti (alpha)  622       45802   100%                
+ phase   mineral     symmetry  grains  area     reconstructed
+ parent  Ti (BETA)   432       5       0.0068%  0%           
+ child   Ti (alpha)  622       17078   100%                  
  
  OR: (110) || (0001)   [11̅1] || [2̅110]
-   p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 0.99°, 1.3°, 1.8° (quintiles)
+   p2c fit: 0.45°, 0.83°, 1.3°, 1.6° (quintiles)
+   c2c fit: 0.62°, 0.86°, 1.1°, 1.5° (quintiles)
 {% endhighlight %}
-<p>The displayed <code class="language-plaintext highlighter-rouge">job</code> summary reports the current parent and child grain counts, areas, and reconstructed fraction. The most useful properties are grouped below.</p>
-<div>
-<ul>
-<li>
-<code class="language-plaintext highlighter-rouge">job.grainsPrior</code> and <code class="language-plaintext highlighter-rouge">job.ebsdPrior</code> preserve the input grains and EBSD data.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.grains</code> and <code class="language-plaintext highlighter-rouge">job.ebsd</code> expose the current grains and reconstructed EBSD data.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.mergeId</code> maps each input grain <code class="language-plaintext highlighter-rouge">job.grainsPrior(ind)</code> to the current grain <code class="language-plaintext highlighter-rouge">job.grains(job.mergeId(ind))</code>.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.numChilds</code> counts the input grains represented by each current grain.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.parentGrains</code> and <code class="language-plaintext highlighter-rouge">job.childGrains</code> select the current parent and child grains.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.isTransformed</code> marks input child grains assigned a parent orientation.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.isMerged</code> marks input grains that have been combined into a current grain.</li>
-<li>
-<code class="language-plaintext highlighter-rouge">job.transformedGrains</code> selects the input child grains with a computed parent orientation.</li>
-</ul>
-</div>
-<p>The class also provides several reconstruction routes and cleanup operations.</p>
-<div>
-<ul>
-<li> <a href="parentGrainReconstructor.calcVariantGraph.html"><code class="language-plaintext highlighter-rouge">calcVariantGraph</code></a> constructs a variant graph.</li>
-<li> <a href="parentGrainReconstructor.clusterVariantGraph.html"><code class="language-plaintext highlighter-rouge">clusterVariantGraph</code></a> converts graph clusters into parent votes.</li>
-<li> <a href="parentGrainReconstructor.calcGBVotes.html"><code class="language-plaintext highlighter-rouge">calcGBVotes</code></a> obtains votes from child-child and parent-child grain boundaries.</li>
-<li> <a href="parentGrainReconstructor.calcTPVotes.html"><code class="language-plaintext highlighter-rouge">calcTPVotes</code></a> obtains votes from child-child-child triple points.</li>
-<li> <a href="parentGrainReconstructor.calcParentFromVote.html"><code class="language-plaintext highlighter-rouge">calcParentFromVote</code></a> transforms grains selected by votes.</li>
-<li> <a href="parentGrainReconstructor.calcParentFromGraph.html"><code class="language-plaintext highlighter-rouge">calcParentFromGraph</code></a> transforms and merges graph clusters.</li>
-<li> <a href="parentGrainReconstructor.mergeSimilar.html"><code class="language-plaintext highlighter-rouge">mergeSimilar</code></a> merges neighbouring parent grains with similar orientations.</li>
-<li> <a href="parentGrainReconstructor.mergeInclusions.html"><code class="language-plaintext highlighter-rouge">mergeInclusions</code></a> merges small enclosed grains into parent hosts.</li>
-</ul>
-</div>
-<p>These operations can be repeated while refining a reconstruction. They are not arbitrary in order: graph clustering needs a graph, and vote-based transformation needs votes.</p>
-<h2 id="10">Build the variant graph</h2>
-<p>A <b>variant graph</b> has one node for every combination of child grain and candidate parent variant. Its edges connect compatible candidate variants of neighbouring grains.</p>
-<p> <a href="parentGrainReconstructor.calcVariantGraph.html"><code class="language-plaintext highlighter-rouge">calcVariantGraph</code></a> converts angular fit into edge probability. Here 1.5 degrees is the misfit at which the default probability model gives an edge weight of one half.</p>
+<p>The summary lists the phases with the number of their grains and the share of the area they cover.</p>
+<h2 id="6">Check the orientation relationship</h2>
+<p> <a href="parentGrainReconstructor.calcGBFit.html"><code class="language-plaintext highlighter-rouge">calcGBFit</code></a> returns for every pair of neighbouring alpha grains the angle by which their misorientation misses the OR.</p>
 {% highlight matlab %}
-job.calcVariantGraph('threshold',1.5*degree)
+burgersFit = median(job.calcGBFit) ./ degree
+{% endhighlight %}
+
+{% highlight plaintext %}
+burgersFit =
+    0.9788
+{% endhighlight %}
+<p> <a href="parentGrainReconstructor.calcParent2Child.html"><code class="language-plaintext highlighter-rouge">calcParent2Child</code></a> fits the OR to these pairs.</p>
+{% highlight matlab %}
+jobFit = parentGrainReconstructor(ebsd,grains,job.p2c);
+jobFit.calcParent2Child;
+
+fittedFit = median(jobFit.calcGBFit) ./ degree
+angleToBurgers = angle(jobFit.p2c,job.p2c) ./ degree
+{% endhighlight %}
+
+{% highlight plaintext %}
+fittedFit =
+    0.7689
+angleToBurgers =
+    0.3281
+{% endhighlight %}
+<p>The fitted OR lies less than half a degree from the Burgers OR, and the misfit hardly changes. This page therefore stays with the Burgers OR. In a steel the fitted OR usually lies further from the ideal ones, and the fit is an essential step.</p>
+<h2 id="9">Choose the parent orientations</h2>
+<p>Through the Burgers OR an alpha grain may stem from six beta orientations, its <b>candidates</b>, see <a href="ParentChildVariants.html">Parent and Child Variants</a>. <a href="parentGrainReconstructor.calcParentFromNeighborEnergy.html"><code class="language-plaintext highlighter-rouge">calcParentFromNeighborEnergy</code></a> chooses one of them for every alpha grain such that neighbouring grains agree along as much of the boundary length as possible.</p>
+<p>The few grains of retained beta take part with their measured orientation as the only candidate.</p>
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy
+
+plot(job.parentGrains,'ipfy','noBoundary','figSize','large')
 {% endhighlight %}
 
 {% highlight plaintext %}
 ans = parentGrainReconstructor
  
- phase   mineral     symmetry  grains  area   reconstructed
- parent  Ti (BETA)   432       428     0.23%  0%           
- child   Ti (alpha)  622       45802   100%                
+ phase   mineral     symmetry  grains  area    reconstructed
+ parent  Ti (BETA)   432       17055   100%    100%         
+ child   Ti (alpha)  622       28      0.047%               
  
  OR: (110) || (0001)   [11̅1] || [2̅110]
-   p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
- 
- variant graph: 546622 entries
-{% endhighlight %}
-<h2 id="11">Cluster candidate variants</h2>
-<p> <a href="parentGrainReconstructor.clusterVariantGraph.html"><code class="language-plaintext highlighter-rouge">clusterVariantGraph</code></a> propagates compatibility through the graph. Three iterations produce probabilities for the candidate parents of each child grain.</p>
-{% highlight matlab %}
-job.clusterVariantGraph('numIter',3)
-{% endhighlight %}
-
-{% highlight plaintext %}
-ans = parentGrainReconstructor
- 
- phase   mineral     symmetry  grains  area   reconstructed
- parent  Ti (BETA)   432       428     0.23%  0%           
- child   Ti (alpha)  622       45802   100%                
- 
- OR: (110) || (0001)   [11̅1] || [2̅110]
-   p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
- 
- votes: 45802 × 1
-   probabilities: 100%, 99%, 98%, 93% (quintiles)
-{% endhighlight %}
-<p>The rows of <code class="language-plaintext highlighter-rouge">job.votes.prob</code> contain the candidate probabilities. The matching columns of <code class="language-plaintext highlighter-rouge">job.votes.parentId</code> contain their parent-variant IDs. The first column is the highest-ranked candidate for each grain.</p>
-<h2 id="13">Transform child grains to candidate parents</h2>
-<p>
-<b>Transform</b> is the first reconstruction step. Each selected child grain is assigned one candidate parent orientation and changes from the child phase to the parent phase.</p>
-<p> <a href="parentGrainReconstructor.calcParentFromVote.html"><code class="language-plaintext highlighter-rouge">calcParentFromVote</code></a> accepts the highest-probability candidate here.</p>
-{% highlight matlab %}
-job.calcParentFromVote
-
-reconstructedFraction = 100 * nnz(job.isTransformed) ./ ...
-  nnz(job.grainsPrior.phaseId == job.childPhaseId)
-{% endhighlight %}
-
-{% highlight plaintext %}
-ans = parentGrainReconstructor
- 
- phase   mineral     symmetry  grains  area  reconstructed
- parent  Ti (BETA)   432       44445   99%   96%          
- child   Ti (alpha)  622       1785    1.1%               
- 
- OR: (110) || (0001)   [11̅1] || [2̅110]
-   p2c fit: 3.1°, 20°, 35°, 42° (quintiles)
-   c2c fit: 2.2°, 4.8°, 12°, 19° (quintiles)
- 
- votes: 1785 × 1
-   probabilities: 0%, 0%, 0%, 0% (quintiles)
- 
-reconstructedFraction =
-   96.1028
-{% endhighlight %}
-<p>At this stage, 96.10% of the input child grains have parent orientations.</p>
-<p>The displayed fraction reaches 99% after the inclusion cleanup below. Neighbouring candidates have not yet all been merged into their shared beta-grain footprints.</p>
-{% highlight matlab %}
-% Define a beta-phase IPF colour key.
-ipfKey = ipfColorKey(ebsd('Ti (Beta)'));
-ipfKey.ipfDirection = vector3d.Y;
-
-% Plot the transformed beta grains.
-parentColor = ipfKey.orientation2color(...
-  job.parentGrains.meanOrientation);
-plot(job.parentGrains,parentColor,'figSize','large')
+   p2c fit: 32°, 34°, 42°, 42° (quintiles)
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="TiBetaReconstruction_02.png" %}
 </center>
-<p>The map now contains many small regions with almost identical colours. Those regions are compatible parent candidates that still need the merge step.</p>
-<h2 id="16">Merge similar parent grains</h2>
-<p>
-<b>Merge</b> is the second reconstruction step. Neighbouring transformed grains with compatible parent orientations are combined into one grain footprint.</p>
-<p> <a href="parentGrainReconstructor.mergeSimilar.html"><code class="language-plaintext highlighter-rouge">mergeSimilar</code></a> uses an angular threshold. Here neighbours within 5 degrees are treated as one parent grain.</p>
+<p>Every alpha grain is coloured by its beta orientation. The large beta grains stand out in nearly uniform colours. The colour changes slowly within some of them, because the orientation varies within a beta grain. The small white grains agree with none of their neighbours and stay alpha grains. The two larger white spots are notIndexed.</p>
+<h2 id="11">Merge the beta grains</h2>
+<p> <a href="parentGrainReconstructor.mergeSimilar.html"><code class="language-plaintext highlighter-rouge">mergeSimilar</code></a> merges neighbouring grains whose beta orientations differ by less than the <code class="language-plaintext highlighter-rouge">threshold</code>. The option <code class="language-plaintext highlighter-rouge">'minPixel'</code> removes merged grains of fewer than 25 pixels as noise, and the grains around them grow over their pixels.</p>
+<p> <a href="grain2d.reduceBoundary.html"><code class="language-plaintext highlighter-rouge">reduceBoundary</code></a> and <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> smooth the outlines, which follow the single pixels.</p>
 {% highlight matlab %}
-job.mergeSimilar('threshold',5*degree)
+job.mergeSimilar('threshold',2.5*degree,'minPixel',25);
 
-parentColor = ipfKey.orientation2color(...
-  job.parentGrains.meanOrientation);
-plot(job.parentGrains,parentColor,'figSize','large')
+parentGrains = smoothBoundary(reduceBoundary(job.parentGrains,3));
+numParentGrains = length(parentGrains)
+
+plot(parentGrains,'ipfy','figSize','large')
+hold on
+plot(parentGrains.boundary,'lineWidth',3)
+hold off
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans = parentGrainReconstructor
- 
- phase   mineral     symmetry  grains  area  reconstructed
- parent  Ti (BETA)   432       123     99%   96%          
- child   Ti (alpha)  622       1742    1.1%               
- 
- OR: (110) || (0001)   [11̅1] || [2̅110]
-   p2c fit: 3.2°, 18°, 35°, 41° (quintiles)
-   c2c fit: 4.7°, 9.9°, 17°, 23° (quintiles)
- 
- votes: 1785 × 1
-   probabilities: 0%, 0%, 0%, 0% (quintiles)
+numParentGrains =
+    23
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="TiBetaReconstruction_03.png" %}
 </center>
-<p>The many similarly coloured fragments have coalesced into a small number of large beta grains. Their remaining enclosed specks require a separate topological cleanup.</p>
-<h2 id="18">Merge small inclusions</h2>
-<p>An inclusion is a grain entirely enclosed by another grain. Some small child grains remain as inclusions because no parent orientation was assigned to them confidently.</p>
-<p> <a href="parentGrainReconstructor.mergeInclusions.html"><code class="language-plaintext highlighter-rouge">mergeInclusions</code></a> merges inclusions of at most 10 pixels into their surrounding parent grains.</p>
-{% highlight matlab %}
-job.mergeInclusions('maxSize',10)
-
-parentColor = ipfKey.orientation2color(...
-  job.parentGrains.meanOrientation);
-plot(job.parentGrains,parentColor,'figSize','large')
-{% endhighlight %}
-
-{% highlight plaintext %}
-ans = parentGrainReconstructor
- 
- phase   mineral     symmetry  grains  area   reconstructed
- parent  Ti (BETA)   432       42      100%   99%          
- child   Ti (alpha)  622       228     0.21%               
- 
- OR: (110) || (0001)   [11̅1] || [2̅110]
-   p2c fit: 3.3°, 5.6°, 16°, 31° (quintiles)
-   c2c fit: 4.9°, 9.8°, 15°, 20° (quintiles)
- 
- votes: 1785 × 1
-   probabilities: 0%, 0%, 0%, 0% (quintiles)
-{% endhighlight %}
-<center class="mtex-figure">
-{% include inline_image.html file="TiBetaReconstruction_04.png" %}
-</center>
-<p>The large parent-grain shapes remain, while the small enclosed fragments no longer interrupt them. This operation changes topology rather than choosing another orientation variant.</p>
-<h2 id="20">Reconstruct a parent orientation at every pixel</h2>
-<p>So far, parent orientations have been stored as grain means. <a href="parentGrainReconstructor.calcParentEBSD.html"><code class="language-plaintext highlighter-rouge">calcParentEBSD</code></a> transfers the reconstruction to an EBSD variable and assigns a parent orientation to every transformed child pixel.</p>
+<p>More than 17,000 alpha grains end in 23 beta grains. The outlines are ragged around the narrow grains on the right. These hold only a few alpha grains, so fewer neighbours speak for their orientation than in the large grains.</p>
+<h2 id="13">Check the fit of every pixel</h2>
+<p> <a href="parentGrainReconstructor.calcParentEBSD.html"><code class="language-plaintext highlighter-rouge">calcParentEBSD</code></a> transfers the reconstruction back to the pixels of the map. <code class="language-plaintext highlighter-rouge">parentEBSD.fit</code> is the angle between the measured alpha orientation and the nearest variant of the beta grain.</p>
 {% highlight matlab %}
 parentEBSD = job.calcParentEBSD;
 
-parentColor = ipfKey.orientation2color(...
-  parentEBSD('Ti (Beta)').orientations);
-plot(parentEBSD('Ti (Beta)'),parentColor,'figSize','large')
-{% endhighlight %}
-<center class="mtex-figure">
-{% include inline_image.html file="TiBetaReconstruction_05.png" %}
-</center>
-<p>The pixel map is piecewise consistent with the reconstructed grain map. It can now be analysed with ordinary EBSD tools while retaining the reconstructed beta phase and parent grain IDs.</p>
-<h2 id="22">Check the per-pixel reconstruction fit</h2>
-<p>
-<code class="language-plaintext highlighter-rouge">parentEBSD.fit</code> is a per-pixel property. It is the angular mismatch between the measured alpha orientation and the child variant predicted from its reconstructed beta-grain orientation.</p>
-{% highlight matlab %}
-fitDegree = parentEBSD('Ti (Beta)').fit ./ degree;
-fitQuantiles = quantile(fitDegree(~isnan(fitDegree)),[0.5 0.9 0.99])
+fitQuantiles = quantile(parentEBSD.fit(~isnan(parentEBSD.fit)),...
+  [0.5 0.9 0.99]) ./ degree
 
 plot(parentEBSD,parentEBSD.fit ./ degree,'figSize','large')
-mtexColorbar
+mtexColorbar('title','fit (degrees)')
 setColorRange([0,5])
 mtexColorMap('LaboTeX')
 
 hold on
-plot(job.grains.boundary,'lineWidth',2)
+plot(parentGrains.boundary,'lineWidth',2)
 hold off
 {% endhighlight %}
 
 {% highlight plaintext %}
 fitQuantiles =
-    1.1861
-    2.1044
-    3.5820
+    1.1565
+    2.0390
+    3.1410
 {% endhighlight %}
 <center class="mtex-figure">
-{% include inline_image.html file="TiBetaReconstruction_06.png" %}
+{% include inline_image.html file="TiBetaReconstruction_04.png" %}
 </center>
-<p>Low values indicate pixels consistent with the assigned Burgers variant. The median is 1.19 degrees, 90% are below 2.10 degrees, and 99% are below 3.58 degrees.</p>
-<p>The black outlines show whether larger mismatches collect at reconstructed parent boundaries rather than filling a grain interior.</p>
-<h2 id="24">Compare reconstructed boundaries with the child map</h2>
-<p>The final plot returns to the measured alpha orientations. White lines show the smoothed reconstructed beta-grain boundaries.</p>
+<p>A beta grain with a wrong orientation would be dark as a whole. The darkest area is the lower tip of the second large grain from the left. The colour of this grain also changes there in the map of the parent orientations. The beta orientation is turned by about two degrees at the tip, and every pixel is compared with the mean orientation of its beta grain.</p>
+<h2 id="15">Compare the beta grains with the alpha map</h2>
+<p>The outlines of the beta grains on the measured alpha orientations are the final check.</p>
 {% highlight matlab %}
-plot(ebsd('Ti (Alpha)'),ebsd('Ti (Alpha)').orientations,...
-  'figSize','large')
+plot(grains('Ti (alpha)'),'ipfz','noBoundary','figSize','large')
 
 hold on
-parentGrains = smoothBoundary(job.parentGrains,5);
-plot(parentGrains.boundary,'lineWidth',3,'lineColor','White')
+plot(parentGrains.boundary,'lineWidth',3,'lineColor','white')
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
-{% include inline_image.html file="TiBetaReconstruction_07.png" %}
+{% include inline_image.html file="TiBetaReconstruction_05.png" %}
 </center>
-<p>The white boundaries enclose the large alpha-variant groups that were only hinted at by colour in the first map. The overlay is the final visual check that graph compatibility recovered the structure visible by eye.</p>
-<h2 id="26">References</h2>
+<p>The white lines run along the edges of the blocks that the first map showed by colour only.</p>
+<h2 id="17">References</h2>
 <div>
 <ul>
 <li>F. Niessen, T. Nyyss&ouml;nen, A. A. Gazder, and R. Hielscher, <a href="https://doi.org/10.1107/S1600576721011560">Parent grain reconstruction from partially or fully transformed microstructures in MTEX</a>, <i>Journal of Applied Crystallography</i> 55 (2022), 180-194, defines the generic MTEX reconstruction framework and the <code class="language-plaintext highlighter-rouge">parentGrainReconstructor</code> class.</li>
-<li>R. Hielscher, T. Nyyss&ouml;nen, F. Niessen, and A. A. Gazder, <a href="https://doi.org/10.1016/j.mtla.2022.101399">The variant graph approach to improved parent grain reconstruction</a>, <i>Materialia</i> 22 (2022), 101399, gives the graph construction and clustering algorithm used here.</li>
+<li>W. G. Burgers, <a href="https://doi.org/10.1016/S0031-8914(34)80244-3">On the process of transition of the cubic-body-centered modification into the hexagonal-close-packed modification of zirconium</a>, <i>Physica</i> 1 (1934), 561-586, establishes the orientation relationship used here.</li>
 </ul>
 </div>
-<h2 id="27">Next</h2>
-<p>Continue with <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> for a steel workflow that first fits the OR and then combines variant-graph reconstruction with further cleanup strategies.</p>
+<h2 id="18">Next</h2>
+<p>
+<a href="OrientationRelationshipFit.html">Fitting the Orientation Relationship</a> explains how <code class="language-plaintext highlighter-rouge">calcParent2Child</code> works and how to refit the OR to a finished reconstruction.</p>
 </div>
 </body>
 </html>

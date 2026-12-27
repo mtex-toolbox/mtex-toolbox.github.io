@@ -74,7 +74,7 @@ quantile of the smallest misfits, by a fixed point iteration.
 
 With local=True the iteration starts from p2c0 alone. By default it also starts from the
 best basins of a scan over all relationships, so that a poor start still finds the global
-minimum; p2c0 refined on its own remains a candidate.
+minimum; the best two of these candidates are refined on all the misorientations.
 
 Pairs of child orientations, an (n, 2) array in the specimen frame, are turned into their
 misorientations. The progress is reported unless verbose=False.
@@ -90,7 +90,7 @@ misorientations. The progress is reported unless verbose=False.
 | keyword | default | description |
 |---|---|---|
 | `local` | `False` | iterate from p2c0 only, without the scan |
-| `quantile` | `0.9` | the share of the misorientations the fit is based on |
+| `quantile` | `0.5` | the share of the misorientations the fit is based on |
 | `threshold` | `inf` | misorientations misfitting by more than this angle are outliers |
 | `maxIteration` | `30` | the largest number of iterations |
 | `maxSample` | `50000` | fit on at most this many misorientations, a random subsample of the rest |
@@ -119,5 +119,5 @@ misorientations. The progress is reported unless verbose=False.
 
 MATLAB's [calcParent2Child](calcParent2Child.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/parent2child.py#L186">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/parent2child.py#L202">source</a></font>
 {% endraw %}

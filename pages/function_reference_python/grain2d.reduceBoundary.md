@@ -64,5 +64,5 @@ shape needs them.
 
 MATLAB's [grain2d.reduceBoundary](grain2d.reduceBoundary.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L443">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L533">source</a></font>
 {% endraw %}

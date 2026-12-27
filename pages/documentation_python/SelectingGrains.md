@@ -43,10 +43,10 @@ ebsd = ebsd[ebsd.inpolygon(np.array([5, 2, 10, 5]) * 1e3)]
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=5, alpha=6)
 
 # smooth the boundaries
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # plot forsterite by orientation
-plot(ebsd['Fo'], ebsd['Fo'].orientations, ipfDirection=zvector)
+plot(ebsd['Fo'], ipfDirection=zvector)
 
 # plot the other two phases in grey
 hold(True)
@@ -82,7 +82,7 @@ grain2d (y↑→x)
   size: 1
   Phase  Grains          Mineral     Color         Symmetry  Crystal reference frame
   1      1 (323 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  boundary segments: 87, inner: 0, triple points: 6
+  boundary segments: 43, inner: 0, triple points: 6
         Id   Phase  Pixels        meanRotation         GOS
         26       1     323     (131°,64°,250°)     0.00795
 ```
@@ -130,10 +130,10 @@ forsteriteGrains
 
 ```text
 grain2d (y↑→x)
-  size: 61
+  size: 60
   Phase  Grains             Mineral     Color         Symmetry  Crystal reference frame
-  1      61 (14010 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  boundary segments: 2851, inner: 12, triple points: 133
+  1      60 (14010 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
+  boundary segments: 1149, inner: 7, triple points: 136
 ```
 
 The mineral name is the readable form of a condition on `phase`. This property stores
@@ -174,7 +174,7 @@ maxArea
 ```
 
 ```text
-4.0977e+06
+4.0796e+06
 ```
 
 ```python
@@ -182,7 +182,7 @@ maxIndex
 ```
 
 ```text
-38
+37
 ```
 
 ```python
@@ -244,12 +244,12 @@ grain2d (y↑→x)
   size: 4
   Phase  Grains           Mineral     Color         Symmetry  Crystal reference frame
   1      4 (5248 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  boundary segments: 745, inner: 0, triple points: 43
+  boundary segments: 292, inner: 0, triple points: 43
         Id   Phase  Pixels        meanRotation         GOS
         14       1    1448    (166°,127°,259°)      0.0135
         19       1    1208     (153°,68°,237°)     0.00808
-        34       1    1047      (89°,99°,224°)     0.00769
-        39       1    1545     (167°,81°,251°)       0.013
+        33       1    1047      (89°,99°,224°)     0.00769
+        38       1    1545     (167°,81°,251°)       0.013
 ```
 
 ```python
@@ -280,15 +280,15 @@ grain2d (y↑→x)
   size: 3
   Phase  Grains          Mineral     Color         Symmetry  Crystal reference frame
   1      3 (523 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  boundary segments: 165, inner: 0, triple points: 13
+  boundary segments: 75, inner: 0, triple points: 13
         Id   Phase  Pixels        meanRotation         GOS
         25       1     181     (131°,64°,245°)     0.00698
         26       1     323     (131°,64°,250°)     0.00795
-        58       1      19     (144°,74°,250°)      0.0104
+        57       1      19     (144°,74°,250°)      0.0104
 ```
 
 ```python
-plot(ebsd['Fo'], ebsd['Fo'].orientations, ipfDirection=zvector)
+plot(ebsd['Fo'], ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=2)
 plot(similarGrains.boundary, lineWidth=4, lineColor='gold')
@@ -351,9 +351,9 @@ measurementsByGrain
 
 ```text
 EBSD (y↑→x)
-  size: 405
+  size: 410
   Phase  Orientations  Mineral     Color         Symmetry  Crystal reference frame
-  1      405 (100%)    Forsterite  LightSkyBlue  mmm       Forsterite
+  1      410 (100%)    Forsterite  LightSkyBlue  mmm       Forsterite
   properties    : bands, bc, bs, error, grainId, mad
   scan unit     : um
   X × Y         : [5000 → 5750] × [2000 → 3750]
@@ -381,7 +381,7 @@ one reconstructed grain.
 largestGrain = grains[maxIndex]
 largestGrainEbsd = ebsd[largestGrain]
 
-plot(largestGrainEbsd, largestGrainEbsd.orientations, ipfDirection=zvector)
+plot(largestGrainEbsd, ipfDirection=zvector)
 hold(True)
 plot(largestGrain.boundary, lineWidth=2)
 hold(False)

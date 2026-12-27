@@ -2,7 +2,7 @@
 # # Grain Graph Based Parent Grain Reconstruction
 #
 # This page reconstructs prior austenite with a grain graph. It uses the same martensite data
-# as [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html), but replaces that
+# as [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html), but replaces that
 # page's variant graph with a graph having one node per grain.
 #
 # The distinction matters. A variant graph decides among candidate variants before merging,
@@ -26,9 +26,9 @@ ebsd = mtexdata('martensite', verbose=False)
 
 # %%
 grains = calcGrains(ebsd, angle=3 * degree, minPixel=5, alpha=6.1)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
-plot(ebsd['Iron bcc'], ebsd['Iron bcc'].orientations, figSize='large')
+plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -57,8 +57,8 @@ fitQuantilesInitial
 
 # %% [markdown]
 # The former page reported initial fit quintiles of 2.5, 3.5, 4.5, and 5.5 degrees. This run
-# gives 2.363, 3.371, 4.431, and 5.501 degrees.
-# [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html) shows how to overlay the
+# gives 2.365, 3.372, 4.431, and 5.501 degrees.
+# [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html) shows how to overlay the
 # full histograms and map the fit onto boundary segments.
 
 # %%
@@ -74,8 +74,8 @@ changeFromKS
 # %% [markdown]
 # [`calcParent2Child`](https://mtex-toolbox.github.io/parentGrainReconstructor.calcParent2Child_py.html) uses the iterative
 # method of Nyyssönen and co-workers. It assumes that most measured boundaries are
-# child-to-child boundaries. The first fit quintile is 1.453 degrees, consistent with the
-# former rounded value of 1.5 degrees. The change from KS is 3.110 degrees, not 2.3 degrees.
+# child-to-child boundaries. The first fit quintile is 1.477 degrees, consistent with the
+# former rounded value of 1.5 degrees. The change from KS is 3.068 degrees, not 2.3 degrees.
 # The 2.3-degree value in the displayed summary is the distance to the closest rounded ideal
 # OR, so the earlier text compared two different quantities.
 #
@@ -110,8 +110,8 @@ graphWeightQuantiles
 
 # %% [markdown]
 # The printed count is the number of weighted neighbour relations retained by the graph:
-# 11,154 in this run. Its 10th, 50th, and 90th weight percentiles are 0.0080, 0.6677, and
-# 0.9464.
+# 11,159 in this run. Its 10th, 50th, and 90th weight percentiles are 0.0083, 0.6600, and
+# 0.9448.
 #
 # ## Read the graph on the map
 #
@@ -119,7 +119,7 @@ graphWeightQuantiles
 # grain boundaries.
 
 # %%
-plot(ebsd['Iron bcc'], ebsd['Iron bcc'].orientations, figSize='large', faceAlpha=0.5)
+plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large', faceAlpha=0.5)
 hold(True)
 job.plotGraph(lineWidth=2)
 hold(False)
@@ -142,7 +142,7 @@ job
 
 # %% [markdown]
 # The displayed graph summary gives clustered grains, component count, and single-grain
-# components. Here 4,414 grains form 237 components and 54 components contain only one grain.
+# components. Here 4,413 grains form 238 components and 52 components contain only one grain.
 # These are hypotheses, not yet accepted parent grains.
 #
 # ## Transform grains from the graph components
@@ -158,11 +158,11 @@ print(job)
 
 numGraphTransformed = np.count_nonzero(job.isTransformed)
 print(numGraphTransformed)
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 
 # %% [markdown]
-# Most child grains now appear in the parent phase. The graph transforms 4,414 grains and
-# leaves 52 child grains unchanged. Neighbouring fragments with similar colours belong to graph
+# Most child grains now appear in the parent phase. The graph transforms 4,413 grains and
+# leaves 51 child grains unchanged. Neighbouring fragments with similar colours belong to graph
 # components that still await quality control and merging.
 #
 # ## Diagnose and reject weak components
@@ -193,12 +193,12 @@ print(numGrainsFailingGraphCriteria)
 job.revert(rejectGraphAssignment)
 print(job)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 
 # %% [markdown]
 # [`revert`](https://mtex-toolbox.github.io/parentGrainReconstructor.revert_py.html) restores the measured child phase and
-# orientation for the rejected grains. The criteria flag 848 grains. Of those, 54 carry no
-# graph assignment to undo, so this call reverts 794 of them and leaves 846 child grains.
+# orientation for the rejected grains. The criteria flag 852 grains. Of those, 52 carry no
+# graph assignment to undo, so this call reverts 800 of them and leaves 851 child grains.
 # Called without an argument, `job.revert()` undoes the entire reconstruction. That full reset
 # is useful when comparing graph parameters.
 #
@@ -216,11 +216,11 @@ for k in range(1, 4):
   childGrainsAfterVote[k - 1] = len(job.childGrains)
 
 print(childGrainsAfterVote)
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 
 # %% [markdown]
-# The printed sequence should decrease as the reconstructed neighbourhood expands. It is 614,
-# 387, and 174 child grains in this run. The final map fills most rejected regions without
+# The printed sequence should decrease as the reconstructed neighbourhood expands. It is 611,
+# 390, and 190 child grains in this run. The final map fills most rejected regions without
 # accepting their original weak graph assignments.
 #
 # ## Merge parent fragments and inclusions
@@ -239,7 +239,7 @@ job.mergeInclusions(maxSize=50)
 numParentsAfterInclusionMerge = len(job.parentGrains)
 print(numParentsBeforeMerge, numParentsAfterSimilarMerge, numParentsAfterInclusionMerge)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 
 # %% [markdown]
 # The first count change measures orientation-based merging. The second measures topological
@@ -260,7 +260,7 @@ packetColor = ind2color(job.transformedGrains.packetId - 1)
 plot(job.transformedGrains, packetColor, faceAlpha=0.5)
 
 hold(True)
-parentGrains = smoothBoundary(job.parentGrains, 10)
+parentGrains = smoothBoundary(job.parentGrains)
 plot(parentGrains.boundary, lineWidth=3)
 grainSelected = parentGrains[parentGrains.findByLocation([100, 80])]
 plot(grainSelected.boundary, lineWidth=3, lineColor='w')
@@ -284,7 +284,7 @@ numChildrenInSelectedParent
 #
 # ## Reuse the common crystallographic and pixel checks
 #
-# The earlier [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html) works
+# The earlier [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html) works
 # through the remaining checks in full. [`calcVariantId`](https://mtex-toolbox.github.io/calcVariantId_py.html) compares the
 # measured child orientations with all theoretical variants of one reconstructed parent. Its
 # pole figure tests crystallography inside a grain, not only its outline.
@@ -301,18 +301,18 @@ pixelFitQuantiles
 
 # %% [markdown]
 # The printed fit quantiles are the compact numerical check for this graph reconstruction. The
-# median, 90th, and 99th percentiles are 2.234, 4.155, and 7.149 degrees. Low values mean the
+# median, 90th, and 99th percentiles are 2.270, 4.196, and 7.190 degrees. Low values mean the
 # measured child pixels agree with their assigned parent orientation.
 #
 # To fill remaining notIndexed or not reconstructed pixels, the earlier page segments
-# `parentEBSD` at 3 degrees with `minPixel=10`, smooths the parent boundaries by 10
-# iterations, and applies a `halfQuadraticFilter`:
+# `parentEBSD` at 3 degrees with `minPixel=10`, smooths the parent boundaries, and
+# applies a `halfQuadraticFilter`:
 #
 # ```python
 # parentGrains = calcGrains(parentEBSD, angle=3 * degree, minPixel=10)
-# parentGrains = smoothBoundary(parentGrains, 10)
+# parentGrains = smoothBoundary(parentGrains)
 # F = halfQuadraticFilter()
-# parentEBSD = smooth(parentEBSD['indexed'], F, fill=parentGrains)
+# parentEBSD = smooth(parentEBSD['indexed'], F, parentGrains)
 # ```
 #
 # The grain boundaries constrain the fill so it does not blur across the reconstructed parent
@@ -320,12 +320,11 @@ pixelFitQuantiles
 #
 # ## Technical Details
 #
-# On this segmentation the port's `calcParent2Child` reaches a lower misfit basin than MATLAB's
-# (first quintile 1.19 against 1.45 degrees, 3.43 against 3.11 degrees from KS), so every
-# count after the fit differs from the text. With MATLAB's fitted relationship set as
-# `job.p2c` the graph route gives MATLAB's numbers: 11,149 edges with weight percentiles
-# 0.0083, 0.668 and 0.946, 4,411 grains in 236 components with 54 single grains, 839 grains
-# rejected, and 606, 380 and 176 child grains after the three voting passes.
+# The port's `calcParent2Child` gives a first quintile of 1.477 degrees and 3.068 degrees from
+# KS, for MATLAB's 1.452 and 3.095, and the counts after the fit differ from MATLAB's by a
+# few grains: 11,159 edges for 11,160, 4,413 grains in 238 components for 4,412 in 236, 852
+# grains rejected for 874, and 611, 390 and 190 child grains after the three voting passes
+# for 616, 380 and 174.
 #
 # ## References
 #

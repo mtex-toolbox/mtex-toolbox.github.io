@@ -46,7 +46,7 @@ lowAngle = 1*degree;
   'minPixel',5);
 
 % remove the pixel staircase before measuring boundary lengths
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 {% endhighlight %}
 <h2 id="3">What <code class="language-plaintext highlighter-rouge">innerBoundary</code> means</h2>
 <p>An inner boundary is a topological result, not a second angle filter. MTEX marks a pixel pair as a boundary and then reconstructs connected grains. Two pixels can remain in the same grain through another path even when their direct misorientation exceeds the high-angle threshold.</p>
@@ -64,24 +64,19 @@ boundaryCounts = table(length(grains.boundary),...
 
 {% highlight plaintext %}
 boundaryCounts =
-  1×4 table
+  1x4 table
     grainBoundarySegments    innerBoundarySegments    strictLowAngleSegments    innerSegmentsAboveHighAngle
     _____________________    _____________________    ______________________    ___________________________
-            15738                    31037                    30577                         460
+            7931                     19851                    19613                         238
 {% endhighlight %}
 <h2 id="4">Draw the subgrain-boundary network</h2>
-<p>The table reports 15,738 boundary segments between grains and 31,037 inner boundary segments. Of the latter, 30,577 satisfy the strict low-angle selection and 460 exceed 10 degrees for the topological reason above. Default boundary smoothing simplifies and resamples the network, so these are post-smoothing segment counts rather than physical lengths.</p>
+<p>The table reports 7,838 boundary segments between grains and 19,850 inner boundary segments. Of the latter, 19,612 satisfy the strict low-angle selection and 238 exceed 10 degrees for the topological reason above. Default boundary smoothing merges the segments of the network, so these are post-smoothing segment counts rather than physical lengths.</p>
 <p>Drawing the inner boundaries with a transparency that follows their misorientation angle keeps the strongest walls visible and lets the weakest fade out.</p>
-<p>Compute the IPF colours explicitly so that the map does not print an unrelated automatic-colour-key message.</p>
 {% highlight matlab %}
-ebsdIndexed = ebsd('indexed');
-ipfKey = ipfColorKey(ebsdIndexed.CS);
-ipfColor = ipfKey.orientation2color(ebsdIndexed.orientations);
-
 % make stronger low-angle boundaries more opaque
 alpha = min(subGB.misorientation.angle ./ (5*degree),1);
 
-plot(ebsdIndexed,ipfColor,'faceAlpha',0.5,'figSize','large')
+plot(ebsd('indexed'),'ipfz','faceAlpha',0.5,'figSize','large')
 hold on
 plot(grains.boundary,'lineWidth',2)
 plot(subGB,'lineWidth',1.5,'edgeAlpha',alpha,'lineColor','blue')
@@ -124,7 +119,7 @@ mtexColorbar('title','mrd')
 <center class="mtex-figure">
 {% include inline_image.html file="SubGrainBoundaries_04.png" %}
 </center>
-<p>The colour scale spans about 0.83 to 1.20 multiples of random distribution (mrd), where 1 is uniform. This ferrite analysis therefore resolves no strong preferred crystal-frame rotation axis. Compare the two clear maxima in the forsterite example of <a href="TiltAndTwistBoundaries.html">Tilt and Twist Boundaries</a>. That page also computes the axes in specimen coordinates and compares them with traces.</p>
+<p>The colour scale spans about 0.83 to 1.17 multiples of random distribution (mrd), where 1 is uniform. This ferrite analysis therefore resolves no strong preferred crystal-frame rotation axis. Compare the two clear maxima in the forsterite example of <a href="TiltAndTwistBoundaries.html">Tilt and Twist Boundaries</a>. That page also computes the axes in specimen coordinates and compares them with traces.</p>
 <p>A nearly uniform result is not proof that the physical axes are random. Most boundaries here are only a few degrees across, where small EBSD orientation errors can cause large axis errors. Interpret low-angle axes as a population and check the acquisition precision.</p>
 <h2 id="11">Networks and isolated segments</h2>
 <p>A wall crossing a grain and a few isolated segments above 1 degree have different physical meanings. <code class="language-plaintext highlighter-rouge">componentSize</code> gives each segment the number of segments in its connected group. Here a dataset-specific cutoff of 50 segments separates larger networks from shorter features.</p>
@@ -135,7 +130,7 @@ fprintf(['Segments in components above 50: %.1f%% of the strict ',...
   'low-angle set; %.1f%% of all inner boundaries\n'],...
   100*mean(isNetwork),100*mean(allInnerIsNetwork));
 
-plot(ebsdIndexed,ipfColor,'faceAlpha',0.5,'figSize','large')
+plot(ebsd('indexed'),'ipfz','faceAlpha',0.5,'figSize','large')
 hold on
 plot(grains.boundary,'lineWidth',2)
 plot(subGB(isNetwork),'lineWidth',1.5,...
@@ -146,13 +141,13 @@ hold off
 {% endhighlight %}
 
 {% highlight plaintext %}
-Segments in components above 50: 29.1% of the strict low-angle set; 30.8% of all inner boundaries
+Segments in components above 50: 21.9% of the strict low-angle set; 23.4% of all inner boundaries
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="SubGrainBoundaries_05.png" %}
 </center>
 <p>Blue marks continuous structures, often running across a grain and meeting its boundary at both ends. Red marks short components. Many are likely orientation noise crossing the 1 degree threshold, although a short component is not proof of noise.</p>
-<p>The strict selection puts 29.1 percent of its segments in components above 50. Counting every inner boundary gives 30.8 percent, or about the 31 percent obtained without the explicit angle filter. Both populations are counted by the density maps above, and that is worth remembering before reading much into a small difference between two grains. The 50-segment cutoff itself changes with resampling and step size, so choose it again for a new map.</p>
+<p>The strict selection puts 21.9 percent of its segments in components above 50. Counting every inner boundary, without the explicit angle filter, gives 23.4 percent. Both populations are counted by the density maps above, and that is worth remembering before reading much into a small difference between two grains. The 50-segment cutoff itself changes with smoothing and step size, so choose it again for a new map.</p>
 <h2 id="13">References</h2>
 <div>
 <ul>

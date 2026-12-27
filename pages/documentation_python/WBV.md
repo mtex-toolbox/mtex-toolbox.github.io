@@ -70,7 +70,7 @@ ebsdNoisy = ebsd.copy()
 
 # denoise without smoothing across grain boundaries
 F = halfQuadraticFilter()
-ebsd = smooth(ebsd, F, fill=grains)
+ebsd = smooth(ebsd, F, grains)
 ```
 
 ## Integral method: compute the default WBV
@@ -321,9 +321,9 @@ for s, wbvK in zip(stencils, wbvGradient):
 ```
 
 ```text
-oneSided   defined at 10201 of 10201 pixels,  mean |W| = 0.0436,  max |W| = 0.4698
+oneSided   defined at 10201 of 10201 pixels,  mean |W| = 0.0436,  max |W| = 0.4699
 1hop       defined at 10201 of 10201 pixels,  mean |W| = 0.0367,  max |W| = 0.2673
-full       defined at 10201 of 10201 pixels,  mean |W| = 0.0337,  max |W| = 0.2368
+full       defined at 10201 of 10201 pixels,  mean |W| = 0.0337,  max |W| = 0.2370
 ```
 
 `'oneSided'` is defined at 10,198 of the 10,201 pixels and the other two at

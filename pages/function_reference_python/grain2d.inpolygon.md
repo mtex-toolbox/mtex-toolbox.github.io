@@ -58,5 +58,5 @@ grain2d.inpolygon(self, region)
 
 MATLAB's [grain2d.inpolygon](grain2d.inpolygon.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L206">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L255">source</a></font>
 {% endraw %}

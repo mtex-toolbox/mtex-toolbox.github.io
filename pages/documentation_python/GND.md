@@ -46,7 +46,7 @@ plottingConvention.default('y←↑x')
 ebsd = mtexdata('dc06')
 
 grains = calcGrains(ebsd, angle=2.5 * degree, minPixel=6)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 ```
 
 An inverse pole figure (IPF) key colors each indexed orientation by the
@@ -93,7 +93,7 @@ grain partition to prevent smoothing across grain boundaries.
 
 ```python
 F = halfQuadraticFilter()
-ebsd = smooth(ebsd, F, fill=grains)
+ebsd = smooth(ebsd, F, grains)
 
 axisKey.oriRef = grains['id', ebsd['indexed'].grainId].meanOrientation
 plot(ebsd['indexed'], axisKey.orientation2color(ebsd['indexed'].orientations), micronbar='off', figSize='medium')
@@ -188,9 +188,9 @@ curvatureTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
   *10^-4
-  -0.7842  -5.0601  NaN
-  -0.5695  -5.8882  NaN
-   2.0359  -1.9214  NaN
+  -0.7806  -5.0575  NaN
+  -0.5592  -5.8777  NaN
+   2.0435  -1.9118  NaN
 ```
 
 ```python
@@ -256,9 +256,9 @@ dislocationDensityTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
   *10^-4
-      NaN  -0.5695   2.0359
-  -5.0601      NaN  -1.9214
-      NaN      NaN   6.6724
+      NaN  -0.5592   2.0435
+  -5.0575      NaN  -1.9118
+      NaN      NaN   6.6583
 ```
 
 This tensor remains incomplete because the map contains no derivative
@@ -342,10 +342,9 @@ alphaFitted[2, 1]
 dislocationDensityTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
-  *10^-4
-   3.7476  -0.5695   2.0359
-  -5.0601  -1.3564  -1.9214
-  -0.4706   -1.815   6.6724
+  0  0  0
+  0  0  0
+  0  0  0
 ```
 
 ```python
@@ -357,9 +356,9 @@ dislocationDensityTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
   *10^-4
-      NaN  -0.5695   2.0359
-  -5.0601      NaN  -1.9214
-      NaN      NaN   6.6724
+      NaN  -0.5592   2.0435
+  -5.0575      NaN  -1.9118
+      NaN      NaN   6.6583
 ```
 
 The fitted tensor is complete because the chosen dislocation population
@@ -386,10 +385,9 @@ kappaFitted[2, 1]
 curvatureTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
-  *10^-4
-  -0.7842  -5.0601  -0.4706
-  -0.5695  -5.8882   -1.815
-   2.0359  -1.9214   2.1405
+  0  0  0
+  0  0  0
+  0  0  0
 ```
 
 ```python

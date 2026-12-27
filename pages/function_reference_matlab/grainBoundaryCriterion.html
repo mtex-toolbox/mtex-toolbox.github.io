@@ -1,5 +1,5 @@
 ---
-title: "grainBoundaryCriterion"
+title: 'grainBoundaryCriterion'
 
 sidebar: function_reference_sidebar
 permalink: grainBoundaryCriterion.html
@@ -42,7 +42,9 @@ out = 0    high-angle grain boundary
 <div class="mx-form">
 {% highlight matlab %}
 grains = calcGrains(ebsd,gbcAngle(10*degree))
-out = criterion.evaluate(ebsd,i,j)
+out = criterion.eval(ebsd,i,j)
+gbc = grainBoundaryCriterion.byOptions(varargin{:})
+[A_Db,I_DG] = gbc.segment(ebsd,Dl,Dr)
 {% endhighlight %}
 </div>
 <h2 id="4">Input</h2>
@@ -104,6 +106,14 @@ out = criterion.evaluate(ebsd,i,j)
          </td>
          <td>
             <tt>fast multiscale clustering</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt><a href="gbcVariational.html">gbcVariational</a></tt>
+         </td>
+         <td>
+            <tt>minimiser of boundary length against orientation jumps</tt>
          </td>
       </tr>
       <tr>

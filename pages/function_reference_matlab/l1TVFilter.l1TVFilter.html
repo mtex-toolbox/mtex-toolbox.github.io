@@ -26,6 +26,7 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>total variation denoising of orientation maps</p>
 <p>The filter minimises the distance to the measured orientations plus alpha times the total variation, the sum of the misorientations between neighbouring pixels. The absolute values keep sharp steps, so a subgrain boundary survives the smoothing instead of being blurred away. The default method is half-quadratic minimisation on manifolds: R. Bergmann, R. H. Chan, R. Hielscher, J. Persch, G. Steidl, Restoration of Manifold-Valued Images by Half-Quadratic Minimization, Inverse Problems and Imaging 10 (2016). The method 'proximal' is a cyclic proximal point algorithm for the same functional; it ignores the threshold and the quality of the pixels.</p>
+<p>The half-quadratic method works on the tangent vectors of every pixel at the mean orientation of its grain and solves each reweighted least squares problem by conjugate gradients, for all grains of a map at once in batches of whole grains of at most batchSize pixels. The iteration is accelerated by Anderson extrapolation over its last five steps, and a grain stops once none of its measured pixels moves by more than tol.</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
@@ -129,6 +130,14 @@ ebsd = smooth(ebsd,F)
          </td>
          <td>
             <tt>step sizes of the proximal point iteration</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>batchSize</tt>
+         </td>
+         <td>
+            <tt>number of pixels whose grains are solved together</tt>
          </td>
       </tr>
       <tr>

@@ -49,11 +49,11 @@ eS =
       noiseFun: []
       noiseMax: 8.7266e-04
        EBSDsim: []
-           axS: [1×1 vector3d]
-       gradDir: [1×1 vector3d]
+           axS: [1x1 vector3d]
+       gradDir: [1x1 vector3d]
     mori_angle: 0.0017
-          ori0: [1×1 orientation]
-            CS: [1×1 crystalSymmetry]
+          ori0: [1x1 orientation]
+            CS: [1x1 crystalSymmetry]
 {% endhighlight %}
 <h2 id="4">A uniform orientation field</h2>
 <p>Set the coordinate limit, crystal symmetry, and reference orientation. The method <code class="language-plaintext highlighter-rouge">makeMap</code> then creates the <a href="EBSD.EBSD.html">EBSD</a> variable in <code class="language-plaintext highlighter-rouge">eS.EBSDsim</code>.</p>
@@ -65,8 +65,7 @@ eS.ori0 = orientation.byEuler([0,pi/4,0]*degree,eS.CS);
 eS.makeMap;
 eS.EBSDsim
 
-ipfKey = ipfColorKey(eS.CS);
-plot(eS.EBSDsim,ipfKey.orientation2color(eS.EBSDsim.orientations));
+plot(eS.EBSDsim,'ipfz');
 {% endhighlight %}
 
 {% highlight plaintext %}

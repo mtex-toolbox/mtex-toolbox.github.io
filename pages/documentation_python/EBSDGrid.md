@@ -59,7 +59,7 @@ The summary identifies `ebsd` as a square grid. Its 22879 measurements form a 13
 like any other `EBSD` variable.
 
 ```python
-plot(ebsd['Magnesium'], ebsd['Magnesium'].orientations)
+plot(ebsd['Magnesium'], ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-4.png"></center>
@@ -312,7 +312,7 @@ The empty sites complete the rectangle. Row and column ranges can therefore sele
 plot a rectangular subregion.
 
 ```python
-plot(ebsdMg[49:100, 4:100], ebsdMg[49:100, 4:100].orientations)
+plot(ebsdMg[49:100, 4:100], ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-17.png"></center>
@@ -406,7 +406,7 @@ EBSD (y↑→x)
 ---
 
 ```python
-plot(ebsd[0:20, 0:40], ebsd[0:20, 0:40].orientations, micronbar=False, edgeColor='black')
+plot(ebsd[0:20, 0:40], ipfDirection=zvector, micronbar=False, edgeColor='black')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-22.png"></center>
@@ -444,9 +444,9 @@ EBSD (y↑→x)
 ```python
 # visualize the result
 newMtexFigure(layout=[1, 2])
-plot(ebsd, ebsd.orientations)
+plot(ebsd, ipfDirection=zvector)
 nextAxis()
-plot(ebsdS, ebsdS.orientations)
+plot(ebsdS, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-24.png"></center>
@@ -483,7 +483,7 @@ EBSD (y↑→x)
 ---
 
 ```python
-plot(ebsdS, ebsdS.orientations)
+plot(ebsdS, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -525,7 +525,7 @@ EBSD (y↑→x)
 ---
 
 ```python
-plot(ebsdR, ebsdR.orientations)
+plot(ebsdR, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-28.png"></center>
@@ -614,11 +614,7 @@ farther away.
 ```python
 ebsdDistorted = transform(ebsd, distort)
 
-plot(ebsdDistorted['Fo'], ebsdDistorted['Fo'].orientations)
-hold(True)
-plot(ebsdDistorted['En'], ebsdDistorted['En'].orientations)
-plot(ebsdDistorted['Di'], ebsdDistorted['Di'].orientations)
-hold(False)
+plot(ebsdDistorted, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-32.png"></center>
@@ -663,10 +659,8 @@ reconstruction would make the mesh wavy and would give
 [calcGrains](EBSD.calcGrains_py.html) the wrong neighbours.
 
 ```python
-plot(ebsdDistorted['Fo'], ebsdDistorted['Fo'].orientations, edgeColor='black')
+plot(ebsdDistorted['indexed'], ipfDirection=zvector, edgeColor='black')
 hold(True)
-plot(ebsdDistorted['En'], ebsdDistorted['En'].orientations, edgeColor='black')
-plot(ebsdDistorted['Di'], ebsdDistorted['Di'].orientations, edgeColor='black')
 
 # grain reconstruction consequently sees the distorted map as the same neighbourhood graph
 grains = calcGrains(ebsdDistorted, minPixel=3)
@@ -684,7 +678,7 @@ grain2d (y↑→x)
   1      15 (1943 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
   2      3 (284 pixels)    Enstatite   DarkSeaGreen  mmm       Enstatite
   3      6 (240 pixels)    Diopside    Goldenrod     12/m1     Diopside
-  boundary segments: 1293, inner: 35, triple points: 22
+  boundary segments: 1177, inner: 27, triple points: 23
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-35.png"></center>

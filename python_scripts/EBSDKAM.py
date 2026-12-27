@@ -39,7 +39,7 @@ ebsd = mtexdata('ferrite')
 grains = calcGrains(ebsd, minPixel=8)
 
 # smooth the outlines used as overlays
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # plot the indexed orientations and reconstructed grain boundaries
 ebsdIndexed = ebsd['indexed']
@@ -160,7 +160,7 @@ F = halfQuadraticFilter()
 F.alpha = 0.5
 
 # denoise within the reconstructed grains and fill missing lattice sites
-ebsdS = smooth(ebsd, F, fill=True)
+ebsdS = smooth(ebsd, F, grains)
 
 # compute the first-order KAM from the denoised orientations
 kamDenoised = ebsdS.KAM(threshold=2.5 * degree) / degree
@@ -177,7 +177,7 @@ hold(False)
 
 # %% [markdown]
 # For this example, this is the map to use when examining weak continuous structure. Its
-# median is well below half the 0.59° obtained with thresholding alone. The surviving
+# median is 0.21°, less than half the 0.59° obtained with thresholding alone. The surviving
 # features run continuously through the grains rather than appearing as isolated pixels,
 # which is consistent with local deformation structures.
 #

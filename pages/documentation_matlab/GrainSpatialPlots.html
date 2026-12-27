@@ -64,36 +64,33 @@ hold off
 {% include inline_image.html file="GrainSpatialPlots_03.png" %}
 </center>
 <h2 id="5">Orientation maps</h2>
-<p>Passing the mean orientations as the second argument applies an inverse pole figure colour key. The key maps a chosen specimen direction into a crystal direction and assigns that crystal direction a colour. Each phase has its own symmetry and therefore needs its own key, so this is done one phase at a time.</p>
+<p>The flag <code class="language-plaintext highlighter-rouge">'ipfz'</code> colours every grain by its mean orientation with an inverse pole figure colour key. The key maps the specimen z direction into a crystal direction and assigns that crystal direction a colour. Each phase has its own symmetry and therefore gets its own key.</p>
 {% highlight matlab %}
-plot(grains('Fo'),grains('Fo').meanOrientation)
+plot(grains,'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainSpatialPlots_04.png" %}
 </center>
-<p>MTEX chooses the specimen z direction for this implicit form and reports the standard colour key in an interactive session. To choose the direction yourself, construct an <a href="ipfColorKey.html"><code class="language-plaintext highlighter-rouge">ipfColorKey</code></a> and ask it for the colours explicitly.</p>
+<p>The flags <code class="language-plaintext highlighter-rouge">'ipfx'</code> and <code class="language-plaintext highlighter-rouge">'ipfy'</code> select the other specimen axes, and <code class="language-plaintext highlighter-rouge">'ipfDirection'</code> takes any other direction. Here the forsterite grains are coloured by which crystal direction points along specimen x.</p>
 {% highlight matlab %}
-% a colour key for the forsterite phase
-ipfKey = ipfColorKey(grains('Fo'));
-
-% colour by which crystal direction points along specimen x
-ipfKey.ipfDirection = vector3d.X;
-
-color = ipfKey.orientation2color(grains('Fo').meanOrientation);
-plot(grains('Fo'),color)
+plot(grains('Fo'),'ipfx')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainSpatialPlots_05.png" %}
 </center>
-<p>The map has changed completely although the orientations have not. What the colours mean is stored in the key, which should accompany every such map.</p>
+<p>The map has changed completely although the orientations have not. What the colours mean is stored in the key, which should accompany every such map. <a href="ipfColorKey.html"><code class="language-plaintext highlighter-rouge">ipfColorKey</code></a> constructs it.</p>
 {% highlight matlab %}
+% the colour key of the forsterite phase for specimen x
+ipfKey = ipfColorKey(grains('Fo'));
+ipfKey.ipfDirection = vector3d.X;
+
 figure
 plot(ipfKey)
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainSpatialPlots_06.png" %}
 </center>
-<p>Red is [001], green is [100], and blue is [010]. A red grain in the map above therefore has its [001] axis close to specimen x. In the preceding map, where the implicit key used specimen z, red meant [001] close to z. A colour has no crystallographic meaning without the key that produced it.</p>
+<p>Red is [001], green is [100], and blue is [010]. A red grain in the map above therefore has its [001] axis close to specimen x. In the preceding map, where the key used specimen z, red meant [001] close to z. A colour has no crystallographic meaning without the key that produced it.</p>
 <h2 id="9">Colouring by a grain property</h2>
 <p>A numeric second argument must contain one value per grain. The colormap turns those values into colours. Here the value is the <a href="grain2d.aspectRatio.html"><code class="language-plaintext highlighter-rouge">aspectRatio</code></a>, the length-to-width ratio of the moment-equivalent ellipse fitted to the grain in this two-dimensional section.</p>
 {% highlight matlab %}
@@ -114,14 +111,14 @@ numClipped = nnz(grains.aspectRatio > 5)
 
 {% highlight plaintext %}
 maxAspectRatio =
-   13.3424
+   13.3770
 numClipped =
-     8
+    10
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainSpatialPlots_08.png" %}
 </center>
-<p>The printed maximum rounds to 13, and the count confirms that eight grains lie above the chosen range. They are no longer distinguishable from one another, so every fixed colour range trades detail in the extremes for contrast through the rest.</p>
+<p>The printed maximum rounds to 13, and the count confirms that ten grains lie above the chosen range. They are no longer distinguishable from one another, so every fixed colour range trades detail in the extremes for contrast through the rest.</p>
 <p>These shape values describe the observed section, not the full grain in three dimensions. A grain cut by the map edge is truncated as well, so remove <a href="grain2d.isBoundary.html"><code class="language-plaintext highlighter-rouge">isBoundary</code></a> grains before calculating shape statistics. The map above keeps them because its purpose is display.</p>
 <h2 id="12">Averaging a measurement property over grains</h2>
 <p>An EBSD property has one value per measurement and cannot be passed directly to a grain plot. <a href="EBSD.grainMean.html"><code class="language-plaintext highlighter-rouge">grainMean</code></a> reduces it to one value per grain. Here it averages the band contrast, a measure of diffraction-pattern quality, over the measurements assigned to each grain.</p>
@@ -155,7 +152,7 @@ fractionInBand = mean(omega >= 60*degree & omega <= 105*degree)
 
 {% highlight plaintext %}
 fractionInBand =
-    0.5131
+    0.5156
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainSpatialPlots_10.png" %}
@@ -211,18 +208,16 @@ ebsdMaxGrain = ebsd(grains(id))
 ebsdMaxGrain = EBSD (y↑→x)
  
  Phase  Orientations     Mineral   Color  Symmetry  Crystal reference frame
-     1   3193 (100%)  Forsterite  salmon       mmm                         
+     1   3199 (100%)  Forsterite  Salmon       mmm                         
  
  Properties: bands, bc, bs, error, mad, oldId, grainId
  Scan unit : um
  X × Y × Z : [16000 → 19350] × [1550 → 6800] × [0 → 0]
  Normal vector: (0,0,1)
 {% endhighlight %}
-<p>Colouring the measurements with the same key puts them and the grain map on the same scale.</p>
+<p>Colouring the measurements by the same specimen direction x puts them and the grain map on the same scale.</p>
 {% highlight matlab %}
-color = ipfKey.orientation2color(ebsdMaxGrain.orientations);
-
-plot(ebsdMaxGrain,color,'micronbar','off')
+plot(ebsdMaxGrain,'ipfx','micronbar','off')
 
 hold on
 plot(grains(id).boundary,'linewidth',2)
@@ -239,7 +234,7 @@ maxDeparture =
 <center class="mtex-figure">
 {% include inline_image.html file="GrainSpatialPlots_13.png" %}
 </center>
-<p>Most of the 3193 measurements in the displayed summary have the same shade of blue. The narrow neck on the left is visibly lighter: its lattice is bent, and the printed maximum departure from the grain mean is 6 degrees. <a href="GrainOrientationParameters.html">Orientation Parameters</a> measures this variation rather than relying on the colour difference alone.</p>
+<p>Most of the 3199 measurements in the displayed summary have the same shade of blue. The narrow neck on the left is visibly lighter: its lattice is bent, and the printed maximum departure from the grain mean is 6 degrees. <a href="GrainOrientationParameters.html">Orientation Parameters</a> measures this variation rather than relying on the colour difference alone.</p>
 <p>Before reconstruction, the scattered white pixels had phase <code class="language-plaintext highlighter-rouge">notIndexed</code> because their diffraction patterns could not be indexed. The <code class="language-plaintext highlighter-rouge">'alpha'</code> closing absorbed them into the surrounding grain. In the returned map they carry the host phase but still have no orientation to draw. The white bay in the middle is different: the outline is one closed loop that bends around it, so the bay lies outside the grain. A neighbouring forsterite grain fills it and touches this grain from the outside.</p>
 <h2 id="22">Arrows on grains</h2>
 <p>A direction attached to each grain is often clearer as an arrow. <a href="grain2d.quiver.html"><code class="language-plaintext highlighter-rouge">quiver</code></a> places one at every grain centroid.</p>
@@ -249,9 +244,9 @@ plottingConvention.default('y↓→x');
 mtexdata csl silent
 
 [grains,ebsd] = calcGrains(ebsd,'minPixel',5);
-grains = smoothBoundary(grains,5);
-plot(grains,grains.meanOrientation,'micronbar','off','figSize','large',...
-  'region',[50 300 100 250],'ipfDirection',zvector)
+grains = smoothBoundary(grains);
+plot(grains,'ipfz','micronbar','off','figSize','large',...
+  'region',[50 300 100 250])
 
 % where one representative of the [100] family points in each grain
 dir = grains.meanOrientation * Miller(1,0,0,grains.CS);
@@ -269,8 +264,8 @@ hold off
 <h2 id="24">Labelling grains</h2>
 <p> <a href="grain2d.text.html"><code class="language-plaintext highlighter-rouge">text</code></a> writes an arbitrary string at the same centroid. Labelling every grain is unreadable, so this is normally done for a selection. Here the grains larger than 100 pixels are labelled by id.</p>
 {% highlight matlab %}
-plot(grains,grains.meanOrientation,'micronbar','off',...
-  'region',[50 300 100 250],'ipfDirection',zvector)
+plot(grains,'ipfz','micronbar','off',...
+  'region',[50 300 100 250])
 
 bigGrains = grains(grains.numPixel > 100);
 

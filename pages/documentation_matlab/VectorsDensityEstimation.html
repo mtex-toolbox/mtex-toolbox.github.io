@@ -147,9 +147,9 @@ numGrainAxes = numel(cAxesGrains)
 
 {% highlight plaintext %}
 numGrainAxes =
-        1151
+        1100
 {% endhighlight %}
-<p>The reconstruction gives 1151 Forsterite grain axes instead of 152345 pixel axes. Giving each grain one vote describes the distribution of grains. Weighting by sectional grain area describes the mapped material area, which is the question answered by equal pixel weights on this regular scan.</p>
+<p>The reconstruction gives 1100 Forsterite grain axes instead of 152345 pixel axes. Giving each grain one vote describes the distribution of grains. Weighting by sectional grain area describes the mapped material area, which is the question answered by equal pixel weights on this regular scan.</p>
 {% highlight matlab %}
 mtexFig = newMtexFigure('layout',[1 3]);
 
@@ -194,16 +194,16 @@ halfwidthTable = table(selection,halfwidthInDegree)
 
 {% highlight plaintext %}
 halfwidthTable =
-  4×2 table
+  4x2 table
             selection            halfwidthInDegree
     _________________________    _________________
     "pixels as independent"                1      
     "pixels with grain ids"           21.187      
-    "grains weighted by area"         19.767      
-    "grains, one vote each"           2.1455
+    "grains weighted by area"         21.187      
+    "grains, one vote each"           2.0016
 {% endhighlight %}
 <p>Taken as independent, the pixel axes drive the selection to the narrowest candidate, 1 degree. Neighbouring pixels repeat one axis, and the rule reads the repetition as a sharp density. Even the noise floor cannot help, since with that many observations it expects hardly any noise. With the grain ids the rule asks for 21 degrees. That is close to the 20 degrees of the grain axes weighted by their area, which describe the same mapped area.</p>
-<p>One vote per grain asks for about 2 degrees. Of the 1151 grains, 530 are single pixels, and the area weight gives those almost no say.</p>
+<p>One vote per grain asks for about 2 degrees. Of the 1100 grains, 471 are single pixels, and the area weight gives those almost no say.</p>
 <p>The conservative rule on the pixels with their grain ids:</p>
 {% highlight matlab %}
 psiConservative = calcKernel(pixelAxes,'method','conservative',...
@@ -213,9 +213,9 @@ psiConservative.halfwidth / degree
 
 {% highlight plaintext %}
 ans =
-   22.7100
+   21.1875
 {% endhighlight %}
-<p>It asks for 23 degrees, a little wider than the 21 degrees of UCV. It takes the energies of the axis distribution at their lower confidence bounds. Weighted by area, the few large grains dominate the map, which leaves these bounds loose. A reported halfwidth is worth checking against the plots of the previous section rather than taken on trust.</p>
+<p>It asks for 21 degrees, the same as UCV. It takes the energies of the axis distribution at their lower confidence bounds. Weighted by area, the few large grains dominate the map, which leaves these bounds loose. A reported halfwidth is worth checking against the plots of the previous section rather than taken on trust.</p>
 <h2 id="18">Working with the Density Function</h2>
 <p>A density is an <a href="S2FunConcept.html"><code class="language-plaintext highlighter-rouge">S2Fun</code></a>, so it can be evaluated, integrated, searched for peaks, combined with other spherical functions, and sampled. <a href="S2FunOperations.html">Operations on Spherical Functions</a> develops that common interface.</p>
 <p>First find the global maximum.</p>

@@ -27,5 +27,5 @@ SO3TangentVector.dot(self, other, **kwargs)
 
 MATLAB's [SO3TangentVector.dot](SO3TangentVector.dot.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/tangent.py#L370">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/tangent.py#L364">source</a></font>
 {% endraw %}

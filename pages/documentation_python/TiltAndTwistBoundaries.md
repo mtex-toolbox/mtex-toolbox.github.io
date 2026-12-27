@@ -53,15 +53,15 @@ while `minPixel` removes indexed grains containing fewer than five measurements.
 
 A raw boundary follows the square measurement grid, so its trace points mostly along the
 grid axes. Smoothing removes that staircase before the trace direction is interpreted.
-The flags `simplify=False` and `refine=False` retain every segment and its link to the two
-neighboring measurements through `ebsdId`.
+The flag `simplify=False` retains every segment and its link to the two neighboring
+measurements through `ebsdId`.
 
 ```python
 # reconstruct low- and high-angle boundaries
 grains = calcGrains(ebsd, threshold=[1 * degree, 15 * degree], minPixel=5)
 
 # smooth traces without breaking the segment-to-pixel relation
-grains = smoothBoundary(grains, 5, simplify=False, refine=False)
+grains = smoothBoundary(grains, simplify=False)
 
 # set up the IPF colouring
 cKey = ipfColorKey(ebsd['fo'].CS.properGroup())
@@ -163,7 +163,7 @@ oriGB
 
 ```text
 orientation (Forsterite → y↑→x)
-  size: 31773 × 2
+  size: 31815 × 2
   Bunge Euler angles in degree
   phi1   Phi  phi2
    171  61.8   259
@@ -189,14 +189,14 @@ axS
 
 ```text
 vector3d (y↑→x)
-  size     : 31773
+  size     : 31815
   antipodal: true
         x       y         z
    -0.587   0.788     0.185
    -0.604   0.773     0.192
     0.997  -0.079  -0.00269
    -0.823   -0.13    -0.553
-    0.836  0.0696    -0.544
+    0.525   0.568     0.634
         ⋮       ⋮         ⋮
     0.804   0.468    -0.368
   -0.0628   -0.52    -0.852
@@ -231,8 +231,8 @@ preferredSpecimenAxis
 ```text
 vector3d (y↑→x)
   antipodal: true
-      x      y      z
-  0.192  0.706  0.682
+      x      y     z
+  0.195  0.706  0.68
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TiltAndTwistBoundaries-10.png"></center>

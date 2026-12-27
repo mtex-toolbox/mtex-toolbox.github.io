@@ -49,6 +49,7 @@ The exterior has grain id 0, pixel id -1 and phase id -1.
 | `plane` | map-plane coordinate system converting V to specimen positions |
 | `frame` | specimenFrame of the geometry |
 | `scanUnit` | unit of vertex coordinates; default 'um' |
+| `pixelDist` | the distance of the two pixel centres where a segment is their common edge, 0 elsewhere; calcGrains records it, by default 0 throughout |
 
 ## Output
 
@@ -76,7 +77,7 @@ The exterior has grain id 0, pixel id -1 and phase id -1.
 <div class="mx-form" markdown="1">
 
 ```python
-grainBoundary(V, F, grainId, ebsdId, phaseId, misrotation, CSList, plane, frame, scanUnit='um')
+grainBoundary(V, F, grainId, ebsdId, phaseId, misrotation, CSList, plane, frame, scanUnit='um', pixelDist=None)
 ```
 
 </div>

@@ -221,9 +221,9 @@ ebsd.prop = rmfield(ebsd.prop,{'error','bands'});
 [grains,ebsd] = calcGrains(ebsd,'angle',10*degree,'minPixel',3);
 {% endhighlight %}
 <h2 id="2">Preserve the segment-to-pixel relation</h2>
-<p>This page uses <code class="language-plaintext highlighter-rouge">ebsdId</code> to inspect the pixel pair beside each segment. Boundary simplification and refinement change the segment count, and a resampled segment no longer lies between one specific pixel pair. The <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> options <code class="language-plaintext highlighter-rouge">'noSimplify'</code> and <code class="language-plaintext highlighter-rouge">'noRefine'</code> preserve that relation while smoothing.</p>
+<p>This page uses <code class="language-plaintext highlighter-rouge">ebsdId</code> to inspect the pixel pair beside each segment. Boundary simplification changes the segment count, and a merged segment no longer lies between one specific pixel pair. The <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> option <code class="language-plaintext highlighter-rouge">'noSimplify'</code> preserves that relation while smoothing.</p>
 {% highlight matlab %}
-grains = grains.smoothBoundary(5,'noSimplify','noRefine');
+grains = grains.smoothBoundary('noSimplify');
 
 % draw the grains and overlay the complete boundary network
 plot(grains,'FaceColor',[0.9 0.9 0.9],'micronbar','off');
@@ -247,7 +247,7 @@ gB4 = grains(4).boundary
 gB4 = grainBoundary (y↑→x)
  
  Segments  length  mineral 1  mineral 2
-        8  1.3 µm  Magnesium  Magnesium
+        8  1.9 µm  Magnesium  Magnesium
 {% endhighlight %}
 <p>The object summary reports eight segments. Its <code class="language-plaintext highlighter-rouge">ebsdId</code> property is therefore an 8 by 2 matrix.</p>
 {% highlight matlab %}
@@ -256,14 +256,14 @@ gB4.ebsdId
 
 {% highlight plaintext %}
 ans =
-        1103        1104
-         966         967
-         966         829
-         965         828
          965         964
          965        1102
         1103        1102
         1103        1240
+        1103        1104
+         966         967
+         966         829
+         965         828
 {% endhighlight %}
 <p>These values are measurement IDs, not positions in the current list. IDs and list positions differ as soon as measurements have been removed from the map. Indexing by ID must say so explicitly.</p>
 {% highlight matlab %}
@@ -271,32 +271,31 @@ ebsd('id',gB4.ebsdId)
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans = EBSDsquare (y↑→x, row←col↑)
+ans = EBSD (y↑→x)
  
  Phase  Orientations    Mineral         Color  Symmetry  Crystal reference frame
      1     16 (100%)  Magnesium  LightSkyBlue     6/mmm        X||a*, Y||b, Z||c
  
    Id   Phase             orientation    bc    bs   mad   oldId   grainId
+  965       1   (115.3°,15.6°,218.2°)   170   176   0.7     843         4
+  965       1   (115.3°,15.6°,218.2°)   170   176   0.7     843         4
+ 1103       1   (114.7°,15.7°,218.5°)   182   174   0.5    1011         4
+ 1103       1   (114.7°,15.7°,218.5°)   182   174   0.5    1011         4
  1103       1   (114.7°,15.7°,218.5°)   182   174   0.5    1011         4
   966       1   (113.7°,15.5°,219.3°)   164   158   0.5    1010         4
   966       1   (113.7°,15.5°,219.3°)   164   158   0.5    1010         4
   965       1   (115.3°,15.6°,218.2°)   170   176   0.7     843         4
-  965       1   (115.3°,15.6°,218.2°)   170   176   0.7     843         4
-  965       1   (115.3°,15.6°,218.2°)   170   176   0.7     843         4
- 1103       1   (114.7°,15.7°,218.5°)   182   174   0.5    1011         4
- 1103       1   (114.7°,15.7°,218.5°)   182   174   0.5    1011         4
- 1104       1     (4.7°,80.8°,195.4°)   174   181   0.5    1178        42
-  967       1     (4.5°,80.7°,195.2°)   168   171   0.3    1177        42
-  829       1     (4.6°,80.7°,195.4°)   156   160   0.4    1009        42
-  828       1     (4.9°,80.4°,195.2°)   167   170   0.5     842        42
-  964       1     (4.9°,80.4°,195.2°)   176   196   0.5     676        42
- 1102       1     (4.4°,80.5°,195.1°)   174   197   0.3     844        42
- 1102       1     (4.4°,80.5°,195.1°)   174   197   0.3     844        42
- 1240       1     (4.4°,80.5°,195.2°)   176   168   0.4    1012        42
+  964       1     (4.9°,80.4°,195.2°)   176   196   0.5     676        40
+ 1102       1     (4.4°,80.5°,195.1°)   174   197   0.3     844        40
+ 1102       1     (4.4°,80.5°,195.1°)   174   197   0.3     844        40
+ 1240       1     (4.4°,80.5°,195.2°)   176   168   0.4    1012        40
+ 1104       1     (4.7°,80.8°,195.4°)   174   181   0.5    1178        40
+  967       1     (4.5°,80.7°,195.2°)   168   171   0.3    1177        40
+  829       1     (4.6°,80.7°,195.4°)   156   160   0.4    1009        40
+  828       1     (4.9°,80.4°,195.2°)   167   170   0.5     842        40
  Scan unit : um
  X × Y × Z : [1.8 → 2.7] × [1.2 → 2.1] × [0 → 0]
  Normal vector: (0,0,1)
- Square grid  :8 × 2
 {% endhighlight %}
 <p>The grain IDs on the two sides reveal the local grain arrangement.</p>
 {% highlight matlab %}
@@ -305,26 +304,26 @@ gB4.grainId
 
 {% highlight plaintext %}
 ans =
-     4    42
-     4    42
-     4    42
-     4    42
-     4    42
-     4    42
-     4    42
-     4    42
+     4    40
+     4    40
+     4    40
+     4    40
+     4    40
+     4    40
+     4    40
+     4    40
 {% endhighlight %}
-<p>Grain 4 has grain 42 on the far side of all eight segments. Grain 4 is therefore an inclusion: it is entirely surrounded by one other grain.</p>
+<p>Grain 4 has grain 40 on the far side of all eight segments. Grain 4 is therefore an inclusion: it is entirely surrounded by one other grain.</p>
 {% highlight matlab %}
 plot(grains(4),'FaceColor','DarkBlue','micronbar','off');
 hold on;
-plot(grains(42),'FaceColor','LightCoral');
+plot(grains(40),'FaceColor','LightCoral');
 hold off;
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="BoundaryProperties_02.png" %}
 </center>
-<p>The dark-blue inclusion sits wholly inside the coral grain. The plot is the spatial counterpart of the repeated pair <code class="language-plaintext highlighter-rouge">[4 42]</code> above.</p>
+<p>The dark-blue inclusion sits wholly inside the coral grain. The plot is the spatial counterpart of the repeated pair <code class="language-plaintext highlighter-rouge">[4 40]</code> above.</p>
 <h2 id="10">From segments to chains</h2>
 <p>A <b>chain</b> is a maximal run of segments laid end to end. It runs from one junction to the next and never passes through a junction. Every segment belongs to exactly one chain. The same two grains lie on its two sides along the entire chain.</p>
 <p>A <b>junction</b> is a vertex where the number of meeting segments is not two. It need not be a triple point. For example, the end of a boundary at the map rim is a junction but not a point where three real grains meet.</p>
@@ -336,7 +335,7 @@ chainSummary = table(gB4.chainId(1),gB4.chainSize(1),gB4.isClosed(1),...
 
 {% highlight plaintext %}
 chainSummary =
-  1×3 table
+  1x3 table
     chainId    chainSize    isClosed
     _______    _________    ________
        1           8         true
@@ -358,14 +357,14 @@ ans = misorientation (Magnesium → Magnesium)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  329.875  86.401 150.169
+  330.172 86.1071 150.366
  
  
 ans = misorientation (Magnesium → Magnesium)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  329.875  86.401 150.169
+  330.172 86.1071 150.366
 {% endhighlight %}
 <p>The two rotations agree, but only the stored one has its <code class="language-plaintext highlighter-rouge">antipodal</code> flag set. A boundary has no preferred side, so MTEX treats that rotation and its inverse as the same boundary misorientation. The rotation computed directly from two ordered orientations retains its direction.</p>
 <p>A list of misorientations is meaningful only when every segment relates the same two phases. Select the phase pair before analysing angles or axes.</p>
@@ -421,7 +420,7 @@ mtexColorbar('title','axis-to-mean-trace angle (°)');
 <center class="mtex-figure">
 {% include inline_image.html file="BoundaryProperties_05.png" %}
 </center>
-<p>The flicker is suppressed, so nearby segments on one boundary now carry similar colours. The values differ from boundary to boundary, which is the information the flicker was hiding. The median angle is 43.2 degrees, and 10.5 percent of the segments lie below 20 degrees. The misorientation axes are therefore mostly not aligned with the traces in this section.</p>
+<p>The flicker is suppressed, so nearby segments on one boundary now carry similar colours. The values differ from boundary to boundary, which is the information the flicker was hiding. The median angle is 43.2 degrees, and 11.0 percent of the segments lie below 20 degrees. The misorientation axes are therefore mostly not aligned with the traces in this section.</p>
 {% highlight matlab %}
 medianAxisTraceAngle = median(meanAxisTraceAngle)
 fractionBelow20 = mean(meanAxisTraceAngle < 20)
@@ -429,9 +428,9 @@ fractionBelow20 = mean(meanAxisTraceAngle < 20)
 
 {% highlight plaintext %}
 medianAxisTraceAngle =
-   43.2434
+   43.1702
 fractionBelow20 =
-    0.1053
+    0.1097
 {% endhighlight %}
 <p>Be careful with what follows from that comparison. A trace is not a plane. It is the one direction of the boundary plane revealed by the section, while the inclination remains unknown. An axis parallel to the trace lies in the boundary plane and identifies a tilt boundary. A large angle to the trace settles nothing on its own. <a href="TiltAndTwistBoundaries.html">Twist and Tilt</a> takes this further.</p>
 <h2 id="20">Where a segment is</h2>
@@ -472,7 +471,7 @@ totalBoundaryLength = sum(gB_Mg.segLength)
 
 {% highlight plaintext %}
 totalBoundaryLength =
-  722.2508
+  725.2918
 {% endhighlight %}
 <h2 id="23">Chains and connected components</h2>
 <p>A chain stops at a junction. A <b>connected component</b> does not: it contains every segment reachable through touching segments, including branches through junctions. One component can therefore contain several chains.</p>
@@ -505,12 +504,12 @@ componentSummary = table(length(gBTwin),numTwinComponents,...
 
 {% highlight plaintext %}
 componentSummary =
-  1×2 table
+  1x2 table
     twinSegments    components
     ____________    __________
-        1648            54
+        1649            55
 {% endhighlight %}
-<p>The 1648 selected segments form 54 components. A twin lamella crossing a grain is one long component. A few isolated segments that happen to meet the twin criterion form a short component, which is why component labels are useful.</p>
+<p>The 1649 selected segments form 55 components. A twin lamella crossing a grain is one long component. A few isolated segments that happen to meet the twin criterion form a short component, which is why component labels are useful.</p>
 <h2 id="26">A component-scale straightness descriptor</h2>
 <p>A simple straightness descriptor divides the maximum distance between two component midpoints by the component's total segment length. Its value approaches 1 for one straight lamella. It decreases when a component meanders or branches. This is a user-defined descriptor, not a built-in MTEX property.</p>
 {% highlight matlab %}
@@ -540,8 +539,8 @@ mtexColorbar('title','component straightness');
 <center class="mtex-figure">
 {% include inline_image.html file="BoundaryProperties_09.png" %}
 </center>
-<p>Straight components are red, while meandering or branched components are blue. The values reach 0.97 and have a median of 0.66.</p>
-<p>Define a large component here as one containing more than 50 segments. The 13 large components have a median of 0.48, compared with 0.67 for the rest. A large component in this map is often several lamellae meeting inside one grain, rather than one long straight lamella.</p>
+<p>Straight components are red, while meandering or branched components are blue. The values reach 0.97 and have a median of 0.67.</p>
+<p>Define a large component here as one containing more than 50 segments. The 13 large components have a median of 0.47, compared with 0.70 for the rest. A large component in this map is often several lamellae meeting inside one grain, rather than one long straight lamella.</p>
 {% highlight matlab %}
 componentSegmentCount = accumarray(componentId,1);
 isLarge = componentSegmentCount > 50;
@@ -554,10 +553,10 @@ straightnessSummary = table(max(straightness),median(straightness),...
 
 {% highlight plaintext %}
 straightnessSummary =
-  1×5 table
+  1x5 table
     maximum    median     largeComponents    largeMedian    otherMedian
     _______    _______    _______________    ___________    ___________
-    0.96667    0.65528          13             0.48004        0.66692
+    0.97044    0.67012          13             0.47341        0.70303
 {% endhighlight %}
 <p>This descriptor separates single straight lamellae from branched networks, rather than twins from misindexing. It is still worth checking for the latter. A few segments selected by accident, for example because of pseudosymmetry, form neither a lamella nor a branched twin network.</p>
 <h2 id="29">Next</h2>

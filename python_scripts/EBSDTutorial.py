@@ -91,8 +91,10 @@ plot(ebsd['Forsterite'], ebsd['Forsterite'].orientations, micronbar='off')
 # %% [markdown]
 # Similar colours suggest similar orientations, but a colour patch is not a grain. The
 # default IPF-Z key is a projection, so it can hide orientation differences, and a real
-# grain may contain a smooth orientation gradient. See [IPF Maps](https://mtex-toolbox.github.io/EBSDIPFMap_py.html) to draw
-# and choose the colour key explicitly.
+# grain may contain a smooth orientation gradient. The keyword `ipfDirection` alone draws
+# this map for every phase at once, each with its own key:
+# `plot(ebsd, ipfDirection=zvector)`. See [IPF Maps](https://mtex-toolbox.github.io/EBSDIPFMap_py.html) to draw and choose
+# the colour key explicitly.
 
 # %% [markdown]
 # ## Grain reconstruction
@@ -119,7 +121,7 @@ grains
 
 # %%
 # smooth only the boundary geometry
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # %% [markdown]
 # The returned [grain2d](https://mtex-toolbox.github.io/grain2d.grain2d_py.html) object is a vectorized list of grains. Its
@@ -249,9 +251,8 @@ mtexColorbar()
 # %% [markdown]
 # ## Technical Details
 #
-# `calcGrains(ebsd, angle=10*degree, minPixel=5)` gives 20, 489, 209 and 167 notIndexed,
-# forsterite, enstatite and diopside grains and 36193 boundary segments where MATLAB has 9,
-# 489, 208, 167 and 35402: the fragments the second segmentation leaves below minPixel are
-# notIndexed grains here, and a small difference in the segmentation remains, as on the
-# other forsterite pages. The 262 forsterite grains above 100
-# pixels agree, with 142943 pixels for MATLAB's 142951.
+# `calcGrains(ebsd, angle=10*degree, minPixel=5)` gives 5, 489, 208 and 167 notIndexed,
+# forsterite, enstatite and diopside grains and 35924 boundary segments where MATLAB has 9,
+# 489, 208, 167 and 35402; a small difference in the segmentation remains, as on the other
+# forsterite pages. The 262 forsterite grains above 100 pixels agree, with 142954 pixels for
+# MATLAB's 142951.

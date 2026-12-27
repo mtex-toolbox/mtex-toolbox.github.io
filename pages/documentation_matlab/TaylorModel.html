@@ -85,13 +85,13 @@ ori = orientation (432 → TD←RD↑)
 M =
     2.1208
  
-W = spinTensor (crystal)
+W = spinTensor (432)
   rank: 2 (3 × 3)
  
  *10^-2
-      0     51  65.65
-    -51      0 -23.04
- -65.65  23.04      0
+      0  50.75   65.9
+ -50.75      0 -22.84
+  -65.9  22.84      0
 {% endhighlight %}
 <p>For this orientation the Taylor factor is 2.1208. The vector <code class="language-plaintext highlighter-rouge">gamma</code> contains one nonnegative slip amount per system, while <code class="language-plaintext highlighter-rouge">W</code> is the crystallographic spin required by that combination. It is important not to confuse <code class="language-plaintext highlighter-rouge">gamma</code> with <code class="language-plaintext highlighter-rouge">sS.b</code>, which stores the Burgers vectors.</p>
 {% highlight matlab %}
@@ -128,13 +128,13 @@ WFun = SO3VectorFieldHarmonic (1 → TD←RD↑)
 ans =
     2.1009
  
-ans = spinTensor (crystal)
+ans = spinTensor (432)
   rank: 2 (3 × 3)
  
  *10^-2
-      0  38.89  49.68
- -38.89      0 -14.97
- -49.68  14.97      0
+      0   38.9  49.84
+  -38.9      0 -14.95
+ -49.84  14.95      0
 {% endhighlight %}
 <p>The harmonic functions approximate the direct solution above. Their main advantage is that the expensive Taylor solve is performed once rather than separately for every later orientation.</p>
 {% highlight matlab %}
@@ -179,7 +179,7 @@ plottingConvention.default('y↓→x');
 mtexdata csl
 
 grains = calcGrains(ebsd,'minPixel',3);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 {% endhighlight %}
 
 {% highlight plaintext %}

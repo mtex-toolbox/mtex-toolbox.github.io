@@ -176,11 +176,11 @@ meanSampledChildODF =
 meanDirectChildODF =
     1.0000
 textureIndexSampled =
-    3.4814
+    3.4797
 textureIndexDirect =
    17.4509
 {% endhighlight %}
-<p>Both means print as 1.0000, confirming that the ODFs are normalized. The sampled and direct texture indices are 3.4814 and 17.4509. The earlier page described it as sharper and more detailed; the two texture-index values make that comparison reproducible. <code class="language-plaintext highlighter-rouge">calcDensity</code> selected bandwidth 25, while the direct result retains bandwidth 48. The difference therefore includes smoothing as well as Monte Carlo noise; it does not compare two different physical materials.</p>
+<p>Both means print as 1.0000, confirming that the ODFs are normalized. The sampled and direct texture indices are 3.4814 and 17.4509. The directly transformed ODF is by far the sharper one. <code class="language-plaintext highlighter-rouge">calcDensity</code> selected bandwidth 25, while the direct result retains bandwidth 48. The difference therefore includes smoothing as well as Monte Carlo noise; it does not compare two different physical materials.</p>
 <h2 id="16">Model complete variant selection</h2>
 <p>Equal populations are a crystallographic baseline, not a universal material law. Stress, interfaces, and transformation history can favour some variants. To expose the consequence, assign variant 1 to every sampled parent. This complete selection is deliberately an end member rather than a fitted physical model.</p>
 {% highlight matlab %}
@@ -208,7 +208,8 @@ odfBSelected = SO3FunHarmonic (Ferrite → y↑→x)
 </ul>
 </div>
 <h2 id="19">Next</h2>
-<p>Continue with <a href="GrainGraphBasedReconstruction.html">Grain Graph Based Reconstruction</a> to return to the inverse problem. That page uses shared boundaries to decide which measured martensite grains have a common parent.</p>
+<p>
+<a href="ODFAnalysis.html">ODF Analysis</a> shows how to describe and compare the parent and the child texture further. <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> solves the inverse problem and recovers the parent grains from a map of their children.</p>
 </div>
 </body>
 </html>

@@ -38,7 +38,7 @@ plottingConvention.default('y↑→x')
 grains = mtexdata('testgrains')
 
 # select and smooth a few interesting grains
-grains = smoothBoundary(grains['id', [2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15]], 3)
+grains = smoothBoundary(grains['id', [2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15]])
 ```
 
 [Boundary smoothing](GrainSmoothing_py.html) is not optional here. On an unsmoothed square
@@ -120,18 +120,18 @@ for k in range(grains.size):
 
 ```text
  grainId  hasHole   deltaP    paris   deltaA  radiusD
-       2     True    0.324    0.650    8.947    8.953
-       3     True    0.324    0.650   33.319   33.321
-       5    False    0.919    1.854    1.473    1.736
-       6    False    0.718    1.446    2.567    2.666
-       8    False   22.817   59.125    3.176   23.037
-       9    False    2.501    5.130    6.223    6.706
-      10    False    4.898   10.300    7.203    8.710
-      11    False    0.000    0.000    0.000    0.000
-      12    False    8.307   18.119   22.476   23.962
-      13    False    1.487    3.019    4.203    4.459
-      14    False    1.491    3.026    3.213    3.542
-      15    False    8.588   18.789   18.130   20.061
+       2     True    1.213    2.457    7.932    8.025
+       3     True    0.724    1.458   31.280   31.288
+       5    False    1.369    2.776    2.263    2.645
+       6    False    0.000    0.000    0.000    0.000
+       8    False   23.454   61.280    2.852   23.627
+       9    False    0.315    0.633    2.958    2.974
+      10    False    4.443    9.299    6.548    7.913
+      11    False    0.009    0.018    0.663    0.663
+      12    False    8.523   18.634   23.675   25.163
+      13    False    0.215    0.431    2.572    2.581
+      14    False    0.339    0.680    2.597    2.619
+      15    False    8.380   18.293   18.358   20.180
 ```
 
 Drawn side by side on the same shapes, the measures separate narrow from broad

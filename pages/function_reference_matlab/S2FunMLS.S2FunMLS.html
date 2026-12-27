@@ -1,5 +1,5 @@
 ---
-title: "S2FunMLS.S2FunMLS"
+title: 'S2FunMLS.S2FunMLS'
 
 sidebar: function_reference_sidebar
 permalink: S2FunMLS.S2FunMLS.html
@@ -26,7 +26,9 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>A class representing a function on the 2-sphere S^2.</p>
 <p>The function is not stored by coefficients, but by nodes and values. It is evaluated by a moving least squares approximation: at every evaluation point a small weighted least squares problem over a local polynomial ansatz space is solved, using only the nodes in a compactly supported neighborhood of that point.</p>
-<h2 id="3">Syntax</h2>
+<h2 id="3">Description</h2>
+<p>The ansatz of degree L consists of the spherical harmonics of the degrees L, L-2, ..., i.e. of one parity. The reference frame of the function is the one of the nodes.</p>
+<h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 S2F = S2FunMLS(nodes, values);
@@ -38,7 +40,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
   'use_vor_weights', 'use_smooth_delta');
 {% endhighlight %}
 </div>
-<h2 id="4">Input</h2>
+<h2 id="5">Input</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -59,7 +61,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
       </tr>
    </table>
 </p>
-<h2 id="6">Options</h2>
+<h2 id="7">Options</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -115,7 +117,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
             <tt>tangent</tt>
          </td>
          <td>
-            <tt>use monomials on the tangent plane (requires centered = true) (NOTE: centered and tangent automatically enable the monomial basis)</tt>
+            <tt>use monomials on the tangent plane (requires centered = true) (NOTE: an odd degree, regularize and tangent enable centered, and centered enables the monomial basis)</tt>
          </td>
       </tr>
       <tr>
@@ -131,7 +133,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
             <tt/>
          </td>
          <td>
-            <tt>predefined choices are 'auto' (default, a degree-dependent Wendland C6 variant), 'C1hat', 'const', 'cos', 'hat', 'indicator', 'plateau', 'squared hat', 'wendland', 'wendlandC6', 'wendlandSquared', and 'wendlandC6Squared'</tt>
+            <tt>predefined choices are 'wendland' (default, Wendland C2), 'auto' (a degree-dependent Wendland C6 variant), 'C1hat', 'const', 'cos', 'hat', 'indicator', 'plateau', 'squared hat', 'wendlandC6', 'wendlandSquared', and 'wendlandC6Squared'</tt>
          </td>
       </tr>
       <tr>
@@ -160,34 +162,10 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
       </tr>
       <tr>
          <td width="100px">
-            <tt>distance</tt>
-         </td>
-         <td>
-            <tt>metric for neighbor search (default: 'euclidean')</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt/>
-         </td>
-         <td>
-            <tt>run 'help rangesearch' for the available options</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>s</tt>
-         </td>
-         <td>
-            <tt>symmetry of the nodes</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
             <tt>regularize</tt>
          </td>
          <td>
-            <tt>use goal-oriented regularization of the local systems</tt>
+            <tt>use goal-oriented regularization of the local systems automatically enables tangent monomials for every degree</tt>
          </td>
       </tr>
       <tr>
@@ -211,7 +189,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
             <tt>targetcond</tt>
          </td>
          <td>
-            <tt>inverse-amplification bound at full correction; one is the minimum-norm constant-preserving limit (The property names are retained for compatibility. They no longer refer to the ordinary condition number of the Gram matrix.)</tt>
+            <tt>inverse-amplification bound at full correction; one is the minimum-norm constant-preserving limit (mincond, maxcond and targetcond bound the center amplification, not the condition number of the Gram matrix)</tt>
          </td>
       </tr>
       <tr>
@@ -224,7 +202,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
       </tr>
    </table>
 </p>
-<h2 id="7">Flags</h2>
+<h2 id="8">Flags</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -245,7 +223,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
       </tr>
    </table>
 </p>
-<h2 id="5">Output</h2>
+<h2 id="6">Output</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -258,7 +236,7 @@ S2F = S2FunMLS(nodes, values, 'detectOutliers', ...
       </tr>
    </table>
 </p>
-<h2 id="8">See also</h2>
+<h2 id="9">See also</h2>
 <p>
 <a href="SO3FunMLS.SO3FunMLS.html">SO3FunMLS</a> <a href="S2FunHarmonic.S2FunHarmonic.html">S2FunHarmonic</a> <a href="S2FunTri.S2FunTri.html">S2FunTri</a> <a href="S2FunMLS.eval.html">S2FunMLS.eval</a> <a href="S2FunMLS.approximate.html">S2FunMLS.approximate</a>
 </p>

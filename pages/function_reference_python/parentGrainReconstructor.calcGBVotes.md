@@ -76,10 +76,15 @@ below threshold - tol/2, 0 above threshold + tol/2, a cumulative Gaussian betwee
 probabilities are summed per grain and variant into job.votes, a table whose rows are
 job.grains, the best variant first, which calcParentFromVote reads.
 
-With reconsiderAll every measured child grain votes afresh, from its own orientation,
-for the variant that fits its parent neighbours: the growth step of a reconstruction,
-which takes back an earlier wrong decision. It needs the grains as measured, before
-mergeSimilar or after revert.
+With reconsiderAll every measured child grain is decided afresh, from its own
+orientation: the growth step of a reconstruction, which takes back an earlier wrong
+decision. In rounds of non-neighbouring grains, a grain moves to the variant that agrees
+with the current parent orientations of its neighbours along the longest boundary, the
+probability above weighing the agreement, until no grain gains; this lowers the boundary
+length times one minus the probability, summed over all neighbouring grains, in every
+round. The votes are those of the final state, the chosen variant first and its
+probability the agreeing share of the grain's boundary. It needs the grains as measured,
+before mergeSimilar or after revert.
 
 ## Input
 
@@ -92,7 +97,7 @@ mergeSimilar or after revert.
 |---|---|---|
 | `p2c` | `False` | only the parent to child boundaries vote |
 | `c2c` | `False` | only the child to child boundaries vote |
-| `reconsiderAll` | `False` | every measured child grain votes for the variant that fits its parent neighbours, the decided ones too |
+| `reconsiderAll` | `False` | every measured child grain, the decided ones too, takes the variant that agrees with its parent neighbours along the longest boundary |
 | `numFit` | `2` | the number of best fitting variants every boundary votes for |
 | `threshold` | `None` | the misfit angle at which the probability is one half, by default 2 degree or minFit when smaller |
 | `tol` | `None` | the width of the angles over which the probability falls from 1 to 0, by default the threshold (MATLAB's tolerance) |
@@ -116,5 +121,5 @@ mergeSimilar or after revert.
 
 MATLAB's [parentGrainReconstructor.calcGBVotes](parentGrainReconstructor.calcGBVotes.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L760">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L838">source</a></font>
 {% endraw %}

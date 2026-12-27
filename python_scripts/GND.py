@@ -32,7 +32,7 @@ plottingConvention.default('y←↑x')
 ebsd = mtexdata('dc06')
 
 grains = calcGrains(ebsd, angle=2.5 * degree, minPixel=6)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # %% [markdown]
 # An inverse pole figure (IPF) key colors each indexed orientation by the
@@ -76,7 +76,7 @@ hold(False)
 
 # %%
 F = halfQuadraticFilter()
-ebsd = smooth(ebsd, F, fill=grains)
+ebsd = smooth(ebsd, F, grains)
 
 axisKey.oriRef = grains['id', ebsd['indexed'].grainId].meanOrientation
 plot(ebsd['indexed'], axisKey.orientation2color(ebsd['indexed'].orientations), micronbar='off', figSize='medium')

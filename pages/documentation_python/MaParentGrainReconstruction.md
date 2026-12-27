@@ -40,7 +40,7 @@ pixels are removed during segmentation.
 ```python
 grains = calcGrains(ebsd, angle=3 * degree, minPixel=2, alpha=12)
 
-plot(ebsd['Iron bcc'], ebsd['Iron bcc'].orientations, figSize='large')
+plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -77,10 +77,10 @@ parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       10654   100%               
+  child   Iron bcc (old)  432       10423   100%               
 
  OR: (111) || (011)   [101̅] || [111̅]
-   c2c fit: 2.5°, 3.5°, 4.4°, 5.3° (quintiles)
+   c2c fit: 2.5°, 3.5°, 4.4°, 5.4° (quintiles)
 ```
 
 The displayed summary reports parent and child grain counts, their areas, and the fraction
@@ -117,28 +117,26 @@ job
 ```
 
 ```text
-[2.5145 3.4875 4.4144 5.3474]
+[2.5175 3.4958 4.4176 5.351 ]
  optimizing parent to child orientation relationship
-  scanning 398 orientations
-  (102.23°,  8.99°,303.54°)  2.291
-  (102.35°,  8.96°,303.47°)  2.287
-  (102.36°,  8.96°,303.47°)  2.287
-[1.2157 1.6655 2.0672 3.0075]
+  scanning 397 orientations
+  ( 81.62°,  8.94°,232.81°)  1.298
+[1.0997 1.533  2.1714 3.5986]
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       10654   100%               
+  child   Iron bcc (old)  432       10423   100%               
 
- OR: (347°,8.97°,56.8°)
-   c2c fit         : 1.2°, 1.7°, 2.1°, 3° (quintiles)
-   closest ideal OR: (111) || (011)   [11̅0] || [100] fit: 2.3°
+ OR: (81.6°,8.94°,233°)
+   c2c fit         : 1.1°, 1.5°, 2.2°, 3.6° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.6°
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-5.png"></center>
 
 The fitted OR is 2.5 degrees from the ideal Nishiyama-Wassermann OR. Its first misfit
-quintile is 1.3 degrees, rather than 2.5 degrees. The fitted histogram is therefore shifted
+quintile is 1.2 degrees, rather than 2.5 degrees. The fitted histogram is therefore shifted
 towards smaller disorientations.
 
 The earlier version of this page said that `calcParent2Child` stored these values in
@@ -154,9 +152,9 @@ belonging to those pairs.
 
 ```python
 fit, c2cPairs = job.calcGBFit()
-gB, pairId = job.grains.boundary.selectByGrainId(c2cPairs)
+gB, pairId, _ = job.grains.boundary.selectByGrainId(c2cPairs)
 
-plot(ebsd['Iron bcc'], ebsd['Iron bcc'].orientations, figSize='large', faceAlpha=0.5)
+plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large', faceAlpha=0.5)
 hold(True)
 plot(gB, edgeAlpha=np.clip((fit[pairId] / degree - 2.5) / 2, 0, 1), lineWidth=2)
 hold(False)
@@ -191,13 +189,13 @@ parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       10654   100%               
+  child   Iron bcc (old)  432       10423   100%               
 
- OR: (347°,8.97°,56.8°)
-   c2c fit         : 1.2°, 1.7°, 2.1°, 3° (quintiles)
-   closest ideal OR: (111) || (011)   [11̅0] || [100] fit: 2.3°
+ OR: (81.6°,8.94°,233°)
+   c2c fit         : 1.1°, 1.5°, 2.2°, 3.6° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.6°
 
- variant graph: 561499 entries
+ variant graph: 604640 entries
 ```
 
 Earlier versions also passed `'tortuosity'` here. `calcVariantGraph` has no such option, so
@@ -232,14 +230,14 @@ parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       10654   100%               
+  child   Iron bcc (old)  432       10423   100%               
 
- OR: (347°,8.97°,56.8°)
-   c2c fit         : 1.2°, 1.7°, 2.1°, 3° (quintiles)
-   closest ideal OR: (111) || (011)   [11̅0] || [100] fit: 2.3°
+ OR: (81.6°,8.94°,233°)
+   c2c fit         : 1.1°, 1.5°, 2.2°, 3.6° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.6°
 
- votes: 10654 × 1
-   probabilities: 100%, 99%, 98%, 96% (quintiles)
+ votes: 10423 × 1
+   probabilities: 100%, 99%, 97%, 96% (quintiles)
 ```
 
 The result is the table `job.votes`. Row `i` of `job.votes.prob` ranks the candidate
@@ -267,29 +265,29 @@ phase. Here only best candidates with probability above 0.5 are accepted.
 job.calcParentFromVote(minProb=0.5)
 print(job)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 ```text
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area   reconstructed
-  parent  Iron fcc        432       10579   99%    99%          
-  child   Iron bcc (old)  432       75      0.73%               
+  parent  Iron fcc        432       10344   99%    99%          
+  child   Iron bcc (old)  432       79      0.71%               
 
- OR: (347°,8.97°,56.8°)
-   p2c fit         : 2°, 3.2°, 9.5°, 21° (quintiles)
-   c2c fit         : 1.6°, 2.8°, 4.1°, 5.2° (quintiles)
-   closest ideal OR: (111) || (011)   [11̅0] || [100] fit: 2.3°
+ OR: (81.6°,8.94°,233°)
+   p2c fit         : 2.2°, 5.3°, 11°, 20° (quintiles)
+   c2c fit         : 2.9°, 3.5°, 4.7°, 5° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.6°
 
- votes: 75 × 1
-   probabilities: 1.1%, 0%, 0%, 0% (quintiles)
+ votes: 79 × 1
+   probabilities: 0%, 0%, 0%, 0% (quintiles)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-10.png"></center>
 
 The map contains transformed parent fragments rather than final parent grain footprints. The
-strict vote transforms 10,581 child grains, leaving 64 child grains that occupy 0.59% of the
+strict vote transforms 10,580 child grains, leaving 65 child grains that occupy 0.65% of the
 indexed area. A manual alternative is
 [`selectInteractive`](parentGrainReconstructor.selectInteractive.html):
 
@@ -305,7 +303,8 @@ here because a published page must run without clicks.
 A second variant-graph pass with relaxed probabilities is one route. Here
 [`calcGBVotes`](parentGrainReconstructor.calcGBVotes.html) instead asks the already
 reconstructed neighbours to vote for potential parents. `reconsiderAll` also permits an
-earlier assignment to be replaced.
+earlier assignment to be replaced. Grains switch to their best fitting parent in rounds of
+non-neighbouring grains, until no grain can shorten the boundary to disagreeing neighbours.
 
 ```python
 job.calcGBVotes(p2c=True, reconsiderAll=True, threshold=4 * degree, tol=1.5 * degree)
@@ -314,40 +313,43 @@ print(job)
 job.calcParentFromVote()
 print(job)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 ```text
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area   reconstructed
-  parent  Iron fcc        432       10579   99%    99%          
-  child   Iron bcc (old)  432       75      0.73%               
+  parent  Iron fcc        432       10344   99%    99%          
+  child   Iron bcc (old)  432       79      0.71%               
 
- OR: (347°,8.97°,56.8°)
-   p2c fit         : 2°, 3.2°, 9.5°, 21° (quintiles)
-   c2c fit         : 1.6°, 2.8°, 4.1°, 5.2° (quintiles)
-   closest ideal OR: (111) || (011)   [11̅0] || [100] fit: 2.3°
+ OR: (81.6°,8.94°,233°)
+   p2c fit         : 2.2°, 5.3°, 11°, 20° (quintiles)
+   c2c fit         : 2.9°, 3.5°, 4.7°, 5° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.6°
 
- votes: 10515 × 1
-   probabilities: 93%, 76%, 64%, 54% (quintiles)
+ votes: 10423 × 1
+   probabilities: 100%, 96%, 80%, 57% (quintiles)
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area    reconstructed
-  parent  Iron fcc        432       10600   100%    99%          
-  child   Iron bcc (old)  432       54      0.087%               
+  parent  Iron fcc        432       10360   100%    99%          
+  child   Iron bcc (old)  432       63      0.094%               
 
- OR: (347°,8.97°,56.8°)
-   p2c fit         : 9°, 17°, 20°, 23° (quintiles)
-   c2c fit         : 2.5°, 2.8°, 3.3°, 5.2° (quintiles)
-   closest ideal OR: (111) || (011)   [11̅0] || [100] fit: 2.3°
+ OR: (81.6°,8.94°,233°)
+   p2c fit         : 6.6°, 11°, 18°, 23° (quintiles)
+   c2c fit         : 1.9°, 3.4°, 3.5°, 3.9° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.6°
+
+ votes: 171 × 1
+   probabilities: 0%, 0%, 0%, 0% (quintiles)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-11.png"></center>
 
 Earlier versions passed `'tortuosity'` to `calcGBVotes` as well. That function also has no
 such option, so it had no effect. The new parent fragments fill much of the space left by
-the strict vote. It leaves 48 child grains, occupying 0.088% of the indexed area.
+the strict vote. It leaves 47 child grains, occupying 0.078% of the indexed area.
 
 ## Merge compatible parent fragments
 
@@ -358,9 +360,9 @@ here.
 
 ```python
 job.mergeSimilar(threshold=7.5 * degree)
-job.grains = smoothBoundary(job.grains, 20)
+job.grains = smoothBoundary(job.grains)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-12.png"></center>
@@ -378,7 +380,7 @@ most 50 pixels into the surrounding parent grain.
 ```python
 job.mergeInclusions(maxSize=50)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-13.png"></center>
@@ -400,7 +402,7 @@ color = ind2color(job.transformedGrains.packetId - 1)
 plot(job.transformedGrains, color, faceAlpha=0.5)
 
 hold(True)
-parentGrains = smoothBoundary(job.parentGrains, 10)
+parentGrains = smoothBoundary(job.parentGrains)
 plot(parentGrains.boundary, lineWidth=3)
 
 grainSelected = parentGrains[parentGrains.findByLocation([100, 80])]
@@ -426,20 +428,20 @@ childGrains = job.grainsPrior[job.mergeId == grainSelected.id]
 selectedParentId = grainSelected.id
 print(selectedParentId)
 
-plot(childGrains, childGrains.meanOrientation)
+plot(childGrains, ipfDirection=zvector)
 hold(True)
 plot(grainSelected.boundary, lineWidth=2)
 hold(False)
 ```
 
 ```text
-[121]
+[114]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-15.png"></center>
 
 The original page described this grain as parent 279. The printed `selectedParentId` checks
-that concrete ID against the current segmentation. It is 288 in the current run, showing why
+that concrete ID against the current segmentation. It is 118 in the current run, showing why
 IDs should not be assumed to remain fixed across releases. The child-grain mosaic exactly
 fills the selected parent outline.
 
@@ -480,7 +482,7 @@ orientation to each transformed pixel in the original EBSD map.
 ```python
 parentEBSD = job.calcParentEBSD()
 
-plot(parentEBSD['Iron fcc'], parentEBSD['Iron fcc'].orientations, figSize='large')
+plot(parentEBSD['Iron fcc'], ipfDirection=zvector, figSize='large')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstruction-17.png"></center>
@@ -516,9 +518,9 @@ parent map and smooth its boundaries.
 
 ```python
 parentGrains = calcGrains(parentEBSD, angle=3 * degree, minPixel=10)
-parentGrains = smoothBoundary(parentGrains, 20)
+parentGrains = smoothBoundary(parentGrains)
 
-plot(ebsd, ebsd.orientations, figSize='large')
+plot(ebsd, ipfDirection=zvector, figSize='large')
 hold(True)
 plot(parentGrains.boundary, lineWidth=2)
 hold(False)
@@ -531,9 +533,9 @@ The outlines define the parent regions that constrain the fill operation.
 
 ```python
 F = halfQuadraticFilter()
-parentEBSD = smooth(parentEBSD, F, fill=parentGrains)
+parentEBSD = smooth(parentEBSD, F, parentGrains)
 
-plot(parentEBSD['Iron fcc'], parentEBSD['Iron fcc'].orientations, figSize='large')
+plot(parentEBSD['Iron fcc'], ipfDirection=zvector, figSize='large')
 hold(True)
 plot(parentGrains.boundary, lineWidth=2)
 hold(False)

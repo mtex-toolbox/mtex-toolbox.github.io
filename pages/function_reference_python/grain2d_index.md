@@ -180,6 +180,7 @@ grains come from a segmentation alone.
 | [shortAxis](grain2d.shortAxis_py.html) | the short half axis of the ellipse of every outline, the smaller principal component |
 | [simplifyBoundary](grain2d.simplifyBoundary_py.html) | the grains with the vertices of their boundary that carry no shape dropped, those whose removal moves the boundary by less than epsilon, the inner boundary kept on it |
 | [size](grain2d.size_py.html) | the number of grains |
+| [smallGrainVertices](grain2d.smallGrainVertices_py.html) | the vertices of every grain of fewer than nMin boundary segments, each of which carries shape |
 | [smoothBoundary](grain2d.smoothBoundary_py.html) | the grains with the pixel staircase of their boundaries turned into smooth curves |
 | [subBoundaryLength](grain2d.subBoundaryLength_py.html) | the length of the subgrain boundaries inside every grain, of the inner boundary segments sel selects if given |
 | [subBoundarySize](grain2d.subBoundarySize_py.html) | the inner boundary of every grain: how many segments of the subgrain boundaries lie in it |

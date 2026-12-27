@@ -57,6 +57,27 @@ grains = calcGrains(ebsd,'angle',{angl_1 angle_2 angle_3})
 
 <div class="mx-form">
 {% highlight matlab %}
+grains = calcGrains(ebsd,'alphaCrack',15)
+{% endhighlight %}
+<p>Bridge cracks up to 30 pixels wide.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+grains = calcGrains(ebsd,'alphaPore',0)
+{% endhighlight %}
+<p>Keep the pores as notIndexed grains instead of filling them.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+grains = calcGrains(ebsd,'angle',1.5*degree,'closeInnerBoundary')
+{% endhighlight %}
+<p>Split grains that are connected through a gap in a subgrain boundary.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
 p = 1.5;    % inflation power (default = 1.4)
 maxIt = 10; % number of iterations (default = 4)
 delta = 5*degree % variance of the threshold angle
@@ -106,6 +127,46 @@ grains = calcGrains(ebsd,'method','mcl',[p maxIt],'soft',[angle delta])
       </tr>
       <tr>
          <td width="100px">
+            <tt>alphaPore, alphaPocket, alphaCrack</tt>
+         </td>
+         <td>
+            <tt>the fill distance for the notIndexed regions of that kind, in place of alpha, see classifyNotIndexed. alphaPore defaults to inf, so a pore is part of its grain; alphaCrack to 0, so a crack stays open where alpha would close it; alphaPocket to alpha</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>kinds</tt>
+         </td>
+         <td>
+            <tt>the kind of every pixel, from classifyNotIndexed, edited or not</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>straighten</tt>
+         </td>
+         <td>
+            <tt>true (default) draws the grain boundaries through filled regions as straight lines, false along the bisectors between the measured pixels around them</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>removeQuadruplePoints</tt>
+         </td>
+         <td>
+            <tt>true (default) splits every vertex where four boundary segments meet into two triple points a quarter of a pixel apart, joining the diagonal pair of pixels that merges two grains along the neck between them, else the pair the criterion connects best; a vertex where neither diagonal passes the criterion stays a quadruple point; false keeps them all</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>closeInnerBoundary</tt>
+         </td>
+         <td>
+            <tt>continue every inner boundary that stops inside a grain along the cell edges to the next boundary, by the path that is short, runs along edges of larger misorientation than the edges next to them and keeps the direction of the boundary. The value is the least share of the boundary between the two grains this separates (default 0.4), where an inner boundary counts in full and a closing edge by that excess relative to the threshold; below it they stay one grain</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
             <tt>soft</tt>
          </td>
          <td>
@@ -118,6 +179,14 @@ grains = calcGrains(ebsd,'method','mcl',[p maxIt],'soft',[angle delta])
          </td>
          <td>
             <tt>fast multiscale clustering method</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>variational</tt>
+         </td>
+         <td>
+            <tt>jump at which a boundary pays for its length, the grains minimise boundary length against orientation jumps, see gbcVariational</tt>
          </td>
       </tr>
       <tr>
@@ -162,7 +231,7 @@ grains = calcGrains(ebsd,'method','mcl',[p maxIt],'soft',[angle delta])
             <tt>delaunay</tt>
          </td>
          <td>
-            <tt>use a true circumradius-based alpha-complex (exact, not a raster approximation) instead of the default morphological closing to partition the spatial domain - see spatialDecompositionAlpha.m. Useful for large alpha, where the default's disk structuring element gets slow.</tt>
+            <tt>use a true circumradius-based alpha-complex (exact, not a raster approximation) instead of the default morphological closing to partition the spatial domain - see alphaComplexMask. Slower than the default closing.</tt>
          </td>
       </tr>
    </table>
@@ -201,7 +270,7 @@ grains = calcGrains(ebsd,'method','mcl',[p maxIt],'soft',[angle delta])
 </div>
 <h2 id="9">See also</h2>
 <p>
-<a href="GrainReconstruction.html">GrainReconstruction</a> <a href="GrainReconstructionAdvanced.html">GrainReconstructionAdvanced</a> <a href="GrainReconstructionMCL.html">GrainReconstructionMCL</a>
+<a href="GrainReconstruction.html">GrainReconstruction</a> <a href="GrainReconstructionCracks.html">GrainReconstructionCracks</a> <a href="EBSD.classifyNotIndexed.html">EBSD.classifyNotIndexed</a>
 </p>
 </div>
 </body>

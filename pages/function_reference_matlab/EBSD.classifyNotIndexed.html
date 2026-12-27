@@ -1,0 +1,110 @@
+---
+title: 'EBSD.classifyNotIndexed'
+
+sidebar: function_reference_sidebar
+permalink: EBSD.classifyNotIndexed.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>EBSD.classifyNotIndexed</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_EBSD__classifyNotIndexed.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/@EBSD/classifyNotIndexed.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>the kinds of the notIndexed regions of a map, as calcGrains sees them</p>
+<p>The closing with alpha fills every notIndexed region narrower than about 2*alpha pixels. What it leaves open are the thick parts, and each of them is a pore, a pocket, a crack or a void. calcGrains closes a part with the radius of its kind, alphaPore, alphaPocket or alphaCrack. By default it fills the pores whole and leaves the cracks entirely open.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+[kinds,parts] = classifyNotIndexed(ebsd,'alpha',3.1)
+{% endhighlight %}
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+plot(ebsd(kinds == "crack"))
+kinds(kinds == "crack" & ebsd.x < 1000) = "pocket";
+grains = calcGrains(ebsd,'alphaCrack',15,'kinds',kinds)
+{% endhighlight %}
+<p>Plot the cracks and reconstruct with a kind corrected by hand.</p>
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>ebsd</tt>
+         </td>
+         <td>
+            <tt><a href="EBSD.EBSD.html">EBSD</a></tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>alpha</tt>
+         </td>
+         <td>
+            <tt>the closing radius in pixels (default 3.1), with every option calcGrains takes, since the rim test uses its criterion</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>minPixel</tt>
+         </td>
+         <td>
+            <tt>the grains below it are culled first, as calcGrains culls them, which takes a reconstruction</tt>
+         </td>
+      </tr>
+      <tr>
+         <td colspan="2">
+            <tt>The kinds are decided in this order: a part with Feret^2 / area &gt;= 5 whose boundary runs along grains for at least half of its length is a crack; one touching the edge of the scan is a void; one whose rim is held to 85 percent by pixels the criterion connects is a pore; the rest are pockets. What lies between two parts of a crack, joined to both by notIndexed pixels, is part of the crack.</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>kinds</tt>
+         </td>
+         <td>
+            <tt>categorical per pixel: pore, pocket, crack, void, speck (a thin region, filled by alpha) or indexed</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>parts</tt>
+         </td>
+         <td>
+            <tt>table of the thick parts: kind, area in pixels, Feret diameter, Feret^2 / area, border contact, boundary cells against notIndexed cells (gap) and against grains (rim), rim share of the largest orientation</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="7">See also</h2>
+<p>
+<a href="EBSD.calcGrains.html">EBSD.calcGrains</a> <a href="GrainReconstructionCracks.html">GrainReconstructionCracks</a>
+</p>
+</div>
+</body>
+</html>

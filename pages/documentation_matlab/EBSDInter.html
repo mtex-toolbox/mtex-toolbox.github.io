@@ -35,7 +35,7 @@ mtexdata twins silent
 {% highlight matlab %}
 x = 30.5; y = 5.5;
 
-plot(ebsd,ebsd.orientations)
+plot(ebsd,'ipfz')
 hold on
 plot(x,y,'ko','MarkerFaceColor','w','MarkerSize',7)
 hold off
@@ -86,7 +86,7 @@ angle(e1.orientations,e2.orientations)./degree
 
 {% highlight plaintext %}
 ans =
-     0
+   2.4148e-06
 {% endhighlight %}
 <p>The zero-degree result confirms the match. The two EBSD summaries expose the important difference: <code class="language-plaintext highlighter-rouge">e2</code> retains the source position and id, whereas <code class="language-plaintext highlighter-rouge">e1</code> sits at the requested position and receives a new id.</p>
 <p>With a list of query positions, <code class="language-plaintext highlighter-rouge">interp</code> returns one new entry per query in the same order. That behavior makes resampling possible; <code class="language-plaintext highlighter-rouge">'xy'</code> remains a selector for original measurements.</p>
@@ -100,7 +100,7 @@ uC = rotate(2*ebsd.unitCell,45*degree);
 ebsdNewGrid = gridify(ebsd,'unitCell',uC)
 
 % plot only cells that received source data
-plot(ebsdNewGrid('indexed'),ebsdNewGrid('indexed').orientations)
+plot(ebsdNewGrid('indexed'),'ipfz')
 xlim(ebsd.extent(1:2)), ylim(ebsd.extent(3:4))
 {% endhighlight %}
 
@@ -130,7 +130,7 @@ mtexdata ferrite silent
 
 hexGridSize = size(ebsd)
 
-plot(ebsd(1:50,1:100),ebsd(1:50,1:100).orientations)
+plot(ebsd(1:50,1:100),'ipfz')
 {% endhighlight %}
 
 {% highlight plaintext %}
@@ -152,7 +152,7 @@ ebsdS = ebsd.gridify('unitCell',squnitCell);
 
 squareGridSize = size(ebsdS)
 
-plot(ebsdS(1:150,1:350),ebsdS(1:150,1:350).orientations)
+plot(ebsdS(1:150,1:350),'ipfz')
 {% endhighlight %}
 
 {% highlight plaintext %}

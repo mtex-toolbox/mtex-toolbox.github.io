@@ -129,8 +129,8 @@ rotation
   Bunge Euler angles in degree
   phi1  Phi  phi2
      0    0     0
-    45  180    45
-   135  180   315
+     0  180     0
+    90  180   270
    180    0     0
 ```
 
@@ -146,12 +146,12 @@ orthogonalTransform
   Bunge Euler angles in degree
   phi1  Phi  phi2  Inv.
      0    0     0     0
-    45  180    45     0
-   135  180   315     0
+     0  180     0     0
+    90  180   270     0
    180    0     0     0
      0    0     0     1
-    45  180    45     1
-   135  180   315     1
+     0  180     0     1
+    90  180   270     1
    180    0     0     1
 ```
 
@@ -177,8 +177,8 @@ orthogonalTransform
   Bunge Euler angles in degree
   phi1  Phi  phi2  Inv.
      0    0     0     0
-    45  180    45     1
-   135  180   315     1
+     0  180     0     1
+    90  180   270     1
    180    0     0     0
 ```
 

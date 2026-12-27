@@ -18,10 +18,10 @@ V are the vertices (n, 2) of the network, h the spacing they are sampled at
 <div class="mx-form" markdown="1">
 
 ```python
-boundaryFilter.smooth(self, V, net, h)
+boundaryFilter.smooth(self, V, net, h, project=_keep)
 ```
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L114">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L132">source</a></font>
 {% endraw %}

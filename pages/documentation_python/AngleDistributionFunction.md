@@ -121,15 +121,15 @@ mori
 
 ```text
 misorientation (Magnesium → Magnesium)
-  size     : 3285
+  size     : 3288
   antipodal: true
   Bunge Euler angles in degree
   phi1   Phi  phi2
    184  93.4   143
    185  93.3   144
-    30  86.7   211
   30.1  86.1   210
   30.1  86.1   210
+  29.7  85.7   210
      ⋮     ⋮     ⋮
    208  82.7  89.7
    212  85.9  89.6

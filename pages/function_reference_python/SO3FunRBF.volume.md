@@ -69,9 +69,12 @@ The share of a list of orientations.
 
 ## Description
 
-The volume is the mean of f on a local grid in the ball times the ball's share of the
-fundamental region, counting its symmetric copies, at most one. A uniform density gives
-the share of the ball itself, so a value above it marks a preferred orientation.
+The region is the union of the symmetric copies of the ball, which coincide where a symmetry
+fixes the centre and overlap for a large radius. The ball is integrated in shells about the
+centre, their axes a Fibonacci lattice, and every point is divided among the copies that
+hold it, so the union counts once: the volume is the mean of f over these shares times the
+measure of all copies. A uniform density gives the share of the
+region itself, so a value above it marks a preferred orientation.
 
 On the sphere the ball is a spherical cap; an antipodal function over a cap of 90 degree
 gives its mean value.
@@ -106,5 +109,5 @@ within the radius.
 
 MATLAB's [SO3FunRBF.volume](SO3FunRBF.volume.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L102">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L103">source</a></font>
 {% endraw %}

@@ -25,7 +25,33 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>calculate zero range</p>
-<h2 id="3">Input</h2>
+<p>The zero range method finds the regions of the orientation space where the measured pole figures vanish, so that the pole figure inversion can set the ODF to zero there.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+zrm = zeroRangeMethod(pf)
+{% endhighlight %}
+<p>The zero range of the pole figures pf.</p>
+</div>
+<div class="mx-form">
+{% highlight matlab %}
+zrm = zeroRangeMethod(pf,psi)
+{% endhighlight %}
+<p>Smooth the pole figures with the kernel psi.</p>
+</div>
+<div class="mx-form">
+{% highlight matlab %}
+zrm = zeroRangeMethod(pf,'delta',0.01,'alpha',10)
+{% endhighlight %}
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+isZero = checkZeroRange(zrm,ori)
+{% endhighlight %}
+<p>Orientations in the zero range.</p>
+</div>
+<h2 id="4">Input</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -41,7 +67,20 @@ To make changes, update the MATLAB code and republish this document.
             <tt>psi</tt>
          </td>
          <td>
-            <tt><a href="S2Kernel.S2Kernel.html">S2Kernel</a></tt>
+            <tt><a href="S2Kernel.S2Kernel.html">S2Kernel</a>, default a de la Vallee Poussin kernel of halfwidth twice the grid resolution</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>halfwidth</tt>
+         </td>
+         <td>
+            <tt>halfwidth of the default kernel</tt>
          </td>
       </tr>
       <tr>
@@ -57,7 +96,7 @@ To make changes, update the MATLAB code and republish this document.
             <tt>delta</tt>
          </td>
          <td>
-            <tt>double</tt>
+            <tt>relative threshold, default 0.001</tt>
          </td>
       </tr>
       <tr>
@@ -65,7 +104,7 @@ To make changes, update the MATLAB code and republish this document.
             <tt>bg</tt>
          </td>
          <td>
-            <tt>double</tt>
+            <tt>background intensity per pole figure, default delta times the maximum intensity</tt>
          </td>
       </tr>
       <tr>
@@ -73,10 +112,27 @@ To make changes, update the MATLAB code and republish this document.
             <tt>alpha</tt>
          </td>
          <td>
-            <tt>double</tt>
+            <tt>weight of the intensities above the background, default 10</tt>
          </td>
       </tr>
    </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>zrm</tt>
+         </td>
+         <td>
+            <tt><a href="zeroRangeMethod.zeroRangeMethod.html">zeroRangeMethod</a></tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="7">See also</h2>
+<p>
+<a href="zeroRangeMethod.checkZeroRange.html">zeroRangeMethod.checkZeroRange</a> <a href="PoleFigure.calcODF.html">PoleFigure.calcODF</a>
 </p>
 </div>
 </body>

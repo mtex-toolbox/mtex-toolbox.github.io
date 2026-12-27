@@ -52,13 +52,13 @@ grainsRaw
 
 ```text
 grain2d (y↑→x)
-  size: 745
+  size: 741
   Phase  Grains               Mineral     Color         Symmetry  Crystal reference frame
-  0      10 (903 pixels)      notIndexed
-  1      443 (151149 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  2      185 (25457 pixels)   Enstatite   DarkSeaGreen  mmm       Enstatite
-  3      107 (6962 pixels)    Diopside    Goldenrod     12/m1     Diopside
-  boundary segments: 44271, inner: 173, triple points: 3418
+  0      4 (309 pixels)       notIndexed
+  1      442 (151201 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
+  2      182 (25511 pixels)   Enstatite   DarkSeaGreen  mmm       Enstatite
+  3      113 (7095 pixels)    Diopside    Goldenrod     12/m1     Diopside
+  boundary segments: 45596, inner: 173, triple points: 3426
 ```
 
 ## Record how the grains were made
@@ -73,7 +73,7 @@ not change grain IDs, pixel counts, or mean orientations. We therefore keep `gra
 for measurement-level boundary data and use a smoothed copy for shape data.
 
 ```python
-grains = smoothBoundary(grainsRaw, 5)
+grains = smoothBoundary(grainsRaw)
 ```
 
 ## Export a grain table
@@ -115,14 +115,14 @@ head(T)
 
 ```text
                   id               phase             mineral          isBoundary            numPixel            area_um2        perimeter_um equivalentRadius_um          GOS_degree
-                   1                   1          Forsterite                True                2550          6.4952e+06               11839              1437.9             0.56822
-                   2                   1          Forsterite                True                  87          2.1421e+05              2146.7              261.12             0.87692
-                   3                   2           Enstatite                True                  15               42518              996.05              116.33             0.24992
-                   5                   1          Forsterite                True                 427          1.2105e+06              4560.9              620.74             0.53336
-                   6                   1          Forsterite                True                  66           2.417e+05              2350.9              277.37             0.52244
-                   8                   1          Forsterite                True                 121          3.4932e+05                2743              333.46              1.9631
-                   9                   1          Forsterite                True                 700          1.9743e+06              6209.3              792.74              2.0452
-                  10                   1          Forsterite                True                  12               27635              877.76              93.789             0.21636
+                   1                   1          Forsterite                True                2550          6.5208e+06               11857              1440.7             0.56822
+                   2                   1          Forsterite                True                  87          2.2653e+05                2169              268.53             0.87692
+                   3                   2           Enstatite                True                  15               43979              1012.3              118.32             0.24992
+                   5                   1          Forsterite                True                 427          1.2586e+06              4512.8              632.94             0.53336
+                   6                   1          Forsterite                True                  66          2.6838e+05              2432.3              292.28             0.52244
+                   8                   1          Forsterite                True                 121          3.5314e+05              2732.5              335.28              1.9631
+                   9                   1          Forsterite                True                 700          1.9853e+06              6278.9              794.94              2.0452
+                  10                   1          Forsterite                True                  12               35539              957.56              106.36             0.21636
 ```
 
 ## Add mean orientations
@@ -156,14 +156,14 @@ head({k: [float(r[i]) if k not in ('mineral', 'isBoundary') else r[i] for r in r
 
 ```text
                   id               phase             mineral          isBoundary            numPixel            area_um2        perimeter_um equivalentRadius_um          GOS_degree   phi1_Bunge_degree    Phi_Bunge_degree   phi2_Bunge_degree
-                   1                   1          Forsterite                True                2550          6.4952e+06               11839              1437.9             0.56822              95.892              42.532              292.81
-                   2                   1          Forsterite                True                  87          2.1421e+05              2146.7              261.12             0.87692              170.36              153.19              279.13
-                   5                   1          Forsterite                True                 427          1.2105e+06              4560.9              620.74             0.53336              168.19              58.055              242.61
-                   6                   1          Forsterite                True                  66           2.417e+05              2350.9              277.37             0.52244              175.12              31.094              263.33
-                   8                   1          Forsterite                True                 121          3.4932e+05                2743              333.46              1.9631              158.97              110.06              265.58
-                   9                   1          Forsterite                True                 700          1.9743e+06              6209.3              792.74              2.0452               57.41              162.62              335.06
-                  10                   1          Forsterite                True                  12               27635              877.76              93.789             0.21636               137.2              161.48              224.95
-                  11                   1          Forsterite                True                 291          7.6353e+05              4484.7              492.99              3.9132              137.45              88.411              238.52
+                   1                   1          Forsterite                True                2550          6.5208e+06               11857              1440.7             0.56822              95.892              42.532              292.81
+                   2                   1          Forsterite                True                  87          2.2653e+05                2169              268.53             0.87692              170.36              153.19              279.13
+                   5                   1          Forsterite                True                 427          1.2586e+06              4512.8              632.94             0.53336              168.19              58.055              242.61
+                   6                   1          Forsterite                True                  66          2.6838e+05              2432.3              292.28             0.52244              175.12              31.094              263.33
+                   8                   1          Forsterite                True                 121          3.5314e+05              2732.5              335.28              1.9631              158.97              110.06              265.58
+                   9                   1          Forsterite                True                 700          1.9853e+06              6278.9              794.94              2.0452               57.41              162.62              335.06
+                  10                   1          Forsterite                True                  12               35539              957.56              106.36             0.21636               137.2              161.48              224.95
+                  11                   1          Forsterite                True                 291          7.7388e+05              4540.3              496.32              3.9132              137.45              88.411              238.52
 ```
 
 The reloaded rows retain their values and descriptive headings. Adding the orientation
@@ -215,8 +215,8 @@ with open(orientationFile) as f:
 
 ```text
     phi1     Phi    phi2    area_um2 GOS_degree
- 95.8915  42.532 292.806  6.4952e+06   0.568221
- 170.361 153.188 279.133      214213   0.876925
+ 95.8915  42.532 292.806 6.52084e+06   0.568221
+ 170.361 153.188 279.133      226534   0.876925
 ```
 
 ## Export a VPSC texture
@@ -265,7 +265,7 @@ polyVertexCount
 ```
 
 ```text
-17
+10
 ```
 
 ```python
@@ -274,11 +274,11 @@ xy[:5]
 ```
 
 ```text
-array([[7475.    ,  325.    ],
-       [7425.65  ,  307.9   ],
-       [7379.6875,  288.5417],
-       [7344.7174,  261.8551],
-       [7325.    ,  225.    ]])
+array([[7461.8031,  322.8017],
+       [7399.7577,  305.8088],
+       [7369.0828,  285.7406],
+       [7311.7949,  227.0674],
+       [7331.4599,   90.6061]])
 ```
 
 ```python
@@ -316,9 +316,9 @@ with open(polygonFile) as f:
 
 ```text
 % grainId loopId x_um y_um
-1 1 175 1975
-1 1 174.37286376953125 1925.6027221679688
-1 1 170.58982849121094 1879.0847778320312
+1 1 160.06943401875543 1978.0895317423431
+1 1 173.92316853806511 1875.2865346659598
+1 1 164.27121947097933 1837.2161133091718
 ```
 
 ## Export the boundary network
@@ -340,14 +340,14 @@ head(TB)
 
 ```text
               grainA              grainB        segLength_umsegmentDisorientation_degree
-                1294                1386                  50               51.26
-                1294                1386              35.355              51.325
-                1294                1386              35.355              51.382
-                1294                1386                  50                51.2
-                1294                1386              35.355              50.644
-                1294                1386              35.355              50.694
-                1294                1386                  50              50.907
-                1294                1386                  50              50.987
+                 264                 400                  75              15.437
+                 264                 400                  25              15.963
+                 264                 400              35.355              16.032
+                 264                 400                  50              16.105
+                 264                 400                  50              16.107
+                 264                 400                  50              15.993
+                 264                 400                  50               16.06
+                 264                 400                  50              15.467
 ```
 
 `gB` stores one row per boundary segment. The two IDs identify its neighbouring grains.

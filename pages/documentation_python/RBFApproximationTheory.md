@@ -233,21 +233,21 @@ SO3FNarrow
 SO3FunRBF (1 → y↑→x)
   multimodal components
     kernel: de la Vallee Poussin, halfwidth 2°
-    center: 119086 orientations
+    center: 119087 orientations
     weight: 1
     Bunge Euler angles in degree
     phi1  Phi  phi2    weight
-      90  2.5    90  4.69e-06
-      90  2.5    95  2.97e-08
-      90  2.5   100   2.8e-06
-      90  2.5   105  1.47e-07
-      90  2.5   110  1.82e-06
+      90  2.5    90  4.77e-06
+      90  2.5    95  3.03e-08
+      90  2.5   100  2.85e-06
+      90  2.5   105   1.5e-07
+      90  2.5   110  1.85e-06
        ⋮    ⋮     ⋮         ⋮
-      30  178   125  3.15e-06
-      30  178   130   2.5e-06
-      30  178   135  1.66e-06
-      30  178   140  1.31e-06
-      30  178   145  2.97e-06
+      30  178   125  3.21e-06
+      30  178   130  2.55e-06
+      30  178   135   1.7e-06
+      30  178   140  1.34e-06
+      30  178   145  3.03e-06
 ```
 
 ---

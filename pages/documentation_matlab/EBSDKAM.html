@@ -36,13 +36,10 @@ mtexdata ferrite silent
 [grains,ebsd] = calcGrains(ebsd,'minPixel',8);
 
 % smooth the outlines used as overlays
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % plot the indexed orientations and reconstructed grain boundaries
-ebsdIndexed = ebsd('indexed');
-ipfKey = ipfColorKey(ebsdIndexed.CS);
-ipfColor = ipfKey.orientation2color(ebsdIndexed.orientations);
-plot(ebsdIndexed,ipfColor)
+plot(ebsd('indexed'),'ipfz')
 hold on
 plot(grains.boundary,'lineWidth',1.5)
 hold off
@@ -134,7 +131,7 @@ F = l1TVFilter;
 F.alpha = 0.42;
 
 % denoise within the reconstructed grains and fill missing lattice sites
-ebsdS = smooth(ebsd,F,'fill',grains);
+ebsdS = smooth(ebsd,F,grains);
 
 % compute the first-order KAM from the denoised orientations
 kamDenoised = ebsdS.KAM('threshold',2.5*degree) ./ degree;
@@ -157,7 +154,7 @@ Denoised first-order KAM median: 0.26 degree
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDKAM_05.png" %}
 </center>
-<p>For this example, this is the map to use when examining weak continuous structure. Its median is 0.27&deg;, less than half the 0.59&deg; obtained with thresholding alone. The surviving features run continuously through the grains rather than appearing as isolated pixels, which is consistent with local deformation structures.</p>
+<p>For this example, this is the map to use when examining weak continuous structure. Its median is 0.26&deg;, less than half the 0.59&deg; obtained with thresholding alone. The surviving features run continuously through the grains rather than appearing as isolated pixels, which is consistent with local deformation structures.</p>
 <p>The numerical drop does not prove that more than half of the original KAM was measurement error. Denoising changes noise and real signal together, and its parameters affect both. Compare KAM values quantitatively only when acquisition step size, neighbourhood, threshold, segmentation, and preprocessing are controlled.</p>
 <h2 id="12">The definition</h2>
 <p>Write \(o_{i,j}\) for the orientation at pixel \((i,j)\) and \(N(i,j)\) for the eligible neighbours counted there. For the unweighted mean,</p>

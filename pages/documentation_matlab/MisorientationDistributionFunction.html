@@ -40,14 +40,14 @@ mtexdata forsterite silent
 grains = calcGrains(ebsd);
 {% endhighlight %}
 <h2 id="2">The Boundary Misorientation Distribution Function</h2>
-<p>First take the misorientation of every forsterite--enstatite boundary segment. The displayed summary identifies the mapping from the forsterite crystal frame to the enstatite crystal frame and reports 11,751 samples.</p>
+<p>First take the misorientation of every forsterite--enstatite boundary segment. The displayed summary identifies the mapping from the forsterite crystal frame to the enstatite crystal frame and reports 12,298 samples.</p>
 {% highlight matlab %}
 mori_boundary = grains.boundary('Fo','En').misorientation
 {% endhighlight %}
 
 {% highlight plaintext %}
 mori_boundary = misorientation (Forsterite → Enstatite)
-  size: 11751 × 1
+  size: 12298 × 1
 {% endhighlight %}
 <p>This is one sample per boundary segment, not one vote per neighbouring grain pair. A long boundary therefore contributes more samples than a short one. The result also depends on how finely the boundary was sampled.</p>
 <p> <a href="rotation.calcDensity.html"><code class="language-plaintext highlighter-rouge">calcDensity</code></a> estimates the density, just as it does for a list of orientations. The <code class="language-plaintext highlighter-rouge">halfwidth</code> is the angular smoothing scale. A smaller value resolves sharper peaks but also more sampling noise.</p>
@@ -69,7 +69,7 @@ peakMRD
 
 {% highlight plaintext %}
 peakMRD =
-  118.3380
+  116.7111
 {% endhighlight %}
 
 {% highlight matlab %}
@@ -90,7 +90,7 @@ preferredAngle = angle(preferredMori) ./ degree
 preferredAngle =
    89.9817
 {% endhighlight %}
-<p>The peak is 118.34 mrd at \(89.98^\circ\) about \((001)\) in the forsterite crystal frame. Forsterite and enstatite share lattice planes in this relationship, and it dominates the phase boundaries of this map.</p>
+<p>The peak is 116.71 mrd at \(89.98^\circ\) about \((001)\) in the forsterite crystal frame. Forsterite and enstatite share lattice planes in this relationship, and it dominates the phase boundaries of this map.</p>
 <p>An axis--angle section at \(90^\circ\) cuts through this maximum.</p>
 {% highlight matlab %}
 plotSection(mdf_boundary,'axisAngle',90*degree)
@@ -130,7 +130,7 @@ uncorrelatedPeakMRD = max(mdf_uncorrelated)
 uncorrelatedPeakMRD =
     2.0566
 {% endhighlight %}
-<p>Its maximum is 2.06 mrd, not 118.34 mrd. The preferred boundary relationship is absent from independently paired pixels. The boundary peak is therefore a property of the boundary network, not something the two textures produce by themselves.</p>
+<p>Its maximum is 2.06 mrd, not 116.71 mrd. The preferred boundary relationship is absent from independently paired pixels. The boundary peak is therefore a property of the boundary network, not something the two textures produce by themselves.</p>
 {% highlight matlab %}
 plotSection(mdf_uncorrelated,'axisAngle',90*degree)
 mtexColorbar

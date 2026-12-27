@@ -146,7 +146,7 @@ ebsd = EBSD.load(fname, csList, dataSet=0, eulerCorrection=EulerCorrection, verb
 # that orientations and positions have arrived together as a spatially coherent map.
 
 # %%
-plot(ebsd['Fe(gamma-iron)'], ebsd['Fe(gamma-iron)'].orientations, ipfDirection=zvector)
+plot(ebsd['Fe(gamma-iron)'], ipfDirection=zvector)
 
 # %% [markdown]
 # Coherent elongated domains and smooth colour changes inside them show that the

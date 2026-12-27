@@ -151,7 +151,7 @@ Use hkl or hkil for reciprocal-lattice plane normals and uvw or UVTW for direct-
 directions. The angle above compares these particular vectors rather than their symmetry orbits.
 
 ```text
-Plane normal: [ 0.882 -0.     0.471]
+Plane normal: [0.882 0.    0.471]
 Lattice direction: [ 0.454 -0.262  0.851]
 Angle in degrees: 36.73
 Four-index c-axis: <0001>

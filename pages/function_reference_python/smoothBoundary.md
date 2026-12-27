@@ -56,7 +56,7 @@ the curves, while the pixel grain ids and the grain membership remain those of t
 Grains before and after: 15 15
 ```
 
-![Example output for grain2d.smoothBoundary](figures/python_reference/grain2d.smoothBoundary-01.png)
+![Example output for smoothBoundary](figures/python_reference/smoothBoundary-01.png)
 
 
 ## Signature

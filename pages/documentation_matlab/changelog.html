@@ -26,7 +26,210 @@ To make changes, update the MATLAB code and republish this document.
 <p>
 <code class="language-plaintext highlighter-rouge">CHANGELOG.md</code> in the MTEX folder contains the technical details, numerical checks and related issues.</p>
 <!--/introduction-->
-<h2 id="1">MTEX 7.2 10/2026</h2>
+<h2 id="1">MTEX 7.3 12/2026</h2>
+<p>
+<b>Grain boundaries through cracks and pores</b>
+</p>
+<p> <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> closes <code class="language-plaintext highlighter-rouge">notIndexed</code> regions narrower than about <code class="language-plaintext highlighter-rouge">2*alpha</code> pixels. A boundary that runs through such a closed region is not measured. It is now drawn as a straight line between the points where it leaves the measured pixels, the shortest boundary the closed region allows. The option <code class="language-plaintext highlighter-rouge">'straighten',false</code> draws it along the bisectors between the measured pixels instead:</p>
+{% highlight matlab %}
+grains = calcGrains(ebsd,'alpha',10,'straighten',false)
+{% endhighlight %}
+<p>A larger <code class="language-plaintext highlighter-rouge">alpha</code> now joins at least the grains a smaller one joins, and no two grains touch in a single point.</p>
+<p>
+<b>Quadruple points</b>
+</p>
+<p>Four pixels meet at every vertex of a square grid, and where they form a checkerboard of two orientations the two pixels of one orientation touch only at a corner. <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> now resolves every such vertex into two triple points a fraction of a pixel apart, joining the diagonal pair that merges two grains, so a twin lamella one pixel wide that crosses the grid diagonally is one grain with a neck at every step. A vertex where neither diagonal passes the criterion stays a quadruple point. Maps with many single-pixel grains lose some of them; the option <code class="language-plaintext highlighter-rouge">'removeQuadruplePoints',false</code> keeps every quadruple point:</p>
+{% highlight matlab %}
+grains = calcGrains(ebsd,'removeQuadruplePoints',false)
+{% endhighlight %}
+<p>
+<b>Smoothing keeps the grain areas</b>
+</p>
+<p> <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> gives every grain its measured area back after smoothing. A grain of a few pixels, which the filter alone shrinks to a fraction of its size, keeps it, and a grain of fewer than 14 boundary vertices is smoothed but not simplified, so two pixels joined at a corner become a lens rather than a bow tie.</p>
+<p>
+<b>Pores, pockets and cracks</b>
+</p>
+<p> <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> tells the <code class="language-plaintext highlighter-rouge">notIndexed</code> regions that <code class="language-plaintext highlighter-rouge">alpha</code> leaves open apart by their shape and their surroundings: a pore lies inside one grain, a pocket between several grains, a crack is long and narrow with grains on both sides, and a void touches the edge of the map. Each kind is closed with a radius of its own, <code class="language-plaintext highlighter-rouge">'alphaPore'</code>, <code class="language-plaintext highlighter-rouge">'alphaPocket'</code> and <code class="language-plaintext highlighter-rouge">'alphaCrack'</code>. A pore is filled by default, so that a hole inside a grain belongs to that grain, and a crack is left entirely open, also where it is narrower than <code class="language-plaintext highlighter-rouge">2*alpha</code>; pockets keep the radius <code class="language-plaintext highlighter-rouge">alpha</code>. To bridge the cracks of a map where they are narrower than 30 pixels:</p>
+{% highlight matlab %}
+grains = calcGrains(ebsd,'alphaCrack',15)
+{% endhighlight %}
+<p> <a href="EBSD.classifyNotIndexed.html"><code class="language-plaintext highlighter-rouge">classifyNotIndexed</code></a> returns the kind of every pixel and a table of the regions, and the option <code class="language-plaintext highlighter-rouge">'kinds'</code> hands an edited classification back to <code class="language-plaintext highlighter-rouge">calcGrains</code>. Grain counts change on maps with pores wider than <code class="language-plaintext highlighter-rouge">2*alpha</code> pixels; <code class="language-plaintext highlighter-rouge">'alphaPore',0</code> keeps such pores as <code class="language-plaintext highlighter-rouge">notIndexed</code> grains. See <a href="GrainReconstructionCracks.html">Cracks and Pores</a>.</p>
+<p>
+<b>Grains in deformed material</b>
+</p>
+<p>In deformed material a threshold low enough for the subgrain walls draws boundaries that stop inside a grain. The option <code class="language-plaintext highlighter-rouge">'closeInnerBoundary'</code> continues every such boundary along a line of raised misorientation to the next boundary. The parts it cuts apart become grains when the drawn boundary makes up at least a given share of the boundary between them, 0.4 by default:</p>
+{% highlight matlab %}
+grains = calcGrains(ebsd,'angle',1.5*degree,'closeInnerBoundary',0.4)
+{% endhighlight %}
+<p>The new criterion <a href="gbcVariational.html"><code class="language-plaintext highlighter-rouge">gbcVariational</code></a> finds the grains as the minimiser of the boundary length plus the orientation jumps left inside the grains. It finds boundaries smeared over several pixels, and it does not cut a smoothly bent grain into terraces:</p>
+{% highlight matlab %}
+grains = calcGrains(ebsd,'variational',1.5*degree,'minPixel',10)
+{% endhighlight %}
+<p>
+<a href="GrainReconstructionDeformed.html">Grain Reconstruction in Deformed Microstructures</a> compares both with fast multiscale clustering and shows how to denoise a noisy map first with <a href="l1TVFilter.l1TVFilter.html"><code class="language-plaintext highlighter-rouge">l1TVFilter</code></a>.</p>
+<p>
+<b>Smoother grain boundaries</b>
+</p>
+<p> <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> removes the pixel staircase while keeping every measured pixel on its side of the boundary. Straight boundaries stay where they were measured, and their directions no longer cluster at the grid axes. The outer boundary of the map is smoothed too. A single call with the default settings is enough for most maps:</p>
+{% highlight matlab %}
+grains = smoothBoundary(grains)
+{% endhighlight %}
+<p>See <a href="GrainSmoothing.html">Grain Boundary Smoothing</a> for the filters and their settings.</p>
+<p>
+<b>Filling and denoising maps</b>
+</p>
+<p> <a href="EBSD.fill.html"><code class="language-plaintext highlighter-rouge">fill</code></a> and <a href="EBSD.smooth.html"><code class="language-plaintext highlighter-rouge">smooth</code></a> treat a pixel missing from the map like a <code class="language-plaintext highlighter-rouge">notIndexed</code> one. Each filled pixel takes the orientation of the nearest measured pixel of its own grain. A mask restricts the filling:</p>
+{% highlight matlab %}
+ebsd = fill(ebsd,mask)
+{% endhighlight %}
+<p> <a href="l1TVFilter.l1TVFilter.html"><code class="language-plaintext highlighter-rouge">l1TVFilter</code></a> denoises all grains of a map at once and is several times faster.</p>
+<p>
+<b>Faster grain reconstruction</b>
+</p>
+<p> <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> computes the cells of the pixels directly on the measurement grid. On a map of 2.5 million pixels it takes less than half the time, 23 instead of 53 seconds at a threshold of 10 degrees. The outer boundary of the map lies exactly on the grid, and pixels on a distorted grid keep all their neighbours. Fast multiscale clustering, <code class="language-plaintext highlighter-rouge">calcGrains(ebsd,'fmc',1.5)</code>, takes about a third of its former time.</p>
+<p>
+<b>Parent grains from the agreement of neighbours</b>
+</p>
+<p> <a href="parentGrainReconstructor.calcParentFromNeighborEnergy.html"><code class="language-plaintext highlighter-rouge">calcParentFromNeighborEnergy</code></a> transforms all child grains in one step. Every child grain takes the parent orientation on which it agrees with most of its neighbours, and the parent orientation may turn slowly within a parent grain. Annealing twins of the parent are kept apart with the option <code class="language-plaintext highlighter-rouge">twin</code>, and the flag <code class="language-plaintext highlighter-rouge">variant</code> gives every child grain one of its own variants, as <a href="parentGrainReconstructor.calcParentFromVote.html"><code class="language-plaintext highlighter-rouge">calcParentFromVote</code></a> does:</p>
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy('twin',CSL(3,job.csParent))
+{% endhighlight %}
+<p> <a href="parentGrainReconstructor.calcTwinPixels.html"><code class="language-plaintext highlighter-rouge">calcTwinPixels</code></a> then lets every pixel choose between the parent orientation of its grain and the twins of that orientation, so a twin boundary can run straight through child grains. A child grain with pixels on both sides is cut there. <a href="parentGrainReconstructor.calcParentEBSD.html"><code class="language-plaintext highlighter-rouge">calcParentEBSD</code></a> returns the parent orientation of every pixel:</p>
+{% highlight matlab %}
+job.calcTwinPixels
+parentEBSD = job.calcParentEBSD
+{% endhighlight %}
+<p>
+<a href="MaParentGrainReconstruction.html">Martensite Parent Grain Reconstruction</a> explains the method on a martensite map.</p>
+<p>
+<b>Parent grains with one host orientation</b>
+</p>
+<p> <a href="parentGrainReconstructor.calcParentFromRegionEnergy.html"><code class="language-plaintext highlighter-rouge">calcParentFromRegionEnergy</code></a> divides the child grains into regions that share one host orientation of the parent, weighing how well every child grain fits its host against the length of the boundaries between the regions. It suits parent grains of uniform orientation and separates the annealing twins of every host with the option <code class="language-plaintext highlighter-rouge">twin</code>. Retained parent grains of the map take part with their measured orientation. <a href="parentGrainReconstructor.calcEnergyReliability.html"><code class="language-plaintext highlighter-rouge">calcEnergyReliability</code></a> gives every child grain the probability that its parent orientation is right:</p>
+{% highlight matlab %}
+job.calcParentFromRegionEnergy('twin',CSL(3,job.csParent))
+job.calcEnergyReliability
+{% endhighlight %}
+<p>After either energy, <code class="language-plaintext highlighter-rouge">calcTwinPixels</code> refines host and twin pixel by pixel, and <a href="parentGrainReconstructor.calcParentGrainsPixel.html"><code class="language-plaintext highlighter-rouge">calcParentGrainsPixel</code></a> returns the parent grains with their host and twin domains. See <a href="MaParentGrainRegion.html">Parent Grain Reconstruction by Regions</a>.</p>
+<p>
+<b>Cleaning up parent grains</b>
+</p>
+<div>
+<ul>
+<li>both energies set misindexed parent grains, measured parent grains that no neighbouring child grain fits, to <code class="language-plaintext highlighter-rouge">notIndexed</code>
+</li>
+<li> <a href="parentGrainReconstructor.mergeSimilar.html"><code class="language-plaintext highlighter-rouge">mergeSimilar</code></a> with <code class="language-plaintext highlighter-rouge">'minPixel'</code> removes the noise between the parent grains and lets the neighbouring grains grow over it, so a parent grain cut by a scratch becomes one grain, e.g. <code class="language-plaintext highlighter-rouge">job.mergeSimilar('minPixel',25)</code>
+</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcParentEBSD</code> gives the <code class="language-plaintext highlighter-rouge">notIndexed</code> pixels inside a merged parent grain the orientation of that grain</li>
+<li> <a href="calcParent2Child.html"><code class="language-plaintext highlighter-rouge">calcParent2Child</code></a> is 2 to 4.5 times faster and, called after a reconstruction, refits the orientation relationship to the reconstructed parent grains</li>
+</ul>
+</div>
+<p>
+<a href="PhaseTransitions.html">Phase Transitions</a> gives the recommended workflow and a table of the methods. The pages behind it treat martensite and titanium with the neighbour energy, and then every method on its own.</p>
+<p>
+<b>No toolboxes needed</b>
+</p>
+<p>MTEX runs without any MATLAB toolbox. Nearest neighbour searches use the Statistics and Machine Learning Toolbox when it is installed and a search of their own otherwise. Only <code class="language-plaintext highlighter-rouge">calcCluster(...,'method','matlab')</code>, the <code class="language-plaintext highlighter-rouge">'lsqlin'</code> option of the RBF approximation and the optimal subsampling of MLS functions still need a toolbox.</p>
+<p>
+<b>Importing instrument data</b>
+</p>
+<div>
+<ul>
+<li>Oxford <code class="language-plaintext highlighter-rouge">.h5oina</code> phases stored without a valid space group take their stored Laue class, so titanium maps import as 6/mmm</li>
+<li>EDAX HDF5 maps with unmeasured pixels load as hexagonal maps. <code class="language-plaintext highlighter-rouge">ebsd.opt.unplaced</code> counts the left out pixels</li>
+<li>EMSphInx phases without a material name are named after their master pattern file, e.g. <code class="language-plaintext highlighter-rouge">Fe(alpha-iron)</code>
+</li>
+<li>DREAM.3D phases take their names and lattice constants from the file, hexagonal and trigonal phases have their a axis along x as in DREAM.3D, and the surface meshes of DREAM3D-NX 7.4 load</li>
+<li>images stored in HDF5 files keep their data type, so an 8 bit SEM image takes an eighth of the memory</li>
+<li>a <code class="language-plaintext highlighter-rouge">plottingConvention</code> passed to <a href="EBSD.load.html"><code class="language-plaintext highlighter-rouge">EBSD.load</code></a> applies to HDF5 maps as well</li>
+</ul>
+</div>
+<p>
+<b>The import wizard</b>
+</p>
+<p>
+<code class="language-plaintext highlighter-rouge">import_wizard</code> shows the map and Euler angle reference frames as pictograms and offers the eight conventions in a list. The import script appears next to the phase table and can be copied, saved or opened in the editor. Selecting a file imports it after a short pause, and the wizard follows the dark mode of MATLAB.</p>
+<p>
+<b>Plotting</b>
+</p>
+<div>
+<ul>
+<li>the scale bar lies in the plane of a map whenever the map is seen face on, also for a section of a 3D volume along any plane, and is hidden in a tilted 3D view</li>
+<li> <a href="EBSD3.plot.html"><code class="language-plaintext highlighter-rouge">plot</code></a> of a 3D volume or of 3D grains colours every phase by its own IPF key: <code class="language-plaintext highlighter-rouge">plot(ebsd,'ipfz')</code>
+</li>
+<li>labels in spherical plots stay readable in a dark theme</li>
+<li>MATLAB R2026b, whose desktop runs without Java, shows the MTEX menu</li>
+</ul>
+</div>
+<p>
+<b>Documentation</b>
+</p>
+<p>The help texts of 127 functions and classes have a summary and a Syntax section, and the function reference lists every class.</p>
+<p>
+<b>Changes that may affect existing scripts</b>
+</p>
+<div>
+<ul>
+<li>the second argument of <code class="language-plaintext highlighter-rouge">smoothBoundary</code> is the number of smoothing steps, by default 20. The options <code class="language-plaintext highlighter-rouge">'noRefine'</code> and <code class="language-plaintext highlighter-rouge">'moveTriplePoints'</code> no longer exist. Boundaries, grain shapes and every quantity measured on them differ slightly from earlier versions</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcGrains</code> draws boundaries through closed <code class="language-plaintext highlighter-rouge">notIndexed</code> regions straight. With <code class="language-plaintext highlighter-rouge">'minPixel'</code> or the option <code class="language-plaintext highlighter-rouge">'delaunay'</code> the number of grains can change by a few</li>
+<li>the options <code class="language-plaintext highlighter-rouge">'extrapolate'</code> and <code class="language-plaintext highlighter-rouge">'gridify'</code> of <code class="language-plaintext highlighter-rouge">fill</code> are gone. Use <code class="language-plaintext highlighter-rouge">fill(ebsd).gridify</code> for a gridded result</li>
+<li> <a href="calcParent2Child.html"><code class="language-plaintext highlighter-rouge">calcParent2Child</code></a> fits the orientation relationship to the best half of the child to child misorientations. On maps with small parent grains it lies closer to the measured relationship, on <code class="language-plaintext highlighter-rouge">mtexdata martensite</code> it moves by 0.6 degree. <code class="language-plaintext highlighter-rouge">'quantile',0.9</code> restores the previous objective</li>
+<li>the global scan of <a href="calcParent2Child.html"><code class="language-plaintext highlighter-rouge">calcParent2Child</code></a> finds minima that lie closer together than its grid, at 1.4 to 1.7 times the run time</li>
+<li> <a href="EBSD.findByLocation.html"><code class="language-plaintext highlighter-rouge">findByLocation</code></a> returns one index per coordinate, in input order, and 0 outside the map</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcGrains</code> removes quadruple points and fills pores inside a grain by default, which changes grain numbers and sizes on most maps. <code class="language-plaintext highlighter-rouge">'removeQuadruplePoints',false</code> keeps the quadruple points, <code class="language-plaintext highlighter-rouge">'alphaPore',0</code> keeps the pores as <code class="language-plaintext highlighter-rouge">notIndexed</code> grains</li>
+<li>selecting pixels of a gridded map by a matrix of indices or ids, e.g. <code class="language-plaintext highlighter-rouge">ebsd('id',gB.ebsdId)</code>, returns a list of pixels, as a logical or vector index does. <code class="language-plaintext highlighter-rouge">ebsd(rows,cols)</code> stays gridded</li>
+<li>
+<code class="language-plaintext highlighter-rouge">S2FunMLS</code> takes its reference frame from the nodes and has no options <code class="language-plaintext highlighter-rouge">'symmetry'</code>, <code class="language-plaintext highlighter-rouge">'cs'</code>, <code class="language-plaintext highlighter-rouge">'s'</code> or <code class="language-plaintext highlighter-rouge">'ss'</code>. <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> takes the symmetries as positional arguments like the other <code class="language-plaintext highlighter-rouge">SO3Fun</code> constructors, with <code class="language-plaintext highlighter-rouge">'cs'</code> and <code class="language-plaintext highlighter-rouge">'ss'</code> as aliases of <code class="language-plaintext highlighter-rouge">'SRight'</code> and <code class="language-plaintext highlighter-rouge">'SLeft'</code>. The MLS option <code class="language-plaintext highlighter-rouge">'distance'</code> no longer exists</li>
+<li>EMSphInx phases without a material name and DREAM.3D phases carry the names stored in the file instead of <code class="language-plaintext highlighter-rouge">A</code>, <code class="language-plaintext highlighter-rouge">B</code>, ... or <code class="language-plaintext highlighter-rouge">unknown</code>
+</li>
+<li>the DREAM.3D example volume is no longer part of MTEX. <code class="language-plaintext highlighter-rouge">mtexdatafile('SmallIN100')</code> downloads it on first use and returns its path</li>
+<li>the olivine CIF file is <code class="language-plaintext highlighter-rouge">olivine.cif</code>
+</li>
+<li>
+<code class="language-plaintext highlighter-rouge">rotation.fit</code> raises an error when the vectors are given as four arguments instead of two lists</li>
+</ul>
+</div>
+<p>
+<b>Corrections to analysis results and data handling</b>
+</p>
+<div>
+<ul>
+<li>
+<code class="language-plaintext highlighter-rouge">calcGrains</code> no longer returns <code class="language-plaintext highlighter-rouge">notIndexed</code> grains on the outer boundary of the map</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcGrains</code> applied to the map it returned gives the same grains again. Previously every absorbed <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel became a grain of its own</li>
+<li> <a href="grain2d.merge.html"><code class="language-plaintext highlighter-rouge">merge</code></a> keeps the first grain of every boundary segment on its left</li>
+<li> <a href="grain2d.refineBoundary.html"><code class="language-plaintext highlighter-rouge">refineBoundary</code></a> keeps the shape and length of the boundary</li>
+<li>
+<code class="language-plaintext highlighter-rouge">findByLocation</code> on hexagonal maps with offset -1 returns the right pixels</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcGrains</code> with <code class="language-plaintext highlighter-rouge">'minPixel'</code> no longer fails on some maps, e.g. <code class="language-plaintext highlighter-rouge">mtexdata titanium</code>, and maps of a single row or column reconstruct</li>
+<li>a hole holding both missing and <code class="language-plaintext highlighter-rouge">notIndexed</code> pixels becomes one <code class="language-plaintext highlighter-rouge">notIndexed</code> grain</li>
+<li>in the map returned by <code class="language-plaintext highlighter-rouge">calcGrains</code> a <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel belongs to a grain only when no boundary passes through it</li>
+<li> <a href="SO3Fun.volume.html"><code class="language-plaintext highlighter-rouge">volume</code></a> about several centres returns the value of each centre also at large radii, and <code class="language-plaintext highlighter-rouge">volume</code> of a misorientation function with grain exchange symmetry no longer runs out of memory</li>
+<li> <a href="SO3Fun.fibreVolume.html"><code class="language-plaintext highlighter-rouge">fibreVolume</code></a> includes the copies of the fibre under the specimen symmetry and counts every orientation once. Previously, it left out the specimen copies and was capped at 1</li>
+<li>
+<code class="language-plaintext highlighter-rouge">fibre.alpha</code> and <code class="language-plaintext highlighter-rouge">fibre.tau</code> turn about the \(\langle 110\rangle\) direction their end points share. Previously, the end points lay on different symmetric copies of the fibre</li>
+<li> <a href="fibre.angle.html"><code class="language-plaintext highlighter-rouge">angle</code></a> between orientations and a fibre returns one angle per orientation and includes the improper symmetry elements. <code class="language-plaintext highlighter-rouge">symmetrise</code> of a fibre keeps the crystal and specimen symmetry, and <code class="language-plaintext highlighter-rouge">symmetrise(f,'unique')</code> no longer fails</li>
+<li> <a href="fibre.fit.html"><code class="language-plaintext highlighter-rouge">fibre.fit</code></a> accepts an ODF again</li>
+<li>
+<code class="language-plaintext highlighter-rouge">radon</code> of a fibre ODF normalises the specimen direction</li>
+<li>MLS functions: <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> of odd degree with <code class="language-plaintext highlighter-rouge">'centered',false</code>, a misorientation function with grain exchange symmetry, an antipodal <code class="language-plaintext highlighter-rouge">S2FunMLS</code> and <code class="language-plaintext highlighter-rouge">'subsample'</code> with a crystal symmetry return correct values. A function of degree 0 is no longer 0 far from the nodes, and a large antipodal <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> fits in memory</li>
+<li>evaluating an array of <code class="language-plaintext highlighter-rouge">S1FunHarmonic</code> functions returns the right values</li>
+<li>grain boundaries of grains without inner boundaries can be concatenated, and <code class="language-plaintext highlighter-rouge">fillByGrainId</code> runs again</li>
+<li>the compiled MTEX imports HDF5 maps</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcGrains</code> gives the same grains for every number of computational threads, and reconstructs distorted maps, square and hexagonal, with every grain boundary closed</li>
+<li> <a href="parentGrainReconstructor.calcGBVotes.html"><code class="language-plaintext highlighter-rouge">calcGBVotes</code></a> with <code class="language-plaintext highlighter-rouge">'reconsiderAll'</code> ends in a state that no single grain can improve. Previously, a group of grains could alternate between two variants</li>
+<li>
+<code class="language-plaintext highlighter-rouge">round2Miller</code> keeps the indices within <code class="language-plaintext highlighter-rouge">maxHKL</code>
+</li>
+<li>zooming a map with widened y-limits no longer fails</li>
+</ul>
+</div>
+<h2 id="2">MTEX 7.2 10/2026</h2>
 <p>
 <b>Three-dimensional EBSD</b>
 </p>
@@ -152,7 +355,7 @@ odf = calcDensity(ebsd('Forsterite').orientations,'kernel',psi)
 <li> <a href="grain3Boundary.calcGBND.html"><code class="language-plaintext highlighter-rouge">calcGBND</code></a> of a 3D boundary at a fixed misorientation now uses the correct angular weighting of boundary faces. Previously, the weighting used twice the angular distance</li>
 </ul>
 </div>
-<h2 id="2">MTEX 7.1 09/2026</h2>
+<h2 id="3">MTEX 7.1 09/2026</h2>
 <p>
 <b>Aligning EBSD maps with SEM images using TrueEBSD</b>
 </p>
@@ -239,7 +442,7 @@ plot(slice(ebsd,plane3d(vector3d(1,1,1),vector3d(0,0,0))))
 <li> <a href="embedding.double.html"><code class="language-plaintext highlighter-rouge">double</code></a> of an <a href="embedding.embedding.html"><code class="language-plaintext highlighter-rouge">embedding</code></a> returns coordinates in an orthonormal basis determined by the symmetry group. The number of coordinates is unchanged for all Laue classes except <code class="language-plaintext highlighter-rouge">mmm</code>, which now uses 10 instead of 15. <a href="embedding.embedding.html"><code class="language-plaintext highlighter-rouge">embedding(ori)</code></a> for large orientation lists is about twice as fast for cubic and four times as fast for hexagonal symmetry</li>
 </ul>
 </div>
-<h2 id="3">MTEX 7.0 08/2026</h2>
+<h2 id="4">MTEX 7.0 08/2026</h2>
 <p>This is the first release developed with AI assistance and implements many long-standing ideas.</p>
 <p>
 <b>Grain reconstruction</b>
@@ -315,7 +518,7 @@ odf  = calcODFIterative(pf,'halfwidth',5*degree)
 t = odf.grad(ori); right(t)   % t knows ori, no second argument needed
 {% endhighlight %}
 <p>Functions previously called multivariate are now called <a href="SO3FunVectorValued.html">vector valued</a>. They return several values for each orientation, and arrays of these functions behave like MATLAB arrays.</p>
-<h2 id="4">MTEX 6.1 10/2025</h2>
+<h2 id="5">MTEX 6.1 10/2025</h2>
 <p>MTEX 6.1 improves speed and fixes bugs, with a focus on the compiled MEX functions. At startup, MTEX checks that these files are installed and downloads missing files from GitHub. If the download fails, for example because of antivirus software, MTEX tries to compile them from source. The relevant commands are</p>
 <div>
 <ul>
@@ -336,7 +539,7 @@ t = odf.grad(ori); right(t)   % t knows ori, no second argument needed
 <code class="language-plaintext highlighter-rouge">how2plot.makeDefault</code> makes a plotting convention the default for all new data.</li>
 </ul>
 </div>
-<h2 id="5">MTEX 6.0 10/2024</h2>
+<h2 id="6">MTEX 6.0 10/2024</h2>
 <p>MTEX 6.0 adds 3D grain analysis and allows 2D EBSD and grain maps to be positioned in three-dimensional space.</p>
 <p>
 <b>Three-dimensional grain networks</b>
@@ -414,7 +617,7 @@ ebsd.plottingConvention = how2plot
 </li>
 </ul>
 </div>
-<h2 id="6">MTEX 5.11.0 3/2024</h2>
+<h2 id="7">MTEX 5.11.0 3/2024</h2>
 <p>MTEX 5.11 is the last release before MTEX 6.0. It improves grain reconstruction from 2D EBSD data.</p>
 <p>
 <b>Faster grain reconstruction</b>
@@ -458,9 +661,9 @@ ebsd.plottingConvention = how2plot
 <li>many bug fixes</li>
 </ul>
 </div>
-<h2 id="7">MTEX 5.10.1 9/2023</h2>
+<h2 id="8">MTEX 5.10.1 9/2023</h2>
 <p>This is mainly a bug fix release.</p>
-<h2 id="8">MTEX 5.10.0 5/2023</h2>
+<h2 id="9">MTEX 5.10.0 5/2023</h2>
 <p>
 <b>Weighted Burgers Vector</b>
 </p>
@@ -488,7 +691,7 @@ ebsd.plottingConvention = how2plot
 <li>many more fixes and speed improvements</li>
 </ul>
 </div>
-<h2 id="9">MTEX 5.9.0 2/2023</h2>
+<h2 id="10">MTEX 5.9.0 2/2023</h2>
 <p>
 <b>Habit Plane Detection</b>
 </p>
@@ -514,7 +717,7 @@ ebsd.plottingConvention = how2plot
 </ul>
 </div>
 <p>ODF operations are also significantly faster. See <a href="SO3FunConcept.html">Orientation-dependent functions</a> for details.</p>
-<h2 id="10">MTEX 5.8.2 11/2022</h2>
+<h2 id="11">MTEX 5.8.2 11/2022</h2>
 <p>This is mainly a bug fix release. New functionalities include</p>
 <div>
 <ul>
@@ -523,7 +726,7 @@ ebsd.plottingConvention = how2plot
 <li> <a href="S2FunHarmonic.calcSymAxis.html"><code class="language-plaintext highlighter-rouge">calcSymAxis(pf)</code></a> finds rotational symmetries in <a href="ODFPoleFigure.html">pole figures</a> or arbitrary <a href="S2FunConcept.html">spherical functions</a>.</li>
 </ul>
 </div>
-<h2 id="11">MTEX 5.8.0 01/2022</h2>
+<h2 id="12">MTEX 5.8.0 01/2022</h2>
 <p>MTEX 5.8 improves further on parent grain reconstruction by implementing the novel <a href="https://arxiv.org/abs/2201.02103">variant graph algorithm</a> which is faster and more accurate than the previous grain graph algorithm.</p>
 <p>
 <b>Improved parent grain reconstruction</b>
@@ -547,7 +750,7 @@ ebsd.plottingConvention = how2plot
 <li>new option <code class="language-plaintext highlighter-rouge">'region'</code> for <a href="EBSD.plot.html"><code class="language-plaintext highlighter-rouge">plot(ebsd)</code></a> to plot only a rectangular subregion of the map</li>
 </ul>
 </div>
-<h2 id="12">MTEX 5.7.0 05/2021</h2>
+<h2 id="13">MTEX 5.7.0 05/2021</h2>
 <p>MTEX 5.7 improves on parent grain reconstruction. Changes include:</p>
 <p>
 <b>Improved parent grain reconstruction</b>
@@ -571,9 +774,9 @@ ebsd.plottingConvention = how2plot
 <li>The antipodal <code class="language-plaintext highlighter-rouge">axisAngleColorKey</code> allows for option <code class="language-plaintext highlighter-rouge">'antipodal'</code>.</li>
 </ul>
 </div>
-<h2 id="13">MTEX 5.6.1 03/2021</h2>
+<h2 id="14">MTEX 5.6.1 03/2021</h2>
 <p>This is mainly a bug fix release.</p>
-<h2 id="14">MTEX 5.6.0 01/2021</h2>
+<h2 id="15">MTEX 5.6.0 01/2021</h2>
 <p>MTEX 5.6 introduces the class <a href="parentGrainReconstructor.parentGrainReconstructor.html"><code class="language-plaintext highlighter-rouge">parentGrainReconstructor</code></a> to simplify parent grain reconstruction. It tracks the correspondence between measured child grains and reconstructed parent grains. The following functions recover parent orientations and refine the reconstruction. They can be applied repeatedly and in any order:</p>
 <div>
 <ul>
@@ -592,7 +795,7 @@ ebsd.plottingConvention = how2plot
 <b>Compatibility fixes</b>
 </p>
 <p>MTEX 5.6 fixes several incompatibilities with MATLAB versions earlier than 2019b.</p>
-<h2 id="15">MTEX 5.5.0 11/2020</h2>
+<h2 id="16">MTEX 5.5.0 11/2020</h2>
 <p>
 <b>Orientation Embedding</b>
 </p>
@@ -664,7 +867,7 @@ plot([vector3d.Z, vector3d.Z + 0.5 * vector3d.rand],'arrow')
 <li> <a href="slipSystem.symmetrise.html"><code class="language-plaintext highlighter-rouge">slipSystem.symmetrise</code></a> gave an incorrect number of slip systems due to a rounding error</li>
 </ul>
 </div>
-<h2 id="16">MTEX 5.4.0 7/2020</h2>
+<h2 id="17">MTEX 5.4.0 7/2020</h2>
 <p>
 <b>Parent Grain Reconstruction</b>
 </p>
@@ -702,7 +905,7 @@ plot([vector3d.Z, vector3d.Z + 0.5 * vector3d.rand],'arrow')
 </li>
 </ul>
 </div>
-<h2 id="17">MTEX 5.3.1 6/2020</h2>
+<h2 id="18">MTEX 5.3.1 6/2020</h2>
 <p>
 <b>New Functions</b>
 </p>
@@ -741,7 +944,7 @@ plot([vector3d.Z, vector3d.Z + 0.5 * vector3d.rand],'arrow')
 <li>new flag <code class="language-plaintext highlighter-rouge">noAntipodal</code> to suppress antipodal symmetry in calculations</li>
 </ul>
 </div>
-<h2 id="18">MTEX 5.3.0 4/2020</h2>
+<h2 id="19">MTEX 5.3.0 4/2020</h2>
 <p>MTEX 5.3 speeds up several functions through internal changes. Most analysis scripts are unaffected. The <a href="symmetry.symmetry.html">symmetry</a> class is now a handle class and no longer derives from <a href="rotation.rotation.html">rotation</a>. Scripts that count symmetry operations should replace <code class="language-plaintext highlighter-rouge">length(cs)</code> by <code class="language-plaintext highlighter-rouge">numSym(cs)</code>.</p>
 <p>
 <b>Much Better and Faster Halfquadratic Filter</b>
@@ -759,7 +962,7 @@ plot([vector3d.Z, vector3d.Z + 0.5 * vector3d.rand],'arrow')
 <li> <a href="Miller.multiplicity.html"><code class="language-plaintext highlighter-rouge">multiplicity</code></a> for Miller, orientation and fiber</li>
 </ul>
 </div>
-<h2 id="19">MTEX 5.2.3 11/2019</h2>
+<h2 id="20">MTEX 5.2.3 11/2019</h2>
 <div>
 <ul>
 <li>replaced <code class="language-plaintext highlighter-rouge">calcODF(ori)</code> by <a href="rotation.calcDensity.html"><code class="language-plaintext highlighter-rouge">calcDensity(ori)</code></a>
@@ -770,7 +973,7 @@ plot([vector3d.Z, vector3d.Z + 0.5 * vector3d.rand],'arrow')
 <li>some more minor bug fixes</li>
 </ul>
 </div>
-<h2 id="20">MTEX 5.2.0 10/2019</h2>
+<h2 id="21">MTEX 5.2.0 10/2019</h2>
 <p>
 <b>New Documentation</b>
 </p>
@@ -890,7 +1093,7 @@ grains{id}
 scatter(v,'numbered')               % plot vectors with numbers
 scatter(v,'MarkerFaceColor','none') % plot vectors with colored empty marks
 {% endhighlight %}
-<h2 id="21">MTEX 5.1.0 04/2018</h2>
+<h2 id="22">MTEX 5.1.0 04/2018</h2>
 <p>
 <b>Dislocation systems</b>
 </p>
@@ -980,7 +1183,7 @@ dS = dislocationSystem.fcc(cs)
 <li>EBSD hdf5 interface works now for Bruker data as well</li>
 </ul>
 </div>
-<h2 id="22">MTEX 5.0.0 03/2018</h2>
+<h2 id="23">MTEX 5.0.0 03/2018</h2>
 <p>
 <b>Compiled functions replace external executables</b>
 </p>
@@ -1182,7 +1385,7 @@ plotSection(1./vp,vector3d.Y)
 <li>change the length of the scale bar in EBSD plots</li>
 </ul>
 </div>
-<h2 id="23">MTEX 4.5.2 11/2017</h2>
+<h2 id="24">MTEX 4.5.2 11/2017</h2>
 <p>This is mainly a bug fix release</p>
 <div>
 <ul>
@@ -1205,7 +1408,7 @@ gT = GreningerTrojano(csAlpha,csGamma)
 ori_children = ori_parent * inv(gT.variants)
 ori_parents = ori_child * gT.parents
 {% endhighlight %}
-<h2 id="24">MTEX 4.5.1 08/2017</h2>
+<h2 id="25">MTEX 4.5.1 08/2017</h2>
 <p>This is mainly a bug fix release</p>
 <div>
 <ul>
@@ -1217,7 +1420,7 @@ ori_parents = ori_child * gT.parents
 <li>grains.boundary('phase2','phase1') rearranges the misorientation to be from phase2 to phase 1</li>
 </ul>
 </div>
-<h2 id="25">MTEX 4.5 03/2017</h2>
+<h2 id="26">MTEX 4.5 03/2017</h2>
 <p>
 <b>3d orientation plots</b>
 </p>
@@ -1280,7 +1483,7 @@ mtexColorbar('Title','this is a title')
 {% endhighlight %}
 <p>
 <b>Bug Fix</b> This release contains several important bug fixes compare to MTEX 4.4.</p>
-<h2 id="26">MTEX 4.4 01/2017</h2>
+<h2 id="27">MTEX 4.4 01/2017</h2>
 <p>
 <b>Slip Systems</b>
 </p>
@@ -1403,7 +1606,7 @@ plot(center.project2FundamentalRegion,'MarkerSize',10,'MarkerFaceColor','k','Mar
 plot(centerRec.project2FundamentalRegion,'MarkerSize',10,'MarkerFaceColor','r','MarkerEdgeColor','k')
 hold off
 {% endhighlight %}
-<h2 id="27">MTEX 4.3.2 07/2016</h2>
+<h2 id="28">MTEX 4.3.2 07/2016</h2>
 <p>
 <b>Alignment of Miller plots</b>
 </p>
@@ -1413,7 +1616,7 @@ plota2north, plota2east, plota2south, plota2west
 plotb2north, plotb2east, plotb2south, plotb2west
 {% endhighlight %}
 <p>This can also be specified in <a href="matlab:edit">mtex_settings.m mtex_settings</a>.</p>
-<h2 id="28">MTEX 4.3 - 03/2016</h2>
+<h2 id="29">MTEX 4.3 - 03/2016</h2>
 <p>
 <b>Alignment of Miller plots</b>
 </p>
@@ -1480,7 +1683,7 @@ ebsd.calcGND
 <a href="EBSD.reduce.html">reduce</a> works now also for EBSD data on Hex grids</li>
 </ul>
 </div>
-<h2 id="29">MTEX 4.2 - 11/2015</h2>
+<h2 id="30">MTEX 4.2 - 11/2015</h2>
 <p>MTEX 4.2 introduces basic functionality for triple-point analysis in grain maps.</p>
 <p>
 <b>Triple points</b>
@@ -1569,7 +1772,7 @@ cs1 <= cs2
 {% endhighlight %}
 <p>Further, the largest proper subgroup of some crystal symmetry <code class="language-plaintext highlighter-rouge">cs</code> is now accessible by</p>
 <pre>cs.properSubGroup</pre>
-<h2 id="30">MTEX 4.1 - 09/2015</h2>
+<h2 id="31">MTEX 4.1 - 09/2015</h2>
 <p>MTEX 4.1 extends misorientation analysis to arbitrary combinations of crystal symmetries and introduces filters for smoothing EBSD data.</p>
 <p>
 <b>Smoothing of EBSD Data</b>
@@ -1828,7 +2031,7 @@ cs.AaxisRec
 <li>compute KAM with misorientation angle threshold or grain boundary threshold</li>
 </ul>
 </div>
-<h2 id="31">MTEX 4.0.0 - 10/2014</h2>
+<h2 id="32">MTEX 4.0.0 - 10/2014</h2>
 <p>MTEX 4 rewrites the internal class system for compatibility with newer MATLAB releases. MTEX 3.5 does not work with MATLAB versions later than R2014a. The new syntax is more consistent, but scripts written for MTEX 3.5 need changes. Two general rules apply:</p>
 <p>
 <b>Use dot indexing instead of getting and setting methods</b>
@@ -2042,7 +2245,7 @@ Miller(2,-1,-1,0,crystalSymmetry('-3m'),'UVTW')
 <li>write import wizard for orientations, vectors, tensors.</li>
 </ul>
 </div>
-<h2 id="32">MTEX 3.5.0 - 12/2013</h2>
+<h2 id="33">MTEX 3.5.0 - 12/2013</h2>
 <p>
 <b>Misorientation colorcoding</b>
 </p>
@@ -2118,7 +2321,7 @@ poly = selectPolygon
 <li>MTEX-3.5.0 should be compatible with MATLAB 2008a</li>
 </ul>
 </div>
-<h2 id="33">MTEX 3.4.2 - 06/2013</h2>
+<h2 id="34">MTEX 3.4.2 - 06/2013</h2>
 <p>
 <b>bugfix release</b>
 </p>
@@ -2140,7 +2343,7 @@ poly = selectPolygon
 <li>improved ODF fibre plot</li>
 </ul>
 </div>
-<h2 id="34">MTEX 3.4.1 - 04/2013</h2>
+<h2 id="35">MTEX 3.4.1 - 04/2013</h2>
 <p>
 <b>bugfix release</b>
 </p>
@@ -2156,7 +2359,7 @@ poly = selectPolygon
 <li>fix: Rigaku csv interface</li>
 </ul>
 </div>
-<h2 id="35">MTEX 3.4.0 - 03/2013</h2>
+<h2 id="36">MTEX 3.4.0 - 03/2013</h2>
 <p>
 <b>New plotting engine</b>
 </p>
@@ -2341,7 +2544,7 @@ setpref('mtex','propertyName','propertyValue')
 {% highlight matlab %}
 setMTEXpref('propertyName','propertyValue')
 {% endhighlight %}
-<h2 id="36">MTEX 3.3.2 - 01/2013</h2>
+<h2 id="37">MTEX 3.3.2 - 01/2013</h2>
 <p>
 <b>bugfix release</b>
 </p>
@@ -2368,7 +2571,7 @@ setMTEXpref('propertyName','propertyValue')
 </li>
 </ul>
 </div>
-<h2 id="37">MTEX 3.3.1 - 07/2012</h2>
+<h2 id="38">MTEX 3.3.1 - 07/2012</h2>
 <p>
 <b>bugfix release</b>
 </p>
@@ -2381,7 +2584,7 @@ setMTEXpref('propertyName','propertyValue')
 <li>fix: respect rounding errors when importing pole figures and ODFs</li>
 </ul>
 </div>
-<h2 id="38">MTEX 3.3.0 - 06/2012</h2>
+<h2 id="39">MTEX 3.3.0 - 06/2012</h2>
 <p>
 <b>Grains: change of internal representation</b>
 </p>
@@ -2427,7 +2630,7 @@ CS = {'not indexed',...
 </li>
 </ul>
 </div>
-<h2 id="39">MTEX 3.2.3 - 03/2012</h2>
+<h2 id="40">MTEX 3.2.3 - 03/2012</h2>
 <p>
 <b>bugfix release</b>
 </p>
@@ -2444,7 +2647,7 @@ CS = {'not indexed',...
 <li>fix export odf</li>
 </ul>
 </div>
-<h2 id="40">MTEX 3.2.1 - 11/2011</h2>
+<h2 id="41">MTEX 3.2.1 - 11/2011</h2>
 <p>
 <b>New Features</b>
 </p>
@@ -2473,7 +2676,7 @@ CS = {'not indexed',...
 <li>import filter for uxd files should now work more reliable</li>
 </ul>
 </div>
-<h2 id="41">MTEX 3.2 - 05/2011</h2>
+<h2 id="42">MTEX 3.2 - 05/2011</h2>
 <p>
 <b>3d EBSD Analysis</b>
 </p>
@@ -2521,7 +2724,7 @@ CS = {'not indexed',...
 <li>many bug fixes</li>
 </ul>
 </div>
-<h2 id="42">MTEX 3.1 - 03/2011</h2>
+<h2 id="43">MTEX 3.1 - 03/2011</h2>
 <p>
 <b>Tensor analysis</b>
 </p>
@@ -2549,7 +2752,7 @@ CS = {'not indexed',...
 <li>many bug fixes</li>
 </ul>
 </div>
-<h2 id="43">MTEX 3.0 - 10/2010</h2>
+<h2 id="44">MTEX 3.0 - 10/2010</h2>
 <p>
 <b>Crystal Geometry</b>
 </p>
@@ -2577,7 +2780,7 @@ CS = {'not indexed',...
 <li>MTEX is now compatible with NFFT 3.1.3</li>
 </ul>
 </div>
-<h2 id="44">MTEX 2.0 - 10/2009</h2>
+<h2 id="45">MTEX 2.0 - 10/2009</h2>
 <p>
 <b>Grain Analysis for EBSD Data</b>
 </p>
@@ -2626,7 +2829,7 @@ CS = {'not indexed',...
 </li>
 </ul>
 </div>
-<h2 id="45">MTEX 1.2 - 05/2009</h2>
+<h2 id="46">MTEX 1.2 - 05/2009</h2>
 <p>
 <b>Improved EBSD import</b>
 </p>
@@ -2671,7 +2874,7 @@ CS = {'not indexed',...
 </li>
 </ul>
 </div>
-<h2 id="46">MTEX 1.1 - 12/2008</h2>
+<h2 id="47">MTEX 1.1 - 12/2008</h2>
 <p>
 <b>Improved Import Wizard</b>
 </p>
@@ -2725,7 +2928,7 @@ CS = {'not indexed',...
 <li>Fixed a bug in ODF estimation from EBSD data</li>
 </ul>
 </div>
-<h2 id="47">MTEX 1.0 - 06/2008</h2>
+<h2 id="48">MTEX 1.0 - 06/2008</h2>
 <p>
 <b>New installer with binaries for Windows, Linux and Mac OS X</b>
 </p>
@@ -2786,7 +2989,7 @@ CS = {'not indexed',...
 <li>Many other bug fixes.</li>
 </ul>
 </div>
-<h2 id="48">MTEX 0.4 - 04/2008</h2>
+<h2 id="49">MTEX 0.4 - 04/2008</h2>
 <p>
 <b>Speed Improvements</b>
 </p>
@@ -2838,7 +3041,7 @@ CS = {'not indexed',...
 <li>Crystal symmetry <b>triclinic</b> is not called <b>tricline</b> anymore.</li>
 </ul>
 </div>
-<h2 id="49">MTEX 0.3 - 10/2007</h2>
+<h2 id="50">MTEX 0.3 - 10/2007</h2>
 <div>
 <ul>
 <li>new function <code class="language-plaintext highlighter-rouge">fourier</code> to calculate the Fourier coefficients of an arbitrary ODF</li>
@@ -2858,7 +3061,7 @@ CS = {'not indexed',...
 <li>many bugfixes</li>
 </ul>
 </div>
-<h2 id="50">MTEX 0.2 - 07/2007</h2>
+<h2 id="51">MTEX 0.2 - 07/2007</h2>
 <div>
 <ul>
 <li>new functions <a href="ODFCharacteristics.html">texture index</a>, <a href="SO3Fun.entropy.html">entropy</a>, <a href="SO3Fun.volume.html">volume</a>
@@ -2869,19 +3072,19 @@ CS = {'not indexed',...
 <li>many bugfixes</li>
 </ul>
 </div>
-<h2 id="51">MTEX 0.1 - 03/2007</h2>
+<h2 id="52">MTEX 0.1 - 03/2007</h2>
 <div>
 <ul>
 <li>initial release</li>
 </ul>
 </div>
-<h2 id="52">References</h2>
+<h2 id="53">References</h2>
 <div>
 <ul>
 <li>MTEX maintainers, <a href="https://github.com/mtex-toolbox/mtex/blob/develop/CHANGELOG.md">CHANGELOG.md</a>, records issue-level changes, measurements and fixes behind these release notes.</li>
 </ul>
 </div>
-<h2 id="53">Next</h2>
+<h2 id="54">Next</h2>
 <p>
 <a href="Contribute2Doc.html">Contributing to the documentation</a> explains how to propose a correction, add an example and preview the published result.</p>
 </div>

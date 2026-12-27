@@ -50,7 +50,7 @@ print(grains)
 # per voxel. Plotting the mean orientation colours every face on the outside of the volume.
 
 # %%
-plot(grains, grains.meanOrientation, edgeAlpha=0.1, micronbar='off')
+plot(grains, ipfDirection=zvector, edgeAlpha=0.1, micronbar='off')
 setCamera(how2plot)
 
 # %% [markdown]

@@ -1,5 +1,5 @@
 ---
-title: "orientation.fit"
+title: 'orientation.fit'
 
 sidebar: function_reference_sidebar
 permalink: orientation.fit.html
@@ -41,7 +41,7 @@ ori = orientation.fit(u,v)
             <tt>u, v</tt>
          </td>
          <td>
-            <tt><a href="vector3d.vector3d.html">vector3d</a> <a href="Miller.Miller.html">Miller</a></tt>
+            <tt><a href="Miller.Miller.html">Miller</a> <a href="vector3d.vector3d.html">vector3d</a></tt>
          </td>
       </tr>
       <tr>
@@ -75,7 +75,98 @@ ori = orientation.fit(u,v)
       </tr>
    </table>
 </p>
-<h2 id="7">See also</h2>
+<h2 id="7">Example</h2>
+<p>an orientation with h_a roughly parallel to r_a and h_c to r_c</p>
+{% highlight matlab %}
+cs = crystalSymmetry('mmm')
+h_a = Miller(1,0,0,cs)
+h_c = Miller(0,0,1,cs)
+r_a = vector3d(1.03, -0.05, 0.02)
+r_c = vector3d(0.01 ,1.0, 1.05)
+ori = orientation.fit([h_a h_c],[r_a r_c])
+{% endhighlight %}
+
+{% highlight plaintext %}
+cs = crystalSymmetry (⊙c→a)
+ 
+  symmetry: mmm    
+  elements: 8      
+  a, b, c : 1, 1, 1
+ 
+ 
+h_a = Miller (mmm)
+  h k l
+  1 0 0
+ 
+h_c = Miller (mmm)
+  h k l
+  0 0 1
+ 
+r_a = vector3d (y↓→x)
+     x     y     z
+  1.03 -0.05  0.02
+ 
+r_c = vector3d (y↓→x)
+     x    y    z
+  0.01    1 1.05
+ 
+ori = orientation (mmm → y↓→x)
+ 
+  Bunge Euler angles in degree
+     phi1     Phi    phi2
+  178.908 43.5906 178.012
+{% endhighlight %}
+<p>a misorientation with h1a roughly parallel to h2a and h1b to h2b</p>
+{% highlight matlab %}
+cs1 = crystalSymmetry('422',[2.3 2.3 4])
+cs2 = crystalSymmetry('m-3m')
+h1a = Miller(0,-2,1,cs1)
+h1b = Miller(-2,0,1,cs1,'uvw')
+h2a = Miller(0,1,2,cs2)
+h2b = Miller(1,2,2,cs2,'uvw')
+mori = orientation.fit([h1a h1b],[h2a h2b])
+{% endhighlight %}
+
+{% highlight plaintext %}
+cs1 = crystalSymmetry (⊙c→a)
+ 
+  symmetry: 422        
+  elements: 8          
+  a, b, c : 2.3, 2.3, 4
+ 
+ 
+cs2 = crystalSymmetry (⊙c→a)
+ 
+  symmetry: m3̅m   
+  elements: 48     
+  a, b, c : 1, 1, 1
+ 
+ 
+h1a = Miller (422)
+  h  k  l
+  0 -2  1
+ 
+h1b = Miller (422)
+   u  v  w
+  -2  0  1
+ 
+h2a = Miller (m3̅m)
+  h k l
+  0 1 2
+ 
+h2b = Miller (m3̅m)
+  u v w
+  1 2 2
+Warning: Miller indices are converted to hkl 
+Warning: Miller indices are converted to hkl 
+ 
+mori = misorientation (422 → m3̅m)
+ 
+  Bunge Euler angles in degree
+     phi1     Phi    phi2
+  89.8096 54.1819 172.038
+{% endhighlight %}
+<h2 id="9">See also</h2>
 <p>
 <a href="orientation.orientation.html">orientation.orientation</a> <a href="orientation.byMiller.html">orientation.byMiller</a> <a href="orientation.byAxisAngle.html">orientation.byAxisAngle</a> <a href="orientation.byEuler.html">orientation.byEuler</a> <a href="orientation.map.html">orientation.map</a>
 </p>

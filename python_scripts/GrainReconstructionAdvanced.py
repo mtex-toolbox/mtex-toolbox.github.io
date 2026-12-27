@@ -70,7 +70,7 @@ print(f'Option and criterion object give identical grain ids: {int(np.array_equa
 # MTEX supplies `gbcAngle`, `gbcSoft`, `gbcCustom`, `gbcVariants`, and `gbcFMC`. The
 # default is `gbcAngle`. The [basic page](https://mtex-toolbox.github.io/GrainReconstruction_py.html) uses `gbcFMC` for
 # deformed microstructures. The criterion `gbcVariants` separates variant ids during
-# [parent grain reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html). The three remaining
+# [parent grain reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html). The three remaining
 # alternatives are developed here.
 
 # %% [markdown]

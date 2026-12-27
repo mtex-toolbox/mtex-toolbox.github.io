@@ -49,7 +49,7 @@ this example happens to be a square grid.
 x = 30.5
 y = 5.5
 
-plot(ebsd, ebsd.orientations)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plt.plot(x, y, 'ko', markerfacecolor='w', markersize=7)
 hold(False)
@@ -154,7 +154,7 @@ EBSD (y↑→x)
 
 ```python
 # plot only cells that received source data
-plot(ebsdNewGrid['indexed'], ebsdNewGrid['indexed'].orientations)
+plot(ebsdNewGrid['indexed'], ipfDirection=zvector)
 ext = ebsd.extent()
 plt.xlim(ext[0], ext[1])
 plt.ylim(ext[2], ext[3])
@@ -193,7 +193,7 @@ hexGridSize
 ```
 
 ```python
-plot(ebsd[0:50, 0:100], ebsd[0:50, 0:100].orientations)
+plot(ebsd[0:50, 0:100], ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDInter-11.png"></center>
@@ -221,7 +221,7 @@ squareGridSize
 ```
 
 ```python
-plot(ebsdS[0:150, 0:350], ebsdS[0:150, 0:350].orientations)
+plot(ebsdS[0:150, 0:350], ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDInter-13.png"></center>

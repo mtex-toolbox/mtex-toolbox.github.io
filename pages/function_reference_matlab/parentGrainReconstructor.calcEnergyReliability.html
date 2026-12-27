@@ -1,0 +1,94 @@
+---
+title: 'parentGrainReconstructor.calcEnergyReliability'
+
+sidebar: function_reference_sidebar
+permalink: parentGrainReconstructor.calcEnergyReliability.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>parentGrainReconstructor.calcEnergyReliability</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_parentGrainReconstructor__calcEnergyReliability.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/@parentGrainReconstructor/calcEnergyReliability.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>reliability of the parent grains of calcParentFromRegionEnergy</p>
+<p>For every child grain the probability that its parent orientation is right up to a twin of its family, from a logistic model of three margins of the energies of <a href="parentGrainReconstructor.calcParentFromRegionEnergy.html">calcParentFromRegionEnergy</a>, fitted on simulated maps:</p>
+<pre>moveMargin     - rise of E1 when the child grain alone moves to its best neighbouring family, at
+                 most lambda times its boundary inside its family less its fidelity
+boundaryMargin - lowest rise of E1 per boundary length when two neighbouring families the child
+                 grain borders join under the better host, refitted; Inf off the family boundaries
+domainMargin   - rise of E2 when its domain, the connected child grains of its family on its
+                 member, takes its best other member</pre>
+<p>Both E1 margins use the cap of E2 used to calibrate the logistic model.</p>
+<p>A possible twin lies on the host, in a connected set of child grains that prefers a twin and whose gain is 0.4 to 1 of the price of turning it to that twin; such grains are often twins put on the host. Whether a child grain is on the right member, host against twin, has no calibrated probability.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromRegionEnergy('twin',CSL(3,job.csParent))
+job.calcEnergyReliability
+childGrains = job.grainsPrior(~isnan(job.grainsPrior.familyProbability));
+plot(childGrains,childGrains.familyProbability)
+{% endhighlight %}
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job</tt>
+         </td>
+         <td>
+            <tt><a href="parentGrainReconstructor.parentGrainReconstructor.html">parentGrainReconstructor</a></tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job.grainsPrior.familyProbability</tt>
+         </td>
+         <td>
+            <tt>of every child grain, NaN for the other grains</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.grainsPrior.possibleTwin</tt>
+         </td>
+         <td>
+            <tt>1 for a possible twin, 0 otherwise, NaN for the other grains</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.grainsPrior.moveMargin, boundaryMargin, domainMargin</tt>
+         </td>
+         <td>
+            <tt>as above</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">See also</h2>
+<p>
+<a href="parentGrainReconstructor.calcParentFromRegionEnergy.html">parentGrainReconstructor.calcParentFromRegionEnergy</a>
+</p>
+</div>
+</body>
+</html>

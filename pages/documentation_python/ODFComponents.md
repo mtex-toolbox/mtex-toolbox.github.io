@@ -139,7 +139,7 @@ ballPercent
 ```
 
 ```text
-array([11.0868,  5.1819,  3.8958])
+array([11.0894,  5.183 ,  3.8963])
 ```
 
 The three balls contain 11, 5, and 4 percent of the material. Their sum is far below
@@ -163,7 +163,7 @@ enrichment
 ```
 
 ```text
-array([65.6124, 30.6667, 23.0558])
+array([65.6279, 30.673 , 23.0585])
 ```
 
 The enrichments are 67, 31, and 24. Every value in this section depends on `delta`.
@@ -176,7 +176,7 @@ overlapPercent
 ```
 
 ```text
-array([58.7376, 34.5041, 43.7729])
+array([58.9641, 34.6019, 43.8678])
 ```
 
 ---
@@ -187,7 +187,7 @@ overlapTotal
 ```
 
 ```text
-137.0146
+137.4337
 ```
 
 At $$40^\circ$$ the three balls sum to 137 percent. The same orientations are counted in

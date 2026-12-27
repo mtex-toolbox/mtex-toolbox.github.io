@@ -144,7 +144,7 @@ on the same colour scale. The printed residuals include the coarse-grid approxim
 pole-figure residual alone does not establish that an ODF is uniquely determined by the data.
 
 ```text
-Relative pole-figure errors: [0.069 0.052 0.065]
+Relative pole-figure errors: [0.069 0.051 0.065]
 ```
 
 ![Example output for calcODF](figures/python_reference/calcODF-01.png)

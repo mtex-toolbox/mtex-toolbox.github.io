@@ -37,7 +37,7 @@ ebsd = ebsd(inpolygon(ebsd,[5 2 10 5]*10^3));
 
 % reconstruct and smooth the grains
 grains = calcGrains(ebsd,'angle',10*degree);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % display the boundary list
 gB = grains.boundary
@@ -54,21 +54,21 @@ hold off
 gB = grainBoundary (y↑→x)
  
  Segments    length   mineral 1   mineral 2
-      639  31285 µm  notIndexed  Forsterite
-       40   1955 µm  notIndexed   Enstatite
-       33   1514 µm  notIndexed    Diopside
-     1316  58893 µm  Forsterite  Forsterite
-      671  28918 µm  Forsterite   Enstatite
-      576  24670 µm  Forsterite    Diopside
-       33   1543 µm   Enstatite   Enstatite
-      169   7322 µm   Enstatite    Diopside
-      111   4561 µm    Diopside    Diopside
+       56  27043 µm  notIndexed  Forsterite
+        9   1925 µm  notIndexed   Enstatite
+       10   1474 µm  notIndexed    Diopside
+      739  60797 µm  Forsterite  Forsterite
+      445  31314 µm  Forsterite   Enstatite
+      401  25495 µm  Forsterite    Diopside
+       20   1512 µm   Enstatite   Enstatite
+      102   7491 µm   Enstatite    Diopside
+      102   4566 µm    Diopside    Diopside
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainBoundaries_01.png" %}
 </center>
 <h2 id="2">Reading the boundary object and figure</h2>
-<p>The displayed summary groups the segments by the phases on their two sides. Each row reports a segment count and the total trace length. <code class="language-plaintext highlighter-rouge">notIndexed</code> normally denotes pixels whose patterns could not be indexed. Here a <code class="language-plaintext highlighter-rouge">notIndexed</code> side in that table marks either a notIndexed region inside the map or the outer scan rim, where no neighbouring grain exists beyond the map.</p>
+<p>The displayed summary groups the segments by the phases on their two sides. Each row reports a segment count and the total trace length. <code class="language-plaintext highlighter-rouge">notIndexed</code> normally denotes pixels whose patterns could not be indexed. Here a <code class="language-plaintext highlighter-rouge">notIndexed</code> side in that table marks the outer scan rim, where no neighbouring grain exists beyond the map.</p>
 <p>The coloured regions in the figure are grains, and the black lines are their boundary network. The red markers are <b>triple points</b>. A <b>junction</b> is a vertex where the number of meeting segments is not two. A triple point is a junction where exactly three segments meet and separate three distinct real grains. They are not merely places where two plotted lines cross.</p>
 <p>At equilibrium, the angles at a triple point reflect interfacial force balance. That balance depends on the relative energies and their anisotropy. A junction therefore carries information that no single segment does. A two-dimensional section also depends on how the specimen was cut. Its angles are not a direct energy measurement without equilibrium and section-geometry assumptions.</p>
 <h2 id="3">Five macroscopic parameters</h2>

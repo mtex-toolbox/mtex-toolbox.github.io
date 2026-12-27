@@ -58,7 +58,7 @@ minPixel = 10
 grains = calcGrains(ebsd, angle=segAngle, minPixel=minPixel)
 
 # preserve the segment-to-pixel relation needed below
-grains = smoothBoundary(grains, 4, simplify=False, refine=False)
+grains = smoothBoundary(grains, simplify=False)
 
 # draw the forsterite grains and the complete boundary network
 plot(grains['Fo'], faceColor=[0.75, 0.82, 0.90], micronbar='off', figSize='large')
@@ -73,10 +73,9 @@ The blue regions are forsterite grains. The white regions belong to other phases
 the black lines are all boundary segments in the cropped map. The analysis below uses
 only boundaries between two forsterite grains.
 
-The [smoothBoundary](grain2d.smoothBoundary_py.html) flags `simplify=False` and `refine=False` are
-important here. Simplification and refinement change which segments lie between specific
-pixel pairs. Their `ebsdId` values can then no longer supply the two orientations used
-below.
+The [smoothBoundary](grain2d.smoothBoundary_py.html) flag `simplify=False` is important here.
+Simplification merges segments, and a merged segment no longer lies between a specific
+pixel pair. Its `ebsdId` values can then no longer supply the two orientations used below.
 
 ## The misorientation angle along a boundary
 
@@ -172,13 +171,13 @@ print(f'Changes above 30 degrees when angle <= 105: {np.count_nonzero(isLargeSte
 
 ```text
 Median axis change between adjacent segments: 0.6 degrees
-Changes above 30 degrees when angle > 105: 8 of 126
-Changes above 30 degrees when angle <= 105: 1 of 960
+Changes above 30 degrees when angle > 105: 8 of 130
+Changes above 30 degrees when angle <= 105: 1 of 1017
 ```
 
-The median step is about half a degree. Above 105 degrees, roughly one adjacent step in
-sixteen turns the axis by more than 30 degrees. At or below 105 degrees, about one in a
-thousand does so. Most abrupt changes in the map therefore lie on the darkest red
+The median step is about half a degree. Above 105 degrees, 8 of 129 adjacent steps turn
+the axis by more than 30 degrees, or about one in 16. At or below 105 degrees, only 1 of
+983 steps does so. Most abrupt changes in the map therefore lie on the darkest red
 boundary runs. The printed counts quantify that visual association.
 
 The minimum angle remains stable when the minimizing representative changes, but the

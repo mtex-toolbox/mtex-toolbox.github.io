@@ -325,7 +325,7 @@ orientationRoundTripError
 ```
 
 ```text
-1.9083e-14
+7.1119e-15
 ```
 
 [orientation.log](orientation.log_py.html) first chooses the shortest symmetry-equivalent

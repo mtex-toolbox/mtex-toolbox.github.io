@@ -31,5 +31,5 @@ grain2d.findByLocation(self, xy)
 
 MATLAB's [grain2d.findByLocation](grain2d.findByLocation.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L200">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L245">source</a></font>
 {% endraw %}

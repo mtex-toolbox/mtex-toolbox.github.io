@@ -80,12 +80,12 @@ The two-dimensional estimator looks up the orientations beside each segment thro
 `gB.ebsdId`. That property is meaningful only while every segment still lies between
 one specific pair of pixels.
 
-[smoothBoundary](grain2d.smoothBoundary_py.html) normally simplifies and resamples the
-segment list. The options `simplify=False` and `refine=False` smooth the vertex positions
-without changing that list.
+[smoothBoundary](grain2d.smoothBoundary_py.html) normally merges segments after smoothing.
+The option `simplify=False` smooths the vertex positions without changing the segment
+list.
 
 ```python
-grains = smoothBoundary(grains, 10, simplify=False, refine=False)
+grains = smoothBoundary(grains, simplify=False)
 CS = grains.CS
 
 # compute IPF colours explicitly to keep the published output quiet
@@ -176,7 +176,7 @@ highAngleSummary
 ```
 
 ```text
-{'peakDensity': 1.3912131116954223, 'distanceToTwinPlaneDegree': 5.575478383679621}
+{'peakDensity': 1.3227739155669056, 'distanceToTwinPlaneDegree': 5.522374701150649}
 ```
 
 ---
@@ -187,11 +187,11 @@ remainingSummary
 ```
 
 ```text
-{'minimumDensity': 0.8590915918782431, 'maximumDensity': 1.0848686147087483}
+{'minimumDensity': 0.8445511320927687, 'maximumDensity': 1.0909492930881126}
 ```
 
 The peak lies 5.6 degrees from the nearest tension-twin plane. The remaining
-distribution ranges from 0.86 to 1.09. These values quantify the visual contrast between
+distribution ranges from 0.84 to 1.09. These values quantify the visual contrast between
 the panels.
 
 ## The grain boundary character distribution
@@ -216,7 +216,7 @@ mtexColorbar()
 <center class="mtex-figure"><img class="inline" src="figures/python/BoundaryNormalDistribution-8.png"></center>
 
 Two of the six $$\{10\bar{1}2\}$$ variants carry the maxima. The specimen was deformed, so
-not every twin variant is equally active. The strongest maximum sits directly on a
+not every twin variant is equally active. The strongest maximum sits close to a
 tension-twin plane.
 
 ```python
@@ -227,11 +227,12 @@ twinGBCDSummary
 ```
 
 ```text
-{'peakDensity': 2.189019735501391, 'distanceToTwinPlaneDegree': 4.8433511616078455}
+{'peakDensity': 1.9832323566103376, 'distanceToTwinPlaneDegree': 5.445647151819876}
 ```
 
-The printed angular distance is 1.3 degrees. Conditioning on the complete misorientation
-sharpens the habit-plane result compared with the angle-only split.
+The printed angular distance is 5.4 degrees, against 5.6 degrees for the angle-only
+split, while the peak density rises from 1.32 to 1.97. Conditioning on the complete
+misorientation sharpens the habit-plane result.
 
 ## Three-dimensional data
 
@@ -287,7 +288,7 @@ specimenSummary
 ```
 
 ```text
-{'minimumDensity': 0.6112683632909355, 'maximumDensity': 1.7424354056515161}
+{'minimumDensity': 0.6112683632909357, 'maximumDensity': 1.7424354056514935}
 ```
 
 ## The crystal GBND
@@ -316,7 +317,7 @@ crystalSummary
 ```
 
 ```text
-{'minimumDensity': 0.7411072301120457, 'maximumDensity': 2.004265757262286}
+{'minimumDensity': 0.7411072301120336, 'maximumDensity': 2.0042657572622926}
 ```
 
 ## The GBCD in three dimensions
@@ -377,7 +378,7 @@ sigma3GBCDSummary
 ```
 
 ```text
-{'peakDensity': 16.306847880546226, 'distanceToSigma3PlaneDegree': 0.011782645270850784}
+{'peakDensity': 16.306847880575557, 'distanceToSigma3PlaneDegree': 0.01178264527085499}
 ```
 
 The peak density is 16.3, about 0.01 degrees from the plane, eight times the maximum of
@@ -437,11 +438,8 @@ inspect the mesh faces used in the direct calculation, or with
 integral equation of the section and agrees with MATLAB's to the digit, or with the
 `nonneg` and `bump` kernels. The crystal GBND takes the symmetry of the phase, as the
 numbers of the page require: without it the peak lies 8.4 degrees from the twin plane.
-The high-angle GBND peaks at 1.3912, 5.58 degrees from the twin plane, for MATLAB's
-1.3905 and 5.60. The tension-twin GBCD peaks at 2.19, 4.8 degrees from the twin plane,
-where MATLAB's peaks at 2.10, 1.3 degrees from it, and the Julia port at about one
-degree; both take the same 1648 segments within ten degrees of the twin relation, whose
-traces lie as close to the twin planes in both, so the difference is in how the traces
-are assigned to the equivalent planes, and it is open. The three-dimensional half gives
+The high-angle GBND peaks at 1.3217, 5.61 degrees from the twin plane, for MATLAB's
+5.6. The tension-twin GBCD peaks at 1.97, 5.4 degrees from the twin plane, where
+MATLAB's lies 2.8 degrees from it; the difference is open. The three-dimensional half gives
 MATLAB's numbers. MATLAB's tables are dictionaries here.
 {% endraw %}

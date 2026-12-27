@@ -34,5 +34,5 @@ mP.layout, mP.extent, mP.unit, mP.mappable
 
 MATLAB's [mapPlot_index](mapPlot_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L40">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L42">source</a></font>
 {% endraw %}

@@ -56,5 +56,5 @@ SO3TangentVector(v, oriRef, side='left')
 
 MATLAB's [SO3TangentVector.SO3TangentVector](SO3TangentVector.SO3TangentVector.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/tangent.py#L111">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/tangent.py#L105">source</a></font>
 {% endraw %}

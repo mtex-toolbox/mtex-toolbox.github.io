@@ -38,10 +38,10 @@ A map of a project file.
 <div class="mx-form" markdown="1">
 
 ```python
-script = buildImportWizardScript('map.ang', phases=csList, headerPhases=info.phases)
+script = buildImportWizardScript('map.ang', phases=ebsd.CSList)
 ```
 
-Phases edited.
+The phases stated.
 
 </div>
 
@@ -69,7 +69,7 @@ A volume, read by EBSD3.load.
 
 The script sets the plotting convention of the map, loads the file with EBSD.load or
 EBSD3.load, turns the Euler angles where their frame differs from the map's, replaces the
-phases where they differ from what the file declares, and plots the orientations of the
+phases with the ones it states, every one, and plots the orientations of the
 largest phase. It runs as it is and reproduces the import. The window's Script tab shows
 it; loadCall gives the one line load.
 
@@ -81,8 +81,7 @@ it; loadCall gives the one line load.
 
 | keyword | default | description |
 |---|---|---|
-| `phases` | `None` | phaseList, the phases as edited, written out where they differ from headerPhases |
-| `headerPhases` | `None` | the phases the file declares, a phaseList or the snapshot frameKeys took |
+| `phases` | `None` | phaseList, the phases as edited, written out and assigned after the load; lattice values as the shortest decimal that reads back as the file's single precision |
 | `dataSet` | `None` | the number of the map of a file with several |
 | `dataSets` | `()` | the maps of the file; a dataSet is written only when there are several |
 | `mapConvention` | `'y↑→x'` | the plotting convention of the map |
@@ -102,5 +101,5 @@ it; loadCall gives the one line load.
 
 MATLAB's [buildImportWizardScript](buildImportWizardScript.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/importscript.py#L23">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/importscript.py#L22">source</a></font>
 {% endraw %}

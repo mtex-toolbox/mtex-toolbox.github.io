@@ -173,7 +173,7 @@ orientation (Mg → TD←RD↑)
   size: 5000
   Bunge Euler angles in degree
   phi1    Phi  phi2
-   300  0.188   295
+   300  0.187   295
   28.3   16.4  80.4
    176    171   164
    328   8.79   249
@@ -207,7 +207,7 @@ meanRotation
 ```
 
 ```text
-array([ 8.0945, 15.1041])
+array([ 8.0945, 15.104 ])
 ```
 
 The mean orientation changes are 8.3179 degrees at room temperature and 15.4162
@@ -265,8 +265,8 @@ for name, row in familyActivity.items():
 
 ```text
                  Basal  Prismatic  Pyramidal  CompressionTwin
-RoomTemperature   0.025387    0.38817    0.28061 1.2417e-10
-    250DegreesC   0.050593    0.75461    0.81838 3.3852e-11
+RoomTemperature   0.025384    0.38817    0.28061 1.2417e-10
+    250DegreesC    0.05059    0.75462    0.81839 3.3842e-11
 ```
 
 Use a logarithmic scale because the active family totals span several orders of

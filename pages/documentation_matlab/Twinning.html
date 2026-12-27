@@ -83,10 +83,10 @@ twinAngles =
 <p>The magnesium extension twin therefore has a disorientation angle of \(86.299^\circ\), but the same twin law also has a \(180^\circ\) representative. A textbook using the 180 degree description and MTEX reporting 86.3 degrees are not in conflict.</p>
 <p>The rotation axis changes with the representative as well. Always state which representative and crystal frame an axis belongs to. <a href="AxisDistributionFunction.html">Axis Distribution</a> develops this distinction for populations of misorientations.</p>
 <h2 id="8">Comparing the Twin Law with Measured Boundaries</h2>
-<p>A grain is a phase-homogeneous, spatially connected region of EBSD pixels produced by segmentation. The map is segmented at \(5^\circ\), and grains with fewer than five indexed pixels are excluded. Boundary geometry is then smoothed for five iterations before trace lengths are compared.</p>
+<p>A grain is a phase-homogeneous, spatially connected region of EBSD pixels produced by segmentation. The map is segmented at \(5^\circ\), and grains with fewer than five indexed pixels are excluded. Boundary geometry is then smoothed before trace lengths are compared.</p>
 {% highlight matlab %}
 grains = calcGrains(ebsd,'angle',5*degree,'minPixel',5);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % retain only boundaries between magnesium grains
 gB = grains.boundary('Magnesium','Magnesium');
@@ -119,13 +119,12 @@ candidateTracePercent = 100 * sum(gB(isCandidate).segLength) ...
 
 {% highlight plaintext %}
 candidateTracePercent =
-   49.0249
+   49.5350
 {% endhighlight %}
 <p>With this segmentation, smoothing, and tolerance, candidates account for about 49 percent of the magnesium-to-magnesium boundary trace length.</p>
 {% highlight matlab %}
 close all;
-plot(grains,grains.meanOrientation,'ipfDirection',zvector,...
-  'micronbar','off');
+plot(grains,'ipfz','micronbar','off');
 hold on;
 plot(gB(isCandidate),'linecolor','w','linewidth',3);
 hold off;

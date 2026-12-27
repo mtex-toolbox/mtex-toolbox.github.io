@@ -98,7 +98,7 @@ map is switched on by `refFrame=True`. It states the current screen layout: $$x$
 east, $$y$$ south and $$z$$ into the screen.
 
 ```python
-plot(ebsd['olivine'], ebsd['olivine'].orientations, ipfDirection=zvector, refFrame=True)
+plot(ebsd['olivine'], ipfDirection=zvector, refFrame=True)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDReferenceFrame-3.png"></center>
@@ -115,7 +115,7 @@ changes the data. Passing `how2plot` to one plot changes that plot alone.
 
 ```python
 # draw x down and y east for this plot only
-plot(ebsd['olivine'], ebsd['olivine'].orientations, ipfDirection=zvector, how2plot='x↓→y', refFrame=True)
+plot(ebsd['olivine'], ipfDirection=zvector, how2plot='x↓→y', refFrame=True)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDReferenceFrame-4.png"></center>
@@ -163,7 +163,7 @@ numLargeGrains
 
 ```python
 # draw the measured orientations and overlay the crystal shapes
-plot(ebsd['olivine'], ebsd['olivine'].orientations, refFrame=True, ipfDirection=zvector, location='se')
+plot(ebsd['olivine'], ipfDirection=zvector, refFrame=True, location='se')
 hold(True)
 plot(largeGrains, cS, colored=True)
 hold(False)
@@ -216,7 +216,7 @@ grains = calcGrains(ebsd_rot)
 largeGrains = grains[grains.numPixel > 500]
 
 # put the reference-frame indicator where no crystal covers it
-plot(ebsd_rot['olivine'], ebsd_rot['olivine'].orientations, ipfDirection=zvector, refFrame=True, location='ne')
+plot(ebsd_rot['olivine'], ipfDirection=zvector, refFrame=True, location='ne')
 
 # overlay the crystal shapes
 hold(True)
@@ -245,7 +245,7 @@ grains = calcGrains(ebsd_rot)
 # select only large grains
 largeGrains = grains[grains.numPixel > 500]
 
-plot(ebsd_rot['olivine'], ebsd_rot['olivine'].orientations, ipfDirection=zvector, refFrame=True, location='se')
+plot(ebsd_rot['olivine'], ipfDirection=zvector, refFrame=True, location='se')
 
 # overlay the crystal shapes
 hold(True)
@@ -285,7 +285,7 @@ grains = calcGrains(ebsd_rot)
 # select only large grains
 largeGrains = grains[grains.numPixel > 500]
 
-plot(ebsd_rot['olivine'], ebsd_rot['olivine'].orientations, ipfDirection=zvector, refFrame=True, location='se')
+plot(ebsd_rot['olivine'], ipfDirection=zvector, refFrame=True, location='se')
 
 # overlay the crystal shapes
 hold(True)

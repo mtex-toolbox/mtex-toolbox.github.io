@@ -68,7 +68,7 @@ loadEBSD, mtexdata and the simulations build maps the same way.
 | `unitCell` | `None` | vector3d or (k, 2) array, the corners of a pixel about its centre, from which the lattice is built |
 | `scanUnit` | `'um'` | the unit of the positions |
 | `frame` | `None` | specimenFrame of the positions, by default that of pos or the default one |
-| `lattice` | `None` | the lattice of the positions, when it is known, instead of reading it off them |
+| `lattice` | `None` | the lattice of the positions, when it is known, instead of reading it off them; False for none |
 | `meta` | `None` | dict, what a file states besides the measurements |
 | `phaseMap` | `None` | the phase number the file gives each entry of CSList |
 | `id` | `None` | the id of every pixel, by default its position in the list |

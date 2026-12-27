@@ -23,8 +23,8 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <p>A <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel is a real scan measurement whose diffraction pattern could not be indexed. Patterns measured at grain boundaries may combine signal from both neighbouring grains. Cracks, pores, scratches, surface contamination, or a phase omitted during indexing may also prevent a usable solution.</p>
-<p>A missing lattice site is different: no retained measurement occupies that position. This can happen when a scan is interrupted or when selecting or cropping a map leaves an irregular footprint. Both cases appear as missing orientations, but their experimental meanings are not interchangeable.</p>
-<p>MTEX can assign orientations to these positions from their neighbours. The assigned values are reconstructions, not measurements. Keep that provenance when the filled map is used for quantitative analysis.</p>
+<p>A missing lattice site is different: no measurement occupies that position. This can happen when a scan is interrupted or when selecting or cropping a map leaves an irregular footprint. The experimental meanings of the two cases differ.</p>
+<p>For filling, both are the same: a position without an orientation. <a href="EBSD.fill.html"><code class="language-plaintext highlighter-rouge">fill</code></a> assigns an orientation to every such position inside the scanned area, unless a mask excludes it. The assigned values are reconstructions, not measurements. Keep that provenance when the filled map is used for quantitative analysis.</p>
 <p>This page assumes familiarity with <a href="EBSDSelect.html">selecting EBSD data</a>, <a href="EBSDIPFMap.html">orientation maps</a>, and <a href="GrainReconstruction.html">grain reconstruction</a>. Reducing random error at positions that already have orientations is the separate subject of <a href="EBSDDenoising.html">Denoising Orientation Maps</a>. Filling also cannot correct an indexed but wrong orientation. The next page, <a href="EBSDPseudoSymmetry.html">Correcting Pseudo Symmetry</a>, treats one important source of that different error.</p>
 <!--/introduction-->
 <h2 id="1">A complete map for comparison</h2>
@@ -35,13 +35,13 @@ plottingConvention.default('y↓→x');
 mtexdata ferrite
 
 % reconstruct the grain structure
-[grains,ebsd] = calcGrains(ebsd,'angle',10*degree,'minPixel',5);
+grains = calcGrains(ebsd,'angle',12*degree,'minPixel',10);
 
 % smooth the pixel staircase of the grain boundaries
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % plot the orientation map and its reconstructed grain boundaries
-plot(ebsd,ebsd.orientations,'ipfDirection',zvector)
+plot(ebsd,'ipfz')
 hold on
 plot(grains.boundary,'linewidth',1.5)
 hold off
@@ -63,27 +63,29 @@ ebsd = EBSDhex (y↓→x)
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_01.png" %}
 </center>
-<p>The boundary overlay supplies the geometric constraint used below. It separates missing positions in grain interiors from unresolved corridors along grain boundaries.</p>
+<p>These boundaries come from the complete map. They are the reference for the boundaries reconstructed from sparse data below.</p>
 <h2 id="3">A very sparse measured data set</h2>
-<p>To make the two filling methods easy to compare, we discard approximately 75 percent of the measurements and retain approximately 25 percent. This removes measured positions as well as retaining the <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements that happen to be sampled.</p>
+<p>To make the two filling methods easy to compare, we mark approximately 75 percent of the measurements as <code class="language-plaintext highlighter-rouge">notIndexed</code> and keep approximately 25 percent. A marked pixel keeps its position and its other properties, but its orientation no longer counts as measured.</p>
 {% highlight matlab %}
-ebsdSub = ebsd(rand(length(ebsd),1) > 0.75)
+ebsdSub = ebsd;
+ebsdSub(rand(length(ebsd),1) > 0.25) = 'notIndexed'
 
 % plot the retained data
-plot(ebsdSub,ebsdSub.orientations,'ipfDirection',zvector)
+plot(ebsdSub,'ipfz')
 {% endhighlight %}
 
 {% highlight plaintext %}
-ebsdSub = EBSD (y↓→x)
+ebsdSub = EBSDhex (y↓→x)
  
  Phase  Orientations     Mineral         Color  Symmetry  Crystal reference frame
-    -1    669 (4.2%)  notIndexed          none                                   
-     0   15146 (96%)     Ferrite  LightSkyBlue      m-3m                         
+    -1   47262 (75%)  notIndexed          none                                   
+     0   15878 (25%)     Ferrite  LightSkyBlue      m-3m                         
  
- Properties: ci, fit, iq, sem_signal, oldId, grainId
+ Properties: ci, fit, iq, sem_signal, oldId
  Scan unit : um
  X × Y × Z : [0 → 70] × [0 → 70] × [0 → 0]
  Normal vector: (0,0,1)
+ Hex grid     :270 × 234
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_02.png" %}
@@ -92,27 +94,38 @@ ebsdSub = EBSD (y↓→x)
 <p>We first reconstruct grains from the retained quarter of the map. The option <code class="language-plaintext highlighter-rouge">'alpha'</code> closes narrow notIndexed regions during segmentation; it does not itself assign orientations. See <a href="GrainReconstruction.html">Grain Reconstruction</a> for that distinction.</p>
 {% highlight matlab %}
 % reconstruct the grain structure
-[grainsSub,ebsdSub] = calcGrains(ebsdSub,'angle',10*degree, ...
-  'minPixel',5,'alpha',15);
+[grainsSub,ebsdSub] = calcGrains(ebsdSub,'angle',9*degree, ...
+  'minPixel',2,'alpha',15);
 
-grainsSub = smoothBoundary(grainsSub,5);
+grainsSub = smoothBoundary(grainsSub);
 
 hold on
-plot(grainsSub.boundary,'linewidth',1.5)
+% full data grain boundaries
+plot(grains.boundary,'linewidth',1.5,'LineColor','gray')
+
+% sparse data grain boundaries
+plot(grainsSub.boundary,'linewidth',2.5)
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_03.png" %}
 </center>
-<p>The boundaries recover the main grain outlines despite the sparse input. They also divide the map into interiors that may be filled and boundary corridors that should remain unresolved.</p>
+<p>The black boundaries come from the sparse data, the grey ones from the complete map. Almost everywhere the black line covers the grey one, so the sparse data recover the grain outlines. The sparse reconstruction also produces small extra grains, most visibly in the fine-grained region at the lower left.</p>
+<p>The boundaries also divide the map into interiors that may be filled and boundary corridors that should remain unresolved.</p>
 <h2 id="6">Filling by nearest-neighbour interpolation</h2>
-<p> <a href="EBSD.fill.html"><code class="language-plaintext highlighter-rouge">fill</code></a> starts with nearest-neighbour interpolation. Pass the reconstructed grains whenever boundaries are known. MTEX then rejects positions outside every grain and prevents an orientation from being carried across a grain boundary. If the nearest measurement belongs to a different grain, MTEX uses the host grain's mean orientation instead. The flag <code class="language-plaintext highlighter-rouge">'gridify'</code> returns the completed scan lattice as a matrix-shaped map; it does not change which values are assigned.</p>
+<p> <a href="EBSD.fill.html"><code class="language-plaintext highlighter-rouge">fill</code></a> repeats the orientation of the nearest measured pixel. It fills every <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel and every missing lattice site inside the convex hull of the measurements. Pass the reconstructed grains whenever boundaries are known. A pixel then takes an orientation only from its own grain, so no orientation is carried across a grain boundary.</p>
+<p>Some pixels have no grain to fill from:</p>
+<div>
+<ul>
+<li>A pixel a grain boundary passes through belongs to no grain and stays <code class="language-plaintext highlighter-rouge">notIndexed</code>.</li>
+<li>The pixels of a <code class="language-plaintext highlighter-rouge">notIndexed</code> grain stay <code class="language-plaintext highlighter-rouge">notIndexed</code>.</li>
+</ul>
+</div>
+<p>Without the grains, a missing lattice site takes the grain of its nearest pixel instead, which fills most of the corridors along the boundaries as well.</p>
 {% highlight matlab %}
-ebsdSub_filled = fill(ebsdSub,grainsSub,'gridify');
+ebsdSub_filled = fill(ebsdSub,grainsSub);
 
-plot(ebsdSub_filled('indexed'), ...
-  ebsdSub_filled('indexed').orientations,'ipfDirection',zvector);
-
+plot(ebsdSub_filled('indexed'), 'ipfz');
 hold on
 plot(grainsSub.boundary,'linewidth',1.5)
 hold off
@@ -120,20 +133,17 @@ hold off
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_04.png" %}
 </center>
-<p>The grain interiors are now coloured. Sharp patches remain because a nearest-neighbour estimate repeats a measured orientation instead of creating a gradual orientation field. Positions not covered by a grain remain notIndexed, which preserves holes along the grain boundaries.</p>
+<p>The grain interiors are now coloured. Sharp patches remain because a nearest-neighbour estimate repeats a measured orientation instead of creating a gradual orientation field. The white pixels lie on grain boundaries: they belong to no grain and remain <code class="language-plaintext highlighter-rouge">notIndexed</code>.</p>
 <h2 id="8">Filling with a denoising filter</h2>
-<p>A denoising filter can estimate the missing orientations while smoothing the orientation field. Supply the option <code class="language-plaintext highlighter-rouge">'fill'</code> and the grains to <a href="EBSD.smooth.html"><code class="language-plaintext highlighter-rouge">smooth</code></a>. The <a href="l1TVFilter.l1TVFilter.html">l1TVFilter</a> used here is a total-variation method for rotation-valued data; its mathematical basis is described by <a href="https://doi.org/10.3934/ipi.2016001">Bergmann et al. (2016)</a>.</p>
+<p>A denoising filter can estimate the missing orientations while smoothing the orientation field. <a href="EBSD.smooth.html"><code class="language-plaintext highlighter-rouge">smooth</code></a> fills the same positions as <code class="language-plaintext highlighter-rouge">fill</code> before it filters, so pass it the grains as well. The <a href="l1TVFilter.l1TVFilter.html">l1TVFilter</a> used here is a total-variation method for rotation-valued data; its mathematical basis is described by <a href="https://doi.org/10.3934/ipi.2016001">Bergmann et al. (2016)</a>.</p>
 <p>In contrast to nearest-neighbour interpolation, the filter can create a smooth transition between the estimated orientations. It is still an estimate, and the reconstructed grain boundaries still constrain it. Neither method reconstructs the grains again. The supplied boundaries remain the segmentation model for the filled map.</p>
 {% highlight matlab %}
+% interpolate and smooth the missing orientations
 F = l1TVFilter;
 F.alpha = 0.21;
+ebsdSub_smoothed = smooth(ebsdSub,F,grainsSub);
 
-% interpolate and smooth the missing orientations
-ebsdSub_smoothed = smooth(ebsdSub,F,'fill',grainsSub);
-
-plot(ebsdSub_smoothed('indexed'), ...
-  ebsdSub_smoothed('indexed').orientations,'ipfDirection',zvector);
-
+plot(ebsdSub_smoothed('indexed'), 'ipfz')
 hold on
 plot(grainsSub.boundary,'linewidth',1.5)
 hold off
@@ -141,24 +151,19 @@ hold off
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_05.png" %}
 </center>
-<p>The repeated colour patches have become continuous fields inside the grains. The unfilled corridors still follow the reconstructed boundaries, so the smoother result has not erased the segmentation constraint.</p>
+<p>The repeated colour patches have become continuous fields inside the grains. The white corridors still follow the reconstructed boundaries, so the smoother result has not erased the segmentation constraint.</p>
 <h2 id="10">Which data is interpolated</h2>
-<p>In these grain-constrained calls, both <code class="language-plaintext highlighter-rouge">fill</code> and <code class="language-plaintext highlighter-rouge">smooth</code> recover the orientation, phase, and <code class="language-plaintext highlighter-rouge">grainId</code> of a filled position. They do not invent values for the other per-pixel properties. The ferrite map carries these properties after filling:</p>
+<p>In these grain-constrained calls, both <code class="language-plaintext highlighter-rouge">fill</code> and <code class="language-plaintext highlighter-rouge">smooth</code> recover the orientation, phase, and <code class="language-plaintext highlighter-rouge">grainId</code> of a filled position. The other per-pixel properties keep what the pixel had. The ferrite map carries these properties:</p>
 {% highlight matlab %}
-fieldnames(ebsdSub_filled.prop)
+string(fieldnames(ebsdSub_filled.prop)).'
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans =
-  6×1 cell array
-    {'ci'        }
-    {'fit'       }
-    {'iq'        }
-    {'sem_signal'}
-    {'oldId'     }
-    {'grainId'   }
+ans = 
+  1x6 string array
+    "ci"    "fit"    "iq"    "sem_signal"    "oldId"    "grainId"
 {% endhighlight %}
-<p>The properties <code class="language-plaintext highlighter-rouge">ci</code>, <code class="language-plaintext highlighter-rouge">fit</code>, and <code class="language-plaintext highlighter-rouge">iq</code> describe the recorded pattern or its indexing solution. The property <code class="language-plaintext highlighter-rouge">sem_signal</code> is the simultaneously recorded SEM signal. None has a measured value at a lattice site created by <code class="language-plaintext highlighter-rouge">fill</code>, so MTEX leaves each of them as <code class="language-plaintext highlighter-rouge">NaN</code> there.</p>
+<p>The properties <code class="language-plaintext highlighter-rouge">ci</code>, <code class="language-plaintext highlighter-rouge">fit</code>, and <code class="language-plaintext highlighter-rouge">iq</code> describe the recorded pattern or its indexing solution. The property <code class="language-plaintext highlighter-rouge">sem_signal</code> is the simultaneously recorded SEM signal. A pixel marked <code class="language-plaintext highlighter-rouge">notIndexed</code> keeps the values recorded with it. A lattice site that was never measured has none, so MTEX leaves each of them as <code class="language-plaintext highlighter-rouge">NaN</code> there.</p>
 {% highlight matlab %}
 plot(ebsdSub_filled,ebsdSub_filled.ci)
 mtexColorbar('title','confidence index')
@@ -166,29 +171,29 @@ mtexColorbar('title','confidence index')
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_06.png" %}
 </center>
-<p>The confidence-index map therefore retains blank sites even where the orientation map is filled. This is a feature: it prevents a reconstructed orientation from acquiring invented evidence of pattern quality.</p>
-<p>For this data set, <code class="language-plaintext highlighter-rouge">isnan(ci)</code> identifies positions with no recorded confidence index. It is not a universal interpolation test because an imported quality property may already contain <code class="language-plaintext highlighter-rouge">NaN</code>. Store an explicit mask before filling when provenance must be tracked independently.</p>
+<p>The confidence index therefore does not tell which orientations were filled. Take that from the map before filling: a pixel without an orientation then and with one afterwards was filled. A pixel <code class="language-plaintext highlighter-rouge">calcGrains</code> absorbed into a grain has the grain's phase but no orientation, so both conditions are needed.</p>
 {% highlight matlab %}
-hasNoMeasuredCI = isnan(ebsdSub_filled.ci);
-fprintf('%d of %d positions have no measured confidence index\n', ...
-  nnz(hasNoMeasuredCI),length(ebsdSub_filled))
+noOrientation = ~ebsdSub.isIndexed | isnan(ebsdSub.rotations);
+isFilled = noOrientation & ebsdSub_filled.isIndexed;
+fprintf('%d of %d positions have a filled orientation\n', ...
+  nnz(isFilled),length(ebsdSub_filled))
 {% endhighlight %}
 
 {% highlight plaintext %}
-47400 of 63180 positions have no measured confidence index
+41412 of 63180 positions have a filled orientation
 {% endhighlight %}
-<p>The command <code class="language-plaintext highlighter-rouge">smooth</code> provides a second marker. It stores a per-pixel property named <code class="language-plaintext highlighter-rouge">quality</code> and sets it to zero at every position that had no orientation before filtering. This includes original <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements and lattice sites absent from the sparse subset.</p>
+<p>The command <code class="language-plaintext highlighter-rouge">smooth</code> provides a second marker. It stores a per-pixel property named <code class="language-plaintext highlighter-rouge">quality</code> and sets it to zero at every position that had no orientation before filtering: the <code class="language-plaintext highlighter-rouge">notIndexed</code> pixels and the missing lattice sites.</p>
 {% highlight matlab %}
 fprintf('%d positions had no orientation before smoothing\n', ...
   nnz(ebsdSub_smoothed.quality == 0))
 {% endhighlight %}
 
 {% highlight plaintext %}
-48127 positions had no orientation before smoothing
+48253 positions had no orientation before smoothing
 {% endhighlight %}
 <h2 id="14">Filling is not resampling</h2>
 <p>If all per-pixel properties are needed at arbitrary query positions, use <a href="EBSD.interp.html"><code class="language-plaintext highlighter-rouge">interp</code></a>. It transfers the complete record of the nearest existing measurement to a requested position. The page <a href="EBSDInter.html">Interpolating EBSD Data</a> develops that operation.</p>
-<p>The requested position must be covered by an existing measurement cell. Thus <code class="language-plaintext highlighter-rouge">interp</code> resamples a map but does not fill a hole. Conversely, <code class="language-plaintext highlighter-rouge">fill</code> reconstructs missing orientations but deliberately leaves measured properties undefined.</p>
+<p>The requested position must be covered by an existing measurement cell. Thus <code class="language-plaintext highlighter-rouge">interp</code> resamples a map but does not fill a hole. Conversely, <code class="language-plaintext highlighter-rouge">fill</code> reconstructs missing orientations but leaves the other properties as they were.</p>
 <h2 id="15">A multiphase geological map</h2>
 <p>Geological samples often contain many notIndexed measurements because of relief, fractures, or phases that are difficult to index. The forsterite example also shows why phase and grain boundaries must constrain filling.</p>
 {% highlight matlab %}
@@ -200,15 +205,13 @@ ebsd = ebsd(inpolygon(ebsd,[10 4 5 3]*10^3));
 fprintf('The submap contains %.1f percent notIndexed measurements\n', ...
   100*nnz(~ebsd.isIndexed)/length(ebsd))
 
-plot(ebsd('Fo'),ebsd('Fo').orientations,'ipfDirection',zvector)
+plot(ebsd,'ipfz')
 hold on
-plot(ebsd('En'),ebsd('En').orientations,'ipfDirection',zvector)
-plot(ebsd('Di'),ebsd('Di').orientations,'ipfDirection',zvector)
 
 % compute and smooth grains
 [grains,ebsd] = calcGrains(ebsd,'angle',10*degree, ...
   'minPixel',3,'alpha',3);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % plot the boundary of all grains
 plot(grains.boundary,'linewidth',2)
@@ -225,17 +228,15 @@ The submap contains 29.0 percent notIndexed measurements
 <p>Each phase is drawn with its own IPF key, so a colour identifies an orientation within a phase and not the phase itself. The figure shows where orientations are missing, not which mineral sits where.</p>
 <p>The white that does follow the black outlines is the case filling must respect. There the interaction volume straddles two crystals, and giving such a position one neighbour's orientation would erase the uncertainty that marks the boundary.</p>
 <h2 id="17">Fill only grain interiors</h2>
-<p>The option <code class="language-plaintext highlighter-rouge">'fill'</code> asks <code class="language-plaintext highlighter-rouge">smooth</code> to fill holes inside the grains. Passing <code class="language-plaintext highlighter-rouge">grains</code> is what lets MTEX decide whether a position is inside a grain. <code class="language-plaintext highlighter-rouge">notIndexed</code> positions along grain boundaries remain untouched.</p>
+<p>The command <code class="language-plaintext highlighter-rouge">smooth</code> fills every <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel that <code class="language-plaintext highlighter-rouge">calcGrains</code> assigned to an indexed grain. The <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements on grain boundaries belong to no grain, and the two large patches are <code class="language-plaintext highlighter-rouge">notIndexed</code> grains; both remain <code class="language-plaintext highlighter-rouge">notIndexed</code>.</p>
 {% highlight matlab %}
 F = l1TVFilter;
 F.alpha = 1.25;
 
-ebsdS = smooth(ebsd,F,'fill',grains);
+ebsdS = smooth(ebsd,F,grains);
 
-plot(ebsdS('Fo'),ebsdS('Fo').orientations,'ipfDirection',zvector)
+plot(ebsdS,'ipfz')
 hold on
-plot(ebsdS('En'),ebsdS('En').orientations,'ipfDirection',zvector)
-plot(ebsdS('Di'),ebsdS('Di').orientations,'ipfDirection',zvector)
 
 % plot the boundary of all grains
 plot(grains.boundary,'linewidth',1.5)
@@ -245,7 +246,39 @@ hold off
 {% include inline_image.html file="EBSDFilling_08.png" %}
 </center>
 <p>Colour now extends through holes in the grain interiors. The narrow white corridors that remain coincide with reconstructed boundaries, so the filled map does not claim a phase or orientation where the segmentation was deliberately unresolved.</p>
-<h2 id="19">Read the recovered orientation field</h2>
+<h2 id="19">Filling selected pixels</h2>
+<p>A mask restricts filling to the pixels it marks. It never fills a pixel that <code class="language-plaintext highlighter-rouge">smooth</code> would leave alone, so grain boundaries and <code class="language-plaintext highlighter-rouge">notIndexed</code> grains stay <code class="language-plaintext highlighter-rouge">notIndexed</code> whatever the mask says. A mask can select by phase, here the pixels of the enstatite grains.</p>
+{% highlight matlab %}
+% the pixels of the enstatite grains
+isEnstatite = ismember(ebsd.grainId,grains('Enstatite').id);
+ebsdEn = smooth(ebsd,F,grains,'fill',isEnstatite);
+
+plot(ebsdEn,'ipfz')
+hold on
+plot(grains.boundary,'linewidth',1.5)
+hold off
+{% endhighlight %}
+<center class="mtex-figure">
+{% include inline_image.html file="EBSDFilling_09.png" %}
+</center>
+<p>The enstatite grains are filled, while the holes in the forsterite and diopside grains remain.</p>
+<p>A mask can also use any property of the pixels. The band contrast <code class="language-plaintext highlighter-rouge">bc</code> measures the quality of the diffraction pattern. A <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel with a low band contrast probably did not see a crystal at all, for example above a pore. The next call fills only the pixels whose band contrast is at least 80; nine in ten indexed measurements exceed 85.</p>
+{% highlight matlab %}
+% the pixels with a pattern of at least moderate contrast
+hasPattern = ebsd.bc >= 80;
+ebsdBC = smooth(ebsd,F,grains,'fill',hasPattern);
+
+plot(ebsdBC('notIndexed'),'faceColor','black')
+hold on
+plot(ebsdBC('indexed'),'ipfz')
+plot(grains.boundary,'linewidth',1.5)
+hold off
+{% endhighlight %}
+<center class="mtex-figure">
+{% include inline_image.html file="EBSDFilling_10.png" %}
+</center>
+<p>The black pixels are <code class="language-plaintext highlighter-rouge">notIndexed</code>: they lie on grain boundaries or in the <code class="language-plaintext highlighter-rouge">notIndexed</code> grains. The white holes inside the grains are the pixels with a weak pattern, which the mask left unfilled.</p>
+<h2 id="22">Read the recovered orientation field</h2>
 <p>Absolute orientation colours can hide small intragranular changes. An <a href="axisAngleColorKey.html">axisAngleColorKey</a> compares every orientation with its grain's mean orientation. The misorientation axis determines the hue, and the angle controls the colour saturation up to the chosen 2.5 degree maximum.</p>
 {% highlight matlab %}
 colorKey = axisAngleColorKey(ebsdS('Fo'));
@@ -267,7 +300,7 @@ plot(grains('En').boundary,'lineWidth',4,'lineColor','r')
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
-{% include inline_image.html file="EBSDFilling_09.png" %}
+{% include inline_image.html file="EBSDFilling_11.png" %}
 </center>
 <p>The colour changes smoothly through positions that previously lacked an orientation. This continuity is the filter's reconstruction of the intragranular orientation gradient, not newly measured deformation.</p>
 <p>Compare it with the same view of the original map.</p>
@@ -289,10 +322,10 @@ plot(grains('En').boundary,'lineWidth',4,'lineColor','r')
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
-{% include inline_image.html file="EBSDFilling_10.png" %}
+{% include inline_image.html file="EBSDFilling_12.png" %}
 </center>
 <p>The original view breaks those smooth colour fields with white regions. The comparison shows exactly where filling supplied continuity and guards against reading the reconstructed pixels as independent observations.</p>
-<h2 id="22">Further reading</h2>
+<h2 id="25">Further reading</h2>
 <div>
 <ul>
 <li>F. Bachmann, R. Hielscher and H. Schaeben, <a href="https://doi.org/10.1016/j.ultramic.2011.08.002">Grain detection from 2d and 3d EBSD data - specification of the MTEX algorithm</a>, <i>Ultramicroscopy</i> 111, 1720-1733, 2011, explains the spatial grain reconstruction that makes the boundary constraint possible.</li>

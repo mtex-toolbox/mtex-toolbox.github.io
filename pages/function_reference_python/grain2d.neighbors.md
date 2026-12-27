@@ -109,7 +109,7 @@ uses row id-1 and column id-1; its shape can therefore exceed the number of sele
 Use full=True to include neighbours outside a selected set of grains.
 
 ```text
-First five neighbour pairs: [[1, 2], [1, 5], [2, 5], [2, 6], [2, 7]]
+First five neighbour pairs: [[1, 2], [1, 5], [2, 3], [2, 5], [2, 6]]
 Matrix is symmetric: True
 Each pair contributes two entries: True
 ```

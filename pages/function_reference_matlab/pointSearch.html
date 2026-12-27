@@ -1,0 +1,72 @@
+---
+title: 'pointSearch'
+
+sidebar: function_reference_sidebar
+permalink: pointSearch.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>pointSearch</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_pointSearch.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/tools/math_tools/pointSearch.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>nearest rows of X to the rows of Y</p>
+<h2 id="3">Description</h2>
+<p>Uses knnsearch and rangesearch of the Statistics and Machine Learning Toolbox when it is available. Otherwise the nearest neighbour in 2d and 3d comes from a Delaunay triangulation and everything else from a blockwise brute force search.</p>
+<h2 id="4">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+[ind,d] = pointSearch(X,Y,k)
+{% endhighlight %}
+<p>The k nearest rows of X and their distances, one row per row of Y.</p>
+</div>
+<div class="mx-form">
+{% highlight matlab %}
+[i,j] = pointSearch(X,Y,r,'range')
+{% endhighlight %}
+<p>All pairs with norm(Y(i,:) - X(j,:)) &lt;= r.</p>
+</div>
+<div class="mx-form">
+{% highlight matlab %}
+S = pointSearch(X)
+{% endhighlight %}
+<p>A searcher of X, for many searches in the same X.</p>
+</div>
+<h2 id="5">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>X</tt>
+         </td>
+         <td>
+            <tt>n x d double, or a searcher of it</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>Y</tt>
+         </td>
+         <td>
+            <tt>m x d double</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+</div>
+</body>
+</html>

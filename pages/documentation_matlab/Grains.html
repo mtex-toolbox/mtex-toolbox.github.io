@@ -46,22 +46,20 @@ grains
 grains = grain2d (y↑→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       1     258  notIndexed                    none
-     1     107   14093  Forsterite       mmm  LightSkyBlue
+     1      97   14093  Forsterite       mmm  LightSkyBlue
      2      32    1397   Enstatite       mmm  DarkSeaGreen
-     3      71     759    Diopside     12/m1     Goldenrod
+     3      63     759    Diopside     12/m1     Goldenrod
  
- boundary segments: 3921 (188891 µm)
+ boundary segments: 3956 (177197 µm)
  inner boundary segments: 1 (19 µm)
- triple points: 250
+ triple points: 246
  
  Properties: meanRotation, GOS
 {% endhighlight %}
-<p>The displayed <a href="grain2d.grain2d.html">grain2d</a> summary is the first result of reconstruction. One object holds the complete grain list, and its methods act across that list. Its three phase rows contain 210 grain sections: 107 Forsterite, 32 Enstatite, and 71 Diopside. The second output above stores a persistent <code class="language-plaintext highlighter-rouge">grainId</code> with every EBSD measurement. A grain and its measurements can therefore be selected from either side of the relationship.</p>
+<p>The displayed <a href="grain2d.grain2d.html">grain2d</a> summary is the first result of reconstruction. One object holds the complete grain list, and its methods act across that list. Its three phase rows contain 192 grain sections: 97 Forsterite, 32 Enstatite, and 63 Diopside. The second output above stores a persistent <code class="language-plaintext highlighter-rouge">grainId</code> with every EBSD measurement. A grain and its measurements can therefore be selected from either side of the relationship.</p>
 <p>Here is that relationship in one picture. The coloured points are the measured Forsterite orientations. The black lines are the boundaries of every indexed grain, including grains of the other indexed phases.</p>
 {% highlight matlab %}
-plot(ebsd('Forsterite'),ebsd('Forsterite').orientations,...
-  'ipfDirection',zvector,'micronbar','off')
+plot(ebsd('Forsterite'),'ipfz','micronbar','off')
 hold on
 plot(grains.boundary,'lineWidth',1.5)
 hold off
@@ -83,19 +81,19 @@ hold off
 <p>
 <b>Enclosure</b> - the relationship in which one grain lies entirely inside another. Seen from outside, the containing grain has a hole. Seen from inside, the contained grain is an inclusion. These are the same fact from opposite sides, and the hole is never empty: even a <code class="language-plaintext highlighter-rouge">notIndexed</code> patch is itself a grain.</p>
 <h2 id="5">Recommended reading order</h2>
-<p>Begin with <a href="GrainReconstruction.html">Reconstruction</a>. It explains the segmentation angle, <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements, and the minimum grain size. These choices shape every quantity computed afterwards.</p>
+<p>Begin with <a href="GrainReconstruction.html">Reconstruction</a>. It explains the segmentation angle, <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements, and the minimum grain size. These choices shape every quantity computed afterwards. If the map has cracks, pores or larger unindexed pockets, continue with <a href="GrainReconstructionCracks.html">Cracks, Pores and Pockets</a>, which closes each kind of region with a radius of its own.</p>
 <p>Continue with <a href="GrainSpatialPlots.html">Plot</a> and <a href="SelectingGrains.html">Select</a>. The second page distinguishes persistent grain IDs from positions in a shortened or reordered grain list.</p>
 <p>The shape route begins with <a href="ShapeParameters.html">Shape Parameters</a> for direct measurements such as area, perimeter, and diameter. Read <a href="GrainSmoothing.html">Smoothing</a> before interpreting outline length, direction, or curvature. The next pages replace each outline by a simpler description: <a href="EllipseBasedParameters.html">an ellipse</a>, <a href="HullBasedParameters.html">a convex hull</a>, or <a href="ProjectionBasedParameters.html">directional projections</a>. Each preserves different information, so choose according to the expected shape.</p>
 <p>
 <a href="GrainOrientationParameters.html">Orientation Parameters</a> describes the mean orientation and the orientation spread inside each grain. <a href="Grain_dispersion_axes.html">Dispersion Axes</a> develops a validation workflow for grains whose orientations appear to follow one dominant rotation. Both build on misorientation rather than boundary shape.</p>
 <p>
 <a href="GrainNeighbours.html">Neighbours</a> changes from a list of grains to their contact network. <a href="GrainMerge.html">Merge</a> then removes selected internal boundaries, for example between a host and a twin domain. The merge page assumes <a href="BoundaryMisorientations.html">Boundary Misorientations</a>, so visit that page in the next chapter before returning.</p>
-<p>For segmentation that a single hard angle cannot describe, continue with <a href="GrainReconstructionAdvanced.html">Advanced Reconstruction</a> and then <a href="GrainReconstructionMCL.html">Markovian Clustering</a>. The latter requires the weighted criteria introduced by the former.</p>
+<p>For segmentation that a single hard angle cannot describe, continue with <a href="GrainReconstructionAdvanced.html">Boundary Criteria</a> and <a href="GrainReconstructionDeformed.html">Deformed Microstructures</a>. <a href="GrainReconstructionMCL.html">Markovian Clustering</a> clusters the weights of a criterion of your own.</p>
 <p>Finish with <a href="GrainExport.html">Export</a>. It explains which parts of a grain object survive each exchange format. <a href="NeperInterface.html">Neper Interface</a> then connects MTEX grain sections to synthetic polycrystal generation.</p>
 <h2 id="6">Why the segmentation angle is a decision</h2>
 <p>There is no canonical grain reconstruction for every material. A grain in a textbook is a volume of material with a continuous lattice. An EBSD map samples orientations on a plane, so converting those samples into regions requires a rule chosen for the analysis.</p>
 <p>Angles of 10 or 15 degrees are long-standing conventions for separating low- and high-angle boundaries. The Read-Shockley model explains why the energy of a simple low-angle boundary rises with misorientation, but the transition and high-angle energy depend on material and boundary character. The chosen angle is therefore not an independently measured specimen value.</p>
-<p>Deformed material makes the choice especially visible. A bent lattice can accumulate orientation change gradually, so one angle may keep it whole while another splits it into several grains. The literature supports more than one useful grain definition, which is why Advanced Reconstruction and Markovian Clustering offer different answers rather than a universal fix.</p>
+<p>Deformed material makes the choice especially visible. A bent lattice can accumulate orientation change gradually, so one angle may keep it whole while another splits it into several grains. The literature supports more than one useful grain definition, which is why <a href="GrainReconstructionDeformed.html">Deformed Microstructures</a> offers several answers rather than a universal fix.</p>
 <h2 id="7">What a two-dimensional boundary leaves unknown</h2>
 <p>A physical interface is a structure a few atoms thick. Its macroscopic crystallographic character takes five parameters: three for the misorientation between the crystals and two for the interface-plane normal.</p>
 <p>A polished two-dimensional map supplies the misorientation and the trace where the interface cuts the surface. It does not supply the inclination of each interface plane. Recovering that missing parameter requires 3D data, or a stereological estimate from many boundary traces rather than a claim about one segment.</p>

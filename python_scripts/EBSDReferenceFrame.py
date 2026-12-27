@@ -78,7 +78,7 @@ EulerCorrection
 # east, $y$ south and $z$ into the screen.
 
 # %%
-plot(ebsd['olivine'], ebsd['olivine'].orientations, ipfDirection=zvector, refFrame=True)
+plot(ebsd['olivine'], ipfDirection=zvector, refFrame=True)
 
 # %% [markdown]
 # ## Screen layout is a different question
@@ -93,7 +93,7 @@ plot(ebsd['olivine'], ebsd['olivine'].orientations, ipfDirection=zvector, refFra
 
 # %%
 # draw x down and y east for this plot only
-plot(ebsd['olivine'], ebsd['olivine'].orientations, ipfDirection=zvector, how2plot='x↓→y', refFrame=True)
+plot(ebsd['olivine'], ipfDirection=zvector, how2plot='x↓→y', refFrame=True)
 
 # %% [markdown]
 # The two screen directions are unchanged, but the axes drawn along them have swapped: $x$
@@ -136,7 +136,7 @@ numLargeGrains
 
 # %%
 # draw the measured orientations and overlay the crystal shapes
-plot(ebsd['olivine'], ebsd['olivine'].orientations, refFrame=True, ipfDirection=zvector, location='se')
+plot(ebsd['olivine'], ipfDirection=zvector, refFrame=True, location='se')
 hold(True)
 plot(largeGrains, cS, colored=True)
 hold(False)
@@ -186,7 +186,7 @@ grains = calcGrains(ebsd_rot)
 largeGrains = grains[grains.numPixel > 500]
 
 # put the reference-frame indicator where no crystal covers it
-plot(ebsd_rot['olivine'], ebsd_rot['olivine'].orientations, ipfDirection=zvector, refFrame=True, location='ne')
+plot(ebsd_rot['olivine'], ipfDirection=zvector, refFrame=True, location='ne')
 
 # overlay the crystal shapes
 hold(True)
@@ -214,7 +214,7 @@ grains = calcGrains(ebsd_rot)
 # select only large grains
 largeGrains = grains[grains.numPixel > 500]
 
-plot(ebsd_rot['olivine'], ebsd_rot['olivine'].orientations, ipfDirection=zvector, refFrame=True, location='se')
+plot(ebsd_rot['olivine'], ipfDirection=zvector, refFrame=True, location='se')
 
 # overlay the crystal shapes
 hold(True)
@@ -253,7 +253,7 @@ grains = calcGrains(ebsd_rot)
 # select only large grains
 largeGrains = grains[grains.numPixel > 500]
 
-plot(ebsd_rot['olivine'], ebsd_rot['olivine'].orientations, ipfDirection=zvector, refFrame=True, location='se')
+plot(ebsd_rot['olivine'], ipfDirection=zvector, refFrame=True, location='se')
 
 # overlay the crystal shapes
 hold(True)

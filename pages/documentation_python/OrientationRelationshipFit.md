@@ -80,14 +80,12 @@ p2cGlobal
 misorientation (Iron fcc → Iron bcc (old))
   (111) || (011)   [101̅] || [111̅]
  optimizing parent to child orientation relationship
-  scanning 398 orientations
-  (102.23°,  8.99°,303.54°)  2.291
-  (102.35°,  8.96°,303.47°)  2.287
-  (102.36°,  8.96°,303.47°)  2.287
+  scanning 397 orientations
+  ( 81.62°,  8.94°,232.81°)  1.298
 misorientation (Iron fcc → Iron bcc (old))
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   347  8.97  56.8
+  81.6  8.94   233
 ```
 
 ## Inspect the residuals
@@ -99,7 +97,7 @@ variant.
 ```python
 plt.close('all')
 plt.hist(fitGlobal / degree, bins=50)
-plt.axvline(np.nanquantile(fitGlobal, 0.9) / degree, color='k', linestyle='--', label='90% cutoff')
+plt.axvline(np.nanquantile(fitGlobal, 0.5) / degree, color='k', linestyle='--', label='50% cutoff')
 plt.legend()
 plt.xlabel('disorientation to the closest variant in degrees')
 plt.ylabel('number of neighbouring grain pairs')
@@ -108,8 +106,8 @@ plt.ylabel('number of neighbouring grain pairs')
 <center class="mtex-figure"><img class="inline" src="figures/python/OrientationRelationshipFit-6.png"></center>
 
 Notice the main population at small residuals and the longer tail. Not every neighbouring
-pair belongs to one former parent grain. The default fit therefore uses the best 90 percent
-rather than allowing the tail to pull an ordinary mean away from the main population.
+pair belongs to one former parent grain. The default fit therefore uses the best half rather
+than allowing the tail to pull an ordinary mean away from the main population.
 
 The `quantile` option changes that retained fraction. The `threshold` option caps the loss
 of larger residuals. Use a threshold in degrees only when the experiment supplies a
@@ -129,23 +127,16 @@ localToGlobal
 
 ```text
  optimizing parent to child orientation relationship
-  (335.80°, 10.53°, 65.80°)  4.011
-  (339.00°, 10.45°, 63.23°)  3.568
-  (341.88°, 10.74°, 61.13°)  3.087
-  (344.84°, 10.65°, 58.59°)  2.806
-  (346.44°, 10.46°, 57.26°)  2.693
-  (347.25°, 10.34°, 56.61°)  2.658
-  (347.58°, 10.28°, 56.35°)  2.65
-  (347.71°, 10.26°, 56.25°)  2.648
-  (347.00°, 10.01°, 57.10°)  2.604
-  (347.14°,  9.91°, 57.08°)  2.558
-  (346.71°,  9.31°, 57.61°)  2.348
-  (347.39°,  8.97°, 56.82°)  2.284
+  (335.80°, 10.53°, 65.80°)  2.873
+  (337.20°, 10.52°, 64.67°)  2.744
+  (337.43°, 11.19°, 64.97°)  2.402
+  (337.84°, 11.38°, 64.51°)  2.374
+  (337.80°, 11.45°, 64.53°)  2.373
 misorientation (Iron fcc → Iron bcc (old))
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   347  8.97  56.8
-0
+   338  11.4  64.5
+3.9691
 ```
 
 The printed value is the angular separation of the two fitted ORs. The global solution is a
@@ -185,16 +176,16 @@ misorientation (Iron bcc (old) → Iron bcc (old))
   Bunge Euler angles in degree
   phi1   Phi   phi2
      0     0      0
-   318   105    222
-   221    77   38.9
-  89.1   176   90.9
-   141    77    319
+   218  76.4    322
+   141   102    144
+   179   178  0.654
+  36.3   102   38.9
      ⋮     ⋮      ⋮
-   322  93.2    312
-   179   162  0.649
-  38.7  88.1   53.2
-   139  89.6    230
-   347  17.9    193
+   218    89   51.5
+   270   162    270
+   319  92.4    128
+  39.4  89.5    310
+  81.6  17.9   98.4
 ```
 
 In symbols, each member is `p2c * inv(S) * inv(p2c)`. This is the parent point group
@@ -219,8 +210,8 @@ np.unique(np.round(angle(c2c) / degree, 2))
 ```
 
 ```text
-array([ 0.  ,  4.11,  9.84, 12.68, 15.17, 17.61, 17.95, 50.9 , 51.29,
-       51.84, 52.51, 52.9 , 56.12, 56.26, 56.77, 59.82, 60.34])
+array([ 0.  ,  2.75, 10.79, 12.64, 14.34, 17.74, 17.88, 50.94, 51.17,
+       51.47, 53.06, 53.39, 55.61, 55.99, 57.39, 60.03, 60.48])
 ```
 
 ## See the axis fit
@@ -256,7 +247,7 @@ omega = np.min(angle(mori.reshape(-1, 1), c2c[isInformative].reshape(1, -1)), ax
 ```
 
 `calcParent2Child` minimises a trimmed chordal misfit. It averages `1 - cos(omega)` over the
-best `quantile` fraction of the observations, which is 90 percent by default. This robust
+best `quantile` fraction of the observations, which is half of them by default. This robust
 objective limits the influence of pairs from different parents.
 
 The misfit is unchanged when `p2c` is multiplied by child symmetry on the left or parent
@@ -280,7 +271,7 @@ c2c[k - 1] * p2cVariants[k - 1]
 misorientation (Iron fcc → Iron bcc (old))
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   347  8.97  56.8
+  81.6  8.94   233
 ```
 
 A noisy observation therefore votes for an OR near the true one. Averaging many such votes
@@ -315,7 +306,7 @@ np.linalg.norm(Aeven, 2)
 ```
 
 ```text
-3.4736e-15
+2.3215e-15
 ```
 
 This cancellation follows from group theory. The three-dimensional vector representation of

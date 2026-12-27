@@ -81,7 +81,7 @@ p2cGlobal = misorientation (Iron fcc → Iron bcc (old))
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  96.5525 45.6916 272.976
+  99.2662 8.91482 216.337
 {% endhighlight %}
 <h2 id="6">Inspect the residuals</h2>
 <p>The second output contains one residual for every input misorientation. A residual is the disorientation to the closest predicted child-to-child variant, excluding the identity variant.</p>
@@ -89,7 +89,7 @@ p2cGlobal = misorientation (Iron fcc → Iron bcc (old))
 close all
 histogram(fitGlobal./degree)
 hold on
-xline(quantile(fitGlobal,0.9)./degree,'--k','90% cutoff')
+xline(quantile(fitGlobal,0.5)./degree,'--k','50% cutoff')
 hold off
 xlabel('disorientation to the closest variant in degrees')
 ylabel('number of neighbouring grain pairs')
@@ -97,7 +97,7 @@ ylabel('number of neighbouring grain pairs')
 <center class="mtex-figure">
 {% include inline_image.html file="OrientationRelationshipFit_01.png" %}
 </center>
-<p>Notice the main population at small residuals and the longer tail. Not every neighbouring pair belongs to one former parent grain. The default fit therefore uses the best 90 percent rather than allowing the tail to pull an ordinary mean away from the main population.</p>
+<p>Notice the main population at small residuals and the longer tail. Not every neighbouring pair belongs to one former parent grain. The default fit therefore uses the best half rather than allowing the tail to pull an ordinary mean away from the main population.</p>
 <p>The <code class="language-plaintext highlighter-rouge">'quantile'</code> option changes that retained fraction. The <code class="language-plaintext highlighter-rouge">'threshold'</code> option caps the loss of larger residuals. Use a threshold in degrees only when the experiment supplies a defensible angular tolerance; otherwise the default quantile needs no new scale.</p>
 <h2 id="8">Compare local and global fits</h2>
 <p>The <code class="language-plaintext highlighter-rouge">'local'</code> option skips the scan and starts the fixed-point iteration at the supplied relationship. It is useful when the starting OR is already trusted.</p>
@@ -110,16 +110,36 @@ localToGlobal = angle(p2cLocal,p2cGlobal)./degree
 p2cLocal = misorientation (Iron fcc → Iron bcc (old))
  
   Bunge Euler angles in degree
-    phi1     Phi    phi2
-  348.14 10.2947 55.8811
+     phi1     Phi    phi2
+  351.309 10.5071   52.81
  
 localToGlobal =
-    1.4594
+    1.6206
 {% endhighlight %}
-<p>The printed value is the angular separation of the two fitted ORs. The global solution is a good degree away from the KS-started local result and gives the lower objective value. That difference is not negligible when habit planes are computed from the fitted relationship.</p>
-<p>Nishiyama-Wassermann, Pitsch, and Greninger-Trojano starting relationships all reach the better basin on this map; Kurdjumov-Sachs does not. The complete scan is therefore the default. The supplied starting OR remains one candidate, so scanning cannot discard a better local result. It costs about two and a half times one local fit on this data.</p>
+<p>The printed value is the angular separation of the two fitted ORs. The KS-started fit stops in a basin of higher misfit, 1.6 degrees from the global one. Local fits started from Nishiyama-Wassermann or Greninger-Trojano reach the global fit, those from Pitsch and Bain stop 5 to 7 degrees away. That difference is not negligible when habit planes are computed from the fitted relationship.</p>
+<p>The supplied starting OR remains one candidate of the scan. On this data the scan costs a little more than twice one local fit.</p>
 <p>The scan is deterministic. Its subsamples stride through an angle-sorted list instead of drawing at random, so repeated fits to the same data return the same result. A local fit reaches a stationary point rather than a guaranteed best fit, so its starting relationship can decide the answer. Use <code class="language-plaintext highlighter-rouge">'local'</code> when refining a trusted OR or fitting many small data sets in a loop, where the fixed cost of the scan dominates.</p>
-<h2 id="10">The model: child variants determine the observed misorientations</h2>
+<h2 id="10">Refit to a reconstruction</h2>
+<p>The fit so far uses pairs of child grains, some of which have different parents. After a reconstruction the parent of every child grain is known. <a href="parentGrainReconstructor.calcParent2Child.html"><code class="language-plaintext highlighter-rouge">job.calcParent2Child</code></a> then compares the child grains with the parent orientation around them.</p>
+<p>The reconstruction here starts on purpose from the worse, local fit. <a href="parentGrainReconstructor.revert.html"><code class="language-plaintext highlighter-rouge">revert</code></a> takes back the parent orientations and keeps the refitted OR, so the two steps can be repeated.</p>
+{% highlight matlab %}
+job.p2c = p2cLocal;
+angleToGlobal = zeros(1,3);
+for k = 1:3
+  angleToGlobal(k) = angle(job.p2c,p2cGlobal)./degree;
+  job.calcParentFromNeighborEnergy('twin',CSL(3,csParent));
+  job.calcParent2Child;
+  job.revert;
+end
+angleToGlobal
+{% endhighlight %}
+
+{% highlight plaintext %}
+angleToGlobal =
+    1.6206    0.1984    0.1180
+{% endhighlight %}
+<p>One round brings the OR from 1.6 degrees to 0.2 degrees of the global fit, the second one to about 0.1 degrees, and further rounds hardly move it. The reconstruction tolerates an OR that is off by a degree or two, and the refit then removes the error. A refit that moves the OR by more than a few tenths of a degree is therefore a reason to repeat the reconstruction.</p>
+<h2 id="12">The model: child variants determine the observed misorientations</h2>
 <p>A <a href="ParentChildVariants.html">variant</a> is one crystallographically equivalent child orientation predicted from a single parent orientation by a known OR. For a parent orientation <code class="language-plaintext highlighter-rouge">oriParent</code>, the possible child variants have the form <code class="language-plaintext highlighter-rouge">p2c * S</code>, where <code class="language-plaintext highlighter-rouge">S</code> runs through the parent point group.</p>
 <p>Two child grains from one parent may select different variants. Their possible child-to-child misorientations are the following set.</p>
 {% highlight matlab %}
@@ -148,24 +168,24 @@ unique(round(angle(c2c)./degree,2)).'
 {% highlight plaintext %}
 ans =
          0
-    4.4500
-    9.4200
-   12.5600
-   15.2400
-   17.3600
-   17.7800
-   50.9800
-   51.4600
-   52.1200
-   52.5100
-   52.8500
-   55.8400
-   56.5400
-   57.0200
-   59.6700
-   60.3100
+    3.0300
+   10.5500
+   12.6000
+   14.4600
+   17.6500
+   17.8300
+   50.9600
+   51.2300
+   51.5900
+   52.9800
+   53.3100
+   55.7700
+   56.1600
+   57.1400
+   60.0300
+   60.4500
 {% endhighlight %}
-<h2 id="13">See the axis fit</h2>
+<h2 id="15">See the axis fit</h2>
 <p>The coloured density shows axes of the measured child-to-child misorientations. Black squares mark axes predicted by the fitted OR.</p>
 {% highlight matlab %}
 plot(mori.axis,'contourf','fundamentalRegion','halfwidth',5*degree)
@@ -180,15 +200,15 @@ hold off
 </center>
 <p>Notice that the black squares lie on the main measured axis clusters. Fitting an OR is therefore mainly an axis-alignment problem: it rotates the parent's symmetry axes onto those observed clusters.</p>
 <p>The predicted set also contains the identity rotation at zero degrees. It is produced by <code class="language-plaintext highlighter-rouge">S = identity</code> for every possible OR and carries no information about the fit. <code class="language-plaintext highlighter-rouge">calcParent2Child</code> excludes this identity variant.</p>
-<h2 id="15">The objective function</h2>
+<h2 id="17">The objective function</h2>
 <p>For a candidate OR, the residual of each observation is its disorientation to the closest informative child-to-child variant.</p>
 {% highlight matlab %}
 omega = min(angle_outer(mori,c2c(isInformative)),[],2);
 {% endhighlight %}
 <p>
-<code class="language-plaintext highlighter-rouge">calcParent2Child</code> minimises a trimmed chordal misfit. It averages <code class="language-plaintext highlighter-rouge">1 - cos(omega)</code> over the best <code class="language-plaintext highlighter-rouge">quantile</code> fraction of the observations, which is 90 percent by default. This robust objective limits the influence of pairs from different parents.</p>
+<code class="language-plaintext highlighter-rouge">calcParent2Child</code> minimises a trimmed chordal misfit. It averages <code class="language-plaintext highlighter-rouge">1 - cos(omega)</code> over the best <code class="language-plaintext highlighter-rouge">quantile</code> fraction of the observations, which is half of them by default. This robust objective limits the influence of pairs from different parents.</p>
 <p>The misfit is unchanged when <code class="language-plaintext highlighter-rouge">p2c</code> is multiplied by child symmetry on the left or parent symmetry on the right. Its search domain is therefore the misorientation fundamental region of the phase pair. For cubic-to-cubic symmetry its volume is <code class="language-plaintext highlighter-rouge">8*pi^2/(24*24)</code>, or about 0.137 radians cubed. The domain is only three-dimensional, which makes a complete scan practical.</p>
-<h2 id="17">The fixed-point algorithm</h2>
+<h2 id="19">The fixed-point algorithm</h2>
 <p>Each observation becomes a direct measurement of the OR once a variant has been assigned. If <code class="language-plaintext highlighter-rouge">mori</code> exactly equals the variant <code class="language-plaintext highlighter-rouge">c2c(k)</code>, the following product returns <code class="language-plaintext highlighter-rouge">p2cGlobal</code> itself.</p>
 {% highlight matlab %}
 k = 5;
@@ -200,7 +220,7 @@ ans = misorientation (Iron fcc → Iron bcc (old))
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  96.5525 45.6916 272.976
+  99.2662 8.91482 216.337
 {% endhighlight %}
 <p>A noisy observation therefore votes for an OR near the true one. Averaging many such votes averages away part of the noise. One iteration performs four operations:</p>
 <div>
@@ -212,7 +232,7 @@ ans = misorientation (Iron fcc → Iron bcc (old))
 </ul>
 </div>
 <p>The vote depends on the current <code class="language-plaintext highlighter-rouge">p2c</code>, so this is a fixed-point iteration rather than a descent step. The misfit need not decrease at every step. The implementation therefore backtracks whenever a full step does not lower the objective.</p>
-<h2 id="19">Why the iteration converges</h2>
+<h2 id="21">Why the iteration converges</h2>
 <p>Write <code class="language-plaintext highlighter-rouge">p2c = pStar * exp(xi)</code> for a small error <code class="language-plaintext highlighter-rouge">xi</code> around the solution. A vote from variant <code class="language-plaintext highlighter-rouge">k</code> has error <code class="language-plaintext highlighter-rouge">R_k' * xi</code>, where <code class="language-plaintext highlighter-rouge">R_k</code> is the matrix of the corresponding parent symmetry operation. One iteration maps the error with</p>
 <p>\[A = \sum_k w_k R_k^{\prime},\]</p>
 <p>where <code class="language-plaintext highlighter-rouge">w_k</code> is the fraction assigned to variant <code class="language-plaintext highlighter-rouge">k</code>. The matrix <code class="language-plaintext highlighter-rouge">A</code> is an average of rotation matrices, so its norm cannot exceed one and the local iteration cannot diverge.</p>
@@ -231,9 +251,9 @@ ans =
    1.9307e-15
 {% endhighlight %}
 <p>This cancellation follows from group theory. The three-dimensional vector representation of the cubic rotation group has no copy of the trivial representation. A martensitic microstructure usually populates many variants, so the error contracts in only a handful of iterations.</p>
-<p>Removing the identity operation gives <code class="language-plaintext highlighter-rouge">A = -I/23</code> for even occupancy. Its convergence rate is therefore <code class="language-plaintext highlighter-rouge">1/23</code> per iteration. On this map the variant occupancies range from 1.5 to 12 percent, and the measured local rate is about 0.24 per iteration.</p>
+<p>Removing the identity operation gives <code class="language-plaintext highlighter-rouge">A = -I/23</code> for even occupancy. Its convergence rate is therefore <code class="language-plaintext highlighter-rouge">1/23</code> per iteration. On this map the variant occupancies range from below 0.1 to 15.5 percent. The spectral radius of <code class="language-plaintext highlighter-rouge">A</code> is about 0.26.</p>
 <p>The iteration stalls only if <code class="language-plaintext highlighter-rouge">A</code> has an eigenvalue with modulus one. That requires every populated variant to share a common rotation axis. Two populated variants with non-parallel axes are enough to rule this out.</p>
-<h2 id="21">What the classical damping factor does</h2>
+<h2 id="23">What the classical damping factor does</h2>
 <p>Classical implementations average the old and new estimates, using a weight <code class="language-plaintext highlighter-rouge">alpha</code> on the old estimate. In the linearised error map this replaces <code class="language-plaintext highlighter-rouge">A</code> by</p>
 <p>\[(\alpha I + A)/(1 + \alpha).\]</p>
 <p>An eigenvalue <code class="language-plaintext highlighter-rouge">lambda</code> becomes <code class="language-plaintext highlighter-rouge">(alpha + lambda)/(1 + alpha)</code>. The damping factor can therefore cancel a negative real eigenvalue exactly. This explains the traditional <code class="language-plaintext highlighter-rouge">alpha = 1/numSym(csParent)</code> default. For even occupancy the eigenvalue is <code class="language-plaintext highlighter-rouge">-1/23</code>, and <code class="language-plaintext highlighter-rouge">1/24</code> nearly cancels it.</p>
@@ -313,15 +333,18 @@ ans =
    </table>
 </p>
 <p>The last row is the important counterexample. Fourfold operations give <code class="language-plaintext highlighter-rouge">A</code> complex eigenvalues, and a real shift cannot move that conjugate pair towards zero. Damping treats oscillation along a direction, not rotation between directions.</p>
-<p>On this map the eigenvalues are <code class="language-plaintext highlighter-rouge">-0.238</code>, <code class="language-plaintext highlighter-rouge">-0.099</code>, and <code class="language-plaintext highlighter-rouge">0.021</code>. Theory predicts that <code class="language-plaintext highlighter-rouge">alpha = 0.11</code> would roughly halve the asymptotic rate. Measured from several starting points, however, no tested damping shortened the fit. Undamped fits needed 12, 23, and 18 iterations. With <code class="language-plaintext highlighter-rouge">alpha = 1/24</code> they needed 13, 24, and 19 iterations. With <code class="language-plaintext highlighter-rouge">alpha = 1/4</code> they needed 15, 22, and at least 25 iterations. The middle <code class="language-plaintext highlighter-rouge">alpha = 1/4</code> fit had not converged at the iteration cap. All runs stopped at the same misfit.</p>
+<p>On this map the eigenvalues are <code class="language-plaintext highlighter-rouge">-0.256</code>, <code class="language-plaintext highlighter-rouge">-0.054</code>, and <code class="language-plaintext highlighter-rouge">0.005</code>. Theory predicts that <code class="language-plaintext highlighter-rouge">alpha = 0.13</code> would more than halve the asymptotic rate. Measured from several starting points, however, no tested damping shortened the fit. Undamped fits needed 15, 4, and 18 iterations. With <code class="language-plaintext highlighter-rouge">alpha = 1/24</code> they needed 15, 5, and 19 iterations. With <code class="language-plaintext highlighter-rouge">alpha = 1/4</code> they needed 19, 6, and 23 iterations. Each start reached the same misfit with every damping.</p>
 <p>The asymptotic rate governs only the final digits. Early iterations are dominated by changing variant assignments and changing membership of the trimmed set. Damping merely shortens those early steps. MTEX therefore leaves the iteration undamped and uses backtracking for steps that do not descend.</p>
-<h2 id="22">References</h2>
+<h2 id="24">References</h2>
 <div>
 <ul>
 <li>T. Nyyss&ouml;nen, M. Isakov, P. Peura, and V.-T. Kuokkala, <a href="https://doi.org/10.1007/s11661-016-3462-2">Iterative determination of the orientation relationship between austenite and martensite from a large amount of grain pair misorientations</a>, <i>Metallurgical and Materials Transactions A</i> 47 (2016), 2587-2590, gives the iterative OR-fitting method.</li>
 <li>T. Nyyss&ouml;nen, P. Peura, and V.-T. Kuokkala, <a href="https://doi.org/10.1007/s11661-018-4904-9">Crystallography, morphology, and martensite transformation of prior austenite in intercritically annealed high-aluminum steel</a>, <i>Metallurgical and Materials Transactions A</i> 49 (2018), 6426-6441, provides the reconstruction setting used by the example.</li>
 </ul>
 </div>
+<h2 id="25">Next</h2>
+<p>
+<a href="MaParentGrainReconstructionAdvanced.html">Options of the Neighbour Energy</a> continues with the choice of the parent orientations once the OR is fitted.</p>
 </div>
 </body>
 </html>

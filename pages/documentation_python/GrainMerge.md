@@ -44,7 +44,7 @@ ebsd = mtexdata('twins')
 
 # reconstruct and smooth the grains
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=3)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 grains = grains['indexed']
 
 # compute the mean-orientation colours without printing a colour-key notice
@@ -80,9 +80,9 @@ twinBoundary
 
 ```text
 grainBoundary (y↑→x)
-  size: 1379 segments, 67 chains
+  size: 750 segments, 63 chains
   segments  length  mineral 1  mineral 2
-      1379  358 µm  Magnesium  Magnesium
+       750  365 µm  Magnesium  Magnesium
 ```
 
 ```python
@@ -91,7 +91,7 @@ print(f'Mg-Mg segments: {len(gB)}, candidate twin segments: {len(twinBoundary)},
 ```
 
 ```text
-Mg-Mg segments: 2663, candidate twin segments: 1379, percent: 51.784
+Mg-Mg segments: 1295, candidate twin segments: 750, percent: 57.915
 ```
 
 ```python
@@ -103,9 +103,9 @@ hold(False)
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainMerge-6.png"></center>
 
-The white traces follow the narrow lamellae. With this boundary sampling, 1406 of 2696
+The white traces follow the narrow lamellae. With this boundary sampling, 730 of 1260
 magnesium-to-magnesium segments pass the five-degree test. A segment count is not a count
-of physical twins, and smoothing or resampling the same traces can change it. The
+of physical twins, and smoothing the same traces can change it. The
 tolerance is also an analyst choice: these are candidate twin boundaries, not proof of
 the mechanism or of which side is the parent.
 [Inferring Twin Boundaries](TwinningBoundaries_py.html) develops those limitations.
@@ -131,7 +131,7 @@ hold(False)
 ```
 
 ```text
-grains before: 91, after: 28
+grains before: 89, after: 28
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainMerge-7.png"></center>
@@ -168,15 +168,15 @@ grain2d (y↑→x)
   size: 6
   Phase  Grains           Mineral    Color         Symmetry  Crystal reference frame
   1      6 (1512 pixels)  Magnesium  LightSkyBlue  6/mmm     Magnesium
-  boundary segments: 298, inner: 0, triple points: 20
+  boundary segments: 137, inner: 0, triple points: 20
   properties       : parentId
         Id   Phase  Pixels        meanRotation         GOS
-        42       1     346     (72°,168°,202°)     0.00997
-        43       1      63      (19°,80°,220°)     0.00867
-        47       1      12      (21°,79°,220°)      0.0133
-        48       1     274      (20°,78°,220°)     0.00772
-        52       1     811     (71°,168°,200°)     0.00875
-        65       1       6      (20°,79°,219°)      0.0102
+        41       1     346     (72°,168°,202°)     0.00997
+        42       1      63      (19°,80°,220°)     0.00867
+        46       1      12      (21°,79°,220°)      0.0133
+        47       1     274      (20°,78°,220°)     0.00772
+        51       1     811     (71°,168°,200°)     0.00875
+        64       1       6      (20°,79°,219°)      0.0102
 ```
 
 ## Which child domains are twins
@@ -212,7 +212,7 @@ twinAreaPercent
 ```
 
 ```text
-16.6372
+16.8283
 ```
 
 ```python
@@ -288,7 +288,7 @@ print(f'weighted value higher in {np.count_nonzero(weightedGOS > unweightedGOS)}
 ```
 
 ```text
-weighted value higher in 14 of 28 parents, maximum increase 0.57867 degrees
+weighted value higher in 15 of 28 parents, maximum increase 0.57614 degrees
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainMerge-13.png"></center>

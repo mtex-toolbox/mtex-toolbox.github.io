@@ -40,9 +40,8 @@ ori = titanium.orientations;
 % display the number of orientations used in the estimate
 numOrientations = length(ori)
 
-% colour the map with one explicit inverse pole figure key
-ipfKey = ipfColorKey(ori);
-plot(titanium,ipfKey.orientation2color(ori))
+% colour the map by the crystal direction parallel to z
+plot(titanium,'ipfz')
 {% endhighlight %}
 
 {% highlight plaintext %}
@@ -102,7 +101,7 @@ mtexColorbar('title','measured intensity')
 {% endhighlight %}
 
 {% highlight plaintext %}
-pf = PoleFigure (y↑→x)
+pf = PoleFigure (mmm → y↑→x)
   crystal symmetry : mmm
  
   h = (104), r = 72 × 17 points
@@ -135,7 +134,7 @@ poleFigureODFMaximum = max(odfFromPoleFigures,'numLocal',1)
 
 {% highlight plaintext %}
 poleFigureODFMaximum =
-   17.7768
+   17.7220
 {% endhighlight %}
 <p>The maximum is 17.8 mrd, so this reconstructed texture is sharper than the titanium estimate under their respective smoothing choices. Peak height alone should not be used to compare specimens unless the estimation and reconstruction settings are also comparable.</p>
 <p>The first validation is to recalculate the measured reflections.</p>

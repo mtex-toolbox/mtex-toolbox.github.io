@@ -27,7 +27,7 @@ from mtex import *
 ebsd = mtexdata('alphaBetaTitanium', verbose=False)
 
 # plot the measured alpha phase with inverse pole figure colours
-plot(ebsd['Ti (alpha)'], ebsd['Ti (alpha)'].orientations, figSize='large')
+plot(ebsd['Ti (alpha)'], ipfDirection=zvector, figSize='large')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TiBetaReconstruction-1.png"></center>
@@ -98,11 +98,11 @@ parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area   reconstructed
   parent  Ti (BETA)   432       428     0.23%  0%           
-  child   Ti (alpha)  622       45804   100%                
+  child   Ti (alpha)  622       45606   100%                
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
    p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
+   c2c fit: 0.7°, 0.98°, 1.3°, 1.7° (quintiles)
 ```
 
 The displayed `job` summary reports the current parent and child grain counts, areas, and
@@ -159,13 +159,13 @@ parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area   reconstructed
   parent  Ti (BETA)   432       428     0.23%  0%           
-  child   Ti (alpha)  622       45804   100%                
+  child   Ti (alpha)  622       45606   100%                
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
    p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
+   c2c fit: 0.7°, 0.98°, 1.3°, 1.7° (quintiles)
 
- variant graph: 546482 entries
+ variant graph: 472338 entries
 ```
 
 ## Cluster candidate variants
@@ -184,14 +184,14 @@ parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area   reconstructed
   parent  Ti (BETA)   432       428     0.23%  0%           
-  child   Ti (alpha)  622       45804   100%                
+  child   Ti (alpha)  622       45606   100%                
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
    p2c fit: 0.82°, 1.2°, 1.6°, 3.1° (quintiles)
-   c2c fit: 0.71°, 1°, 1.3°, 1.8° (quintiles)
+   c2c fit: 0.7°, 0.98°, 1.3°, 1.7° (quintiles)
 
- votes: 45804 × 1
-   probabilities: 100%, 99%, 98%, 93% (quintiles)
+ votes: 45606 × 1
+   probabilities: 100%, 99%, 98%, 92% (quintiles)
 ```
 
 The rows of `job.votes.prob` contain the candidate probabilities. The matching columns of
@@ -218,16 +218,16 @@ reconstructedFraction
 parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area  reconstructed
-  parent  Ti (BETA)   432       44447   99%   96%          
-  child   Ti (alpha)  622       1785    1.1%               
+  parent  Ti (BETA)   432       44168   99%   96%          
+  child   Ti (alpha)  622       1866    1.1%               
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
-   p2c fit: 3.1°, 20°, 35°, 42° (quintiles)
-   c2c fit: 2.1°, 4.6°, 9.8°, 19° (quintiles)
+   p2c fit: 3°, 19°, 35°, 42° (quintiles)
+   c2c fit: 2.1°, 5°, 12°, 19° (quintiles)
 
- votes: 1785 × 1
+ votes: 1866 × 1
    probabilities: 0%, 0%, 0%, 0% (quintiles)
-96.1030
+95.9084
 ```
 
 At this stage, 96.10% of the input child grains have parent orientations.
@@ -270,12 +270,12 @@ plot(job.parentGrains, parentColor, figSize='large')
 parentGrainReconstructor
 
   phase   mineral     symmetry  grains  area  reconstructed
-  parent  Ti (BETA)   432       122     99%   96%          
-  child   Ti (alpha)  622       1742    1.1%               
+  parent  Ti (BETA)   432       120     99%   96%          
+  child   Ti (alpha)  622       1828    1.1%               
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
-   p2c fit: 3.2°, 19°, 35°, 41° (quintiles)
-   c2c fit: 4°, 9.2°, 17°, 22° (quintiles)
+   p2c fit: 3°, 13°, 34°, 41° (quintiles)
+   c2c fit: 4.5°, 9.8°, 16°, 20° (quintiles)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TiBetaReconstruction-10.png"></center>
@@ -302,13 +302,13 @@ plot(job.parentGrains, parentColor, figSize='large')
 ```text
 parentGrainReconstructor
 
-  phase   mineral     symmetry  grains  area  reconstructed
-  parent  Ti (BETA)   432       41      100%  99%          
-  child   Ti (alpha)  622       223     0.2%               
+  phase   mineral     symmetry  grains  area   reconstructed
+  parent  Ti (BETA)   432       39      100%   99%          
+  child   Ti (alpha)  622       246     0.22%               
 
  OR: (110) || (0001)   [1̅11̅] || [21̅1̅0]
-   p2c fit: 3.3°, 5.6°, 16°, 31° (quintiles)
-   c2c fit: 4.7°, 8.9°, 15°, 20° (quintiles)
+   p2c fit: 3.3°, 5.5°, 16°, 31° (quintiles)
+   c2c fit: 4.8°, 9.4°, 15°, 20° (quintiles)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TiBetaReconstruction-11.png"></center>
@@ -358,13 +358,13 @@ hold(False)
 ```
 
 ```text
-[1.1865 2.1077 3.6095]
+[1.1864 2.1071 3.6063]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TiBetaReconstruction-13.png"></center>
 
 Low values indicate pixels consistent with the assigned Burgers variant. The median is 1.19
-degrees, 90% are below 2.10 degrees, and 99% are below 3.58 degrees.
+degrees, 90% are below 2.11 degrees, and 99% are below 3.67 degrees.
 
 The black outlines show whether larger mismatches collect at reconstructed parent
 boundaries rather than filling a grain interior.
@@ -375,10 +375,10 @@ The final plot returns to the measured alpha orientations. White lines show the 
 reconstructed beta-grain boundaries.
 
 ```python
-plot(ebsd['Ti (Alpha)'], ebsd['Ti (Alpha)'].orientations, figSize='large')
+plot(ebsd['Ti (Alpha)'], ipfDirection=zvector, figSize='large')
 
 hold(True)
-parentGrains = smoothBoundary(job.parentGrains, 5)
+parentGrains = smoothBoundary(job.parentGrains)
 plot(parentGrains.boundary, lineWidth=3, lineColor='White')
 hold(False)
 ```
@@ -402,7 +402,7 @@ recovered the structure visible by eye.
 
 ## Next
 
-Continue with [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) for a
+Continue with [Parent Austenite Reconstruction](MaParentGrainReconstruction.html) for a
 steel workflow that first fits the OR and then combines variant-graph reconstruction with
 further cleanup strategies.
 {% endraw %}

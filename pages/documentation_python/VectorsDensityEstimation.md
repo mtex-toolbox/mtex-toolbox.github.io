@@ -206,7 +206,7 @@ numGrainAxes
 ```
 
 ```text
-1152
+1100
 ```
 
 The reconstruction gives 1152 Forsterite grain axes instead of 152345 pixel axes.
@@ -275,8 +275,8 @@ for name, psi in [('pixels as independent', psiAsIndependent), ('pixels with gra
 ```text
 pixels as independent        1 degree
 pixels with grain ids     21.2 degree
-grains weighted by area   19.8 degree
-grains, one vote each     2.46 degree
+grains weighted by area   21.2 degree
+grains, one vote each     2.64 degree
 ```
 
 Taken as independent, the pixel axes drive the selection to the narrowest
@@ -299,7 +299,7 @@ psiConservative.halfwidth() / degree
 ```
 
 ```text
-24.3419
+22.7100
 ```
 
 It asks for 24 degrees, a little wider than UCV's 21, as it should: it takes the energies
@@ -375,7 +375,7 @@ smoothedFraction
 ```
 
 ```text
-0.1721
+0.1723
 ```
 
 The smoothed estimate assigns 0.1723, or 17.23 percent, of the population to that axial

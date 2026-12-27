@@ -37,7 +37,7 @@ ebsd = ebsd(inpolygon(ebsd,[5 2 10 5]*10^3));
 
 % reconstruct and smooth the grains
 [grains,ebsd] = calcGrains(ebsd,'minPixel',5,'alpha',10);
-grains = smoothBoundary(grains,4);
+grains = smoothBoundary(grains);
 
 % extract and plot the complete boundary list
 gB = grains.boundary;
@@ -60,15 +60,15 @@ gB
 gB = grainBoundary (y↑→x)
  
  Segments    length   mineral 1   mineral 2
-      555  27532 µm  notIndexed  Forsterite
-       32   1586 µm  notIndexed   Enstatite
-       29   1386 µm  notIndexed    Diopside
-     1178  54925 µm  Forsterite  Forsterite
-      554  26047 µm  Forsterite   Enstatite
-      440  20260 µm  Forsterite    Diopside
-       27   1278 µm   Enstatite   Enstatite
-      123   5723 µm   Enstatite    Diopside
-       22    930 µm    Diopside    Diopside
+       43  27375 µm  notIndexed  Forsterite
+        3   1558 µm  notIndexed   Enstatite
+        6   1361 µm  notIndexed    Diopside
+      529  54326 µm  Forsterite  Forsterite
+      277  26278 µm  Forsterite   Enstatite
+      245  20080 µm  Forsterite    Diopside
+       12   1261 µm   Enstatite   Enstatite
+       67   5642 µm   Enstatite    Diopside
+       13    920 µm    Diopside    Diopside
 {% endhighlight %}
 <p>The rows involving <code class="language-plaintext highlighter-rouge">notIndexed</code> combine two situations. Some segments border a connected <code class="language-plaintext highlighter-rouge">notIndexed</code> area, whose diffraction patterns could not be indexed. Others lie on the outer rim, where a grain is cut off by the scan and has no neighbour on the other side. <a href="SelectingGrains.html">Selecting Grains</a> shows how to identify grains at that rim.</p>
 <h2 id="5">By the phases on either side</h2>
@@ -111,14 +111,14 @@ mori = misorientation (Forsterite → Enstatite)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  239.134 51.5067 125.138
+  241.427 111.291 311.915
  
  
 ans = misorientation (Enstatite → Forsterite)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  54.8624 51.5067 300.866
+  228.085 111.291 298.573
 {% endhighlight %}
 <p>The two phase orders select the same physical segments, but reversing the sides also reverses the walk along every boundary chain. The segments are consequently not returned in the same row order. Corresponding segments have exactly inverse misorientations, but <code class="language-plaintext highlighter-rouge">gB('En','Fo').misorientation(1)</code> is a different segment from the first one selected above.</p>
 <h2 id="11">By grain</h2>
@@ -136,8 +136,9 @@ hold off
 ans = grainBoundary (y↑→x)
  
  Segments   length   mineral 1  mineral 2
-       23  1077 µm  Forsterite   Diopside
-        7   311 µm   Enstatite   Diopside
+       35  3065 µm  Forsterite  Enstatite
+        3   294 µm   Enstatite  Enstatite
+        5   452 µm   Enstatite   Diopside
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="BoundarySelect_04.png" %}
@@ -159,12 +160,12 @@ hold off
 ans = grainBoundary (y↑→x)
  
  Segments  length   mineral 1   mineral 2
-       11  482 µm  Forsterite  Forsterite
+        6  468 µm  Forsterite  Forsterite
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="BoundarySelect_05.png" %}
 </center>
-<p>The display reports 11 inner-boundary segments in this barely deformed rock. The red segments sit inside connected grains rather than tracing complete grain outlines. Deformed material may contain many more, and <a href="SubGrainBoundaries.html">Subgrain Boundaries</a> explains how a two-threshold reconstruction preserves a systematic low-angle population.</p>
+<p>The display reports 6 inner-boundary segments in this barely deformed rock. The red segments sit inside connected grains rather than tracing complete grain outlines. Deformed material may contain many more, and <a href="SubGrainBoundaries.html">Subgrain Boundaries</a> explains how a two-threshold reconstruction preserves a systematic low-angle population.</p>
 <h2 id="15">By misorientation or another property</h2>
 <p>Every segment carries its misorientation. A logical condition on the misorientation angle therefore selects segments in the same way as any MATLAB logical index. Here the eligible set is first restricted to forsterite to forsterite boundaries, so every angle has one consistent pair of crystal symmetries.</p>
 {% highlight matlab %}
@@ -182,7 +183,7 @@ hold off
 gB_high = grainBoundary (y↑→x)
  
  Segments    length   mineral 1   mineral 2
-      478  22160 µm  Forsterite  Forsterite
+      211  21741 µm  Forsterite  Forsterite
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="BoundarySelect_06.png" %}

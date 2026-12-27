@@ -39,14 +39,14 @@ grainsRaw = grainsRaw(grainsRaw.numPixel > 10)
 grainsRaw = grain2d (y↑→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       6     621  notIndexed                    none
-     1     443  151150  Forsterite       mmm  LightSkyBlue
-     2     184   25465   Enstatite       mmm  DarkSeaGreen
-     3     107    6962    Diopside     12/m1     Goldenrod
+     0       4     309  notIndexed                    none
+     1     442  151201  Forsterite       mmm  LightSkyBlue
+     2     182   25511   Enstatite       mmm  DarkSeaGreen
+     3     113    7095    Diopside     12/m1     Goldenrod
  
- boundary segments: 43630 (2.1e+06 µm)
- inner boundary segments: 173 (8052 µm)
- triple points: 3403
+ boundary segments: 45596 (2e+06 µm)
+ inner boundary segments: 173 (8373 µm)
+ triple points: 3426
  
  Properties: meanRotation, GOS
 {% endhighlight %}
@@ -54,7 +54,7 @@ grainsRaw = grain2d (y↑→x)
 <p>The displayed summary identifies the phases and the number of grains that will be exported. The cutoff above and the 10 degree reconstruction threshold are also part of the result. Record them with the source map, the MTEX version, and any other processing choices.</p>
 <p>Smoothing changes polygon coordinates, areas, perimeters, and segment lengths. It does not change grain IDs, pixel counts, or mean orientations. We therefore keep <code class="language-plaintext highlighter-rouge">grainsRaw</code> for measurement-level boundary data and use a smoothed copy for shape data.</p>
 {% highlight matlab %}
-grains = smoothBoundary(grainsRaw,5);
+grains = smoothBoundary(grainsRaw);
 {% endhighlight %}
 <h2 id="3">Export a grain table</h2>
 <p>A MATLAB <a href="matlab:doc('table')"><code class="language-plaintext highlighter-rouge">table</code></a> collects one row per grain. <a href="matlab:doc('writetable')"><code class="language-plaintext highlighter-rouge">writetable</code></a> can then write the rows to CSV for a spreadsheet or a statistics package.</p>
@@ -76,14 +76,14 @@ head(T)
 {% highlight plaintext %}
 id    phase      mineral       isBoundary    numPixel     area_um2     perimeter_um    equivalentRadius_um    GOS_degree
     __    _____    ____________    __________    ________    __________    ____________    ___________________    __________
-    19      1      "Forsterite"      true           34            91250       1462.3             170.43            0.24256  
-    21      2      "Enstatite"       true           16            51473       1099.2                128            0.62956  
-    22      1      "Forsterite"      true           15            50640       996.04             126.96            0.42433  
-    27      1      "Forsterite"      true           19            55714         1056             133.17            0.17977  
-    30      1      "Forsterite"      true           26            72940       1156.8             152.37            0.28391  
-    44      1      "Forsterite"      true           51       2.0553e+05       2204.5             255.78            0.19108  
-    53      1      "Forsterite"      false          49       1.4646e+05       1600.2             215.92            0.48932  
-    54      1      "Forsterite"      false          23            65193       1081.5             144.05             0.4652
+    12      1      "Forsterite"      true           34            94657       1478.1             173.58            0.24256  
+    14      2      "Enstatite"       true           16            51257       1121.2             127.73            0.62956  
+    15      1      "Forsterite"      true           15            53280       1011.7             130.23            0.42433  
+    19      1      "Forsterite"      true           19            60404       1120.2             138.66            0.17977  
+    22      1      "Forsterite"      true           26            70343       1150.4             149.64            0.28391  
+    34      1      "Forsterite"      true           51         2.29e+05       2069.4             269.99            0.19108  
+    40      1      "Forsterite"      false          49       1.4496e+05       1631.5             214.81            0.48932  
+    41      1      "Forsterite"      false          23            68695       1115.2             147.87             0.4652
 {% endhighlight %}
 <h2 id="4">Add mean orientations</h2>
 <p>An orientation row needs one crystal symmetry. We therefore restrict the table and both grain lists to Forsterite before adding Euler angles. Naming the Bunge convention and degree in the headings removes two common ambiguities.</p>
@@ -107,14 +107,14 @@ head(readtable(csvFile))
 {% highlight plaintext %}
 id    phase       mineral        isBoundary    numPixel     area_um2     perimeter_um    equivalentRadius_um    GOS_degree    phi1_Bunge_degree    Phi_Bunge_degree    phi2_Bunge_degree
     __    _____    ______________    __________    ________    __________    ____________    ___________________    __________    _________________    ________________    _________________
-    19      1      {'Forsterite'}        1            34            91250       1462.3             170.43            0.24256           2.5813               161.36              269.26      
-    22      1      {'Forsterite'}        1            15            50640       996.04             126.96            0.42433           133.37               168.62              247.12      
-    27      1      {'Forsterite'}        1            19            55714         1056             133.17            0.17977           138.49               91.149              267.06      
-    30      1      {'Forsterite'}        1            26            72940       1156.8             152.37            0.28391           33.863               82.646              349.95      
-    44      1      {'Forsterite'}        1            51       2.0553e+05       2204.5             255.78            0.19108           123.16               80.504              260.91      
-    53      1      {'Forsterite'}        0            49       1.4646e+05       1600.2             215.92            0.48932           165.83               107.25              260.95      
-    54      1      {'Forsterite'}        0            23            65193       1081.5             144.05             0.4652           166.09               111.76              264.03      
-    55      1      {'Forsterite'}        1            44       1.3889e+05       1615.5             210.26            0.62373           139.92               82.051              260.12
+    12      1      {'Forsterite'}        1            34            94657       1478.1             173.58            0.24256           2.5813               161.36              269.26      
+    15      1      {'Forsterite'}        1            15            53280       1011.7             130.23            0.42433           133.37               168.62              247.12      
+    19      1      {'Forsterite'}        1            19            60404       1120.2             138.66            0.17977           138.49               91.149              267.06      
+    22      1      {'Forsterite'}        1            26            70343       1150.4             149.64            0.28391           33.863               82.646              349.95      
+    34      1      {'Forsterite'}        1            51         2.29e+05       2069.4             269.99            0.19108           123.16               80.504              260.91      
+    40      1      {'Forsterite'}        0            49       1.4496e+05       1631.5             214.81            0.48932           165.83               107.25              260.95      
+    41      1      {'Forsterite'}        0            23            68695       1115.2             147.87             0.4652           166.09               111.76              264.03      
+    42      1      {'Forsterite'}        1            44       1.3586e+05       1590.7             207.96            0.62373           139.92               82.051              260.12
 {% endhighlight %}
 <p>The reloaded rows retain their values and descriptive headings. Adding the orientation columns makes the table self-contained only when the receiving program also knows the Forsterite crystal symmetry and the crystal and specimen reference frames. A reference frame is the frame in which the data are expressed.</p>
 <p>A CSV file has no standard place for this context. Accompany it with a README or structured metadata that records the source, phase symmetries, spatial and angular units, Euler convention, reference frames, reconstruction threshold, size cutoff, and boundary smoothing.</p>
@@ -149,8 +149,8 @@ fclose(fid);
 
 {% highlight plaintext %}
 phi1         Phi        phi2    area_um2  GOS_degree
- 2.58129      161.36     269.258       91250    0.242557
- 133.373     168.617     247.116     50640.4    0.424334
+ 2.58129      161.36     269.258     94656.9    0.242557
+ 133.373     168.617     247.116     53280.1    0.424334
 {% endhighlight %}
 <h2 id="8">Export a VPSC texture</h2>
 <p> <a href="orientation.export_VPSC.html"><code class="language-plaintext highlighter-rouge">export_VPSC</code></a> writes the weighted texture format used by the VPSC crystal-plasticity code. It accepts Bunge, Kocks, or Roe Euler angles and normalises the supplied weights to sum to one.</p>
@@ -190,14 +190,14 @@ hold off
 
 {% highlight plaintext %}
 polyVertexCount =
-    33
+    23
 ans =
    1.0e+03 *
-    0.3875    9.9000
-    0.3250    9.9000
-    0.2905    9.8809
-    0.2500    9.8500
-    0.2125    9.8125
+    0.1090    9.6714
+    0.1121    9.6301
+    0.1587    9.5563
+    0.1677    9.5278
+    0.1223    9.3805
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainExport_01.png" %}
@@ -231,9 +231,9 @@ fclose(fid);
 
 {% highlight plaintext %}
 % grainId loopId x_um y_um
-19 1 100 11799.999999999998
-19 1 58.333333333401242 11808.333333333336
-19 1 16.666666666813388 11816.666666666672
+12 1 -25 11225
+12 1 121.0901677523273 11232.47283542032
+12 1 152.45627814606598 11302.99240308247
 {% endhighlight %}
 <h2 id="12">Export the boundary network</h2>
 <p>A grain boundary is a segment between two neighbouring EBSD measurements that belong to different grains. The boundary table below uses the unsmoothed network so each row retains that measurement-level meaning. It excludes segments next to grains removed by the size cutoff.</p>
@@ -252,14 +252,14 @@ head(TB)
 {% highlight plaintext %}
 grainA    grainB    segLength_um    segmentDisorientation_degree
     ______    ______    ____________    ____________________________
-      937       972        35.355                  26.131           
-      937       972            50                  26.086           
-     2645      2696        46.585                  24.156           
-     2645      2696        27.951                  23.605           
-     2645      2696            25                  23.571           
-     2645      2696        35.355                  23.823           
-     2645      2696            50                  23.646           
-     2645      2696        35.355                  23.976
+      12        59         35.355                  97.489           
+      12        59             50                  97.342           
+      12        59             50                  97.504           
+      12        41             50                  87.288           
+      12        41          47.14                  87.489           
+      15       234             25                  72.265           
+      15       234         70.711                  73.501           
+      15       234         35.355                    73.3
 {% endhighlight %}
 <p> <a href="grainBoundary.grainBoundary.html"><code class="language-plaintext highlighter-rouge">gB</code></a> stores one row per boundary segment. The two IDs identify its neighbouring grains. The angle is the disorientation between the adjacent measurements across that segment, not the disorientation between the two grain mean orientations. Continue with <a href="BoundaryProperties.html">Grain Boundary Properties</a> before exporting further segment quantities.</p>
 <h2 id="14">Save MTEX objects</h2>

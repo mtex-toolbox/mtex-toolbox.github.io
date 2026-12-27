@@ -87,7 +87,7 @@ plot(ebsd, ebsd.bc)
 mtexColorMap('black2white')
 
 hold(True)
-plot(ebsd['Forsterite'], ebsd['Forsterite'].orientations, faceAlpha=0.5)
+plot(ebsd['Forsterite'], ipfDirection=zvector, faceAlpha=0.5)
 hold(False)
 
 # %% [markdown]
@@ -108,7 +108,7 @@ ebsdF = ebsd['Forsterite']
 
 alpha = np.minimum(ebsdF.bc / np.mean(ebsdF.bc), 1)
 
-plot(ebsdF, ebsdF.orientations, faceAlpha=alpha, figSize='large')
+plot(ebsdF, ipfDirection=zvector, faceAlpha=alpha, figSize='large')
 
 # %% [markdown]
 # Low-band-contrast pixels fade while pixels at or above the mean remain
@@ -126,13 +126,13 @@ plot(ebsdF, ebsdF.orientations, faceAlpha=alpha, figSize='large')
 
 # %%
 grains = calcGrains(ebsd, angle=10 * degree)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 plot(ebsd, ebsd.bc)
 mtexColorMap('black2white')
 
 hold(True)
-plot(grains['Forsterite'], grains['Forsterite'].meanOrientation, faceAlpha=0.5)
+plot(grains['Forsterite'], ipfDirection=zvector, faceAlpha=0.5)
 hold(False)
 
 # %% [markdown]

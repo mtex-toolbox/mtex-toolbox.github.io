@@ -63,7 +63,7 @@ ebsd = EBSD (y↑→x)
 {% endhighlight %}
 <p>The summary reports 98 measurements. Each coloured square below is one entry in that list. Writing the list position into every square reveals the order in which the entries are stored.</p>
 {% highlight matlab %}
-plot(ebsd,ebsd.orientations,'ipfDirection',zvector,'micronbar','off',...
+plot(ebsd,'ipfz','micronbar','off',...
   'edgecolor','k','backend','patch')
 text(ebsd,1:length(ebsd))
 {% endhighlight %}
@@ -84,7 +84,7 @@ hold off
 <h2 id="6">Measurement id</h2>
 <p>Cropping changed every measurement's position in the list. Entry 16 of the crop was not entry 16 of the full map. Its identifier in that parent map is stored in <code class="language-plaintext highlighter-rouge">ebsd.id</code>.</p>
 {% highlight matlab %}
-plot(ebsd,ebsd.orientations,'ipfDirection',zvector,'micronbar','off',...
+plot(ebsd,'ipfz','micronbar','off',...
   'edgecolor','k','backend','patch')
 text(ebsd,ebsd.id)
 {% endhighlight %}
@@ -135,7 +135,7 @@ ans =
 {% endhighlight %}
 <p>The labels now show <code class="language-plaintext highlighter-rouge">(row,column)</code> rather than a single linear index.</p>
 {% highlight matlab %}
-plot(ebsd,ebsd.orientations,'ipfDirection',zvector,'micronbar','off',...
+plot(ebsd,'ipfz','micronbar','off',...
   'edgeColor','black','backend','patch')
 
 [i,j] = ndgrid(1:size(ebsd,1),1:size(ebsd,2));
@@ -180,7 +180,7 @@ ebsd = EBSDhex (y↓→x)
 {% highlight matlab %}
 ebsd = ebsd(10:16,68:79);
 
-plot(ebsd,ebsd.orientations,'ipfDirection',zvector,'edgeColor','k',...
+plot(ebsd,'ipfz','edgeColor','k',...
   'micronbar','off','unitcell')
 axis off
 
@@ -197,7 +197,7 @@ text(ebsd,str)
 <p>Offset rows make a neighbour step depend on whether the row is even or odd. Cube coordinates replace row and column by three redundant indices, making the six neighbour steps identical everywhere on the grid. They are cell addresses for algorithms, not specimen coordinates.</p>
 <p> <a href="EBSDhex.hex2cube.html"><code class="language-plaintext highlighter-rouge">hex2cube</code></a> and <a href="EBSDhex.cube2hex.html"><code class="language-plaintext highlighter-rouge">cube2hex</code></a> convert between the two systems. <a href="https://www.redblobgames.com/grids/hexagons/">Hexagonal Grids</a> explains the geometric construction and further algorithms.</p>
 {% highlight matlab %}
-plot(ebsd,ebsd.orientations,'ipfDirection',zvector,'edgeColor','k',...
+plot(ebsd,'ipfz','edgeColor','k',...
   'micronbar','off','unitcell')
 axis off
 

@@ -42,15 +42,14 @@ lowAngle = 1*degree;
 [grains,ebsd] = calcGrains(ebsd,'angle',[highAngle lowAngle],'minPixel',3);
 
 % smooth grain boundaries
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % denoise the orientations
 F = l1TVFilter;
 F.alpha = 0.83;
-ebsd = smooth(ebsd,F,grains,'fill');
+ebsd = smooth(ebsd,F,grains);
 
-ipfKey = ipfColorKey(ebsd.CS);
-plot(ebsd,ipfKey.orientation2color(ebsd.orientations))
+plot(ebsd,'ipfz')
 hold on
 plot(grains.boundary,'lineWidth',2)
 hold off
@@ -84,7 +83,7 @@ fprintf('GROD angle: median %.2f degree; maximum %.1f degree\n',...
 {% endhighlight %}
 
 {% highlight plaintext %}
-GROD angle: median 1.51 degree; maximum 18.9 degree
+GROD angle: median 1.50 degree; maximum 18.9 degree
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGROD_02.png" %}
@@ -106,12 +105,12 @@ fprintf('GOS for %d grains: median %.2f degree; maximum %.1f degree\n',...
 {% endhighlight %}
 
 {% highlight plaintext %}
-GOS for 377 grains: median 0.64 degree; maximum 6.6 degree
+GOS for 375 grains: median 0.57 degree; maximum 6.4 degree
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGROD_03.png" %}
 </center>
-<p>Of the 377 grains the median spread is 0.64&deg; and the largest 6.6&deg;. The map is not uniform. Some grains have much more internal orientation variation than their neighbours, producing an order-of-magnitude spread.</p>
+<p>Of the 375 grains the median spread is 0.57&deg; and the largest 6.4&deg;. The map is not uniform. Some grains have much more internal orientation variation than their neighbours, producing an order-of-magnitude spread.</p>
 <p>GOS depends on segmentation, denoising, reference orientation, and grain size. Comparisons require the same choices.</p>
 <h2 id="8">The misorientation axis in crystal coordinates</h2>
 <p>Every deviation also has an axis, and it matters in which reference frame that axis is expressed. The crystal frame is attached to the lattice of the phase. In this frame the axis is an \((hk\ell)\) crystal direction, obtained with <a href="orientation.axis.html"><code class="language-plaintext highlighter-rouge">axis</code></a>.</p>
@@ -127,12 +126,12 @@ fprintf('Crystal-frame axis density: %.2f to %.2f mrd\n',...
 {% endhighlight %}
 
 {% highlight plaintext %}
-Crystal-frame axis density: 0.81 to 1.23 mrd
+Crystal-frame axis density: 0.81 to 1.24 mrd
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGROD_04.png" %}
 </center>
-<p>The range is 0.81 to 1.23 times uniform. In crystal coordinates the axes are therefore close to evenly distributed, with a slight preference for \([101]\). A colour key shows where those directions occur in the map.</p>
+<p>The range is 0.81 to 1.24 times uniform. In crystal coordinates the axes are therefore close to evenly distributed, with a slight preference for \([101]\). A colour key shows where those directions occur in the map.</p>
 {% highlight matlab %}
 colorKey = HSVDirectionKey(ebsd.CS,'antipodal');
 
@@ -180,12 +179,12 @@ fprintf('Specimen-frame axis density: %.2f to %.2f mrd\n',...
 {% endhighlight %}
 
 {% highlight plaintext %}
-Specimen-frame axis density: 0.21 to 6.92 mrd
+Specimen-frame axis density: 0.21 to 6.91 mrd
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGROD_07.png" %}
 </center>
-<p>This distribution runs from 0.21 to 6.92 times uniform. The same axes that were spread evenly over the crystal are strongly clustered in the specimen frame. Loading is defined in this frame, which makes the clustering useful. Texture and a few highly deformed grains can also produce maxima; the map below distinguishes those possibilities.</p>
+<p>This distribution runs from 0.21 to 6.91 times uniform. The same axes that were spread evenly over the crystal are strongly clustered in the specimen frame. Loading is defined in this frame, which makes the clustering useful. Texture and a few highly deformed grains can also produce maxima; the map below distinguishes those possibilities.</p>
 <p>In the specimen frame the axes have no crystal symmetry and are directional rather than antipodal. The colour key therefore uses the whole sphere.</p>
 {% highlight matlab %}
 colorKey = HSVDirectionKey;
@@ -213,7 +212,7 @@ hold off
 {% include inline_image.html file="EBSDGROD_09.png" %}
 </center>
 <p>Each deformed grain carries a single colour over large parts of itself, and neighbouring grains rarely share it. The maxima of the distribution above therefore come from individual grains, not from a pattern running across the map.</p>
-<p>Only some of the 377 grains are strongly deformed. A larger map would be needed to read the loading geometry from this figure.</p>
+<p>Only some of the 375 grains are strongly deformed. A larger map would be needed to read the loading geometry from this figure.</p>
 <h2 id="16">Choosing another reference orientation</h2>
 <p>The grain mean is convenient, but it removes a rigid rotation shared by the whole grain. <a href="EBSD.calcGROD.html"><code class="language-plaintext highlighter-rouge">calcGROD</code></a> accepts a third argument: one reference rotation for every grain ID, or one scalar for all grains.</p>
 <p>A registered map of the undeformed specimen can supply one initial orientation per grain. GROD then retains whole-grain rotation relative to that state. Such a comparison first requires spatial registration; see <a href="EBSDTrueEbsd.html">TrueEBSD Distortion Correction</a>. Changing the reference changes the angle, axis, and GOS. State that choice in every reported method.</p>

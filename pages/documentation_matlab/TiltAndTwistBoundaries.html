@@ -43,14 +43,14 @@ mtexdata forsterite silent
 {% endhighlight %}
 <h2 id="2">Reconstruct and display the subgrain walls</h2>
 <p>The 1 degree threshold marks an inner boundary. The 15 degree threshold separates grains, while <code class="language-plaintext highlighter-rouge">'minPixel'</code> removes indexed grains containing fewer than five measurements.</p>
-<p>A raw boundary follows the square measurement grid, so its trace points mostly along the grid axes. Smoothing removes that staircase before the trace direction is interpreted. The flags <code class="language-plaintext highlighter-rouge">'noSimplify'</code> and <code class="language-plaintext highlighter-rouge">'noRefine'</code> retain every segment and its link to the two neighboring measurements through <code class="language-plaintext highlighter-rouge">ebsdId</code>.</p>
+<p>A raw boundary follows the square measurement grid, so its trace points mostly along the grid axes. Smoothing removes that staircase before the trace direction is interpreted. The flag <code class="language-plaintext highlighter-rouge">'noSimplify'</code> retains every segment and its link to the two neighboring measurements through <code class="language-plaintext highlighter-rouge">ebsdId</code>.</p>
 {% highlight matlab %}
 % reconstruct low- and high-angle boundaries
 [grains,ebsd] = calcGrains(ebsd,'threshold',[1*degree,15*degree],...
   'minPixel',5);
 
 % smooth traces without breaking the segment-to-pixel relation
-grains = smoothBoundary(grains,5,'noSimplify','noRefine');
+grains = smoothBoundary(grains,'noSimplify');
 
 % set up the IPF colouring
 cKey = ipfColorKey(ebsd('fo').CS.properGroup);
@@ -122,7 +122,7 @@ oriGB = ebsd('id',subGB.ebsdId).orientations
 
 {% highlight plaintext %}
 oriGB = orientation (Forsterite → y↑→x)
-  size: 31803 × 2
+  size: 31812 × 2
 {% endhighlight %}
 <p>The displayed size has one row per segment and two columns for its two sides. <a href="orientation.axis.html"><code class="language-plaintext highlighter-rouge">axis</code></a> computes their axes in the specimen frame.</p>
 {% highlight matlab %}
@@ -134,7 +134,7 @@ plot(axS,'MarkerAlpha',0.2,'MarkerSize',2,'figSize','small')
 
 {% highlight plaintext %}
 axS = vector3d (y↑→x)
- size: 31803 × 1
+ size: 31812 × 1
  antipodal: true
 {% endhighlight %}
 <center class="mtex-figure">
@@ -156,7 +156,7 @@ annotate(preferredSpecimenAxis)
 preferredSpecimenAxis = vector3d (y↑→x)
  antipodal: true
       x     y     z
-  0.195 0.706  0.68
+  0.196 0.707  0.68
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="TiltAndTwistBoundaries_05.png" %}

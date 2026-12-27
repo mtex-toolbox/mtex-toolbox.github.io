@@ -336,8 +336,8 @@ peakSpecimenAxis
 Maximum specimen-axis density: 1.96 multiples of uniform
 vector3d (y↑→x)
   antipodal: true
-      x       y     z
-  0.961  0.0626  0.27
+      x       y      z
+  0.961  0.0618  0.271
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/Grain_dispersion_axes-18.png"></center>

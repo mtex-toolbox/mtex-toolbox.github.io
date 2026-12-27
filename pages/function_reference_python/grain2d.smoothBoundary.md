@@ -23,47 +23,47 @@ grain2d.smoothBoundary
 grains = smoothBoundary(grains)
 ```
 
-One smoothing step.
+20 Taubin pairs, then simplified.
 
 </div>
 
 <div class="mx-form" markdown="1">
 
 ```python
-grains = smoothBoundary(grains, 5, moveTriplePoints=True)
+grains = smoothBoundary(grains, 40)
 ```
 
-Five steps, the junctions moving too.
+40 pairs.
 
 </div>
 
 <div class="mx-form" markdown="1">
 
 ```python
-grains = smoothBoundary(grains, 3, simplify=False, refine=False)
+grains = smoothBoundary(grains, simplify=False)
 ```
 
-The segments kept, smoothing only.
+Every segment kept.
 
 </div>
 
 <div class="mx-form" markdown="1">
 
 ```python
-grains = smoothBoundary(grains, 3, simplify=0.5, refine=1)
+grains = smoothBoundary(grains, simplify=0.2)
 ```
 
-Own tolerance and resampling length.
+Own tolerance of the simplification.
 
 </div>
 
 <div class="mx-form" markdown="1">
 
 ```python
-grains = smoothBoundary(grains, taubinFilter())
+grains = smoothBoundary(grains, laplaceFilter(5))
 ```
 
-Smoothing without shrinking.
+Another smoothing.
 
 </div>
 
@@ -82,36 +82,42 @@ A smoothing length.
 calcGrains gives a boundary as a staircase of pixel edges, every segment along a grid axis.
 The smoothing repairs it in three steps:
 
-- simplify: drops every vertex whose removal moves the boundary by less than a tolerance,
-by default d / sqrt(2) for the pixel spacing d, which removes the staircase and nothing else.
-- refine: resamples what is left at equal arc length, by default d, so that the vertices are
-evenly spaced and no longer tied to the grid.
-- the boundaryFilter smooths, by default laplaceFilter(iter), iter steps of local averaging.
+- the vertices are smoothed, by default by iter pairs of taubinFilter steps. After every
+step each vertex of a pixel edge is moved back into its cell, the square of the four pixel
+centres around it, the triangle of three on a hexagonal grid, shrunk by d/20, d being the
+pixel spacing. So the boundary passes every pixel it was measured next to on the side it
+was measured on, and a triple point stays within half a step of where it was. A loose end
+stays put.
+- every grain is given its measured area back: its vertices move along the gradient of the
+area by what the linearised area asks for, five times at most a quarter pixel, each time held
+in the cells again. A grain of a few pixels, which the filter shrinks to a fraction, ends
+with the area it was measured with.
+- simplifyBoundary drops every vertex whose removal moves the boundary by less than a
+tolerance, d/10 by default, unless that would bring one of those pixel centres closer than
+d/20 to the boundary or put it on the other side; a grain of fewer than 14 boundary vertices
+keeps every one of them.
 
-The first two steps matter: simplifying alone leaves a curve as a few long chords whose
-corners the smoothing cuts off, and smoothing alone leaves straight boundaries scattered
-around the grid axes. They change the segments, though, and a resampled segment no longer
+The pixel edges are those with a nonzero gB.pixelDist, which calcGrains records. Grains built
+otherwise have none; then only the junctions are held within half a step. The outer boundary
+is smoothed as well, its junctions and the vertices on the convex hull of the map staying
+fixed unless moveOuterBoundary=True, so that the map keeps its extent.
+
+The simplification changes the number of boundary segments, and a merged segment no longer
 lies between one pair of pixels: where gB.ebsdId is read per segment, as calcGBND does,
-switch them off with simplify=False, refine=False.
-
-The junctions (triple and quadruple points, and the ends of the inner boundary on the outer
-one) stay fixed unless moveTriplePoints=True, the outer boundary of the map unless
-moveOuterBoundary=True. MATLAB's second output, the filter used, is the one passed or
-laplaceFilter(iter).
+switch it off with simplify=False. MATLAB's second output, the filter used, is the one passed
+or taubinFilter(iter).
 
 ## Input
 
 | `grains` | grain2d |
-| `iter` | the number of smoothing steps of the default laplaceFilter, or the boundaryFilter to smooth with: laplaceFilter, taubinFilter, curvatureFilter or huberFilter |
+| `iter` | the number of Taubin pairs of the default taubinFilter, or the boundaryFilter to smooth with: taubinFilter, laplaceFilter, curvatureFilter or huberFilter |
 
 ## Keywords
 
 | keyword | default | description |
 |---|---|---|
-| `simplify` | `None` | the tolerance of the simplification in the units of the map, by default d / sqrt(2) for the pixel spacing d; False leaves it out, MATLAB's 'noSimplify' |
-| `refine` | `None` | the resampling length in the units of the map, by default d; False leaves it out, MATLAB's 'noRefine' |
-| `moveTriplePoints` | `False` | smooth the junctions as well |
-| `moveOuterBoundary` | `False` | smooth the outer boundary of the map as well |
+| `simplify` | `None` | the tolerance of the simplification in the units of the map, by default d/10 for the pixel spacing d; False leaves it out, MATLAB's 'noSimplify' |
+| `moveOuterBoundary` | `False` | let the junctions of the outer boundary and the vertices on the convex hull of the map move as well |
 
 ## Output
 
@@ -129,7 +135,7 @@ from mtex import mtexdata, calcGrains, smoothBoundary, degree, plot, hold
 
 ebsd = mtexdata('small', verbose=False)['Forsterite']
 grains = calcGrains(ebsd, angle=10*degree, minPixel=5)
-smoothed = smoothBoundary(grains, 5)
+smoothed = smoothBoundary(grains)
 plot(grains.boundary, lineColor='black', lineWidth=2, displayName='Reconstructed')
 hold(True)
 plot(smoothed.boundary, lineColor='red', lineWidth=1, displayName='Smoothed')
@@ -150,9 +156,9 @@ Grains before and after: 15 15
 
 ## See also
 
-[grain2d.simplifyBoundary](grain2d.simplifyBoundary_py.html), [grain2d.refineBoundary](grain2d.refineBoundary_py.html), [grain2d.reduceBoundary](grain2d.reduceBoundary_py.html), [boundaryFilter](boundaryFilter_index_py.html), [laplaceFilter](laplaceFilter_index_py.html), [taubinFilter](taubinFilter_index_py.html), [curvatureFilter](curvatureFilter_index_py.html), [huberFilter](huberFilter_index_py.html), [GrainSmoothing](GrainSmoothing_py.html)
+[grain2d.simplifyBoundary](grain2d.simplifyBoundary_py.html), [grain2d.refineBoundary](grain2d.refineBoundary_py.html), [grain2d.reduceBoundary](grain2d.reduceBoundary_py.html), [boundaryFilter](boundaryFilter_index_py.html), [laplaceFilter](laplaceFilter_index_py.html), [taubinFilter](taubinFilter_index_py.html), [curvatureFilter](curvatureFilter_index_py.html), [huberFilter](huberFilter_index_py.html), [pixelCells](pixelCells_index_py.html), [GrainSmoothing](GrainSmoothing_py.html)
 
 MATLAB's [grain2d.smoothBoundary](grain2d.smoothBoundary.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L309">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L421">source</a></font>
 {% endraw %}

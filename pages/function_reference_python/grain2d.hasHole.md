@@ -16,5 +16,5 @@ whether an outline has holes, one entry per outline
 
 MATLAB's [grain2d.hasHole](grain2d.hasHole.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L270">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L319">source</a></font>
 {% endraw %}

@@ -24,27 +24,45 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <!--/introduction-->
-<p>crystal symmetries from the DREAM.3D CrystalStructures enumeration</p>
-<h2 id="3">Syntax</h2>
+<p>crystal symmetries of the phases a DREAM.3D file declares</p>
+<h2 id="3">Description</h2>
+<p>The CrystalStructures enumeration gives the point group. The data sets MaterialName and LatticeConstants beside it, where the file has them, give the mineral and the cell (a, b, c, alpha, beta, gamma in degrees); a blank name is 'unknown', a cell of zeros the default one. DREAM.3D puts the a axis of a hexagonal or trigonal cell along x: the voxels its IPF colours green, which its key labels <a href="2-1-10">2-1-10</a>, lie 6.6 degrees from <a href="2-1-10">2-1-10</a> with X||a and 28 degrees with X||a*. Phases of one name take a letter each, see ensureCSArray.</p>
+<h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
-csList = dream3dCrystalSymmetry(crysm)
+csList = dream3dCrystalSymmetry(fname,crysm,ds)
 {% endhighlight %}
 </div>
-<h2 id="4">Input</h2>
+<h2 id="5">Input</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>fname</tt>
+         </td>
+         <td>
+            <tt>file name</tt>
+         </td>
+      </tr>
       <tr>
          <td width="100px">
             <tt>crysm</tt>
          </td>
          <td>
-            <tt>list of enumeration values, 999 for unknown</tt>
+            <tt>path of the data set CrystalStructures</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>ds</tt>
+         </td>
+         <td>
+            <tt>paths of all data sets of the file, see dream3dDatasets</tt>
          </td>
       </tr>
    </table>
 </p>
-<h2 id="5">Output</h2>
+<h2 id="6">Output</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -52,7 +70,7 @@ csList = dream3dCrystalSymmetry(crysm)
             <tt>csList</tt>
          </td>
          <td>
-            <tt>list of <a href="crystalSymmetry.crystalSymmetry.html">crystalSymmetry</a>, notIndexed for unknown entries</tt>
+            <tt>list of <a href="crystalSymmetry.crystalSymmetry.html">crystalSymmetry</a>, notIndexed for the first entry and for unknown structures</tt>
          </td>
       </tr>
    </table>

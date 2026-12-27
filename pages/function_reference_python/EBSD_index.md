@@ -68,7 +68,7 @@ loadEBSD, mtexdata and the simulations build maps the same way.
 | `unitCell` |  | vector3d or (k, 2) array, the corners of a pixel about its centre, from which the lattice is built |
 | `scanUnit` |  | the unit of the positions |
 | `frame` |  | specimenFrame of the positions, by default that of pos or the default one |
-| `lattice` |  | the lattice of the positions, when it is known, instead of reading it off them |
+| `lattice` |  | the lattice of the positions, when it is known, instead of reading it off them; False for none |
 | `meta` |  | dict, what a file states besides the measurements |
 | `phaseMap` |  | the phase number the file gives each entry of CSList |
 | `id` |  | the id of every pixel, by default its position in the list |
@@ -122,7 +122,7 @@ loadEBSD, mtexdata and the simulations build maps the same way.
 | [EulerCorrection](EBSD.EulerCorrection_py.html) | the frame change the import applied to the Euler angles, the identity when none |
 | [export](EBSD.export_py.html) | write the EBSD map to a vendor format or a text table |
 | [extent](EBSD.extent_py.html) | the bounds of the measured positions, [xmin, xmax, ymin, ymax] |
-| [fill](EBSD.fill_py.html) | the map with every pixel that carries no measurement filled, the measured ones left as they are |
+| [fill](EBSD.fill_py.html) | the map with every pixel without an orientation given the one of the nearest measured pixel of its own grain |
 | [fillByGrainId](EBSD.fillByGrainId_py.html) | the map with every pixel of a grain given the mean orientation of that grain, which is the map the grains describe rather than the one they were built from |
 | [findByLocation](EBSD.findByLocation_py.html) | the measurements closest to positions, or within a radius of them |
 | [findByOrientation](EBSD.findByOrientation_py.html) | select measurements close to a reference orientation or an orientation fibre |
@@ -140,7 +140,7 @@ loadEBSD, mtexdata and the simulations build maps the same way.
 | [inpolygon](EBSD.inpolygon_py.html) | the mask of the measurements inside a rectangle [x, y, w, h] or a polygon (N, 2), edges included |
 | [interp](EBSD.interp_py.html) | the map read at positions of one's own choosing, a new map with these positions |
 | [isempty](EBSD.isempty_py.html) | whether the map holds no measurement |
-| [isGridded](EBSD.isGridded_py.html) | whether the arrays are in map shape, two dimensional |
+| [isGridded](EBSD.isGridded_py.html) | whether the arrays are in map shape, two dimensional along the rows and columns of the lattice |
 | [isIndexed](EBSD.isIndexed_py.html) | whether a measurement belongs to an indexed phase |
 | [isPadding](EBSD.isPadding_py.html) | the cells of a grid that hold no measurement |
 | [KAM](EBSD.KAM_py.html) | the kernel average misorientation: the mean misorientation angle of every pixel to its neighbours |

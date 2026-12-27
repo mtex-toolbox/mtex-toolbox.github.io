@@ -10,8 +10,10 @@ counterpart: boundaryFilter.html
 status: Reference
 ---
 {% raw %}
-the base of the boundary smoothing filters: smooth(V, net, h) moves the free vertices V of a
-boundary network sampled at the spacing h, the fixed ones stay
+the base of the boundary smoothing filters: smooth(V, net, h, project) moves the free
+vertices V of a boundary network sampled at the spacing h, the fixed ones stay; project(V)
+moves the vertices back where they may be, after every step of an iterative filter and after
+the solve of a variational one
 
 ## Members
 
@@ -21,5 +23,5 @@ boundary network sampled at the spacing h, the fixed ones stay
 
 MATLAB's [boundaryFilter](boundaryFilter.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L110">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L126">source</a></font>
 {% endraw %}

@@ -226,7 +226,7 @@ plot(grains.boundary['Fo', 'En'].misorientation)
 ```
 
 ```text
-plot 2000 random orientations out of 11714 given orientations
+plot 2000 random orientations out of 12298 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/OrientationFundamentalRegion-11.png"></center>
@@ -261,15 +261,15 @@ mori
 
 ```text
 misorientation (Forsterite → Forsterite)
-  size     : 15828
+  size     : 16553
   antipodal: true
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   245  50.7   123
-   245  50.8   123
-   245  50.8   123
-   245  50.6   123
-   244  50.2   123
+   207  13.1   161
+   205  13.4   164
+   206  13.6   162
+   207  13.9   161
+   206    14   162
      ⋮     ⋮     ⋮
    180   121   180
    180   120   180
@@ -285,7 +285,7 @@ plot(mori)
 ```
 
 ```text
-plot 2000 random orientations out of 15828 given orientations
+plot 2000 random orientations out of 16553 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/OrientationFundamentalRegion-14.png"></center>
@@ -303,7 +303,7 @@ plot(mori)
 ```
 
 ```text
-plot 2000 random orientations out of 15828 given orientations
+plot 2000 random orientations out of 16553 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/OrientationFundamentalRegion-15.png"></center>
@@ -321,7 +321,7 @@ plotSection(mori, 'axisAngle')
 ```
 
 ```text
-plot 2000 random orientations out of 15828 given orientations
+plot 2000 random orientations out of 16553 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/OrientationFundamentalRegion-16.png"></center>
@@ -336,7 +336,7 @@ plotSection(mori, 'axisAngle', antipodal=True)
 ```
 
 ```text
-plot 2000 random orientations out of 15828 given orientations
+plot 2000 random orientations out of 16553 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/OrientationFundamentalRegion-17.png"></center>

@@ -49,9 +49,13 @@ A coarser quadrature.
 
 The function is averaged over the tube about the fibre, the orientations g with g h within
 the radius of r: the directions u on the cap of the radius about r, and for each the turns
-about u equispaced. The mean times the tube's share of orientation space, over the
-symmetrically equivalent copies of h, is the volume, at most one; for the uniform density it
-is (1 - cos radius) / 2 times the number of the copies.
+about u a degree apart, or the resolution where it is coarser. The region is the union of the
+tubes of the pairs of the images of h under the crystal point group and of r under the
+specimen point group, the improper elements included (-h in a centrosymmetric crystal), the
+orientations whose angle to the fibre (fibre.angle) is below the radius; the tubes overlap where the equivalents of h or of r lie within twice the radius, so
+every point of the tube is divided among the tubes that hold it. The mean of these shares
+times the measure of all tubes is the volume; for the uniform density without overlap it is
+(1 - cos radius) / 2 times the number of the pairs.
 
 ## Input
 
@@ -68,7 +72,7 @@ is (1 - cos radius) / 2 times the number of the copies.
 
 ## Output
 
-| `v` | float, the volume between 0 and 1 |
+| `v` | float, the volume, between 0 and 1 for a density |
 
 ## See also
 
@@ -76,5 +80,5 @@ is (1 - cos radius) / 2 times the number of the copies.
 
 MATLAB's [SO3Fun.fibreVolume](SO3Fun.fibreVolume.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L173">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L228">source</a></font>
 {% endraw %}

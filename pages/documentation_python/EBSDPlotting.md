@@ -169,6 +169,18 @@ the same data look different. [IPF Maps](EBSDIPFMap_py.html) explains those choi
 [Advanced Plotting](EBSDAdvancedMaps_py.html) covers keys that answer questions other than
 "which direction points where".
 
+The keyword `ipfDirection` alone is the short form of this map. It colours every phase
+with its own key for the given specimen direction.
+
+```python
+plot(ebsd, ipfDirection=zvector)
+```
+
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDPlotting-11.png"></center>
+
+Forsterite appears exactly as above. Enstatite and diopside now carry the colours of
+their own keys, and the notIndexed measurements keep the grey given to them above.
+
 ## Two maps in one figure
 
 Different maps combine by drawing subsets of the data on top of each other. The option
@@ -183,7 +195,7 @@ plot(ebsd['Forsterite'], colors, faceAlpha=0.5)
 hold(False)
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/EBSDPlotting-11.png"></center>
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDPlotting-12.png"></center>
 
 The band contrast supplies the boundaries and the surface detail, the orientation
 colours distinguish the grains, and neither layer hides the other.

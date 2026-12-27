@@ -45,7 +45,7 @@ minPixel = 10;
 [grains,ebsd] = calcGrains(ebsd,'angle',segAngle,'minPixel',minPixel);
 
 % preserve the segment-to-pixel relation needed below
-grains = smoothBoundary(grains,4,'noSimplify','noRefine');
+grains = smoothBoundary(grains,'noSimplify');
 
 % draw the forsterite grains and the complete boundary network
 plot(grains('Fo'),'FaceColor',[0.75 0.82 0.90],...
@@ -58,7 +58,7 @@ hold off
 {% include inline_image.html file="BoundaryMisorientations_01.png" %}
 </center>
 <p>The blue regions are forsterite grains. The white regions belong to other phases, and the black lines are all boundary segments in the cropped map. The analysis below uses only boundaries between two forsterite grains.</p>
-<p>The <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> flags <code class="language-plaintext highlighter-rouge">'noSimplify'</code> and <code class="language-plaintext highlighter-rouge">'noRefine'</code> are important here. Simplification and refinement change which segments lie between specific pixel pairs. Their <code class="language-plaintext highlighter-rouge">ebsdId</code> values can then no longer supply the two orientations used below.</p>
+<p>The <a href="grain2d.smoothBoundary.html"><code class="language-plaintext highlighter-rouge">smoothBoundary</code></a> flag <code class="language-plaintext highlighter-rouge">'noSimplify'</code> is important here. Simplification merges segments, and a merged segment no longer lies between a specific pixel pair. Its <code class="language-plaintext highlighter-rouge">ebsdId</code> values can then no longer supply the two orientations used below.</p>
 <h2 id="4">The misorientation angle along a boundary</h2>
 <p>Select one phase pair before comparing misorientations. The command below also gives these same-phase misorientations grain exchange symmetry. The two grains have no intrinsic order. A rotation and its inverse therefore describe the same boundary. See <a href="MisorientationGrainExchangeSym.html">Grain Exchange Symmetry</a>.</p>
 {% highlight matlab %}
@@ -123,10 +123,10 @@ fprintf('Changes above 30 degrees when angle <= 105: %d of %d\n',...
 
 {% highlight plaintext %}
 Median axis change between adjacent segments: 0.6 degrees
-Changes above 30 degrees when angle > 105: 8 of 127
-Changes above 30 degrees when angle <= 105: 1 of 955
+Changes above 30 degrees when angle > 105: 8 of 131
+Changes above 30 degrees when angle <= 105: 1 of 1016
 {% endhighlight %}
-<p>The median step is about half a degree. Above 105 degrees, 8 of 127 adjacent steps turn the axis by more than 30 degrees, or about one in 16. At or below 105 degrees, only 1 of 955 steps does so. Most abrupt changes in the map therefore lie on the darkest red boundary runs. The printed counts quantify that visual association.</p>
+<p>The median step is about half a degree. Above 105 degrees, 8 of 130 adjacent steps turn the axis by more than 30 degrees, or about one in 16. At or below 105 degrees, only 1 of 982 steps does so. Most abrupt changes in the map therefore lie on the darkest red boundary runs. The printed counts quantify that visual association.</p>
 <p>The minimum angle remains stable when the minimizing representative changes, but the axis can jump. Treat an axis with care near the maximum disorientation angle. Reach for this explanation when an axis looks more variable than the orientations on either side of the boundary.</p>
 <h2 id="10">A separate trap at small angles</h2>
 <p>A small-angle axis is unstable for a different reason. Its direction becomes poorly constrained as the rotation angle approaches zero. Small orientation errors can then greatly change the axis. This limitation matters especially for the low-angle population in <a href="SubGrainBoundaries.html">Subgrain Boundaries</a>. It is not the symmetry-branch switch measured above.</p>

@@ -70,8 +70,8 @@ oriChild
 ```text
 orientation (Ti (alpha) → y↑→x)
   Bunge Euler angles in degree
-  phi1   Phi  phi2
-   234  58.6   353
+  phi1  Phi  phi2
+  91.6  102   328
 ```
 
 The Burgers OR aligns a hexagonal $$(0001)$$ plane with a cubic $$(110)$$ plane. It also aligns
@@ -187,9 +187,9 @@ oriChild
 orientation (Ti (alpha) → y↑→x)
   size: 2
   Bunge Euler angles in degree
-  phi1   Phi  phi2
-   330   151    38
-  85.1  69.3   289
+  phi1  Phi  phi2
+   325  107  94.4
+  80.6   43   223
 ```
 
 ## Exact and approximate orientation relationships
@@ -226,7 +226,7 @@ The inverse task is to determine a variant ID from a parent-child pair or from t
 orientations. The [`calcVariants`](parentGrainReconstructor.calcVariants.html) method does
 this after a parent grain reconstruction has been computed.
 
-That workflow is demonstrated in [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html).
+That workflow is demonstrated in [Parent Austenite Reconstruction](MaParentGrainReconstruction.html).
 
 ## Parent variants
 
@@ -260,7 +260,7 @@ np.min(angle(oriParents, oriParent)) / degree
 ```
 
 ```text
-5.5819e-14
+1.8025e-14
 ```
 
 The [`parents`](orientation.parents.html) method returns the same set of OR variants.
@@ -274,13 +274,13 @@ unique(oriChildSingle * b2a.parents())
 orientation (Ti (beta) → y↑→x)
   size: 6
   Bunge Euler angles in degree
-  phi1   Phi  phi2
-  53.1  80.9   136
-  53.3  91.4   316
-  54.9   141   137
-  51.2  31.4   317
-  55.6   151   318
-    50  20.9   139
+   phi1   Phi  phi2
+   19.3  35.3   294
+    166  38.8   335
+   28.1  25.8   106
+    159    29   161
+   3.13    83   123
+  0.906  93.3   303
 ```
 
 A single child orientation cannot identify which candidate parent is correct. Parent grain

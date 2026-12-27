@@ -172,7 +172,7 @@ plotIPF(oriChildPerturbed, vector3d.Z)
 # orientations. The [`calcVariants`](https://mtex-toolbox.github.io/parentGrainReconstructor.calcVariants_py.html) method does
 # this after a parent grain reconstruction has been computed.
 #
-# That workflow is demonstrated in [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html).
+# That workflow is demonstrated in [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html).
 #
 # ## Parent variants
 #

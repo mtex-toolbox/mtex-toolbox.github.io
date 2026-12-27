@@ -76,7 +76,7 @@ uniformRange, uniformRatio
 ```
 
 ```text
-(array([0.5981, 1.5784]), 2.6390297639148077)
+(array([0.5981, 1.5784]), 2.6390297639148073)
 ```
 
 The density runs from 0.597 to 1.565 multiples of the mean, a factor of 2.620. A measured
@@ -87,7 +87,7 @@ ADF must therefore be compared with this reference, not with a constant.
 A grain is a phase-homogeneous, spatially connected region of EBSD pixels produced by
 segmentation. A grain boundary is a segment between two neighbouring pixels that belong to
 different grains. Load the magnesium map, segment its indexed pixels at $$5^\circ$$, and
-smooth the boundary geometry for five iterations. The plotting convention states the
+smooth the boundary geometry. The plotting convention states the
 specimen frame used by this data set.
 
 ```python
@@ -95,7 +95,7 @@ plottingConvention.default('y↑→x')
 ebsd = mtexdata('twins', verbose=False)
 
 grains = calcGrains(ebsd, angle=5 * degree)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # retain boundaries between magnesium grains
 gB = grains.boundary['Magnesium', 'Magnesium']
@@ -104,7 +104,7 @@ mori = gB.misorientation
 
 [axis](orientation.axis_py.html) selects the smallest-angle symmetry-equivalent
 representative and returns its axis in the crystal frame. The summary reports one axis
-for each of the 2803 boundary segments.
+for each of the 1394 boundary segments.
 
 ```python
 axesCrystal = axis(mori)
@@ -113,17 +113,17 @@ axesCrystal
 
 ```text
 vector3d (Magnesium)
-  size: 2772
+  size: 1393
        h        k        i       l
    3.035  -0.7481  -2.2869  0.8841
   3.0416  -0.7759  -2.2657  0.8978
-  3.2088  -1.5877  -1.6211  0.0292
   3.2089  -1.6034  -1.6054  0.0142
-  1.6401  -0.0844  -1.5557  4.2605
+  3.2089  -1.6034  -1.6054  0.0142
+  3.2089  -1.5959   -1.613  0.0124
        ⋮        ⋮        ⋮       ⋮
   3.2081  -1.5704  -1.6377  0.0986
   3.2081  -1.5521   -1.656  0.0642
-  3.2081  -1.5489  -1.6592  0.0483
+   3.208  -1.5471  -1.6609  0.0614
   3.2081  -1.5489  -1.6592  0.0483
   3.2084   -1.603  -1.6054  0.0944
 ```
@@ -140,7 +140,7 @@ mtexColorbar()
 <center class="mtex-figure"><img class="inline" src="figures/python/AxisDistributionFunction-6.png"></center>
 
 The isolated maximum is the extension-twin prism axis. Computing the underlying spherical
-density returns a peak of 30.8 multiples of the mean and prints the indexed direction at
+density returns a peak of 31.4 multiples of the mean and prints the indexed direction at
 that peak.
 
 ```python
@@ -150,7 +150,7 @@ peakDensity
 ```
 
 ```text
-30.9062
+31.4062
 ```
 
 ---
@@ -196,12 +196,12 @@ lattice direction is the axis.
 
 Passing two orientations separately to `plotAxisDistribution` asks where that axis points
 in the specimen frame. The two EBSD ids stored for every segment recover the orientations
-on its two sides. A segment that smoothing simplified or resampled no longer runs between
-one pair of pixels, and the port leaves its ids empty, so the pairs are read from the
-boundaries smoothed without those two stages, as the help of `smoothBoundary` advises.
+on its two sides. A segment merged by simplification no longer runs between one pair of
+pixels, and the port leaves its ids empty, so the pairs are read from boundaries smoothed
+without simplification, as the help of `smoothBoundary` advises.
 
 ```python
-gBp = smoothBoundary(calcGrains(ebsd, angle=5 * degree), 5, simplify=False, refine=False)
+gBp = smoothBoundary(calcGrains(ebsd, angle=5 * degree), simplify=False)
 gBp = gBp.boundary['Magnesium', 'Magnesium']
 ori1 = ebsd['id', gBp.ebsdId[:, 0]].orientations
 ori2 = ebsd['id', gBp.ebsdId[:, 1]].orientations

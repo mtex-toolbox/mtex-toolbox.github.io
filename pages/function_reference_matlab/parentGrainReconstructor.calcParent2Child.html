@@ -1,5 +1,5 @@
 ---
-title: "parentGrainReconstructor.calcParent2Child"
+title: 'parentGrainReconstructor.calcParent2Child'
 
 sidebar: function_reference_sidebar
 permalink: parentGrainReconstructor.calcParent2Child.html
@@ -26,12 +26,21 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>compute optimal parent to child orientation relationship</p>
 <p>The function <code class="language-plaintext highlighter-rouge">calcParent2Child</code> uses the parent to child orientation relationship stored in <code class="language-plaintext highlighter-rouge">job.p2c</code> as a starting point for an iterative process to find a parent to child orientation relationship that best possible fits to the child to child misorientations in the measured grain data <code class="language-plaintext highlighter-rouge">job.grains</code>.</p>
+<p>Once child grains have been transformed to parent grains, the orientation relationship is refitted to them: to the misorientations between the child grains and the mean parent orientation of the parent grain around them, in turn with these means. Only certain child grains enter, those that fit no neighbouring parent grain, as a twin, about as well. With fewer than minCertain of them <code class="language-plaintext highlighter-rouge">job.p2c</code> remains as it is. Repeat the reconstruction with the new orientation relationship after <a href="parentGrainReconstructor.revert.html"><code class="language-plaintext highlighter-rouge">job.revert</code></a>.</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 job.calcParent2Child
 {% endhighlight %}
 <p>Find optimal parent to child orientation relationship.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy('twin',CSL(3,job.csParent))
+job.calcParent2Child
+{% endhighlight %}
+<p>Refit it to a reconstruction.</p>
 </div>
 
 <div class="mx-form">
@@ -85,7 +94,7 @@ histogram(job.calcGBFit ./ degree)
             <tt>quantile</tt>
          </td>
          <td>
-            <tt>consider only misorientation within this quantile to the current p2c guess (default 0.9)</tt>
+            <tt>consider only misorientation within this quantile to the current p2c guess (default 0.5)</tt>
          </td>
       </tr>
       <tr>
@@ -94,6 +103,14 @@ histogram(job.calcGBFit ./ degree)
          </td>
          <td>
             <tt>only consider misorientations that are within this threshold of the current parent to child OR guess</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>minCertain</tt>
+         </td>
+         <td>
+            <tt>child grains needed to refit to a reconstruction (default 100)</tt>
          </td>
       </tr>
    </table>

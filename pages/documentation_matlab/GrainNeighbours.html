@@ -36,14 +36,10 @@ CS = ebsd.CS;
 
 % reconstruct and smooth the grain outlines
 [grains,ebsd] = calcGrains(ebsd,'angle',5*degree);
-grains = smoothBoundary(grains,5);
-
-% compute the mean-orientation colours without printing a colour-key notice
-colorKey = ipfColorKey(grains);
-grainColor = colorKey.orientation2color(grains.meanOrientation);
+grains = smoothBoundary(grains);
 
 % colour each grain by its mean orientation
-plot(grains,grainColor)
+plot(grains,'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainNeighbours_01.png" %}
@@ -60,7 +56,7 @@ pairCount = size(pairs,1)
 
 {% highlight plaintext %}
 pairCount =
-   251
+   215
 {% endhighlight %}
 <p>The printed count is the number of unique indexed grain pairs, not the number of boundary segments. A long shared boundary and a short shared boundary each contribute one row.</p>
 <p>The values in <code class="language-plaintext highlighter-rouge">pairs</code> are persistent IDs rather than positions in <code class="language-plaintext highlighter-rouge">indexedGrains</code>. Use an explicit <code class="language-plaintext highlighter-rouge">'id'</code> lookup whenever they select grains. Row 188, for example, identifies the following touching pair.</p>
@@ -105,7 +101,7 @@ mori = misorientation (Magnesium → Magnesium)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  149.583 94.2717 150.165
+  209.516 86.2446 29.2923
 {% endhighlight %}
 <p>Since the pairs form an array, the same calculation handles every pair at once. Explicit ID lookup keeps the operation correct if the grain list has previously been filtered or reordered.</p>
 {% highlight matlab %}
@@ -121,7 +117,7 @@ xlabel('misorientation angle in degrees')
 
 {% highlight plaintext %}
 mori = misorientation (Magnesium → Magnesium)
-  size: 251 × 1
+  size: 215 × 1
   antipodal: true
 {% endhighlight %}
 <center class="mtex-figure">
@@ -166,12 +162,12 @@ twinSummary = table(numPairs,numTwinPairs,...
 
 {% highlight plaintext %}
 twinSummary =
-  1×6 table
+  1x6 table
     pairs    twinPairs    twinPercent    pairsIn85to90Bin    twinsIn85to90Bin    otherPairsIn85to90Bin
     _____    _________    ___________    ________________    ________________    _____________________
-     251        93          37.052              93                  83                    10
+     215        65          30.233              65                  56                     9
 {% endhighlight %}
-<p>Of the 251 neighbouring pairs in this map, 93 are within 3 degrees of the twin relationship, or 37 percent. The 85 to 90 degree bin also contains 93 pairs, but the two groups are not identical: 83 are twin matches and 10 are other relationships. The peak is dominated by twins, but angle alone does not select them. <a href="TwinningBoundaries.html">Twinning</a> pursues the complete relationship along the boundary segments themselves.</p>
+<p>Of the 215 neighbouring pairs in this map, 65 are within 3 degrees of the twin relationship, or 30 percent. The 85 to 90 degree bin also contains 65 pairs, but the two groups are not identical: 56 are twin matches and 9 are other relationships. The peak is dominated by twins, but angle alone does not select them. <a href="TwinningBoundaries.html">Twinning</a> pursues the complete relationship along the boundary segments themselves.</p>
 <h2 id="14">Pairs, and what counts as one</h2>
 <p>
 <code class="language-plaintext highlighter-rouge">neighbors</code> normally returns a pair only when <b>both</b> grains belong to the list on which it was called. This is why <code class="language-plaintext highlighter-rouge">grains('phaseName').neighbors</code> returns relationships within one phase and nothing else.</p>
@@ -185,7 +181,7 @@ centralPairs = grains('id',centralId).neighbors('full');
 % remove the centre ID from the array, leaving its neighbour IDs
 neighborIds = centralPairs(centralPairs ~= centralId);
 
-plot(grains,grainColor,'micronbar','off')
+plot(grains,'ipfz','micronbar','off')
 hold on
 plot(grains('id',neighborIds),'FaceColor','black','FaceAlpha',0.5)
 plot(grains('id',centralId).boundary,'lineColor','white','lineWidth',3)

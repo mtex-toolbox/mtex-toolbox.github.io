@@ -83,7 +83,7 @@ The summary lists the grains with their volume. The voxel data now carries a `gr
 per voxel. Plotting the mean orientation colours every face on the outside of the volume.
 
 ```python
-plot(grains, grains.meanOrientation, edgeAlpha=0.1, micronbar='off')
+plot(grains, ipfDirection=zvector, edgeAlpha=0.1, micronbar='off')
 setCamera(how2plot)
 ```
 

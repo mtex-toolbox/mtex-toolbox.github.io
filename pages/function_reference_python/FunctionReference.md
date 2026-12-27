@@ -435,6 +435,7 @@ Every class and function of mtex, by the layer it belongs to; a class page lists
 | [pairShifts](pairShifts_index_py.html) | the shifts one cross correlation pass measured between two images |
 | [parentGrainReconstructor](parentGrainReconstructor_index_py.html) | the state of a parent grain reconstruction: the map and the grains it starts from, the orientation relationship and the grains after every step taken |
 | [phaseList](phaseList_index_py.html) | the phases of a map, the frames its measurements can belong to, the not indexed frame first at index 0, so that a phase id is an index into the list |
+| [pixelCells](pixelCells_index_py.html) | where the vertices of a boundary may go while it is smoothed: every vertex of a pixel edge stays in its cell, the polygon of the pixel centres around it, a square or on a hexagonal grid a triangle, shrunk by margin |
 | [shape2d](shape2d_index_py.html) | one closed outline in the plane of a map, so that every parameter above is there for a curve that came from no segmentation, as the characteristic shape of a boundary and a projection function drawn as a shape are |
 | [simulateEBSD](simulateEBSD_index_py.html) | a simulated map whose answer is known: a job holding the settings, the grid xdim, ydim and stepSize, the orientations ori0, the noise and the features, and the map EBSDsim at the current stage, which every verb rewrites |
 | [triplePointList](triplePointList_index_py.html) | the triple points of a boundary: the vertices where three grains meet, each with its three grains, their phases, the three boundary segments and the angles between them |
@@ -446,6 +447,7 @@ Every class and function of mtex, by the layer it belongs to; a class page lists
 | [calcGrains](EBSD.calcGrains_py.html) | the grains of a map, the pixels joined across every boundary the criterion keeps |
 | [calcTraces](EBSD.calcTraces_py.html) | the traces of subregions of a map or of sets of grains, the direction their lamellae run along |
 | [chainOrder](chainOrder_py.html) | the decomposition of an edge list into maximal chains, each walked end to end: the permutation that brings the edges into walk order, and per edge whether the walk enters it at its first (1) or second (2) vertex |
+| [classifyNotIndexed](classifyNotIndexed_py.html) | the kinds of the notIndexed regions of a map, as calcGrains sees them |
 | [cleanUpPseudoSym](cleanUpPseudoSym_py.html) | the map corrected for a pseudo symmetry of one phase, detected by the tortuosity of its boundaries |
 | [colorTriplet](colorTriplet_py.html) | a colour as an RGB triplet: a name of the order, or what matplotlib knows, or a triplet |
 | [decompose](decompose_py.html) | the spatial decomposition of a map into one cell around every pixel, the cell complex calcGrains builds the grains from |
@@ -460,6 +462,7 @@ Every class and function of mtex, by the layer it belongs to; a class page lists
 | [phaseColorNames](phaseColorNames_py.html) | the colour of every phase of a list: the one its frame carries, else the next name of the order for an indexed phase, None for a not indexed one without a colour |
 | [polygonMoments](polygonMoments_py.html) | the moments of the polygon of every outline: the area, the first and the second moments about the origin, summed over its loops |
 | [rescale](mapImage.rescale_py.html) | the values of one or more images stretched to a common range |
+| [restoreArea](restoreArea_py.html) | the vertices V moved so that every outline encloses its area A0 again: each outline moves its vertices along the gradient of its shoelace area by what the linearised area asks for, at most step per coordinate, and they are held in their cells again, nSteps times |
 | [sharedVertices](grain2d.sharedVertices_py.html) | the vertices both boundaries walk over: a vertex where an inner boundary ends on the outer one has degree two to either and would be dissolved, leaving the other hanging off a vertex its walk no longer reaches |
 | [triplePoints](triplePoints_py.html) | the vertices where exactly three segments of three grains meet, with the grains, the segments and the angles the segments enclose |
 | [xcfShift](xcfShift_py.html) | how far every part of one image moved against another, by phase correlation of tiles |
@@ -729,7 +732,7 @@ Every class and function of mtex, by the layer it belongs to; a class page lists
 | [surf](Miller.surf_py.html) | a function on the sphere as a surface in space, the sphere pushed out to \|f\| and coloured by f |
 | [switchUnit](switchUnit_py.html) | the same length in the unit that keeps its number between one and a thousand: the number, its unit and the factor it was multiplied by |
 | [text](EBSD.text_py.html) | text at directions on the sphere, at the measurements or grains of a map, or at a point of the current axes |
-| [triadGeometry](triadGeometry_py.html) | the reference frame indicator MTEX draws in the scale bar box, with the text height t as its unit: an arrow per axis that has a direction on screen, shortened by its tilt out of the plane, a circle for an axis leaving the plane with its label inside, crossed by four spokes when it points away from the viewer, and a label beside every arrow |
+| [triadGeometry](triadGeometry_py.html) | the reference frame indicator MTEX draws in the scale bar box and the import wizard in its pictograms, with the text height t as its unit: an arrow per axis that has a direction on screen, shortened by its tilt out of the plane, with its name beyond the head, and the name of the axis along the view at the crossing the arrows leave from - a right handed frame needs no symbol to tell out of the screen from into it |
 | [vega20](vega20_py.html) | n colours of vega's twenty categorical ones, repeated beyond twenty, an n x 3 array |
 | [visibleFaces](visibleFaces_py.html) | the faces a viewer along view sees: those whose outward normal points at the viewer, a mask over the faces, one row per shape of a list |
 | [volumeSlices](volumeSlices_py.html) | three orthogonal slices through the voxels of an EBSD volume as an item of a scene3d |

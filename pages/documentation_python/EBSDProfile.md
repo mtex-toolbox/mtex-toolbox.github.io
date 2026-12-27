@@ -62,16 +62,16 @@ grain2d (y↑→x)
   size: 1
   Phase  Grains           Mineral     Color         Symmetry  Crystal reference frame
   1      1 (2614 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  boundary segments: 418, inner: 54, triple points: 17
+  boundary segments: 427, inner: 54, triple points: 17
         Id   Phase  Pixels        meanRotation         GOS
-       293       1    2614    (153°,109°,246°)        0.17
+       283       1    2614    (153°,109°,246°)        0.17
 ```
 
 ```python
 # plot the selected grain with its measured orientations
 plot(grainSelected.boundary, lineWidth=2)
 hold(True)
-plot(ebsd[grainSelected], ebsd[grainSelected].orientations, ipfDirection=zvector)
+plot(ebsd[grainSelected], ipfDirection=zvector)
 hold(False)
 ```
 

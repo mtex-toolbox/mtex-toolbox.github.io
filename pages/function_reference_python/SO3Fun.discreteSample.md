@@ -164,5 +164,5 @@ Median angle to centre (degrees): 15.23
 
 MATLAB's [SO3Fun.discreteSample](SO3Fun.discreteSample.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L1001">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L1101">source</a></font>
 {% endraw %}

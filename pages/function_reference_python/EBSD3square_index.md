@@ -136,7 +136,7 @@ neighbours, or the rows of D. Positions on no lattice leave ebsd.lattice None.
 | [gridify](EBSD3.gridify_py.html) | a list of voxels put back onto the (n1, n2, n3) array of its lattice |
 | [interp](EBSD3.interp_py.html) | the voxel holding every position, or none outside the box of voxel centres, as MATLAB's nearest griddedInterpolant without extrapolation |
 | [interp](EBSD3square.interp_py.html) | the voxel holding every position, or none outside the box of voxel centres, as MATLAB's nearest griddedInterpolant without extrapolation |
-| [isGridded](EBSD3.isGridded_py.html) | whether the voxels are held as an (n1, n2, n3) array |
+| [isGridded](EBSD3.isGridded_py.html) | whether the voxels are held as an (n1, n2, n3) array along the axes of the lattice |
 | [KAM](EBSD3.KAM_py.html) | the kernel average misorientation of a volume: the mean misorientation angle of every voxel to its neighbours |
 | [load](EBSD3.load_py.html) | EBSD3.load('volume.dream3d'), EBSD3.load(['s0.ang', 's1.ang'], z=[0, 1]) |
 | [N](EBSD3.N_py.html) | a volume has no measurement plane |

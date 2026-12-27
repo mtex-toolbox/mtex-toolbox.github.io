@@ -138,6 +138,16 @@ plot(ebsd['Forsterite'], colors)
 # the same data look different. [IPF Maps](https://mtex-toolbox.github.io/EBSDIPFMap_py.html) explains those choices.
 # [Advanced Plotting](https://mtex-toolbox.github.io/EBSDAdvancedMaps_py.html) covers keys that answer questions other than
 # "which direction points where".
+#
+# The keyword `ipfDirection` alone is the short form of this map. It colours every phase
+# with its own key for the given specimen direction.
+
+# %%
+plot(ebsd, ipfDirection=zvector)
+
+# %% [markdown]
+# Forsterite appears exactly as above. Enstatite and diopside now carry the colours of
+# their own keys, and the notIndexed measurements keep the grey given to them above.
 
 # %% [markdown]
 # ## Two maps in one figure

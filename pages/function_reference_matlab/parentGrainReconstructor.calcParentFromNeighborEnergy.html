@@ -1,0 +1,221 @@
+---
+title: 'parentGrainReconstructor.calcParentFromNeighborEnergy'
+
+sidebar: function_reference_sidebar
+permalink: parentGrainReconstructor.calcParentFromNeighborEnergy.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>parentGrainReconstructor.calcParentFromNeighborEnergy</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_parentGrainReconstructor__calcParentFromNeighborEnergy.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/@parentGrainReconstructor/calcParentFromNeighborEnergy.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>parent orientations by the agreement of neighbouring child grains</p>
+<p>Every child grain takes one of its variants of the OR as parent orientation P_i, such that the neighbour energy</p>
+{% highlight matlab %}
+E = sum_ij l_ij (1 - exp(-w(P_i,P_j)^2 / sigma^2))
+{% endhighlight %}
+<p>is small, the sum over the neighbouring grains i, j, l_ij the length of their common boundary and w the misorientation angle of their parent orientations. Below sigma a boundary costs by the square of the angle, far above it by its length: the parent orientation may turn slowly within a parent grain and jump at a parent grain boundary. No host orientation and no families enter.</p>
+<p>A measured parent grain without a neighbouring parent grain that no neighbouring child grain fits within 5 degree under the OR, directly or as a twin, is taken as misindexed: it becomes notIndexed in job.grains and in the parent map. The other parent grains of the map take part with their own orientation as the only candidate.</p>
+<p>E is minimised by mean field annealing over the candidates: the weight q_i(u) of candidate u of grain i becomes proportional to exp(beta s_i(u)), with beta rising from 1/2 to 64. The support s = A (q + c A (q + c A (...))) follows chains of agreeing candidates over depth further grains: A q is the share of the boundary of a grain that agrees with a candidate, weighted by exp(-w^2 / sigma^2) and by the weights q of the candidates of the neighbours. The chains decide where the neighbours alone are tied, as for a packet that fits a parent and its twin alike.</p>
+<p>With a twin, a boundary between a parent orientation and its twin agrees by twinWeight where it runs along the trace of the twin plane and the plane is inclined by 25 degree or more to the section, a coherent twin boundary: the long side of a child grain along that plane then no longer speaks for the twin behind it.</p>
+<p>Every child grain is transformed to the parent field at its place: the mean of the parent orientations around it along the agreeing boundaries, u_i the normalised sum of ownWeight L_i P_i and l_ij exp(-w(P_i,P_j)^2 / sigma^2) u_j over its neighbours, L_i its boundary length, iterated fieldRounds times. It pools the scatter of single child grains. With the flag variant a child grain is transformed to P_i itself, as by calcParentFromVote. A child grain whose boundary agrees with no neighbour stays a child grain.</p>
+<p>With a twin the grains whose parent orientations agree or are twins of one host form a region: from its largest grain outwards every grain takes its member, the host or one of its twins, and its own host, its parent orientation turned back from its member. <a href="parentGrainReconstructor.calcTwinPixels.html">calcTwinPixels</a> then chooses between host and twin pixel by pixel.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy
+{% endhighlight %}
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy('twin',CSL(3,job.csParent))
+{% endhighlight %}
+<p>Annealing twins of austenite.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy('twin',CSL(3,job.csParent))
+job.calcTwinPixels
+parentEBSD = job.calcParentEBSD
+{% endhighlight %}
+<p>Host or twin pixel by pixel.</p>
+</div>
+
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromNeighborEnergy('variant')
+{% endhighlight %}
+<p>Every child grain to one of its own variants.</p>
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job</tt>
+         </td>
+         <td>
+            <tt><a href="parentGrainReconstructor.parentGrainReconstructor.html">parentGrainReconstructor</a></tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>tolerance</tt>
+         </td>
+         <td>
+            <tt>sigma (default 5 degree)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>chain</tt>
+         </td>
+         <td>
+            <tt>c (default 1)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>depth</tt>
+         </td>
+         <td>
+            <tt>(default 0, the neighbours alone)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>twin</tt>
+         </td>
+         <td>
+            <tt>the twin as a mis<a href="orientation.orientation.html">orientation</a> of the parent (default none)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>twinWeight</tt>
+         </td>
+         <td>
+            <tt>(default 1/4)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>traceTolerance</tt>
+         </td>
+         <td>
+            <tt>largest angle between a boundary and the trace of the twin plane (default 20 degree)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>ownWeight</tt>
+         </td>
+         <td>
+            <tt>weight of the grain's own parent orientation in the field (default 1/10)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>fieldRounds</tt>
+         </td>
+         <td>
+            <tt>(default 10)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>retained</tt>
+         </td>
+         <td>
+            <tt>whether the parent grains of the map take part (default true)</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="7">Flags</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>variant</tt>
+         </td>
+         <td>
+            <tt>the child grains take their variant P_i in place of the parent field</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job.grains</tt>
+         </td>
+         <td>
+            <tt>the child grains transformed to parent grains</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.grains.prop.agreement</tt>
+         </td>
+         <td>
+            <tt>share of the boundary of a grain that agrees with its parent</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>orientation, weighted by exp(</tt>
+         </td>
+         <td>
+            <tt>w^2 / sigma^2), NaN for the other grains</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.familyTwin</tt>
+         </td>
+         <td>
+            <tt>the twin</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.familyHost, job.familyModel</tt>
+         </td>
+         <td>
+            <tt>with a twin, the regions and members calcTwinPixels starts from</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="8">See also</h2>
+<p>
+<a href="parentGrainReconstructor.calcParentFromRegionEnergy.html">parentGrainReconstructor.calcParentFromRegionEnergy</a> <a href="parentGrainReconstructor.calcTwinPixels.html">parentGrainReconstructor.calcTwinPixels</a> <a href="parentGrainReconstructor.calcParentFromVote.html">parentGrainReconstructor.calcParentFromVote</a> <a href="parentGrainReconstructor.calcParentFromGraph.html">parentGrainReconstructor.calcParentFromGraph</a>
+</p>
+</div>
+</body>
+</html>

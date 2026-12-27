@@ -64,7 +64,7 @@ are the segments for which both mean orientations define slip systems.
 ```python
 gB = grains.boundary['indexed']
 
-plot(ebsd, ebsd.orientations)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary)
 hold(False)
@@ -194,7 +194,7 @@ np.abs(SFMaxStress - SFMax).max()
 ```
 
 ```text
-4.4409e-16
+4.9960e-16
 ```
 
 ```python
@@ -237,7 +237,7 @@ mPStats
 ```
 
 ```text
-array([0.0001, 0.3719, 0.9611])
+array([0.0001, 0.3718, 0.9611])
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/SlipTransmission-13.png"></center>

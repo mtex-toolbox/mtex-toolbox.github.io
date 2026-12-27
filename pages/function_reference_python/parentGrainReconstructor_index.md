@@ -103,14 +103,19 @@ which calcGrains writes into it.
 
 | [bainId](parentGrainReconstructor.bainId_py.html) | the reconstructed Bain group id of every prior grain, NaN where none is computed |
 | [c2c](parentGrainReconstructor.c2c_py.html) | the child to child misorientations of the relationship, the identity included |
+| [calcEnergyReliability](parentGrainReconstructor.calcEnergyReliability_py.html) | the reliability of the parent grains of calcParentFromRegionEnergy |
 | [calcGBFit](parentGrainReconstructor.calcGBFit_py.html) | the misfit of the boundaries between neighbouring grains to the orientation relationship job.p2c, and the ids of the grains on either side |
 | [calcGBVotes](parentGrainReconstructor.calcGBVotes_py.html) | the votes the grain boundaries cast for the parent orientation of their child grains, written into job.votes |
 | [calcGraph](parentGrainReconstructor.calcGraph_py.html) | the graph of the grains for a parent grain reconstruction, job.graph |
 | [calcParent2Child](parentGrainReconstructor.calcParent2Child_py.html) | the parent to child orientation relationship job.p2c refined on the boundaries of the map |
 | [calcParentEBSD](parentGrainReconstructor.calcParentEBSD_py.html) | the reconstructed parent map |
 | [calcParentFromGraph](parentGrainReconstructor.calcParentFromGraph_py.html) | job.calcParentFromGraph(): every component of job.graph of more than one grain gives its child grains the parent orientation that fits them together, or fits the parent grains among them |
+| [calcParentFromNeighborEnergy](parentGrainReconstructor.calcParentFromNeighborEnergy_py.html) | parent orientations by the agreement of neighbouring child grains |
+| [calcParentFromRegionEnergy](parentGrainReconstructor.calcParentFromRegionEnergy_py.html) | parent orientations by regions of child grains with one host each |
 | [calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html) | the child grains whose vote is clear turned into parent grains, the parent orientation of the variant they voted for |
+| [calcParentGrainsPixel](parentGrainReconstructor.calcParentGrainsPixel_py.html) | parent grains from the host and twin domains of the families |
 | [calcTPVotes](parentGrainReconstructor.calcTPVotes_py.html) | the votes the triple points of three child grains cast for their parent orientation, written into job.votes |
+| [calcTwinPixels](parentGrainReconstructor.calcTwinPixels_py.html) | host or twin pixel by pixel, after an energy reconstruction with a twin |
 | [calcVariantGraph](parentGrainReconstructor.calcVariantGraph_py.html) | the variant graph of a parent grain reconstruction, job.graph |
 | [calcVariants](parentGrainReconstructor.calcVariants_py.html) | job.calcVariants(): the variant, packet and Bain id of every transformed prior grain against the parent it went into, as job.variantId, job.packetId, job.bainId |
 | [childGrains](parentGrainReconstructor.childGrains_py.html) | the remaining child grains at the current stage of the reconstruction |
@@ -150,5 +155,5 @@ which calcGrains writes into it.
 
 MATLAB's [parentGrainReconstructor_index](parentGrainReconstructor_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L281">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L284">source</a></font>
 {% endraw %}

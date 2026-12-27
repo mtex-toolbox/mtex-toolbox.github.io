@@ -49,6 +49,7 @@ The exterior has grain id 0, pixel id -1 and phase id -1.
 | `plane` | map-plane coordinate system converting V to specimen positions |
 | `frame` | specimenFrame of the geometry |
 | `scanUnit` | unit of vertex coordinates; default 'um' |
+| `pixelDist` | the distance of the two pixel centres where a segment is their common edge, 0 elsewhere; calcGrains records it, by default 0 throughout |
 
 ## Output
 

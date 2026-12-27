@@ -80,5 +80,5 @@ From skew matrices of shape (..., 3, 3).
 
 MATLAB's [SO3TangentVector_index](SO3TangentVector_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/tangent.py#L111">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/tangent.py#L105">source</a></font>
 {% endraw %}

@@ -53,7 +53,7 @@ grains = calcGrains(ebsd, angle=7.5 * degree, minPixel=5)
 ebsd = ebsd.projectIntoFundamentalRegion()
 
 # smooth only the outlines used in the figures, and keep the indexed grains
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 grains = grains['indexed']
 
 # use one colour key for the measurement and grain-mean maps
@@ -89,7 +89,7 @@ ori
 
 ```text
 orientation (Ferrite → y↓→x)
-  size: 1964
+  size: 1966
   Bunge Euler angles in degree
   phi1   Phi  phi2
    320  40.4  32.1
@@ -344,7 +344,7 @@ print(f'large grains: {nLarge}, accepted axes: {np.count_nonzero(isFibre)}, corr
 ```
 
 ```text
-large grains: 161, accepted axes: 103, corr(fit, lambda2): 0.92299, corr(fit, lambda3): 0.63697, fit from 0.25359 to 2.2591 degrees
+large grains: 161, accepted axes: 103, corr(fit, lambda2): 0.92261, corr(fit, lambda3): 0.60814, fit from 0.25359 to 2.1785 degrees
 ```
 
 The table makes the screening reproducible. Of the 161 large grains, 103 pass the ratio

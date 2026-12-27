@@ -69,5 +69,5 @@ buildImportWizardScript writes the whole script.
 
 [buildImportWizardScript](buildImportWizardScript_py.html), [importWizard](importWizard_py.html), [EBSD.load](EBSD.load_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/importscript.py#L92">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/importscript.py#L91">source</a></font>
 {% endraw %}

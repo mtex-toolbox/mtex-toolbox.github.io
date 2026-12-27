@@ -99,7 +99,7 @@ orientation (432 → TD←RD↑)
   Bunge Euler angles in degree
   phi1  Phi  phi2
      0   30    15
-2.120773612497205
+2.1207736124971848
 spinTensor (1)
   rank: 2 (3 × 3)
         0  0.5075    0.659
@@ -146,7 +146,7 @@ SO3FunHarmonic (432 → TD←RD↑)
 SO3VectorFieldHarmonic (432 → TD←RD↑)
   tangent space: left
   bandwidth    : 32
-2.104899189353379
+2.10489918935339
 SO3TangentVector (left, TD←RD↑)
   reference: orientation (432 → TD←RD↑)
        x      y        z
@@ -214,7 +214,7 @@ plottingConvention.default('y↓→x')
 ebsd = mtexdata('csl')
 
 grains = calcGrains(ebsd, minPixel=3)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 ```
 
 Apply the same plane strain to every grain. The inverse mean orientations express it in

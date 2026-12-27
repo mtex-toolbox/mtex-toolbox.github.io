@@ -1,5 +1,5 @@
 ---
-title: "grain2d.simplifyBoundary"
+title: 'grain2d.simplifyBoundary'
 
 sidebar: function_reference_sidebar
 permalink: grain2d.simplifyBoundary.html
@@ -27,7 +27,7 @@ To make changes, update the MATLAB code and republish this document.
 <p>remove boundary vertices that carry no shape information</p>
 <h2 id="3">Description</h2>
 <p>Douglas-Peucker simplification of the grain boundaries. A vertex is dropped if removing it moves the boundary by less than epsilon, so a straight run collapses into a single segment while a corner is kept. On a pixel grid this is what turns the staircase into the straight line it approximates.</p>
-<p>Junctions stay exactly where they are, so which grains touch, and where, is unchanged. The grain polygons are retraced along with the boundary, so the grain areas do move - by at most about epsilon times the perimeter. A grain too small to survive the tolerance is left uncoarsened rather than collapsed, so no grain is ever simplified away.</p>
+<p>Junctions stay exactly where they are, so which grains touch, and where, is unchanged. The grain polygons are retraced along with the boundary, so the grain areas do move - by at most about epsilon times the perimeter. A grain of fewer than 14 vertices keeps every one of them, and a grain too small to survive the tolerance is left uncoarsened rather than collapsed, so no grain is ever simplified away.</p>
 <h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}

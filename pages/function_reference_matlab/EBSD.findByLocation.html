@@ -1,5 +1,5 @@
 ---
-title: "EBSD.findByLocation"
+title: 'EBSD.findByLocation'
 
 sidebar: function_reference_sidebar
 permalink: EBSD.findByLocation.html
@@ -24,11 +24,13 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <!--/introduction-->
-<p>select EBSD data by spatial coordinates</p>
+<p>index of the measurement closest to given spatial coordinates</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
-map = findByLocation( ebsd, xy, y )
+ind = findByLocation(ebsd,xy)
+ind = findByLocation(ebsd,x,y)
+ebsd(ind)
 {% endhighlight %}
 </div>
 <h2 id="4">Input</h2>
@@ -47,7 +49,15 @@ map = findByLocation( ebsd, xy, y )
             <tt>xy</tt>
          </td>
          <td>
-            <tt>list of [x(:) y(:)] coordinates, respectively [x(:) y(:) z(:)]</tt>
+            <tt>list of [x(:) y(:)] coordinates</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>x,y</tt>
+         </td>
+         <td>
+            <tt>list of x and y coordinates</tt>
          </td>
       </tr>
    </table>
@@ -57,10 +67,10 @@ map = findByLocation( ebsd, xy, y )
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
          <td width="100px">
-            <tt>ebsd</tt>
+            <tt>ind</tt>
          </td>
          <td>
-            <tt><a href="EBSD.EBSD.html">EBSD</a> subset</tt>
+            <tt>one index into ebsd per coordinate, 0 outside the map</tt>
          </td>
       </tr>
    </table>
@@ -73,16 +83,16 @@ mtexdata forsterite silent
 {% highlight matlab %}
 plot(ebsd)
 p = [10000 5000] %ginput(1)
-g = findByLocation(ebsd,p)
+ind = findByLocation(ebsd,p)
 {% endhighlight %}
 
 {% highlight plaintext %}
 p =
        10000        5000
-g =
+ind =
        67301
 {% endhighlight %}
-<center>
+<center class="mtex-figure">
 {% include inline_image.html file="EBSD.findByLocation_01.png" %}
 </center>
 <h2 id="8">See also</h2>

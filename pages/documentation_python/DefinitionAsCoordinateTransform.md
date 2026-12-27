@@ -235,7 +235,7 @@ leftConsistency
 ```
 
 ```text
-2.1943e-15
+7.7579e-16
 ```
 
 The residual is numerically zero. The same rotation written on the right is interpreted

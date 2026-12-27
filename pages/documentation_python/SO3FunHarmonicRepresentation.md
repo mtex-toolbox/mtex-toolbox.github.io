@@ -244,7 +244,7 @@ maxApproximationError
 ```
 
 ```text
-1.0518
+1.0849
 ```
 
 The nonzero error is a truncation effect. The angle function has a cusp at `oriRef`

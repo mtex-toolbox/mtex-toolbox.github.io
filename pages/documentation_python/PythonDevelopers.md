@@ -209,7 +209,7 @@ len(grains)
 ```
 
 ```text
-885
+863
 ```
 
 ## Session state

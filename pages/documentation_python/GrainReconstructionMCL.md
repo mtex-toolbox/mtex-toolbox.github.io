@@ -64,9 +64,9 @@ ebsd = ebsd[inpolygon(ebsd, [40, 30, 80, 60])]
 
 grainsHard = calcGrains(ebsd.copy(), angle=10 * degree, minPixel=10)
 print(f'hard threshold: {grainsHard.size} grains')
-grainsHard = smoothBoundary(grainsHard, 5)
+grainsHard = smoothBoundary(grainsHard)
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grainsHard.boundary, lineWidth=4)
 hold(False)
@@ -85,7 +85,7 @@ inside grains and the low-angle boundaries that a 10 degree threshold cannot det
 ```python
 grainsHardMCL = calcGrains(ebsd.copy(), mcl=(1.2, 4), angle=10 * degree, minPixel=10)
 print(f'hard threshold + MCL: {grainsHardMCL.size} grains')
-grainsHardMCL = smoothBoundary(grainsHardMCL, 5)
+grainsHardMCL = smoothBoundary(grainsHardMCL)
 
 hold(True)
 plot(grainsHardMCL.boundary, lineWidth=3, lineColor='white')
@@ -110,7 +110,7 @@ and the width of the transition.
 ```python
 grainsSoft = calcGrains(ebsd.copy(), criterion=gbcSoft(1 * degree, 0.5 * degree), minPixel=10)
 print(f'soft threshold: {grainsSoft.size} grains')
-grainsSoft = smoothBoundary(grainsSoft, 5)
+grainsSoft = smoothBoundary(grainsSoft)
 
 hold(True)
 plot(grainsSoft.boundary, lineWidth=1, lineColor='gray')
@@ -132,9 +132,9 @@ strengths. The shift alone raises the count from 19 to 40 grains.
 ```python
 grainsSoftMCL = calcGrains(ebsd.copy(), mcl=(1.2, 4), criterion=gbcSoft(1 * degree, 0.5 * degree), minPixel=10)
 print(f'soft threshold + MCL: {grainsSoftMCL.size} grains')
-grainsSoftMCL = smoothBoundary(grainsSoftMCL, 5)
+grainsSoftMCL = smoothBoundary(grainsSoftMCL)
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grainsSoftMCL.boundary, lineWidth=3)
 hold(False)

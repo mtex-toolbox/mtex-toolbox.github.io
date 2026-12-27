@@ -39,10 +39,10 @@ display(ebsd.opt.trueEbsdImgs)
 {% highlight plaintext %}
 struct with fields:
 
-       fsdB3: [192×256×3 double]
-       fsdT3: [192×256 double]
-       fsdT1: [192×256 double]
-      fsdT10: [192×256 double]
+       fsdB3: [192x256x3 double]
+       fsdT3: [192x256 double]
+       fsdT1: [192x256 double]
+      fsdT10: [192x256 double]
     pixSzImg: 0.0795
 {% endhighlight %}
 <p>The structure lists four same-area SEM images and their pixel size. The EBSD map itself supplies the fifth image below through its band contrast.</p>
@@ -243,8 +243,7 @@ ebsdOut = EBSDsquare (y↓→x, row↓→col)
 {% highlight matlab %}
 newMtexFigure('layout',[2,3],'figSize','huge');
 nextAxis
-plot(ebsdOut('W C'), ebsdOut('W C').orientations, ...
-  'ipfDirection',zvector,'coordinates','on')
+plot(ebsdOut('W C'),'ipfz','coordinates','on')
 title('Undistorted EBSD map (WC IPF into screen)','Color','k')
 
 for n = 1:numel(job.undistortedList)

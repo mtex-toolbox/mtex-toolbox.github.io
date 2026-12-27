@@ -39,7 +39,7 @@ ebsd = ebsd[inpolygon(ebsd, np.array([5, 2, 10, 5]) * 1000)]
 
 # reconstruct and smooth the grains
 grains = calcGrains(ebsd, minPixel=5, alpha=10)
-grains = smoothBoundary(grains, 4)
+grains = smoothBoundary(grains)
 
 # extract and plot the complete boundary list
 gB = grains.boundary
@@ -66,17 +66,17 @@ gB
 
 ```text
 grainBoundary (y↑→x)
-  size: 2985 segments, 252 chains
+  size: 1195 segments, 245 chains
   segments    length   mineral 1   mineral 2
-       558  27636 µm  notIndexed  Forsterite
-        33   1603 µm  notIndexed   Enstatite
-        29   1393 µm  notIndexed    Diopside
-      1187  54989 µm  Forsterite  Forsterite
-       561  26162 µm  Forsterite   Enstatite
-       443  20288 µm  Forsterite    Diopside
-        27   1280 µm   Enstatite   Enstatite
-       125   5758 µm   Enstatite    Diopside
-        22    934 µm    Diopside    Diopside
+        43  27375 µm  notIndexed  Forsterite
+         3   1558 µm  notIndexed   Enstatite
+         6   1361 µm  notIndexed    Diopside
+       529  54326 µm  Forsterite  Forsterite
+       277  26278 µm  Forsterite   Enstatite
+       245  20080 µm  Forsterite    Diopside
+        12   1261 µm   Enstatite   Enstatite
+        67   5642 µm   Enstatite    Diopside
+        13    920 µm    Diopside    Diopside
 ```
 
 The rows involving `notIndexed` combine two situations. Some segments border a connected
@@ -138,7 +138,7 @@ mori
 misorientation (Forsterite → Enstatite)
   Bunge Euler angles in degree
   phi1   Phi  phi2
-  25.3  50.4   260
+  25.8  50.2   260
 ```
 
 ---
@@ -151,7 +151,7 @@ inv(mori)
 misorientation (Enstatite → Forsterite)
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   280  50.4   155
+   280  50.2   154
 ```
 
 The two phase orders select the same physical segments, but reversing the sides also
@@ -174,10 +174,10 @@ grains[70].boundary
 
 ```text
 grainBoundary (y↑→x)
-  size: 30 segments, 1 chains
+  size: 28 segments, 1 chains
   segments   length   mineral 1  mineral 2
-        24  1088 µm  Forsterite   Diopside
-         6   310 µm   Enstatite   Diopside
+        21  1552 µm  Forsterite  Enstatite
+         7   560 µm   Enstatite  Enstatite
 ```
 
 ---
@@ -207,9 +207,9 @@ grains.innerBoundary
 
 ```text
 grainBoundary (y↑→x)
-  size: 10 segments, 1 chains
+  size: 6 segments, 1 chains
   segments  length   mineral 1   mineral 2
-        10  471 µm  Forsterite  Forsterite
+         6  468 µm  Forsterite  Forsterite
 ```
 
 ---
@@ -223,7 +223,7 @@ hold(False)
 
 <center class="mtex-figure"><img class="inline" src="figures/python/BoundarySelect-11.png"></center>
 
-The display reports 11 inner-boundary segments in this barely deformed rock. The red
+The display reports 6 inner-boundary segments in this barely deformed rock. The red
 segments sit inside connected grains rather than tracing complete grain outlines.
 Deformed material may contain many more, and
 [Subgrain Boundaries](SubGrainBoundaries_py.html) explains how a two-threshold
@@ -244,9 +244,9 @@ gB_high
 
 ```text
 grainBoundary (y↑→x)
-  size: 480 segments, 37 chains
+  size: 211 segments, 35 chains
   segments    length   mineral 1   mineral 2
-       480  22019 µm  Forsterite  Forsterite
+       211  21713 µm  Forsterite  Forsterite
 ```
 
 ---

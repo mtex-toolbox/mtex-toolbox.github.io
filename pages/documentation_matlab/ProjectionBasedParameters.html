@@ -70,7 +70,7 @@ mtexdata forsterite silent
 % reconstruct grains, discard boundary grains, and smooth their outlines
 [grains, ebsd] = calcGrains(ebsd,'angle',5*degree,'minPixel',5);
 grains(grains.isBoundary) = [];
-grains = smoothBoundary(grains('indexed'),10,'moveTriplePoints');
+grains = smoothBoundary(grains('indexed'));
 
 % plot all grains and highlight one complete grain
 plot(grains)
@@ -92,7 +92,7 @@ grainDiameter = grains(ind).diameter
 
 {% highlight plaintext %}
 grainDiameter =
-   6.9252e+03
+   1.5068e+03
 {% endhighlight %}
 <p>A <a href="grain2d.caliper.html"><code class="language-plaintext highlighter-rouge">caliper</code></a>, or Feret diameter, is the span of the grain after its vertices are projected onto a supplied direction. Traced over all directions, the caliper becomes a function. The direction is an axis, so values 180 degrees apart are identical.</p>
 {% highlight matlab %}
@@ -107,7 +107,7 @@ xlim([0,180])
 <center class="mtex-figure">
 {% include inline_image.html file="ProjectionBasedParameters_02.png" %}
 </center>
-<p>The curve of this grain runs between 1632 and 6925 &micro;m. Its one broad maximum and one minimum over 180 degrees are characteristic of an elongated, roughly convex outline. The extrema are also available as vectors whose <a href="vector3d.norm.html"><code class="language-plaintext highlighter-rouge">norm</code></a> is the caliper length. The longest one is the diameter again.</p>
+<p>The curve of this grain runs between 700 and 1530 &micro;m. Its one broad maximum and one minimum over 180 degrees are characteristic of an elongated, roughly convex outline. The extrema are also available as vectors whose <a href="vector3d.norm.html"><code class="language-plaintext highlighter-rouge">norm</code></a> is the caliper length. The longest one is the diameter again.</p>
 {% highlight matlab %}
 caliperExtrema = [norm(grains(ind).caliper('shortest')),...
   norm(grains(ind).caliper('longest'))]
@@ -124,7 +124,7 @@ hold off
 {% highlight plaintext %}
 caliperExtrema =
    1.0e+03 *
-    1.6317    6.9252
+    0.7455    1.5068
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="ProjectionBasedParameters_03.png" %}
@@ -149,7 +149,7 @@ mtexColorbar('title','(c_{max} - c_{min}) / c_{max}')
 {% highlight matlab %}
 % load two artificial grains
 testgrains = mtexdata('testgrains');
-testgrains = smoothBoundary(testgrains([6 8]),10);
+testgrains = smoothBoundary(testgrains([6 8]));
 
 % compute the longest caliper and the direction normal to the shortest one
 cMax = testgrains.caliper('longest');
@@ -233,9 +233,9 @@ parorMinimum = [min(cumplF),min(cumplE)]
 
 {% highlight plaintext %}
 parorMinimum =
-    0.7118    0.7214
+    0.7117    0.7210
 {% endhighlight %}
-<p>The forsterite and enstatite minima are 0.7118 and 0.7214, a difference of about 0.01. Both phases therefore have a moderate projection anisotropy of similar strength.</p>
+<p>The forsterite and enstatite minima are 0.7118 and 0.7210, a difference of about 0.01. Both phases therefore have a moderate projection anisotropy of similar strength.</p>
 <p>The maximum marks the preferred direction of the longest projection. The normal to the minimum marks the preferred direction inferred from the shortest projection. For an orthorhombic fabric these axes coincide in the section, so their difference measures departure from orthogonal fabric axes.</p>
 <p>Harmonic interpolation estimates the extrema between the sampled angles.</p>
 {% highlight matlab %}
@@ -256,11 +256,11 @@ harmonicDirectionsEn = ...
 
 {% highlight plaintext %}
 harmonicDirectionsFo =
-   71.4750   74.4500
+   70.5750   74.8250
 harmonicDirectionsEn =
-   87.4250   88.7750
+   87.4750   88.8500
 {% endhighlight %}
-<p>For forsterite the two fitted directions are 71.5 and 74.5 degrees; for enstatite they are 87.5 and 88.8 degrees. The two directions of each phase lie within a few degrees, so both fabrics are close to orthorhombic in this section. The 16-degree difference between the preferred longest projections of the two phases is the more interesting comparison.</p>
+<p>For forsterite the two fitted directions are 70.6 and 74.8 degrees; for enstatite they are 87.5 and 88.9 degrees. The two directions of each phase lie within a few degrees, so both fabrics are close to orthorhombic in this section. The 17-degree difference between the preferred longest projections of the two phases is the more interesting comparison.</p>
 <p>The same directions can be read directly from the sampled values. The sampling is one degree, so these estimates agree with the harmonic result to within that resolution.</p>
 {% highlight matlab %}
 [~, idMax] = max(cumplF);
@@ -278,9 +278,9 @@ sampledDirectionsEn = ...
 
 {% highlight plaintext %}
 sampledDirectionsFo =
-   72.0000   74.0000
+    71    75
 sampledDirectionsEn =
-   87.0000   89.0000
+    87    88
 {% endhighlight %}
 <h2 id="16">From boundaries to a surface fabric: SURFOR</h2>
 <p> <a href="grainBoundary.surfor.html"><code class="language-plaintext highlighter-rouge">surfor</code></a> applies the same projection idea to a list of boundary segments instead of to whole grains. It weights every segment by its length and normalizes the summed curve to one. Because it needs no closed outline, it also works for selections that are not grains: subgrain boundaries, twin boundaries, or contacts between selected phases.</p>
@@ -314,18 +314,18 @@ surforSummary = table(pairName,surforMinimum,surforLongDirection,...
 
 {% highlight plaintext %}
 surforSummary =
-  4×3 table
+  4x3 table
     boundaryPair    minimumToMaximum    longDirectionDegree
     ____________    ________________    ___________________
-     {'Fo-Fo'}          0.76176                 63         
-     {'Fo-En'}          0.72365                 84         
-     {'Fo-Di'}          0.68127                 75         
-     {'En-Di'}          0.87037                 85
+     {'Fo-Fo'}           0.7631                 61         
+     {'Fo-En'}          0.72755                 82         
+     {'Fo-Di'}          0.69109                 73         
+     {'En-Di'}           0.8825                 85
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="ProjectionBasedParameters_08.png" %}
 </center>
-<p>The four curves differ in both shape and direction. The contact between the two pyroxenes, enstatite and diopside, is the roundest, with a minimum at 0.87 of its maximum. It is the least anisotropic boundary population in this rock. The most anisotropic is the forsterite-diopside contact at 0.68, not the forsterite-forsterite boundary at 0.76. What sets the forsterite-forsterite boundary apart is its direction rather than its strength: its long direction is 63 degrees, whereas the other three lie between 75 and 85 degrees.</p>
+<p>The four curves differ in both shape and direction. The contact between the two pyroxenes, enstatite and diopside, is the roundest, with a minimum at 0.88 of its maximum. It is the least anisotropic boundary population in this rock. The most anisotropic is the forsterite-diopside contact at 0.69, not the forsterite-forsterite boundary at 0.76. What sets the forsterite-forsterite boundary apart is its direction rather than its strength: its long direction is 61 degrees, whereas the other three lie between 73 and 85 degrees.</p>
 <h2 id="18">Characteristic shape</h2>
 <p> <a href="grainBoundary.characteristicShape.html"><code class="language-plaintext highlighter-rouge">characteristicShape</code></a> takes every selected boundary segment together with its opposite, sorts those vectors by direction, and lays them end to end. They close into a fabric-equivalent polygon without requiring closed grain outlines. It is often read as an average grain outline, but it is not an observed grain or an arithmetic average grain. It represents the selected boundary-length distribution.</p>
 {% highlight matlab %}
@@ -357,9 +357,9 @@ characteristicCaliperAngle = [...
 
 {% highlight plaintext %}
 characteristicCaliperAngle =
-   79.3812   79.3216   88.5469
+   76.0140   79.7009   86.7596
 {% endhighlight %}
-<p>The two single-phase shapes both give 79.3 degrees. Each is skewed by about 10.7 degrees, and the two skews run in opposite senses: the outlines are close to mirror images of one another. The mixed forsterite-enstatite shape is nearly symmetric at 88.5 degrees.</p>
+<p>The two single-phase shapes give 75.9 and 79.7 degrees, skewed from a right angle by about 14.1 and 10.3 degrees. The mixed forsterite-enstatite shape is nearly symmetric at 86.8 degrees.</p>
 <p>These values describe this map. Whether a difference between specimens is larger than sampling variation requires replicate maps, subdivision, or a justified resampling procedure; normalization alone supplies no uncertainty.</p>
 <h2 id="21">Further reading</h2>
 <div>

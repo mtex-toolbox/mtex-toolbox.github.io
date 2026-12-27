@@ -25,7 +25,9 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>smooth spatial EBSD</p>
-<h2 id="3">Syntax</h2>
+<h2 id="3">Description</h2>
+<p>Orientations are smoothed within each grain, grainIds and phaseIds are kept. The filled pixels enter the filter without a data term.</p>
+<h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 ebsd = smooth(ebsd)
@@ -36,10 +38,11 @@ ebsd = smooth(ebsd)
 {% highlight matlab %}
 F = l1TVFilter
 F.alpha = 2;
-ebsd = smooth(ebsd, F, 'fill', grains)
+ebsd = smooth(ebsd, F, grains)
+ebsd = smooth(ebsd, F, 'fill', mask)
 {% endhighlight %}
 </div>
-<h2 id="4">Input</h2>
+<h2 id="5">Input</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -63,12 +66,12 @@ ebsd = smooth(ebsd, F, 'fill', grains)
             <tt>grains</tt>
          </td>
          <td>
-            <tt><a href="grain2d.grain2d.html">grain2d</a> if provided pixels at the boundary between grains are not filled</tt>
+            <tt><a href="grain2d.grain2d.html">grain2d</a>, the outlines that decide the grain of an empty site</tt>
          </td>
       </tr>
    </table>
 </p>
-<h2 id="5">Options</h2>
+<h2 id="6">Options</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -76,20 +79,12 @@ ebsd = smooth(ebsd, F, 'fill', grains)
             <tt>fill</tt>
          </td>
          <td>
-            <tt>fill missing values (this is different then not indexed values!)</tt>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>extrapolate</tt>
-         </td>
-         <td>
-            <tt>extrapolate up the the outer boundaries</tt>
+            <tt>true (default) to estimate the pixels without orientation as <a href="EBSD.fill.html">fill</a> fills them, false to leave them NaN, or a logical mask of the pixels of ebsd this is restricted to</tt>
          </td>
       </tr>
    </table>
 </p>
-<h2 id="6">Example</h2>
+<h2 id="7">Example</h2>
 {% highlight matlab %}
 mtexdata forsterite;
 ebsd = ebsd('indexed');
@@ -128,7 +123,9 @@ oM.colorStretching = 50;
 plot(ebsd,oM.orientation2color(ebsd.orientations))
 hold off
 {% endhighlight %}
-
+<center class="mtex-figure">
+{% include inline_image.html file="EBSD.smooth_01.png" %}
+</center>
 {% highlight matlab %}
 ebsd_smoothed = smooth(ebsd);
 plot(ebsd_smoothed('indexed'),oM.orientation2color(ebsd_smoothed('indexed').orientations))
@@ -136,6 +133,9 @@ hold on
 plot(largeGrains(1).boundary,'linewidth',2)
 hold off
 {% endhighlight %}
+<center class="mtex-figure">
+{% include inline_image.html file="EBSD.smooth_02.png" %}
+</center>
 </div>
 </body>
 </html>

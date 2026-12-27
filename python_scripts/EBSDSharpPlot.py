@@ -167,7 +167,7 @@ hold(False)
 
 # %%
 grains = calcGrains(ebsd, angle=1.5 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # %% [markdown]
 # The segmentation threshold is 1.5 degrees, far below the commonly used 10 degrees. It
@@ -206,7 +206,7 @@ hold(False)
 
 # %%
 F = halfQuadraticFilter()
-ebsdS = smooth(ebsd, F, fill=True)
+ebsdS = smooth(ebsd, F, grains)
 indexedS = ebsdS['indexed']
 
 # compare with the same references and saturation scale
@@ -250,7 +250,7 @@ ebsd = ebsd[largeGrains]
 # %%
 plot(largeGrains.boundary, lineWidth=2)
 hold(True)
-plot(ebsd, ebsd.orientations)
+plot(ebsd, ipfDirection=zvector)
 hold(False)
 
 # %% [markdown]

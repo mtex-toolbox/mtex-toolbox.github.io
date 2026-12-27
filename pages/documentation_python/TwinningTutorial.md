@@ -188,8 +188,8 @@ print(mCrystalRoute)
 ```
 
 ```text
-0.2155585175565443
-0.21555851755654423
+0.2155585175565442
+0.21555851755654404
 ```
 
 The two values agree to numerical roundoff. This equivalence is the useful check for a
@@ -203,7 +203,7 @@ frameRouteDifference
 ```
 
 ```text
-5.5511e-17
+1.6653e-16
 ```
 
 The difference is $$1.3878\times10^{-16}$$, which is numerical roundoff.

@@ -104,7 +104,7 @@ nIntersections
 ```
 
 ```text
-24
+15
 ```
 
 ---
@@ -126,7 +126,7 @@ meanIntercept
 ```
 
 ```text
-1.8267
+2.9227
 ```
 
 This 43.84 µm traverse crosses 18 boundary segments. Its mean lineal intercept is

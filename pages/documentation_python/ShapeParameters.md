@@ -70,11 +70,11 @@ ebsd = ebsd['indexed']
 
 # reconstruct and smooth the grains
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 mapGrains = grains
 
 # plot forsterite orientations and the reconstructed boundary network
-plot(ebsd['Fo'], ebsd['Fo'].orientations, ipfDirection=zvector)
+plot(ebsd['Fo'], ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -104,7 +104,7 @@ grains[8].numPixel
 ```
 
 ```text
-array([6], dtype=int32)
+array([323], dtype=int32)
 ```
 
 ```python
@@ -112,7 +112,7 @@ grains[8].area
 ```
 
 ```text
-array([23777.982])
+array([946934.3735])
 ```
 
 `numPixel` is a count, while `area` is in the square of the map unit. They are
@@ -166,7 +166,7 @@ largestForsteriteArea
 ```
 
 ```text
-2.8045e+06
+2.9423e+06
 ```
 
 ```python
@@ -175,10 +175,10 @@ largestForsteriteFraction
 ```
 
 ```text
-0.1530
+0.1184
 ```
 
-The largest forsterite section covers 2.805 mm² and accounts for 15.31 percent of the
+The largest forsterite section covers 2.964 mm² and accounts for 11.93 percent of the
 analysed interior-grain area. The many small grains have not gone away; area weighting
 has changed how much each one counts.
 
@@ -192,7 +192,7 @@ grains[8].boundarySize
 ```
 
 ```text
-array([16], dtype=int32)
+array([43], dtype=int32)
 ```
 
 ```python
@@ -200,7 +200,7 @@ grains[8].perimeter
 ```
 
 ```text
-array([743.5364])
+array([4023.102])
 ```
 
 Both are shortcuts for asking the grain boundary itself, which is a list of segments
@@ -211,7 +211,7 @@ len(grains[8].boundary)
 ```
 
 ```text
-16
+43
 ```
 
 ```python
@@ -219,13 +219,13 @@ np.sum(grains[8].boundary.segLength)
 ```
 
 ```text
-743.5364
+4023.1020
 ```
 
 The two pairs react differently to processing. `numPixel` remains tied to the
-measurements, whereas smoothing resamples the outline and can change both
-`boundarySize` and `perimeter`. By default, `perimeter` measures only the outer loop.
-The option `withInclusion` adds the loops around grains enclosed inside it.
+measurements, whereas smoothing moves and merges the boundary segments and can change
+both `boundarySize` and `perimeter`. By default, `perimeter` measures only the outer
+loop. The option `withInclusion` adds the loops around grains enclosed inside it.
 
 ## Diameter and the equivalent circle
 
@@ -238,7 +238,7 @@ grains[8].diameter
 ```
 
 ```text
-array([346.4838])
+array([1533.1363])
 ```
 
 Another characteristic length comes from the circle with the same area. Its
@@ -250,7 +250,7 @@ perimeter than the circle, and no grain of that area has a smaller maximum diame
 ```
 
 ```text
-array([173.9973])
+array([1098.032])
 ```
 
 ```python
@@ -258,7 +258,7 @@ grains[8].equivalentPerimeter
 ```
 
 ```text
-array([546.6287])
+array([3449.5693])
 ```
 
 ## Departure from a circle
@@ -280,7 +280,7 @@ mtexColorbar(title='shape factor')
 
 <center class="mtex-figure"><img class="inline" src="figures/python/ShapeParameters-19.png"></center>
 
-The minimum, median, and maximum are 1.058, 1.221, and 1.662. In the map, the
+The minimum, median, and maximum are 1.049, 1.202, and 1.678. In the map, the
 high-value yellow grains are visibly lobed or elongated, while compact grains are dark
 blue. The measure cannot tell those causes apart: a smooth ellipse and a round grain
 with a frayed boundary can have the same value.
@@ -312,7 +312,7 @@ parisSummary
 ```
 
 ```text
-array([ 3.0481, 44.549 ])
+array([ 2.9607, 44.3137])
 ```
 
 ```python
@@ -321,7 +321,7 @@ shapeParisCorrelation
 ```
 
 ```text
-0.4998
+0.4646
 ```
 
 ```python
@@ -332,7 +332,7 @@ sameExtremeGrain
 ```
 
 ```text
-True
+False
 ```
 
 ```python
@@ -353,8 +353,8 @@ mtexColorbar(title='paris')
 
 <center class="mtex-figure"><img class="inline" src="figures/python/ShapeParameters-25.png"></center>
 
-The median `paris` is 2.77 percent, its maximum is 43.30, and its correlation with
-`shapeFactor` is 0.472. Among the complete grains, both measures select the same extreme
+The median `paris` is 3.00 percent, its maximum is 45.67, and its correlation with
+`shapeFactor` is 0.553. Among the complete grains, both measures select the same extreme
 grain. In the full plotted map, including truncated edge grains, they select different
 extremes. Their partial agreement is the point: `shapeFactor` counts elongation as a
 departure from a circle, whereas `paris` does not. The changed selection also shows why
@@ -379,8 +379,8 @@ ebsd = mtexdata('forsterite')
 rawGrains = calcGrains(ebsd)
 rawGrains = rawGrains[~rawGrains.isBoundary]
 
-# use five smoothing iterations for the main estimate
-grains = smoothBoundary(rawGrains, 5)
+# smooth the boundaries for the main estimate
+grains = smoothBoundary(rawGrains)
 
 plt.figure()
 plt.scatter(grains.equivalentRadius, grains.perimeter)
@@ -399,7 +399,7 @@ plt.plot(fitRadius, np.exp(ab[1] + ab[0] * np.log(fitRadius)), linewidth=3)
 <center class="mtex-figure"><img class="inline" src="figures/python/ShapeParameters-26.png"></center>
 
 The points scatter around the fitted line because individual grains are not scaled
-copies of one shape. The fitted slope, 1.011, is the estimated perimeter-area fractal
+copies of one shape. The fitted slope, 1.009, is the estimated perimeter-area fractal
 dimension.
 
 ```python
@@ -408,33 +408,33 @@ fractalDimension
 ```
 
 ```text
-1.0258
+1.0790
 ```
 
 Treat the estimate with care. Pixel spacing sets the smallest visible feature, small
 grains provide very few boundary samples, and smoothing removes exactly the excursions
 that the measure is intended to count. The next comparison reuses one reconstruction so
-that only the boundary processing changes. The zero-iteration case is the actual pixel
-staircase; calling `smoothBoundary(rawGrains, 0)` would still simplify and resample it.
+that only the boundary processing changes. With zero steps `smoothBoundary` moves no
+vertex and only merges segments that lie within a tenth of a pixel of a straight line, so
+the first case is the pixel staircase itself.
 
 ```python
 for iter in [0, 5, 25]:
-  g = rawGrains if iter == 0 else smoothBoundary(rawGrains, iter)
+  g = smoothBoundary(rawGrains, iter)
   ab = np.polyfit(np.log(g.equivalentRadius), np.log(g.perimeter), 1)
-  print(f'{iter:2d} smoothing iterations: fractal dimension {ab[0]:.3f}')
+  print(f'{iter:2d} smoothing steps: fractal dimension {ab[0]:.3f}')
 ```
 
 ```text
- 0 smoothing iterations: fractal dimension 1.131
- 5 smoothing iterations: fractal dimension 1.026
-25 smoothing iterations: fractal dimension 0.968
+ 0 smoothing steps: fractal dimension 1.117
+ 5 smoothing steps: fractal dimension 1.086
+25 smoothing steps: fractal dimension 1.078
 ```
 
-The pixel staircase gives 1.128 because grid corners add artificial length. Five
-iterations give 1.011, while 25 iterations push the estimate to 0.965, below the range
-of a self-similar plane curve. That is a diagnostic that the estimator's assumptions
-have failed, not a physical property of the rock. Compare specimens only after matching
-the pixel resolution, grain-size cutoff, segmentation, and smoothing procedure.
+The pixel staircase gives 1.118 because grid corners add artificial length. Five steps
+give 1.046 and 25 steps 1.002, the value of a smooth curve. The estimate thus measures
+the smoothing as much as the rock. Compare specimens only after matching the pixel
+resolution, grain-size cutoff, segmentation, and smoothing procedure.
 
 ## Further reading
 

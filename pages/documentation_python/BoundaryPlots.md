@@ -45,7 +45,7 @@ ebsd = ebsd[inpolygon(ebsd, np.array([5, 2, 10, 5]) * 1000)]
 grains = calcGrains(ebsd, angle=15 * degree, minPixel=5, alpha=10)
 
 # ebsdId is used below, so keep each segment tied to its measured pixel pair
-grains = smoothBoundary(grains, 4, simplify=False, refine=False)
+grains = smoothBoundary(grains, simplify=False)
 ```
 
 ## One colour for every boundary
@@ -236,7 +236,7 @@ ebsd = mtexdata('csl')
 
 # reconstruct and smooth the grains
 grains = calcGrains(ebsd)
-grains = smoothBoundary(grains, 2)
+grains = smoothBoundary(grains)
 gB = grains.boundary['iron', 'iron']
 
 # plot image quality beneath a translucent orientation map
@@ -245,7 +245,7 @@ with np.errstate(divide='ignore'):
 plot(ebsd, logIq, figSize='large', colormap='black2white', colorRange=[0.5, 5])
 
 hold(True)
-plot(grains, grains.meanOrientation, faceAlpha=0.4)
+plot(grains, ipfDirection=zvector, faceAlpha=0.4)
 
 # colour the boundaries by their full misorientation
 ironKey = PatalaColorKey(gB)

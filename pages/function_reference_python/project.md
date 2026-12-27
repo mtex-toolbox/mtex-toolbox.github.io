@@ -41,6 +41,7 @@ project(x, *args, **kwargs)
 ## Methods it calls
 
 | [embedding](embedding.project_py.html) | the rotations whose images are closest to the embedding, the projection of a point of the Euclidean space back onto the orientations |
+| [pixelCells](pixelCells.project_py.html) | the vertices with those outside their cell moved onto its nearest face, as far along it as its corners allow |
 | [plainProjection](plainProjection.project_py.html) | the plane coordinates (rho, theta) of directions in degrees, NaN outside the region |
 | [plane3d](plane3d.project_py.html) | orthogonally project points onto the planes |
 | [sphericalProjection](sphericalProjection.project_py.html) | the plane coordinates (x, y) of directions, NaN outside the region |

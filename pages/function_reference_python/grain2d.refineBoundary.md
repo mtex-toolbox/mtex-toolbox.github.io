@@ -63,5 +63,5 @@ move evenly spaced vertices. Both boundaries are refined over one pool of vertic
 
 MATLAB's [grain2d.refineBoundary](grain2d.refineBoundary.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L416">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L506">source</a></font>
 {% endraw %}

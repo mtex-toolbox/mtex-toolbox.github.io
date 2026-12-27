@@ -50,8 +50,8 @@ ebsd = mtexdata('small')
 # reconstruct the grains and resolve quadruple points
 grains = calcGrains(ebsd, removeQuadruplePoints=True, alpha=5)
 
-# smooth the pixel staircase while keeping junctions fixed
-grains = smoothBoundary(grains, 2)
+# smooth the pixel staircase, each junction staying within its pixel cell
+grains = smoothBoundary(grains)
 
 # draw the grains and overlay all triple points
 plot(grains)
@@ -64,13 +64,13 @@ tP
 
 ```text
 triplePointList (y↑→x)
-  size: 68
+  size: 67
   points   mineral 1   mineral 2   mineral 3
-      14  Forsterite  Forsterite  Forsterite
+      15  Forsterite  Forsterite  Forsterite
        7  Forsterite  Forsterite   Enstatite
-       9  Forsterite  Forsterite    Diopside
+       8  Forsterite  Forsterite    Diopside
        4  Forsterite   Enstatite   Enstatite
-      16  Forsterite   Enstatite    Diopside
+      15  Forsterite   Enstatite    Diopside
        4  Forsterite    Diopside    Diopside
        2   Enstatite   Enstatite    Diopside
        1   Enstatite    Diopside    Diopside
@@ -94,13 +94,13 @@ tP['Forsterite']
 
 ```text
 triplePointList (y↑→x)
-  size: 54
+  size: 53
   points   mineral 1   mineral 2   mineral 3
-      14  Forsterite  Forsterite  Forsterite
+      15  Forsterite  Forsterite  Forsterite
        7  Forsterite  Forsterite   Enstatite
-       9  Forsterite  Forsterite    Diopside
+       8  Forsterite  Forsterite    Diopside
        4  Forsterite   Enstatite   Enstatite
-      16  Forsterite   Enstatite    Diopside
+      15  Forsterite   Enstatite    Diopside
        4  Forsterite    Diopside    Diopside
 ```
 
@@ -114,9 +114,9 @@ tP['Forsterite', 'Forsterite']
 triplePointList (y↑→x)
   size: 30
   points   mineral 1   mineral 2   mineral 3
-      14  Forsterite  Forsterite  Forsterite
+      15  Forsterite  Forsterite  Forsterite
        7  Forsterite  Forsterite   Enstatite
-       9  Forsterite  Forsterite    Diopside
+       8  Forsterite  Forsterite    Diopside
 ```
 
 Three repeated names restrict the selection to inner diopside triple points, where all
@@ -170,9 +170,9 @@ gB_Fo
 
 ```text
 grainBoundary (y↑→x)
-  size: 223 segments, 36 chains
+  size: 145 segments, 37 chains
   segments    length   mineral 1   mineral 2
-       223  10149 µm  Forsterite  Forsterite
+       145  10471 µm  Forsterite  Forsterite
 ```
 
 ---
@@ -185,9 +185,9 @@ gB_large
 
 ```text
 grainBoundary (y↑→x)
-  size: 46 segments, 15 chains
+  size: 39 segments, 19 chains
   segments   length   mineral 1   mineral 2
-        46  2082 µm  Forsterite  Forsterite
+        39  2467 µm  Forsterite  Forsterite
 ```
 
 ---
@@ -245,19 +245,19 @@ mori
 
 ```text
 misorientation (Forsterite → Forsterite)
-  size     : 14 × 3
+  size     : 15 × 3
   antipodal: true
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   132  18.6   239
+   133  18.2   239
   2.13   146   353
    154   154   161
-    69  6.44   316
-   179  60.6   180
+  40.7  12.6   355
+   182  73.7   145
      ⋮     ⋮     ⋮
    292   121   299
-  60.9  56.3   260
-   116  38.9  60.6
+  59.7  50.9   258
+   116  38.7  60.5
    251   120  96.9
    127   141   135
 ```
@@ -346,9 +346,9 @@ of parent grains.
 ## Technical Details
 
 A tuple of phase names in brackets selects triple points, MATLAB's
-`tP('Forsterite','Forsterite')`. At MATLAB's default of 15 degrees the port finds 68
-triple points where MATLAB finds 70, the 14 between three forsterite grains as MATLAB's,
-and 217 forsterite boundary segments for MATLAB's 220: the not indexed third of this map
-is closed by the neighbouring grains a little differently, and `alpha` does not change
-the closing here, as [Grain Reconstruction](GrainReconstruction_py.html) says.
+`tP('Forsterite','Forsterite')`. At MATLAB's default of 15 degrees the port finds 69
+triple points, 15 of them between three forsterite grains, and 138 forsterite boundary
+segments after the smoothing; the not indexed third of this map is closed by the
+neighbouring grains, and `alpha` does not change the closing here, as
+[Grain Reconstruction](GrainReconstruction_py.html) says.
 {% endraw %}

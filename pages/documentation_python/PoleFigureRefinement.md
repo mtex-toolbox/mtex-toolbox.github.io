@@ -87,8 +87,8 @@ calcError(pf, odf_iter)
    0 | 0.88  0.87  0.74  0.67  0.87  0.82  0.75
    1 | 0.86  0.84  0.70  0.63  0.84  0.80  0.72
    2 | 0.85  0.81  0.68  0.59  0.81  0.79  0.69
-   3 | 0.84  0.79  0.66  0.57  0.79  0.77  0.67
-   4 | 0.83  0.77  0.65  0.56  0.77  0.76  0.66
+   3 | 0.84  0.79  0.66  0.58  0.79  0.77  0.67
+   4 | 0.83  0.78  0.65  0.56  0.77  0.76  0.66
    5 | 0.82  0.77  0.64  0.55  0.76  0.76  0.65
    6 | 0.81  0.76  0.64  0.55  0.76  0.75  0.65
 ⋮
@@ -101,7 +101,7 @@ calcError(pf, odf_iter)
    5 | 0.55  0.55  0.37  0.16  0.39  0.44  0.35
    6 | 0.56  0.54  0.36  0.17  0.40  0.45  0.35
    5 :   20040 | 0.29  0.19  0.22  0.18  0.17  0.27  0.28
-array([0.2924, 0.1908, 0.2215, 0.1801, 0.1667, 0.2699, 0.2779])
+array([0.2924, 0.1909, 0.2215, 0.1801, 0.1667, 0.2699, 0.278 ])
 ```
 
 One fit error is reported per pole figure. All seven are smaller than those from the
@@ -139,7 +139,7 @@ print(f'pole figure difference min / mean / max : {np.min(differenceIntensity):.
 ```
 
 ```text
-pole figure difference min / mean / max : -0.90 / 0.00 / 0.55
+pole figure difference min / mean / max : -0.90 / 0.00 / 0.54
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/PoleFigureRefinement-7.png"></center>
@@ -244,14 +244,14 @@ for k in range(nsteps):
 
 ```text
 - mean sampling resolution : 15.270088
-  error true -- estimated odf   : 0.816625
+  error true -- estimated odf   : 0.816380
 - mean sampling resolution : 13.540635
-  error true -- estimated odf   : 1.004866
+  error true -- estimated odf   : 1.004867
 - mean sampling resolution : 9.755493
-  error true -- estimated odf   : 0.657554
+  error true -- estimated odf   : 0.657957
 - mean sampling resolution : 7.548409
-  error true -- estimated odf   : 0.384405
-- mean sampling resolution : 4.166612
+  error true -- estimated odf   : 0.381948
+- mean sampling resolution : 4.166831
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/PoleFigureRefinement-11-1.png"></center>
@@ -319,7 +319,7 @@ print(f'  error true -- estimated odf   : {calcError(odf_true, odf_recalc):f}')
 ```
 
 ```text
-  error true -- estimated odf   : 0.239274
+  error true -- estimated odf   : 0.239201
 ```
 
 The iterative reconstruction reaches the same target scale through a sequence of wider
@@ -332,7 +332,7 @@ print(f'  error true -- iter. est. odf  : {calcError(odf_true, odf_recalc_iterat
 ```
 
 ```text
-  error true -- iter. est. odf  : 0.115130
+  error true -- iter. est. odf  : 0.112707
 ```
 
 The errors are 0.22 for the direct reconstruction and 0.12 for the iterative one. The
@@ -344,7 +344,7 @@ calcError(odf_recalc, odf_recalc_iterative, 'l1')
 ```
 
 ```text
-0.1708
+0.1725
 ```
 
 About a sixth of the volume is placed differently. On an unevenly sampled measurement,

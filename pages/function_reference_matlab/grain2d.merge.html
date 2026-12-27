@@ -1,5 +1,5 @@
 ---
-title: "grain2d.merge"
+title: 'grain2d.merge'
 
 sidebar: function_reference_sidebar
 permalink: grain2d.merge.html
@@ -196,20 +196,19 @@ ebsd = EBSD (y↓→x)
  Normal vector: (0,0,1)
  
 Warning: grains.smooth has been renamed to grains.smoothBoundary, which
-additionally removes the pixel staircase before smoothing it. You are
-getting the old behaviour - see the help of grain2d/smooth. 
+additionally simplifies the boundary after smoothing it - see the help of
+grain2d/smooth. 
  
 grains = grain2d (y↓→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       1       1  notIndexed                    none
      1      12    1936  Forsterite       mmm  LightSkyBlue
-     2       3     283   Enstatite       mmm  DarkSeaGreen
+     2       3     284   Enstatite       mmm  DarkSeaGreen
      3       3     230    Diopside     12/m1     Goldenrod
  
- boundary segments: 731 (35913 µm)
- inner boundary segments: 22 (1029 µm)
- triple points: 15
+ boundary segments: 743 (33839 µm)
+ inner boundary segments: 22 (1067 µm)
+ triple points: 16
  
  Id   Phase   Pixels       meanRotation      GOS
   1       3       29    (155°,47°,299°)   0.0072
@@ -228,9 +227,8 @@ grains = grain2d (y↓→x)
  14       2       36    (125°,62°,331°)   0.0084
  15       1      123   (179°,128°,261°)    0.024
  16       1       38    (167°,97°,261°)     0.01
- 17       0        1    (164°,35°,295°)        0
- 18       2      238    (164°,35°,295°)   0.0075
- 19       1       36    (167°,98°,260°)   0.0083
+ 17       2      239    (164°,35°,295°)   0.0075
+ 18       1       36    (167°,98°,260°)   0.0083
 {% endhighlight %}
 <p>merge all neighboring Diopside grains</p>
 {% highlight matlab %}
@@ -242,19 +240,18 @@ gB = grains.boundary('Diopside','Diopside')
 gB = grainBoundary (y↓→x)
  
  Segments  length  mineral 1  mineral 2
-        7  283 µm   Diopside   Diopside
+        7  280 µm   Diopside   Diopside
  
 grains_m = grain2d (y↓→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       1       1  notIndexed                    none
      1      12    1936  Forsterite       mmm  LightSkyBlue
-     2       3     283   Enstatite       mmm  DarkSeaGreen
+     2       3     284   Enstatite       mmm  DarkSeaGreen
      3       2     230    Diopside     12/m1     Goldenrod
  
- boundary segments: 724 (35630 µm)
- inner boundary segments: 22 (1029 µm)
- triple points: 14
+ boundary segments: 736 (33559 µm)
+ inner boundary segments: 22 (1067 µm)
+ triple points: 15
  
  Id   Phase   Pixels       meanRotation      GOS
   1       1      149   (177°,111°,285°)    0.011
@@ -271,14 +268,13 @@ grains_m = grain2d (y↓→x)
  12       2       36    (125°,62°,331°)   0.0084
  13       1      123   (179°,128°,261°)    0.024
  14       1       38    (167°,97°,261°)     0.01
- 15       0        1    (164°,35°,295°)        0
- 16       2      238    (164°,35°,295°)   0.0075
- 17       1       36    (167°,98°,260°)   0.0083
- 18       3      177   (NaN°,NaN°,NaN°)      NaN
+ 15       2      239    (164°,35°,295°)   0.0075
+ 16       1       36    (167°,98°,260°)   0.0083
+ 17       3      177   (NaN°,NaN°,NaN°)      NaN
  
 parentId =
-    18
-    18
+    17
+    17
      1
      2
      3
@@ -295,7 +291,6 @@ parentId =
     14
     15
     16
-    17
 {% endhighlight %}
 </div>
 </body>

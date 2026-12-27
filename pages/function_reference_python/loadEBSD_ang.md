@@ -125,5 +125,5 @@ and says why. MATLAB's headerOnly is inspectEBSD here.
 
 MATLAB's [loadEBSD_ang](loadEBSD_ang.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/load.py#L460">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/load.py#L462">source</a></font>
 {% endraw %}

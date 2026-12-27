@@ -22,8 +22,8 @@ To make changes, update the MATLAB code and republish this document.
     edit page</a></font>
 <div>
 <!--introduction-->
-<p>During a solid-state phase transition, new crystals do not appear at random orientations. The old lattice remains while the new one forms, so a low-energy change keeps as many atomic planes and directions aligned as possible. The result is the fixed angular relation between parent and child lattices developed in <a href="OrientationRelationshipFit.html">Fitting the Orientation Relationship</a>. The same OR applies wherever that transformation occurs.</p>
-<p>Symmetry turns that one relation into several possible child orientations. A parent lattice with 24 proper rotations can satisfy the same relation in distinct ways. These possibilities are the variants defined on the fitting page, and one parent grain commonly transforms into several variants at once.</p>
+<p>During a solid-state phase transition, new crystals do not appear at random orientations. The old lattice remains while the new one forms, so a low-energy change keeps as many atomic planes and directions aligned as possible. The result is a fixed angular relation between parent and child lattices, the <b>orientation relationship</b> (OR). The same OR applies wherever that transformation occurs.</p>
+<p>Symmetry turns that one relation into several possible child orientations. A parent lattice with 24 proper rotations can satisfy the same relation in distinct ways. These possibilities are the <b>variants</b>, and one parent grain commonly transforms into several variants at once. <a href="ParentChildVariants.html">Parent and Child Variants</a> introduces both terms step by step.</p>
 <!--/introduction-->
 {% highlight matlab %}
 plottingConvention.default('y↑→x');
@@ -63,24 +63,100 @@ plotPDF(oriChild,Miller(0,0,1,csChild),...
 <p>A <b>packet</b> is a coarse grouping of variants that share the same habit plane. For KS-type martensite, this is the parent {111} plane to which a variant's child lattice aligns.</p>
 <p>A <b>Bain group</b> is a coarse grouping by Bain correspondence. It records which parent {001} cube-axis plane a variant's child lattice aligns to.</p>
 <p>Packet and Bain group are independent classifications of the same variants. A variant belongs to one packet and one Bain group, but neither grouping is a subdivision of the other.</p>
-<h2 id="6">Follow the chapter</h2>
-<p>Begin with <a href="ParentChildVariants.html">Parent and Child Variants</a> for the forward and inverse variant calculations. <a href="MartensiteVariants.html">Martensite Variants</a> then fits a measured OR and assigns variant, packet, and Bain group IDs.</p>
-<p>Two complete reconstructions follow. <a href="TiBetaReconstruction.html">Parent Beta Phase Reconstruction</a> treats titanium, and <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> treats steel. Start with the material system closest to your own.</p>
+<h2 id="6">The recommended workflow</h2>
+<p>A reconstruction takes a map with its child grains and a first guess of the OR. For martensite in steel it reads</p>
+{% highlight matlab %}
+job = parentGrainReconstructor(ebsd,grains);
+job.p2c = orientation.KurdjumovSachs(job.csParent,job.csChild);
+job.calcParent2Child
+job.calcParentFromNeighborEnergy('twin',CSL(3,job.csParent))
+job.calcTwinPixels
+job.mergeSimilar('threshold',2.5*degree,'minPixel',25)
+parentGrains = job.parentGrains;
+{% endhighlight %}
+<p>The third line fits the OR to the map. The next two are the transformation: they choose the parent orientations and separate annealing twins. <code class="language-plaintext highlighter-rouge">mergeSimilar</code> is the merge.</p>
+<p>
+<a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a> explains every line on a martensite map and is the page to start with. <a href="TiBetaReconstruction.html">Parent Beta Reconstruction</a> applies the workflow to titanium, where the step for the twins is left out. <a href="OrientationRelationshipFit.html">Fitting the Orientation Relationship</a> explains how the fit works and when to repeat it.</p>
+<h2 id="7">Choose a method</h2>
+<p>The methods differ in how they choose the parent orientations.</p>
+<p>
+   <table class="usertable">
+      <tr>
+         <td>
+               <p>
+                  <b>method</b>
+               </p>
+         </td>
+         <td>
+               <p>
+                  <b>idea</b>
+               </p>
+         </td>
+         <td>
+               <p>
+                  <b>when to use it</b>
+               </p>
+         </td>
+      </tr>
+      <tr>
+         <td>
+               <p>
+                  <a href="MaParentGrainReconstructionAdvanced.html">neighbour energy</a>
+               </p>
+         </td>
+         <td>
+               <p>neighbouring child grains agree on their parent orientation</p>
+         </td>
+         <td>
+               <p>first choice, also where the orientation changes within a parent grain</p>
+         </td>
+      </tr>
+      <tr>
+         <td>
+               <p>
+                  <a href="MaParentGrainRegion.html">region energy</a>
+               </p>
+         </td>
+         <td>
+               <p>every parent grain has one orientation, its twins included</p>
+         </td>
+         <td>
+               <p>uniform parent grains, twin statistics, a probability for every child grain</p>
+         </td>
+      </tr>
+      <tr>
+         <td>
+               <p>
+                  <a href="MaParentGrainVariant.html">variant graph</a>
+               </p>
+         </td>
+         <td>
+               <p>candidates of neighbouring child grains vote for each other</p>
+         </td>
+         <td>
+               <p>control over the single steps, choice of a parent orientation by hand</p>
+         </td>
+      </tr>
+   </table>
+</p>
+<p>The neighbour energy takes seconds on the maps of this chapter. The region energy takes much longer.</p>
+<h2 id="8">Before and after the reconstruction</h2>
+<p>
+<a href="MartensiteVariants.html">Martensite Variants</a> assigns variants, packets and Bain groups in a map where the parent orientation is still known. It is the easiest place to see what an OR does.</p>
 <p>
 <a href="TransformationTexture.html">Transformation Texture</a> asks the forward question: given a parent texture and an OR, what child texture results?</p>
-<p>The remaining pages expose the reconstruction algorithms. <a href="GrainGraphBasedReconstruction.html">Grain Graph Based Reconstruction</a> uses grain-to-grain compatibility. <a href="TriplePointBasedReconstruction.html">Triple Point Based Reconstruction</a> uses the stronger constraint where three grains meet. <a href="LowLevelParentGrainReconstruction.html">Low Level Reconstruction</a> and <a href="MaParentGrainReconstructionAdvanced.html">Low Level Reconstruction 2</a> show the individual steps for cases the automatic workflow handles poorly.</p>
-<p>The chapter ends with <a href="OrientationRelationshipFit.html">Fitting the Orientation Relationship</a>, which explains the fitting objective and its local and global solutions. In an applied reconstruction, fit the material's OR before committing parent variants; the worked reconstruction pages demonstrate that sequence first. A measured OR may differ from a textbook relation enough to change the reconstructed result visibly.</p>
-<h2 id="7">Connect to the prerequisite chapters</h2>
+<h2 id="9">Connect to the prerequisite chapters</h2>
 <p>An OR is a <a href="Misorientations.html">misorientation</a> with the additional parent and child phase symmetries. Reconstructed grains use the segmentation model introduced in <a href="Grains.html">Grains</a>. Their measurements and maps come from <a href="EBSDAnalysis.html">EBSD Analysis</a>.</p>
-<h2 id="8">References</h2>
+<h2 id="10">References</h2>
 <div>
 <ul>
 <li>F. Niessen, T. Nyyss&ouml;nen, A. A. Gazder, and R. Hielscher, <a href="https://doi.org/10.1107/S1600576721011560">Parent grain reconstruction from partially or fully transformed microstructures in MTEX</a>, <i>Journal of Applied Crystallography</i> 55 (2022), 180-194, defines the generic MTEX reconstruction framework and its transform-and-merge workflow.</li>
 <li>S. Morito, X. Huang, T. Furuhara, T. Maki, and N. Hansen, <a href="https://doi.org/10.1016/j.actamat.2006.07.009">The morphology and crystallography of lath martensite in alloy steels</a>, <i>Acta Materialia</i> 54 (2006), 5323-5331, gives the variant and packet crystallography summarized here.</li>
 </ul>
 </div>
-<h2 id="9">Next</h2>
-<p>Continue with <a href="ParentChildVariants.html">Parent and Child Variants</a> to compute the child variants of one parent and the candidate parents of one child.</p>
+<h2 id="11">Next</h2>
+<p>
+<a href="ParentChildVariants.html">Parent and Child Variants</a> computes the child variants of one parent and the candidate parents of one child. Readers who know these terms continue with <a href="MartensiteVariants.html">Martensite Variants</a>, or go straight to the reconstruction in <a href="MaParentGrainReconstruction.html">Parent Austenite Reconstruction</a>.</p>
 </div>
 </body>
 </html>

@@ -71,7 +71,7 @@ W
 ```
 
 ```text
-2.315269641295024
+2.315269641295028
 spinTensor (1)
   rank: 2 (3 × 3)
   *10^-3
@@ -138,7 +138,7 @@ initialTextureIndex
 ```
 
 ```text
-1.0013
+1.0012
 ```
 
 ## Step through the strain history
@@ -196,10 +196,10 @@ for s, t in zip([0, 20, 40, 60], textureIndex):
 
 ```text
 StrainPercent  TextureIndex
-            0        1.0013
-           20        1.1823
-           40        1.5849
-           60        2.0488
+            0        1.0012
+           20        1.1805
+           40        1.5837
+           60        2.0540
 ```
 
 The index rises from 1.0010 initially to 1.1499, 1.4984, and 1.9160. This steady

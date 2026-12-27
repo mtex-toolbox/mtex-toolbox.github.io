@@ -60,7 +60,8 @@ The angle between two fibres.
 ## Description
 
 The angle of an orientation to the fibre h || r is the angle between ori * h and r, the least
-over the crystal symmetric equivalents of h and the specimen symmetric ones of r. With
+over the images of h under the crystal point group and of r under the specimen point group,
+the improper elements included: in a centrosymmetric crystal -h is an equivalent of h. With
 another fibre it is the largest angle of 1000 of its orientations to this one. The fibre is
 taken as the full fibre, its ends o1 and o2 do not count.
 
@@ -87,5 +88,5 @@ taken as the full fibre, its ends o1 and o2 do not count.
 
 MATLAB's [fibre.angle](fibre.angle.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/fibre.py#L231">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/fibre.py#L234">source</a></font>
 {% endraw %}

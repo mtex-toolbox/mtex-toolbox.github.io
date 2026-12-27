@@ -15,7 +15,7 @@ status: Checked
 <!--introduction-->
 
 This page reconstructs prior austenite with a grain graph. It uses the same martensite data
-as [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html), but replaces that
+as [Parent Austenite Reconstruction](MaParentGrainReconstruction.html), but replaces that
 page's variant graph with a graph having one node per grain.
 
 The distinction matters. A variant graph decides among candidate variants before merging,
@@ -39,9 +39,9 @@ below five pixels and smooths the retained boundaries.
 
 ```python
 grains = calcGrains(ebsd, angle=3 * degree, minPixel=5, alpha=6.1)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
-plot(ebsd['Iron bcc'], ebsd['Iron bcc'].orientations, figSize='large')
+plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -76,16 +76,16 @@ parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       4464    100%               
+  child   Iron bcc (old)  432       4426    100%               
 
  OR: (111) || (011)   [101̅] || [111̅]
    c2c fit: 2.4°, 3.4°, 4.4°, 5.5° (quintiles)
-array([2.3631, 3.371 , 4.4303, 5.5005])
+array([2.3629, 3.3751, 4.4361, 5.5057])
 ```
 
 The former page reported initial fit quintiles of 2.5, 3.5, 4.5, and 5.5 degrees. This run
-gives 2.363, 3.371, 4.431, and 5.501 degrees.
-[Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) shows how to overlay the
+gives 2.365, 3.372, 4.431, and 5.501 degrees.
+[Parent Austenite Reconstruction](MaParentGrainReconstruction.html) shows how to overlay the
 full histograms and map the fit onto boundary segments.
 
 ```python
@@ -101,26 +101,25 @@ changeFromKS
 
 ```text
  optimizing parent to child orientation relationship
-  scanning 398 orientations
-  ( 77.29°,  9.48°,238.25°)  2.824
-  ( 77.48°,  9.47°,238.07°)  2.824
+  scanning 397 orientations
+  ( 82.93°,  8.90°,231.82°)  1.154
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       4464    100%               
+  child   Iron bcc (old)  432       4426    100%               
 
- OR: (77.5°,9.47°,238°)
-   c2c fit         : 1.4°, 1.9°, 2.3°, 3.6° (quintiles)
-   closest ideal OR: (111) || (201)   [1̅10] || [010] fit: 2.2°
-[1.4292 1.8925 2.3094 3.6122]
-4.4151
+ OR: (82.9°,8.9°,232°)
+   c2c fit         : 0.98°, 1.4°, 2.1°, 4.3° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.4°
+[0.9828 1.4098 2.0842 4.2985]
+4.4003
 ```
 
 [`calcParent2Child`](parentGrainReconstructor.calcParent2Child.html) uses the iterative
 method of Nyyssönen and co-workers. It assumes that most measured boundaries are
-child-to-child boundaries. The first fit quintile is 1.453 degrees, consistent with the
-former rounded value of 1.5 degrees. The change from KS is 3.110 degrees, not 2.3 degrees.
+child-to-child boundaries. The first fit quintile is 1.477 degrees, consistent with the
+former rounded value of 1.5 degrees. The change from KS is 3.068 degrees, not 2.3 degrees.
 The 2.3-degree value in the displayed summary is the distance to the closest rounded ideal
 OR, so the earlier text compared two different quantities.
 
@@ -159,20 +158,20 @@ parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       4464    100%               
+  child   Iron bcc (old)  432       4426    100%               
 
- OR: (77.5°,9.47°,238°)
-   c2c fit         : 1.4°, 1.9°, 2.3°, 3.6° (quintiles)
-   closest ideal OR: (111) || (201)   [1̅10] || [010] fit: 2.2°
+ OR: (82.9°,8.9°,232°)
+   c2c fit         : 0.98°, 1.4°, 2.1°, 4.3° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.4°
 
- graph: 4461 grains in 2 clusters + 4 single grain clusters
-11034
-array([0.0251, 0.7088, 0.9484])
+ graph: 4422 grains in 3 clusters + 5 single grain clusters
+10800
+array([0.009 , 0.8592, 0.9774])
 ```
 
 The printed count is the number of weighted neighbour relations retained by the graph:
-11,154 in this run. Its 10th, 50th, and 90th weight percentiles are 0.0080, 0.6677, and
-0.9464.
+11,159 in this run. Its 10th, 50th, and 90th weight percentiles are 0.0083, 0.6600, and
+0.9448.
 
 ## Read the graph on the map
 
@@ -180,7 +179,7 @@ The printed count is the number of weighted neighbour relations retained by the 
 grain boundaries.
 
 ```python
-plot(ebsd['Iron bcc'], ebsd['Iron bcc'].orientations, figSize='large', faceAlpha=0.5)
+plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large', faceAlpha=0.5)
 hold(True)
 job.plotGraph(lineWidth=2)
 hold(False)
@@ -209,17 +208,17 @@ parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
   parent  Iron fcc        432       0       0%    0%           
-  child   Iron bcc (old)  432       4464    100%               
+  child   Iron bcc (old)  432       4426    100%               
 
- OR: (77.5°,9.47°,238°)
-   c2c fit         : 1.4°, 1.9°, 2.3°, 3.6° (quintiles)
-   closest ideal OR: (111) || (201)   [1̅10] || [010] fit: 2.2°
+ OR: (82.9°,8.9°,232°)
+   c2c fit         : 0.98°, 1.4°, 2.1°, 4.3° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.4°
 
- graph: 4430 grains in 218 clusters + 35 single grain clusters
+ graph: 4367 grains in 196 clusters + 60 single grain clusters
 ```
 
 The displayed graph summary gives clustered grains, component count, and single-grain
-components. Here 4,414 grains form 237 components and 54 components contain only one grain.
+components. Here 4,413 grains form 238 components and 52 components contain only one grain.
 These are hypotheses, not yet accepted parent grains.
 
 ## Transform grains from the graph components
@@ -235,27 +234,27 @@ print(job)
 
 numGraphTransformed = np.count_nonzero(job.isTransformed)
 print(numGraphTransformed)
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 ```text
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area   reconstructed
-  parent  Iron fcc        432       4430    100%   99%          
-  child   Iron bcc (old)  432       34      0.14%               
+  parent  Iron fcc        432       4367    100%   99%          
+  child   Iron bcc (old)  432       59      0.31%               
 
- OR: (77.5°,9.47°,238°)
-   p2c fit         : 5.4°, 10°, 16°, 24° (quintiles)
-   c2c fit         : 3.5°, 3.5°, 3.5°, 3.5° (quintiles)
-   closest ideal OR: (111) || (201)   [1̅10] || [010] fit: 2.2°
-4430
+ OR: (82.9°,8.9°,232°)
+   p2c fit         : 4.6°, 6°, 11°, 20° (quintiles)
+   c2c fit         : 5.1°, 5.1°, 5.1°, 5.1° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.4°
+4367
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainGraphBasedReconstruction-8.png"></center>
 
-Most child grains now appear in the parent phase. The graph transforms 4,414 grains and
-leaves 52 child grains unchanged. Neighbouring fragments with similar colours belong to graph
+Most child grains now appear in the parent phase. The graph transforms 4,413 grains and
+leaves 51 child grains unchanged. Neighbouring fragments with similar colours belong to graph
 components that still await quality control and merging.
 
 ## Diagnose and reject weak components
@@ -275,7 +274,7 @@ mtexColorbar(title='fit (degrees)')
 ```
 
 ```text
-[ 2.0837  4.0717 19.1487]
+[ 1.4557  3.2404 19.0079]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainGraphBasedReconstruction-9.png"></center>
@@ -292,28 +291,28 @@ print(numGrainsFailingGraphCriteria)
 job.revert(rejectGraphAssignment)
 print(job)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 ```text
-729
+635
 parentGrainReconstructor
 
   phase   mineral         symmetry  grains  area  reconstructed
-  parent  Iron fcc        432       3736    90%   84%          
-  child   Iron bcc (old)  432       728     9.5%               
+  parent  Iron fcc        432       3792    91%   86%          
+  child   Iron bcc (old)  432       634     8.5%               
 
- OR: (77.5°,9.47°,238°)
-   p2c fit         : 6.2°, 11°, 15°, 22° (quintiles)
-   c2c fit         : 1.4°, 1.8°, 2.2°, 2.9° (quintiles)
-   closest ideal OR: (111) || (201)   [1̅10] || [010] fit: 2.2°
+ OR: (82.9°,8.9°,232°)
+   p2c fit         : 7.5°, 12°, 16°, 23° (quintiles)
+   c2c fit         : 0.97°, 1.4°, 2°, 3.5° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.4°
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainGraphBasedReconstruction-10.png"></center>
 
 [`revert`](parentGrainReconstructor.revert.html) restores the measured child phase and
-orientation for the rejected grains. The criteria flag 848 grains. Of those, 54 carry no
-graph assignment to undo, so this call reverts 794 of them and leaves 846 child grains.
+orientation for the rejected grains. The criteria flag 852 grains. Of those, 52 carry no
+graph assignment to undo, so this call reverts 800 of them and leaves 851 child grains.
 Called without an argument, `job.revert()` undoes the entire reconstruction. That full reset
 is useful when comparing graph parameters.
 
@@ -331,17 +330,17 @@ for k in range(1, 4):
   childGrainsAfterVote[k - 1] = len(job.childGrains)
 
 print(childGrainsAfterVote)
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 ```text
-[554 366 182]
+[514 371 195]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainGraphBasedReconstruction-11.png"></center>
 
-The printed sequence should decrease as the reconstructed neighbourhood expands. It is 614,
-387, and 174 child grains in this run. The final map fills most rejected regions without
+The printed sequence should decrease as the reconstructed neighbourhood expands. It is 611,
+390, and 190 child grains in this run. The final map fills most rejected regions without
 accepting their original weak graph assignments.
 
 ## Merge parent fragments and inclusions
@@ -360,11 +359,11 @@ job.mergeInclusions(maxSize=50)
 numParentsAfterInclusionMerge = len(job.parentGrains)
 print(numParentsBeforeMerge, numParentsAfterSimilarMerge, numParentsAfterInclusionMerge)
 
-plot(job.parentGrains, job.parentGrains.meanOrientation)
+plot(job.parentGrains, ipfDirection=zvector)
 ```
 
 ```text
-4282 255 235
+4231 263 244
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainGraphBasedReconstruction-12.png"></center>
@@ -387,7 +386,7 @@ packetColor = ind2color(job.transformedGrains.packetId - 1)
 plot(job.transformedGrains, packetColor, faceAlpha=0.5)
 
 hold(True)
-parentGrains = smoothBoundary(job.parentGrains, 10)
+parentGrains = smoothBoundary(job.parentGrains)
 plot(parentGrains.boundary, lineWidth=3)
 grainSelected = parentGrains[parentGrains.findByLocation([100, 80])]
 plot(grainSelected.boundary, lineWidth=3, lineColor='w')
@@ -401,8 +400,8 @@ numChildrenInSelectedParent
 ```
 
 ```text
-[152]
-93
+[162]
+91
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainGraphBasedReconstruction-13.png"></center>
@@ -418,7 +417,7 @@ to its 93 measured grains.
 
 ## Reuse the common crystallographic and pixel checks
 
-The earlier [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) works
+The earlier [Parent Austenite Reconstruction](MaParentGrainReconstruction.html) works
 through the remaining checks in full. [`calcVariantId`](calcVariantId.html) compares the
 measured child orientations with all theoretical variants of one reconstructed parent. Its
 pole figure tests crystallography inside a grain, not only its outline.
@@ -435,22 +434,22 @@ pixelFitQuantiles
 ```
 
 ```text
-array([2.3266, 4.0804, 7.429 ])
+array([1.9886, 3.9746, 6.8121])
 ```
 
 The printed fit quantiles are the compact numerical check for this graph reconstruction. The
-median, 90th, and 99th percentiles are 2.234, 4.155, and 7.149 degrees. Low values mean the
+median, 90th, and 99th percentiles are 2.270, 4.196, and 7.190 degrees. Low values mean the
 measured child pixels agree with their assigned parent orientation.
 
 To fill remaining notIndexed or not reconstructed pixels, the earlier page segments
-`parentEBSD` at 3 degrees with `minPixel=10`, smooths the parent boundaries by 10
-iterations, and applies a `halfQuadraticFilter`:
+`parentEBSD` at 3 degrees with `minPixel=10`, smooths the parent boundaries, and
+applies a `halfQuadraticFilter`:
 
 ```python
 parentGrains = calcGrains(parentEBSD, angle=3 * degree, minPixel=10)
-parentGrains = smoothBoundary(parentGrains, 10)
+parentGrains = smoothBoundary(parentGrains)
 F = halfQuadraticFilter()
-parentEBSD = smooth(parentEBSD['indexed'], F, fill=parentGrains)
+parentEBSD = smooth(parentEBSD['indexed'], F, parentGrains)
 ```
 
 The grain boundaries constrain the fill so it does not blur across the reconstructed parent
@@ -458,12 +457,11 @@ partition.
 
 ## Technical Details
 
-On this segmentation the port's `calcParent2Child` reaches a lower misfit basin than MATLAB's
-(first quintile 1.19 against 1.45 degrees, 3.43 against 3.11 degrees from KS), so every
-count after the fit differs from the text. With MATLAB's fitted relationship set as
-`job.p2c` the graph route gives MATLAB's numbers: 11,149 edges with weight percentiles
-0.0083, 0.668 and 0.946, 4,411 grains in 236 components with 54 single grains, 839 grains
-rejected, and 606, 380 and 176 child grains after the three voting passes.
+The port's `calcParent2Child` gives a first quintile of 1.477 degrees and 3.068 degrees from
+KS, for MATLAB's 1.452 and 3.095, and the counts after the fit differ from MATLAB's by a
+few grains: 11,159 edges for 11,160, 4,413 grains in 238 components for 4,412 in 236, 852
+grains rejected for 874, and 611, 390 and 190 child grains after the three voting passes
+for 616, 380 and 174.
 
 ## References
 

@@ -16,5 +16,5 @@ the area an outline covers, its holes taken off
 
 MATLAB's [grain2d.area](grain2d.area.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L222">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L271">source</a></font>
 {% endraw %}

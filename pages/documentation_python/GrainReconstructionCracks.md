@@ -40,6 +40,11 @@ Géosciences Montpellier.
 ebsd = mtexdata('peridotite')
 ```
 
+```text
+  downloading https://raw.githubusercontent.com/mtex-toolbox/mtex-data/v2/EBSD/peridotite.ctf
+  to /home/hielscher/.mtex/data/EBSD/peridotite.ctf
+```
+
 ```python
 plot(ebsd, micronbar=False)
 ```
@@ -72,7 +77,7 @@ print(f"{len(grains)} grains, {len(grains['notIndexed'])} notIndexed, "
 ```
 
 ```text
-548 grains, 34 notIndexed, 11.0% of the map outside all grains
+540 grains, 34 notIndexed, 10.6% of the map outside all grains
 ```
 
 ```python
@@ -99,12 +104,12 @@ was not indexed, and it is a question of the map whether it should be a grain of
 ## The kinds of notIndexed regions
 
 `calcGrains` sorts the `notIndexed` regions into these kinds and treats every kind by a
-rule of its own. The command [`notIndexedKinds`](EBSD.notIndexedKinds.html) returns the
-kind of every pixel, so we can look at what `calcGrains` saw. We plot the kinds in colour
-over the indexed pixels in light grey.
+rule of its own. The command [`classifyNotIndexed`](EBSD.classifyNotIndexed.html) returns
+the kind of every pixel, so we can look at what `calcGrains` saw. We plot the kinds in
+colour over the indexed pixels in light grey.
 
 ```python
-kinds, parts = notIndexedKinds(ebsd, angle=15 * degree)
+kinds, parts = classifyNotIndexed(ebsd, angle=15 * degree)
 ```
 
 ```python
@@ -158,7 +163,7 @@ print(f"{len(grainsP)} grains, {len(grainsP['notIndexed'])} notIndexed, "
 ```
 
 ```text
-507 grains, 2 notIndexed, 10.5% of the map outside all grains
+499 grains, 2 notIndexed, 10.0% of the map outside all grains
 ```
 
 ```python
@@ -197,7 +202,7 @@ print(f"{len(grainsC)} grains, {len(grainsC['notIndexed'])} notIndexed, "
 ```
 
 ```text
-492 grains, 2 notIndexed, 8.0% of the map outside all grains
+484 grains, 2 notIndexed, 7.5% of the map outside all grains
 ```
 
 We look at the crack in an IPF map, where the colour of a pixel is the crystal direction

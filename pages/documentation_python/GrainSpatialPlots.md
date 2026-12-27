@@ -95,8 +95,10 @@ plot(grains['Fo'], grains['Fo'].meanOrientation)
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainSpatialPlots-7.png"></center>
 
 MTEX chooses the specimen z direction for this implicit form and reports the standard
-colour key in an interactive session. To choose the direction yourself, construct an
-`ipfColorKey` and ask it for the colours explicitly.
+colour key in an interactive session. The keyword `ipfDirection` alone does the same
+for every phase at once, each with its own key: `plot(grains, ipfDirection=zvector)`.
+For more control over the key, construct an `ipfColorKey` and ask it for the colours
+explicitly.
 
 ```python
 # a colour key for the forsterite phase
@@ -139,7 +141,7 @@ mtexColorbar(title='aspect ratio')
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainSpatialPlots-10.png"></center>
 
 Almost the whole map sits at the bottom of the colour range because a few ribbon-shaped
-grains reach an aspect ratio of 13 and stretch it. Fixing the range to the interval of
+grains reach an aspect ratio of 18 and stretch it. Fixing the range to the interval of
 interest makes the other grains visible.
 
 ```python
@@ -150,7 +152,7 @@ maxAspectRatio
 ```
 
 ```text
-17.7579
+18.2743
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainSpatialPlots-11.png"></center>
@@ -161,10 +163,10 @@ numClipped
 ```
 
 ```text
-9
+11
 ```
 
-The printed maximum rounds to 13, and the count confirms that eight grains lie above the
+The printed maximum rounds to 18, and the count confirms that nine grains lie above the
 chosen range. They are no longer distinguishable from one another, so every fixed colour
 range trades detail in the extremes for contrast through the rest.
 
@@ -217,7 +219,7 @@ fractionInBand
 ```
 
 ```text
-0.5015
+0.5080
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainSpatialPlots-14.png"></center>
@@ -294,9 +296,9 @@ ebsdMaxGrain
 
 ```text
 EBSD (y↑→x)
-  size: 3197
+  size: 3199
   Phase  Orientations  Mineral     Color   Symmetry  Crystal reference frame
-  1      3197 (100%)   Forsterite  salmon  mmm       Forsterite
+  1      3199 (100%)   Forsterite  salmon  mmm       Forsterite
   properties    : bands, bc, bs, error, grainId, mad
   scan unit     : um
   X × Y         : [1.6e+04 → 1.935e+04] × [1550 → 6800]
@@ -325,7 +327,7 @@ maxDeparture
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainSpatialPlots-18.png"></center>
 
-Most of the 3193 measurements in the displayed summary have the same shade of blue. The
+Most of the 3199 measurements in the displayed summary have the same shade of blue. The
 narrow neck on the left is visibly lighter: its lattice is bent, and the printed maximum
 departure from the grain mean is 6 degrees.
 [Orientation Parameters](GrainOrientationParameters_py.html) measures this variation rather
@@ -349,8 +351,8 @@ plottingConvention.default('y↓→x')
 ebsd = mtexdata('csl')
 
 grains = calcGrains(ebsd, minPixel=5)
-grains = smoothBoundary(grains, 5)
-plot(grains, grains.meanOrientation, micronbar=False, region=[50, 300, 100, 250], ipfDirection=zvector)
+grains = smoothBoundary(grains)
+plot(grains, ipfDirection=zvector, micronbar=False, region=[50, 300, 100, 250])
 
 # where one representative of the [100] family points in each grain
 dir = grains.meanOrientation * Miller(1, 0, 0, grains.CS)
@@ -381,7 +383,7 @@ unreadable, so this is normally done for a selection. Here the grains larger tha
 pixels are labelled by id.
 
 ```python
-plot(grains, grains.meanOrientation, micronbar=False, region=[50, 300, 100, 250], ipfDirection=zvector)
+plot(grains, ipfDirection=zvector, micronbar=False, region=[50, 300, 100, 250])
 
 bigGrains = grains[grains.numPixel > 100]
 

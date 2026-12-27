@@ -79,7 +79,7 @@ list. Writing the list position into every square reveals the order in which the
 entries are stored.
 
 ```python
-plot(ebsd, ebsd.orientations, ipfDirection=zvector, micronbar=False, edgeColor='k', backend='patch')
+plot(ebsd, ipfDirection=zvector, micronbar=False, edgeColor='k', backend='patch')
 text(ebsd, np.arange(len(ebsd)))
 ```
 
@@ -108,7 +108,7 @@ Cropping changed every measurement's position in the list. Entry 15 of the crop 
 entry 15 of the full map. Its identifier in that parent map is stored in `ebsd.id`.
 
 ```python
-plot(ebsd, ebsd.orientations, ipfDirection=zvector, micronbar=False, edgeColor='k', backend='patch')
+plot(ebsd, ipfDirection=zvector, micronbar=False, edgeColor='k', backend='patch')
 text(ebsd, ebsd.id)
 ```
 
@@ -175,7 +175,7 @@ ebsd.shape
 The labels now show `(row, column)` rather than a single linear index.
 
 ```python
-plot(ebsd, ebsd.orientations, ipfDirection=zvector, micronbar=False, edgeColor='black', backend='patch')
+plot(ebsd, ipfDirection=zvector, micronbar=False, edgeColor='black', backend='patch')
 
 i, j = np.indices(ebsd.shape)
 labels = [f'({a},{b})' for a, b in zip(i.ravel(), j.ravel())]
@@ -230,7 +230,7 @@ its subscripts remain legible.
 ```python
 ebsd = ebsd[9:16, 67:79]
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector, edgeColor='k', micronbar=False, backend='patch')
+plot(ebsd, ipfDirection=zvector, edgeColor='k', micronbar=False, backend='patch')
 plt.axis('off')
 
 i, j = np.indices(ebsd.shape)
@@ -255,7 +255,7 @@ specimen coordinates.
 construction and further algorithms.
 
 ```python
-plot(ebsd, ebsd.orientations, ipfDirection=zvector, edgeColor='k', micronbar=False, backend='patch')
+plot(ebsd, ipfDirection=zvector, edgeColor='k', micronbar=False, backend='patch')
 plt.axis('off')
 
 x, y, z = ebsd.hex2cube(i, j)

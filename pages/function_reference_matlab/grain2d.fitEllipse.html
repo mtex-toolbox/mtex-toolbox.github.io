@@ -92,7 +92,7 @@ plotEllipse(c,a,b,'lineColor','r')
 mtexdata csl
 grains = calcGrains(ebsd)
 grains = smoothBoundary(grains,10)
-plot(ebsd('indexed'),ebsd('indexed').orientations,'micronbar','off')
+plot(ebsd('indexed'),'ipfz','micronbar','off')
 hold on
 plot(grains.boundary,'lineWidth',2)
 [c,a,b] = fitEllipse(grains(grains.numPixel>20));
@@ -116,9 +116,9 @@ ebsd = EBSD (y↓→x)
 grains = grain2d (y↓→x)
  
  Phase  Grains  Pixels  Mineral  Symmetry         Color
-    -1     885  154107     iron      m-3m  LightSkyBlue
+    -1     841  154107     iron      m-3m  LightSkyBlue
  
- boundary segments: 21982 (21981 µm)
+ boundary segments: 21982 (21966 µm)
  inner boundary segments: 93 (93 µm)
  triple points: 1451
  
@@ -128,14 +128,17 @@ grains = grain2d (y↓→x)
 grains = grain2d (y↓→x)
  
  Phase  Grains  Pixels  Mineral  Symmetry         Color
-    -1     885  154107     iron      m-3m  LightSkyBlue
+    -1     841  154107     iron      m-3m  LightSkyBlue
  
- boundary segments: 19195 (17717 µm)
- inner boundary segments: 82 (78 µm)
+ boundary segments: 9073 (18194 µm)
+ inner boundary segments: 41 (78 µm)
  triple points: 1451
  
  Properties: meanRotation, GOS
 {% endhighlight %}
+<center class="mtex-figure">
+{% include inline_image.html file="grain2d.fitEllipse_01.png" %}
+</center>
 </div>
 </body>
 </html>

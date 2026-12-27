@@ -1,0 +1,145 @@
+---
+title: 'parentGrainReconstructor.calcTwinPixels'
+
+sidebar: function_reference_sidebar
+permalink: parentGrainReconstructor.calcTwinPixels.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>parentGrainReconstructor.calcTwinPixels</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_parentGrainReconstructor__calcTwinPixels.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/@parentGrainReconstructor/calcTwinPixels.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>host or twin pixel by pixel, after an energy reconstruction with a twin</p>
+<p>
+<a href="parentGrainReconstructor.calcParentFromNeighborEnergy.html">calcParentFromNeighborEnergy</a> and <a href="parentGrainReconstructor.calcParentFromRegionEnergy.html">calcParentFromRegionEnergy</a> with a twin give every child grain a member of its family, the host or one of its twins. A host and its twin share the variants on their common plane up to twice the angle between that plane and its counterpart in the child, and the misfit of a child grain does not tell the two apart where it holds laths of both. Every pixel of the child grains of a family then takes a member by minimising</p>
+{% highlight matlab %}
+E_px = sum_p u_p(x_p) + sum_pq w_pq V(x_p,x_q)
+{% endhighlight %}
+<p>u_p the cost of its child grain on the member per pixel, corrected by the misfit of the pixel itself (averaged over its child grain within radius), plus penalty where neither its child grain nor a neighbouring child grain of the family carries that member. The boundary between host and twin m costs lambda sqrt(e^2 cos^2 phi + sin^2 phi) per unit length, phi its angle to the trace of plane m, e = traceWeight, through the cut metric of a stencil of 3 steps, 4 on a hexagonal grid, inside a child grain and between two child grains alike, so that a step across the trace pays wherever it lies. A boundary can so run straight along the trace through child grains that hold laths of both host and twin. After the neighbour energy, two grains of a region whose hosts differ by more than its tolerance are of two parents, and the boundary between them costs nothing. The pixels of the retained parent grains take part at the cost of their grain, which keeps them on its member. Minimised by expansion moves, one minimal cut over all families per member.</p>
+<p>A child grain whose pixels take different members is cut along them, and every piece takes the host of the grain turned to its member as parent orientation. The pieces are the child grains of the job from then on, with new ids, in job.grains, job.grainsPrior and job.ebsdPrior, and job.revert does not join them. Run it before the grains are merged.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+job.calcParentFromRegionEnergy('twin',CSL(3,job.csParent))
+job.calcTwinPixels
+parentEBSD = job.calcParentEBSD;
+[parentGrains,parentEBSD] = job.calcParentGrainsPixel;
+{% endhighlight %}
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job</tt>
+         </td>
+         <td>
+            <tt><a href="parentGrainReconstructor.parentGrainReconstructor.html">parentGrainReconstructor</a> after an energy reconstruction with a twin, on EBSD on a square or hexagonal grid</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>radius</tt>
+         </td>
+         <td>
+            <tt>pixels over which the misfit of a pixel is averaged (default 2)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>penalty</tt>
+         </td>
+         <td>
+            <tt>cost per pixel of a member that no near child grain carries (default 0.5)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>traceWeight</tt>
+         </td>
+         <td>
+            <tt>cost of a host-twin boundary along the trace, relative to lambda (default 1/8)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>scale</tt>
+         </td>
+         <td>
+            <tt>the scale k of the misfit after the neighbour energy (default 1); after the region energy the scale it measured</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>alpha</tt>
+         </td>
+         <td>
+            <tt>as in the <a href="EBSD.calcGrains.html">calcGrains</a> the grains are from, since the outlines of all grains are drawn anew (default as there)</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job.grains</tt>
+         </td>
+         <td>
+            <tt>the parent grains, a cut child grain in pieces</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.grains.twinId</tt>
+         </td>
+         <td>
+            <tt>0 the host, 1-4 its twins</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.familyId</tt>
+         </td>
+         <td>
+            <tt>family of every grain of job.grains, 0 for the grains of no family</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>job.familyHost</tt>
+         </td>
+         <td>
+            <tt>host <a href="orientation.orientation.html">orientation</a> of every family</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="7">See also</h2>
+<p>
+<a href="parentGrainReconstructor.calcParentFromRegionEnergy.html">parentGrainReconstructor.calcParentFromRegionEnergy</a> <a href="parentGrainReconstructor.calcParentFromNeighborEnergy.html">parentGrainReconstructor.calcParentFromNeighborEnergy</a> <a href="parentGrainReconstructor.calcParentEBSD.html">parentGrainReconstructor.calcParentEBSD</a> <a href="parentGrainReconstructor.calcParentGrainsPixel.html">parentGrainReconstructor.calcParentGrainsPixel</a>
+</p>
+</div>
+</body>
+</html>

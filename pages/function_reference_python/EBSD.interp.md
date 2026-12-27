@@ -54,7 +54,7 @@ the nearest measured corner only, so nothing is averaged across a grain boundary
 phase and the other properties are those of the nearest measured corner. MATLAB takes the
 nearest measurement within its pixel instead.
 
-With fill=True the holes of the map are first filled as fill(ebsd, F) fills them. A
+With fill=True the holes of the map are first filled as fill(ebsd) fills them. A
 position no measured corner surrounds takes the nearest measurement with
 extrapolate=True, and is notIndexed otherwise.
 
@@ -68,7 +68,6 @@ extrapolate=True, and is notIndexed otherwise.
 
 | keyword | default | description |
 |---|---|---|
-| `F` | `None` | EBSDFilter, the variational filter the holes are filled by; by default l1TVFilter() |
 | `fill` | `True` | fill the holes of the map before interpolating |
 | `extrapolate` | `True` | a position outside the measured cells takes the nearest measurement instead of staying empty |
 
@@ -82,5 +81,5 @@ extrapolate=True, and is notIndexed otherwise.
 
 MATLAB's [EBSD.interp](EBSD.interp.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/denoising.py#L562">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/denoising.py#L561">source</a></font>
 {% endraw %}

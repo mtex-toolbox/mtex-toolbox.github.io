@@ -25,7 +25,7 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>A <b>triple point</b> is a junction where exactly three grain boundary segments meet and separate three distinct real grains. It is therefore a strict subset of the junctions in a boundary network. An endpoint at the scan rim is a junction, for example, but it is not a triple point.</p>
 <p>MTEX computes triple points automatically during <a href="GrainReconstruction.html">grain reconstruction</a>. They are available from a grain list through <code class="language-plaintext highlighter-rouge">grains.triplePoints</code>, just as the boundary segments are available through <a href="GrainBoundaries.html"><code class="language-plaintext highlighter-rouge">grains.boundary</code></a>. The result is a <a href="triplePointList.triplePointList.html"><code class="language-plaintext highlighter-rouge">triplePointList</code></a>.</p>
-<p>A square measurement grid can also produce vertices where four boundary segments meet. When analysing triple points, it is a good idea to pass <code class="language-plaintext highlighter-rouge">'removeQuadruplePoints'</code> to <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a>. This converts each ambiguous quadruple point into two triple points. <a href="QuadruplePoints.html">Quadruple Points</a> explains the resulting topology.</p>
+<p>A square measurement grid also produces vertices where four boundary segments meet. <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> resolves each of them into two three-segment junctions; <a href="QuadruplePoints.html">Quadruple Points</a> explains the resulting topology.</p>
 <p>This page assumes that the map has already been divided into grains as in <a href="GrainReconstruction.html">Grain Reconstruction</a>. <a href="BoundarySelect.html">Select Grain Boundaries</a> introduces boundary-list indexing, and <a href="BoundaryMisorientations.html">Boundary Misorientations</a> explains the disorientations used below.</p>
 {% highlight matlab %}
 close all;
@@ -34,11 +34,11 @@ close all;
 plottingConvention.default('y↑→x');
 mtexdata small silent
 
-% reconstruct the grains and resolve quadruple points
-grains = calcGrains(ebsd,'removeQuadruplePoints','alpha',5);
+% reconstruct the grains
+grains = calcGrains(ebsd,'alpha',5);
 
-% smooth the pixel staircase while keeping junctions fixed
-grains = smoothBoundary(grains,2);
+% smooth the pixel staircase, each junction staying within its pixel cell
+grains = smoothBoundary(grains);
 
 % draw the grains and overlay all triple points
 plot(grains);
@@ -52,11 +52,11 @@ hold off
 tP = triplePointList (y↑→x)
  
  points   mineral 1   mineral 2   mineral 3
-     14  Forsterite  Forsterite  Forsterite
+     15  Forsterite  Forsterite  Forsterite
       7  Forsterite  Forsterite   Enstatite
       4  Forsterite   Enstatite   Enstatite
-      9  Forsterite  Forsterite    Diopside
-     18  Forsterite   Enstatite    Diopside
+      8  Forsterite  Forsterite    Diopside
+     15  Forsterite   Enstatite    Diopside
       4  Forsterite    Diopside    Diopside
       2   Enstatite   Enstatite    Diopside
       1   Enstatite    Diopside    Diopside
@@ -76,11 +76,11 @@ tP('Forsterite')
 ans = triplePointList (y↑→x)
  
  points   mineral 1   mineral 2   mineral 3
-     14  Forsterite  Forsterite  Forsterite
+     15  Forsterite  Forsterite  Forsterite
       7  Forsterite  Forsterite   Enstatite
       4  Forsterite   Enstatite   Enstatite
-      9  Forsterite  Forsterite    Diopside
-     18  Forsterite   Enstatite    Diopside
+      8  Forsterite  Forsterite    Diopside
+     15  Forsterite   Enstatite    Diopside
       4  Forsterite    Diopside    Diopside
 {% endhighlight %}
 <p>Repeating the name selects points with at least two adjacent forsterite grains.</p>
@@ -92,9 +92,9 @@ tP('Forsterite','Forsterite')
 ans = triplePointList (y↑→x)
  
  points   mineral 1   mineral 2   mineral 3
-     14  Forsterite  Forsterite  Forsterite
+     15  Forsterite  Forsterite  Forsterite
       7  Forsterite  Forsterite   Enstatite
-      9  Forsterite  Forsterite    Diopside
+      8  Forsterite  Forsterite    Diopside
 {% endhighlight %}
 <p>Three repeated names restrict the selection to inner diopside triple points, where all three adjacent grains are diopside.</p>
 {% highlight matlab %}
@@ -147,12 +147,12 @@ hold off
 gB_Fo = grainBoundary (y↑→x)
  
  Segments    length   mineral 1   mineral 2
-      220  10207 µm  Forsterite  Forsterite
+      145  10471 µm  Forsterite  Forsterite
  
 gB_large = grainBoundary (y↑→x)
  
  Segments   length   mineral 1   mineral 2
-       49  2228 µm  Forsterite  Forsterite
+       39  2467 µm  Forsterite  Forsterite
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="TriplePoints_04.png" %}
@@ -185,7 +185,7 @@ mori = gB.misorientation
 
 {% highlight plaintext %}
 mori = misorientation (Forsterite → Forsterite)
-  size: 14 × 3
+  size: 15 × 3
   antipodal: true
 {% endhighlight %}
 <p>A simple scalar summary is the sum of the three disorientation angles at each point.</p>
@@ -234,7 +234,7 @@ mtexColorbar
 </ul>
 </div>
 <h2 id="19">Next</h2>
-<p>Continue with <a href="QuadruplePoints.html">Quadruple Points</a> for the grid ambiguity resolved at reconstruction. <a href="CSLBoundaries.html">CSL Boundaries</a> classifies triple points by the character of their incident boundaries. <a href="GrainMerge.html">Merging Grains</a> then shows how selected boundaries alter the grains and their junction network. For full boundary-plane geometry, continue to <a href="EBSD3Analysis.html">3D EBSD</a>. Triple points also supply local orientation evidence in <a href="TriplePointBasedReconstruction.html">Triple Point Based Reconstruction</a> of parent grains.</p>
+<p>Continue with <a href="QuadruplePoints.html">Quadruple Points</a> for the grid ambiguity resolved at reconstruction. <a href="CSLBoundaries.html">CSL Boundaries</a> classifies triple points by the character of their incident boundaries. <a href="GrainMerge.html">Merging Grains</a> then shows how selected boundaries alter the grains and their junction network. For full boundary-plane geometry, continue to <a href="EBSD3Analysis.html">3D EBSD</a>.</p>
 </div>
 </body>
 </html>

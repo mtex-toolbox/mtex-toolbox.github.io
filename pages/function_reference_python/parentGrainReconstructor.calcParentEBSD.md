@@ -57,7 +57,7 @@ fit is zero.
 
 ## Output
 
-| `parentEBSD` | EBSD, with parentEBSD.grainId, variantId, packetId and fit |
+| `parentEBSD` | EBSD, with parentEBSD.grainId, variantId, packetId and fit, and with the familyId and twinId of its grain if the job has families |
 
 ## See also
 
@@ -69,5 +69,5 @@ fit is zero.
 
 MATLAB's [parentGrainReconstructor.calcParentEBSD](parentGrainReconstructor.calcParentEBSD.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1124">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1429">source</a></font>
 {% endraw %}

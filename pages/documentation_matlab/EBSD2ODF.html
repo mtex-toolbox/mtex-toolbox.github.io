@@ -34,11 +34,12 @@ mtexdata copper silent
 copper = ebsd('copper');
 ori = copper.orientations
 
-ipfKey = ipfColorKey(copper);
-plot(copper,ipfKey.orientation2color(ori))
+plot(copper,'ipfz')
 {% endhighlight %}
 
 {% highlight plaintext %}
+Warning: more column data was passed in than expected. Check your column names make sense!
+ 
 ori = orientation (Copper → y↑→x)
   size: 16116 × 1
 {% endhighlight %}
@@ -127,7 +128,7 @@ halfwidthSummary = table(halfwidthInDegree,peakMRD)
 
 {% highlight plaintext %}
 halfwidthSummary =
-  3×2 table
+  3x2 table
     halfwidthInDegree    peakMRD
     _________________    _______
             4            37.264 
@@ -150,13 +151,13 @@ hold off
 
 {% highlight plaintext %}
 grainCount =
-   368
+   367
   plotting 2000 random orientations out of 16184 given orientations
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSD2ODF_07.png" %}
 </center>
-<p>Every spike sits on a dense cluster of orange markers, the pixels of one grain, and the sections are white between the clusters. With a 4 degree kernel the estimate is a picture of the 368 grains rather than of a texture, and its 37 mrd maximum lies 0.6 degrees from the mean orientation of the largest grain, which covers 669 pixels. One well-measured grain has become a texture component.</p>
+<p>Every spike sits on a dense cluster of orange markers, the pixels of one grain, and the sections are white between the clusters. With a 4 degree kernel the estimate is a picture of the 367 grains rather than of a texture, and its 37 mrd maximum lies 0.6 degrees from the mean orientation of the largest grain, which covers 669 pixels. One well-measured grain has become a texture component.</p>
 <p>Every ODF averages 1 mrd over orientation space, since that is what the normalization means. Ask this one for its average at the grain mean orientations alone.</p>
 {% highlight matlab %}
 sharpAtGrainMeans = mean(odfSharp.eval(copperGrains.meanOrientation))
@@ -164,9 +165,9 @@ sharpAtGrainMeans = mean(odfSharp.eval(copperGrains.meanOrientation))
 
 {% highlight plaintext %}
 sharpAtGrainMeans =
-    5.7919
+    5.7936
 {% endhighlight %}
-<p>The 368 grains carry 5.8 times the average density, which is where the spikes came from. The opposite extreme fails the other way round.</p>
+<p>The 367 grains carry 5.8 times the average density, which is where the spikes came from. The opposite extreme fails the other way round.</p>
 {% highlight matlab %}
 plotSection(odfSmooth,'contourf','sigma','sections',6,'silent')
 mtexColorbar('title','mrd')
@@ -185,9 +186,9 @@ selectedHalfwidth = psi.halfwidth ./ degree
 
 {% highlight plaintext %}
 selectedHalfwidth =
-    7.4880
+    7.1173
 {% endhighlight %}
-<p>The map asks for 7.5 degrees, between the spiky 4 degrees and the smeared 20 degrees. Estimate the density from all pixels with this kernel.</p>
+<p>The map asks for 7.1 degrees, between the spiky 4 degrees and the smeared 20 degrees. Estimate the density from all pixels with this kernel.</p>
 {% highlight matlab %}
 odfSelected = calcDensity(ori,'kernel',psi,'silent');
 plotSection(odfSelected,'contourf','sigma','sections',6,'silent')
@@ -196,16 +197,16 @@ mtexColorbar('title','mrd')
 <center class="mtex-figure">
 {% include inline_image.html file="EBSD2ODF_09.png" %}
 </center>
-<p>A few dozen separate maxima of 3 to 6.6 mrd stand on a background below 1 mrd. The maxima no longer sit on single grains: averaged over the grain mean orientations this density is 1.8 mrd, against 5.8 mrd for the 4 degree estimate.</p>
+<p>A few dozen separate maxima of 3 to 7.4 mrd stand on a background below 1 mrd. The maxima no longer sit on single grains: averaged over the grain mean orientations this density is 2.0 mrd, against 5.8 mrd for the 4 degree estimate.</p>
 {% highlight matlab %}
 selectedAtGrainMeans = mean(odfSelected.eval(copperGrains.meanOrientation))
 {% endhighlight %}
 
 {% highlight plaintext %}
 selectedAtGrainMeans =
-    1.8227
+    1.9568
 {% endhighlight %}
-<p>The halfwidth is set by how much the map can tell, not by its pixel count. Its grains are few and of very different sizes, so weighted by area the 16116 pixels carry as much information as about a hundred equally sized grains. Any kernel narrower than 7.5 degrees would let the sampling noise of so few grains raise bumps above a fifth of the estimate's maximum, and <code class="language-plaintext highlighter-rouge">calcKernel</code> never selects such a kernel. This lower bound is called the noise floor.</p>
+<p>The halfwidth is set by how much the map can tell, not by its pixel count. Its grains are few and of very different sizes, so weighted by area the 16116 pixels carry as much information as about a hundred equally sized grains. Any kernel narrower than 7.1 degrees would let the sampling noise of so few grains raise bumps above a fifth of the estimate's maximum, and <code class="language-plaintext highlighter-rouge">calcKernel</code> never selects such a kernel. This lower bound is called the noise floor.</p>
 <h2 id="20">Why the grain ids matter</h2>
 <p>Neighbouring pixels of one grain are near copies of each other. The selection therefore splits the map into parts that share no grain and compares only pixels of different parts, so the copies inside a grain drop out without discarding a pixel. Given the bare list of orientations, <code class="language-plaintext highlighter-rouge">calcKernel</code> has to count every pixel as an independent observation.</p>
 {% highlight matlab %}
@@ -232,7 +233,7 @@ conservativeHalfwidth =
 <p>It returns 40 degrees, its widest candidate. A hundred grains' worth of information bounds the texture too loosely for the rule to promise any sharper estimate. Read this as a statement about the size of the map: a larger map, or several maps of the same specimen, would narrow it.</p>
 <h2 id="24">Other selection rules</h2>
 <p>
-<code class="language-plaintext highlighter-rouge">calcKernel</code> also offers Kullback--Leibler cross-validation (<code class="language-plaintext highlighter-rouge">'KLCV'</code>), which scores how well a density from all other orientations predicts each omitted one, and two rules that read only the number of orientations and the symmetry. All three count every orientation as an independent observation, so they do not accept a map. Compare them with the default on the 368 grain mean orientations.</p>
+<code class="language-plaintext highlighter-rouge">calcKernel</code> also offers Kullback--Leibler cross-validation (<code class="language-plaintext highlighter-rouge">'KLCV'</code>), which scores how well a density from all other orientations predicts each omitted one, and two rules that read only the number of orientations and the symmetry. All three count every orientation as an independent observation, so they do not accept a map. Compare them with the default on the 367 grain mean orientations.</p>
 {% highlight matlab %}
 method = ["UCV";"KLCV";"RuleOfThumb";"magicRule"];
 grainMeanHalfwidth = zeros(size(method));
@@ -245,15 +246,15 @@ methodSummary = table(method,grainMeanHalfwidth)
 
 {% highlight plaintext %}
 methodSummary =
-  4×2 table
+  4x2 table
        method        grainMeanHalfwidth
     _____________    __________________
     "UCV"                  4.0714      
     "KLCV"                 4.7247      
     "RuleOfThumb"          14.304      
-    "magicRule"             15.02
+    "magicRule"            15.025
 {% endhighlight %}
-<p>UCV and KLCV ask for 4.1 and 4.7 degrees, the two rules for about 15. Both cross-validation results are narrower than the 7.5 degrees of the map. Equal grain means count a five-pixel grain as much as a 669-pixel one, so they describe the population of 368 grains rather than the mapped area, and 368 equal votes carry more information than a hundred effective ones. The two rules ignore the data beyond its size. <a href="OptimalKernel.html">Optimal Kernel Selection</a> compares all methods against a known model ODF, where UCV comes closest to the halfwidth of least error.</p>
+<p>UCV and KLCV ask for 4.1 and 4.7 degrees, the two rules for about 15. Both cross-validation results are narrower than the 7.1 degrees of the map. Equal grain means count a five-pixel grain as much as a 669-pixel one, so they describe the population of 367 grains rather than the mapped area, and 367 equal votes carry more information than a hundred effective ones. The two rules ignore the data beyond its size. <a href="OptimalKernel.html">Optimal Kernel Selection</a> compares all methods against a known model ODF, where UCV comes closest to the halfwidth of least error.</p>
 <h2 id="26">What one observation stands for</h2>
 <p>The halfwidth settles how far each observation spreads. Which observations enter the sum is a separate question with three common answers. All estimates so far used one observation per pixel; the other two put one observation per grain, with and without an area weight.</p>
 {% highlight matlab %}
@@ -271,12 +272,12 @@ sampleSummary = table(sample,peakMRD,distanceToPixelODF)
 
 {% highlight plaintext %}
 sampleSummary =
-  3×3 table
+  3x3 table
            sample            peakMRD    distanceToPixelODF
     _____________________    _______    __________________
     "every pixel"             3.727                 0     
-    "every grain"            2.5364           0.16061     
-    "grain means by area"    3.9768          0.016491
+    "every grain"            2.5433           0.16069     
+    "grain means by area"    3.9743          0.016593
 {% endhighlight %}
 <p>On a regular scan, one pixel per measurement weights each orientation by the area it covers. Grain means with equal weights describe the population of segmented grains, where a five-pixel grain counts as much as a 669-pixel one; its peak of 2.5 mrd is the weakest of the three. Weighting the grain means by grain area restores area weighting and comes back close to the pixel estimate: <a href="SO3Fun.calcError.html"><code class="language-plaintext highlighter-rouge">calcError</code></a> measures 0.02 against it, where equal grain weights measure 0.16.</p>
 <p>The two grain-based estimates share a cost that the table does not show. Each grain enters as a single orientation, so the orientation spread inside it is discarded entirely.</p>
@@ -287,7 +288,7 @@ maxSpread = max(copperGrains.GOS) ./ degree
 
 {% highlight plaintext %}
 meanSpread =
-    1.0834
+    1.0842
 maxSpread =
     6.9751
 {% endhighlight %}

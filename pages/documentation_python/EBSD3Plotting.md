@@ -251,7 +251,7 @@ needs a single phase at a time, which for a multi-phase section means one call p
 ```python
 for p in ebsdZ.indexedPhaseId:
   ebsdP = ebsdZ[ebsdZ.CSList[p].mineral]
-  plot(ebsdP, ebsdP.orientations, micronbar='off')
+  plot(ebsdP, ipfDirection=zvector, micronbar='off')
   hold(True)
 hold(False)
 ```

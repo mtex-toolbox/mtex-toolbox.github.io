@@ -59,14 +59,14 @@ mori_boundary
 
 ```text
 misorientation (Forsterite → Enstatite)
-  size: 11714
+  size: 12298
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   162   118   167
-   162   118   167
-   162   118   167
-   162   118   167
-   163   118   167
+   263  78.5  98.3
+   263    78  98.2
+   263  78.5  98.5
+   263  78.9  98.3
+   264  79.1  97.5
      ⋮     ⋮     ⋮
   60.4  1.75   211
   72.2  2.62   199
@@ -105,7 +105,7 @@ peakMRD
 ```
 
 ```text
-118.7121
+116.7114
 ```
 
 ---
@@ -162,20 +162,20 @@ mori_uncorrelated
 
 ```text
 misorientation (Forsterite → Enstatite)
-  size: 99970
+  size: 99978
   Bunge Euler angles in degree
   phi1   Phi  phi2
-  70.3   108  96.9
    NaN   NaN   NaN
+  82.7  95.2   8.1
+   244  79.1  18.9
    NaN   NaN   NaN
-   NaN   NaN   NaN
-   222  25.7  95.4
+  46.9   130  85.7
      ⋮     ⋮     ⋮
-   112   151    49
-   208   119   143
+   216  56.9   113
+  51.5  51.1   121
    NaN   NaN   NaN
+  17.1   126  67.9
    NaN   NaN   NaN
-   236   135  82.1
 ```
 
 The summary reports 99,978 accepted pairs. These are pixel orientations, not grain mean
@@ -202,7 +202,7 @@ uncorrelatedPeakMRD
 ```
 
 ```text
-2.0448
+2.0567
 ```
 
 Its maximum is 2.06 mrd, not 118.34 mrd. The preferred boundary relationship is absent
@@ -253,7 +253,7 @@ relativeDifferencePercent
 ```
 
 ```text
-4.6167
+5.8264
 ```
 
 The difference is 4.94 percent in the $$L^2$$ norm. The ODF route smooths each texture

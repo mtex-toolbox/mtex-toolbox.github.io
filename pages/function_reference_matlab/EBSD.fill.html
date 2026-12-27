@@ -1,5 +1,5 @@
 ---
-title: "EBSD.fill"
+title: 'EBSD.fill'
 
 sidebar: function_reference_sidebar
 permalink: EBSD.fill.html
@@ -24,14 +24,16 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <!--/introduction-->
-<p>fill EBSD data by nearest neighbor interpolation</p>
+<p>fill missing orientations by nearest neighbor within each grain</p>
 <h2 id="3">Description</h2>
-<p>The pixels to fill have to exist before they can be filled, which is what gridify used to be for - at the cost of turning a plain <a href="EBSD.EBSD.html">EBSD</a> into an <a href="EBSDsquare.EBSDsquare.html">EBSDsquare</a>. addLatticeSites materialises exactly the same set of sites on the virtual lattice instead, so the input's class is kept. Pass 'gridify' for the old behaviour.</p>
+<p>A pixel that was not measured and a notIndexed pixel are the same to fill: every pixel without orientation inside the convex hull of the indexed measurements is filled, an empty site of the lattice as well. A mask restricts this to its pixels; it names only pixels of ebsd, so the empty sites of a list need gridify first.</p>
+<p>A filled pixel takes the orientation and phaseId of the nearest measured pixel of its grain. With grainId every pixel to fill needs a grain: an empty site takes the grain whose outline holds its whole pixel if grains are given, else the grainId of the nearest pixel. A pixel on a grain boundary, grainId 0, stays or becomes notIndexed, and so do the pixels of notIndexed grains. Without grainId the nearest measured pixel decides.</p>
 <h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 ebsd_filled = fill(ebsd)
 ebsd_filled = fill(ebsd,grains)
+ebsd_filled = fill(ebsd,mask)
 {% endhighlight %}
 </div>
 <h2 id="5">Input</h2>
@@ -50,28 +52,15 @@ ebsd_filled = fill(ebsd,grains)
             <tt>grains</tt>
          </td>
          <td>
-            <tt><a href="grain2d.grain2d.html">grain2d</a> if provided pixels at the boundary between grains are not filled</tt>
-         </td>
-      </tr>
-   </table>
-</p>
-<h2 id="6">Options</h2>
-<p>
-   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
-      <tr>
-         <td width="100px">
-            <tt>extrapolate</tt>
-         </td>
-         <td>
-            <tt>extrapolate up the the outer boundaries</tt>
+            <tt><a href="grain2d.grain2d.html">grain2d</a>, the outlines that decide the grain of an empty site</tt>
          </td>
       </tr>
       <tr>
          <td width="100px">
-            <tt>gridify</tt>
+            <tt>mask</tt>
          </td>
          <td>
-            <tt>return a gridded map, as this used to do unconditionally</tt>
+            <tt>logical, the pixels filling is restricted to</tt>
          </td>
       </tr>
    </table>

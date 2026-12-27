@@ -1,5 +1,5 @@
 ---
-title: "refractiveIndexTensor.spectralTransmission"
+title: 'refractiveIndexTensor.spectralTransmission'
 
 sidebar: function_reference_sidebar
 permalink: refractiveIndexTensor.spectralTransmission.html
@@ -24,31 +24,36 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <!--/introduction-->
-<h2 id="2">Syntax</h2>
+<p>colour of the light transmitted through a birefringent crystal between polarizers</p>
+<h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
-rgb = spectralTransmission(rI,vprop,p,thickness)
+rgb = spectralTransmission(rI,vprop,thickness)
 {% endhighlight %}
+<p>Rgb for the propagation directions vprop.</p>
+</div>
+<div class="mx-form">
+{% highlight matlab %}
+rgb = spectralTransmission(rI,vprop,thickness,'polarizationDirection',p)
+{% endhighlight %}
+<p>With the polarizer along p.</p>
+</div>
+<div class="mx-form">
+{% highlight matlab %}
+rgb = spectralTransmission(rI,vprop,thickness,'phi',phi)
+{% endhighlight %}
+<p>With the analyzer at angle phi to the polarizer.</p>
 </div>
 
 <div class="mx-form">
 {% highlight matlab %}
-rgb = spectralTransmission(rI,vprop,p,thickness,'polarizationDirection',p)
+thickness = 20000;
+rI = refractiveIndexTensor.calcite
+plot(rI.spectralTransmission(thickness),'rgb','3d')
 {% endhighlight %}
+<p>The colour as a spherical function of the propagation direction.</p>
 </div>
-
-<div class="mx-form">
-{% highlight matlab %}
-rgb = spectralTransmission(rI,vprop,p,thickness,'phi',phi)
-{% endhighlight %}
-</div>
-
-<div class="mx-form">
-{% highlight matlab %}
-plot(rI.spectralTransmission(thickness))
-{% endhighlight %}
-</div>
-<h2 id="3">Input</h2>
+<h2 id="4">Input</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -64,7 +69,7 @@ plot(rI.spectralTransmission(thickness))
             <tt>vprop</tt>
          </td>
          <td>
-            <tt>propagation direction</tt>
+            <tt>propagation direction <a href="vector3d.vector3d.html">vector3d</a></tt>
          </td>
       </tr>
       <tr>
@@ -72,15 +77,20 @@ plot(rI.spectralTransmission(thickness))
             <tt>thickness</tt>
          </td>
          <td>
-            <tt/>
+            <tt>thickness of the specimen</tt>
          </td>
       </tr>
+   </table>
+</p>
+<h2 id="6">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
          <td width="100px">
-            <tt>p</tt>
+            <tt>polarizationDirection</tt>
          </td>
          <td>
-            <tt>direction of the polarizer</tt>
+            <tt>direction p of the polarizer <a href="vector3d.vector3d.html">vector3d</a></tt>
          </td>
       </tr>
       <tr>
@@ -88,29 +98,40 @@ plot(rI.spectralTransmission(thickness))
             <tt>tau</tt>
          </td>
          <td>
-            <tt>angle between polarizer and analyzer</tt>
+            <tt>angle between polarizer and the slow direction, if no polarizationDirection is given (default 45 degree)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>phi</tt>
+         </td>
+         <td>
+            <tt>angle between polarizer and analyzer (default 90 degree)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>bandwidth</tt>
+         </td>
+         <td>
+            <tt>bandwidth of the spherical function, if vprop is left out (default 32)</tt>
          </td>
       </tr>
    </table>
 </p>
-<h2 id="4">Example</h2>
-{% highlight matlab %}
-thickness = 20000;
-rI = refractiveIndexTensor.calcite
-plot(rI.spectralTransmission(thickness),'rgb','3d')
-{% endhighlight %}
-
-{% highlight plaintext %}
-rI = refractiveIndexTensor (Calcite)
-  rank: 2 (3 × 3)
- 
-  1.66     0     0
-     0  1.66     0
-     0     0 1.486
-{% endhighlight %}
-<center>
-{% include inline_image.html file="refractiveIndexTensor.spectralTransmission_01.png" %}
-</center>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>rgb</tt>
+         </td>
+         <td>
+            <tt>n x 3 rgb values, or a 3 x 1 <a href="S2FunHarmonic.S2FunHarmonic.html">S2FunHarmonic</a> if vprop is left out</tt>
+         </td>
+      </tr>
+   </table>
+</p>
 </div>
 </body>
 </html>

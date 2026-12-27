@@ -50,6 +50,16 @@ By the orientation, no edges.
 <div class="mx-form" markdown="1">
 
 ```python
+plot(grains, ipfDirection=zvector)
+```
+
+Every phase by its inverse pole figure key along z.
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
 plot(grains, faceColor='r', faceAlpha=0.5)
 ```
 

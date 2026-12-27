@@ -34,7 +34,7 @@ plottingConvention.default('y↑→x')
 ebsd = mtexdata('forsterite')
 
 ebsdF = ebsd['Forsterite']
-plot(ebsdF, ebsdF.orientations)
+plot(ebsdF, ipfDirection=zvector)
 
 # %% [markdown]
 # Notice the sharp changes of colour between neighbouring measurements. The
@@ -95,7 +95,7 @@ assert os.path.isfile(outMap), 'The orientation-map export was not created.'
 # figure with `figSize` before exporting it.
 
 # %%
-plot(ebsdF, ebsdF.orientations, figSize='small')
+plot(ebsdF, ipfDirection=zvector, figSize='small')
 
 # %% [markdown]
 # This map uses a smaller canvas than the first map. Saving it now would

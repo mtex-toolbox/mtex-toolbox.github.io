@@ -40,20 +40,30 @@ Another filter.
 <div class="mx-form" markdown="1">
 
 ```python
-ebsd_s = smooth(ebsd, F, fill=True)
+ebsd_s = smooth(ebsd, F, grains)
 ```
 
-The pixels without a measurement solved for as well.
+The grains of the empty sites from the outlines.
 
 </div>
 
 <div class="mx-form" markdown="1">
 
 ```python
-ebsd_s = smooth(ebsd, F, fill=grains)
+ebsd_s = smooth(ebsd, F, fill=mask)
 ```
 
-Only those inside a grain.
+Only the pixels of the mask filled.
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
+ebsd_s = smooth(ebsd, F, fixed=ebsd.ci > 0.9)
+```
+
+The pixels of the mask kept as they are.
 
 </div>
 
@@ -76,23 +86,29 @@ infimalConvolutionFilter) solves for the smoothed field, a window filter (meanFi
 medianFilter, KuwaharaFilter) replaces each pixel by its neighbourhood. Nothing is mixed
 across a grain boundary or a phase boundary.
 
-With fill the pixels that carry no measurement are solved for too (this is not the same as
-notIndexed); fill=grains fills a pixel only from the grain whose polygon holds it, so
-pixels between grains stay empty. A window filter solves for nothing, so with it the holes
-are closed by fill first. The map passed is not changed; MATLAB's second output, the
-filter, is the F passed.
+The pixels without an orientation, notIndexed or never measured, are filled as
+fill(ebsd, grains) fills them and smoothed along: a variational filter solves for them
+without a data term, a window filter takes the filter of the measured pixels of their
+window. Grain ids and phases stay as fill leaves them. The map passed is not changed;
+MATLAB's second output, the filter, is the F passed.
+
+A fixed pixel keeps its orientation, and the properties smoothed along keep their values
+there; it is no unknown of a variational filter but a value its neighbours are smoothed
+towards, and a window filter counts it among the neighbours of the others. A fixed pixel
+without an orientation keeps the one fill gives it.
 
 ## Input
 
 | `ebsd` | EBSD, the map |
 | `F` | EBSDFilter, the filter; by default l1TVFilter() |
+| `grains` | grain2d of the map, the outlines that decide the grain of an empty site |
 
 ## Keywords
 
 | keyword | default | description |
 |---|---|---|
-| `fill` | `False` | True to fill the pixels without a measurement, or grain2d to fill only those inside a grain |
-| `extrapolate` | `False` | fill up to the outer boundary of the map, the pixels the outside reaches without crossing a measurement included |
+| `fill` | `True` | True to fill the pixels without an orientation, False to leave them as they are, or a boolean mask of the pixels of the map filling is restricted to |
+| `fixed` | `None` | a boolean mask of the pixels of the map that keep their orientation |
 | `props` | `()` | the names of numeric properties of the map smoothed with the orientations, by a variational filter |
 
 ## Output
@@ -151,5 +167,5 @@ Grain ids unchanged: True
 
 MATLAB's [EBSD.smooth](EBSD.smooth.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/denoising.py#L263">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/denoising.py#L206">source</a></font>
 {% endraw %}

@@ -95,14 +95,14 @@ ebsd('Forsterite').orientations
 ans = orientation (Forsterite → y↓→x)
   size: 152345 × 1
 {% endhighlight %}
-<p>Passing those orientations as the colour data produces an inverse pole figure map.</p>
+<p>The flag <code class="language-plaintext highlighter-rouge">'ipfz'</code> colours the measurements by an inverse pole figure key for the specimen z direction.</p>
 {% highlight matlab %}
-plot(ebsd('Forsterite'),ebsd('Forsterite').orientations,'micronbar','off')
+plot(ebsd('Forsterite'),'ipfz','micronbar','off')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDTutorial_02.png" %}
 </center>
-<p>Similar colours suggest similar orientations, but a colour patch is not a grain. The default IPF-Z key is a projection, so it can hide orientation differences, and a real grain may contain a smooth orientation gradient. See <a href="EBSDIPFMap.html">IPF Maps</a> to draw and choose the colour key explicitly.</p>
+<p>Similar colours suggest similar orientations, but a colour patch is not a grain. The default IPF-Z key is a projection, so it can hide orientation differences, and a real grain may contain a smooth orientation gradient. Applied to the whole map, <code class="language-plaintext highlighter-rouge">plot(ebsd,'ipfz')</code> colours every phase by its own key. See <a href="EBSDIPFMap.html">IPF Maps</a> to draw and choose the colour key explicitly.</p>
 <h2 id="12">Grain reconstruction</h2>
 <p>This packaged example goes directly from import to segmentation. For a real map, inspect its quality properties and use <a href="EBSDSelect.html">Select</a> to isolate suspect measurements first. <a href="EBSDDenoising.html">Denoising</a> and <a href="EBSDFilling.html">Filling Missing Data</a> change the map and need a specimen-specific justification.</p>
 <p> <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> segments the measurement list into regions. A grain is a phase-homogeneous, spatially connected region of EBSD pixels produced by segmentation. A phase change is always a grain boundary, while same-phase neighbours are separated here when their misorientation exceeds the chosen angle. A connected <code class="language-plaintext highlighter-rouge">notIndexed</code> area can itself form a grain; it is not a gap in the scan.</p>
@@ -112,21 +112,21 @@ plot(ebsd('Forsterite'),ebsd('Forsterite').orientations,'micronbar','off')
 grains = calcGrains(ebsd,'angle',10*degree,'minPixel',5)
 
 % smooth only the boundary geometry
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 {% endhighlight %}
 
 {% highlight plaintext %}
 grains = grain2d (y↓→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       9     824  notIndexed                    none
-     1     489  151493  Forsterite       mmm  LightSkyBlue
-     2     208   25667   Enstatite       mmm  DarkSeaGreen
-     3     167    7420    Diopside     12/m1     Goldenrod
+     0       5     633  notIndexed                    none
+     1     486  151496  Forsterite       mmm  LightSkyBlue
+     2     208   25666   Enstatite       mmm  DarkSeaGreen
+     3     164    7420    Diopside     12/m1     Goldenrod
  
- boundary segments: 35402 (1.7e+06 µm)
- inner boundary segments: 190 (8809 µm)
- triple points: 1514
+ boundary segments: 36724 (1.6e+06 µm)
+ inner boundary segments: 190 (9335 µm)
+ triple points: 1505
  
  Properties: meanRotation, GOS
 {% endhighlight %}
@@ -161,11 +161,11 @@ hold off
 grains = grain2d (y↓→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     1     262  142951  Forsterite       mmm  LightSkyBlue
+     1     262  142978  Forsterite       mmm  LightSkyBlue
  
- boundary segments: 24885 (1.2e+06 µm)
- inner boundary segments: 163 (7276 µm)
- triple points: 1331
+ boundary segments: 11182 (1.2e+06 µm)
+ inner boundary segments: 108 (7469 µm)
+ triple points: 1324
  
  Properties: meanRotation, GOS
 {% endhighlight %}

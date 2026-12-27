@@ -123,13 +123,13 @@ grains
 
 ```text
 grain2d (y↑→x)
-  size: 998
+  size: 963
   Phase  Grains             Mineral     Color         Symmetry  Crystal reference frame
-  1      373 (578 pixels)   Andesina    LightSkyBlue  -1        Andesina
-  2      189 (1144 pixels)  Quartz      DarkSeaGreen  -3m1      Quartz
-  3      55 (58 pixels)     Biotite     Goldenrod     2/m11     Biotite
-  4      381 (1066 pixels)  Orthoclase  LightCoral    12/m1     Orthoclase
-  boundary segments: 4647, inner: 1, triple points: 1292
+  1      364 (578 pixels)   Andesina    LightSkyBlue  -1        Andesina
+  2      182 (1144 pixels)  Quartz      DarkSeaGreen  -3m1      Quartz
+  3      54 (58 pixels)     Biotite     Goldenrod     2/m11     Biotite
+  4      363 (1066 pixels)  Orthoclase  LightCoral    12/m1     Orthoclase
+  boundary segments: 5340, inner: 1, triple points: 1317
 ```
 
 ```python
@@ -231,22 +231,22 @@ selectedQuartz
 grain2d (y↑→x)
   size: 13
   Phase  Grains           Mineral  Color         Symmetry  Crystal reference frame
-  2      13 (451 pixels)  Quartz   DarkSeaGreen  -3m1      Quartz
-  boundary segments: 634, inner: 0, triple points: 133
+  2      13 (452 pixels)  Quartz   DarkSeaGreen  -3m1      Quartz
+  boundary segments: 735, inner: 0, triple points: 134
         Id   Phase  Pixels        meanRotation         GOS
-       257       2      51      (171°,32°,65°)      0.0548
-       279       2      23      (3°,121°,115°)      0.0378
-       281       2      37      (1°,121°,113°)      0.0253
-       308       2      17      (2°,121°,117°)      0.0164
-       309       2     203     (165°,112°,44°)      0.0177
-       320       2      10       (176°,60°,2°)      0.0183
-       325       2      33     (161°,117°,88°)     0.00927
-       347       2      10      (1°,121°,114°)      0.0124
-       354       2      22     (161°,117°,87°)      0.0102
-       364       2      10     (161°,118°,27°)      0.0119
-       374       2      11       (1°,152°,53°)      0.0503
-       540       2      12        (3°,148°,3°)      0.0286
-       620       2      12      (153°,117°,8°)      0.0574
+       246       2      51      (171°,32°,65°)      0.0548
+       266       2      23      (3°,121°,115°)      0.0378
+       268       2      37      (1°,121°,113°)      0.0253
+       292       2      17      (2°,121°,117°)      0.0164
+       293       2     204     (165°,112°,44°)      0.0177
+       304       2      10       (176°,60°,2°)      0.0183
+       309       2      33     (161°,117°,88°)     0.00927
+       329       2      10      (1°,121°,114°)      0.0124
+       336       2      22     (161°,117°,87°)      0.0102
+       344       2      10     (161°,118°,27°)      0.0119
+       353       2      11       (1°,152°,53°)      0.0503
+       516       2      12        (3°,148°,3°)      0.0286
+       595       2      12      (153°,117°,8°)      0.0574
 ```
 
 The displayed [grain2d](grain2d.grain2d_py.html) summary reports what the selection
@@ -260,9 +260,9 @@ selectedMeasurements
 
 ```text
 EBSD (y↑→x)
-  size: 451
+  size: 452
   Phase  Orientations  Mineral  Color         Symmetry  Crystal reference frame
-  2      451 (100%)    Quartz   DarkSeaGreen  -3m1      Quartz
+  2      452 (100%)    Quartz   DarkSeaGreen  -3m1      Quartz
   properties    : grainId
   scan unit     : um
   X × Y         : [1.917e+04 → 2.283e+04] × [1770 → 2640]
@@ -312,9 +312,9 @@ aoBoundary
 
 ```text
 grainBoundary (y↑→x)
-  size: 1176 segments, 673 chains
+  size: 1431 segments, 650 chains
   segments    length  mineral 1   mineral 2
-      1176  40027 µm   Andesina  Orthoclase
+      1431  37464 µm   Andesina  Orthoclase
 ```
 
 ```python

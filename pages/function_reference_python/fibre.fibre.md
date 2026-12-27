@@ -86,5 +86,5 @@ fibre(a, b, *frames, full=False)
 
 MATLAB's [fibre.fibre](fibre.fibre.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/fibre.py#L40">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/fibre.py#L46">source</a></font>
 {% endraw %}

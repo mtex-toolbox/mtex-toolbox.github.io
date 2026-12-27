@@ -53,11 +53,11 @@ lowAngle = 1 * degree
 grains = calcGrains(ebsd, angle=[highAngle, lowAngle], minPixel=3)
 
 # smooth grain boundaries
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # denoise the orientations
 F = halfQuadraticFilter()
-ebsd = smooth(ebsd, F, fill=True)
+ebsd = smooth(ebsd, F, grains)
 
 ipfKey = ipfColorKey(ebsd.CS)
 plot(ebsd, ipfKey.orientation2color(ebsd.orientations))
@@ -103,14 +103,14 @@ print(f'GROD angle: median {np.nanmedian(grodAngle):.2f} degree; maximum {np.nan
 ```
 
 ```text
-GROD angle: median 1.68 degree; maximum 23.6 degree
+GROD angle: median 1.71 degree; maximum 23.8 degree
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGROD-5.png"></center>
 
-Half the measurements are within about 1.6° of their grain mean and the worst reach
-about 19°. The large values are not scattered. They fill extended parts of grains and
-often end at the inner boundaries.
+Half the measurements are within 1.70° of their grain mean and the worst reach 23.8°.
+The large values are not scattered. They fill extended parts of grains and often end at
+the inner boundaries.
 
 Those boundaries were detected from local neighbour misorientations, not from GROD. A
 [subgrain boundary](SubGrainBoundaries_py.html) can coincide with a jump in GROD, but a
@@ -134,12 +134,12 @@ print(f'GOS for {len(grains)} grains: median {np.nanmedian(GOS / degree):.2f} de
 ```
 
 ```text
-GOS for 377 grains: median 0.83 degree; maximum 6.5 degree
+GOS for 375 grains: median 0.85 degree; maximum 6.9 degree
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGROD-6.png"></center>
 
-Of the 377 grains the median spread is below a degree and the largest 6.6°. The map is
+Of the 377 grains the median spread is 0.84° and the largest 6.9°. The map is
 not uniform. Some grains have much more internal orientation variation than their
 neighbours, producing an order-of-magnitude spread.
 
@@ -168,7 +168,7 @@ Crystal-frame axis density: 0.86 to 1.21 mrd
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGROD-7.png"></center>
 
-The range is close to uniform, about 0.8 to 1.2 times. In crystal coordinates the axes
+The range is close to uniform, 0.86 to 1.21 times. In crystal coordinates the axes
 are therefore close to evenly distributed, with a slight preference for $$[101]$$. A
 colour key shows where those directions occur in the map.
 
@@ -246,12 +246,12 @@ print(f'Specimen-frame axis density: {specimenDensityRange[0]:.2f} to {specimenD
 ```
 
 ```text
-Specimen-frame axis density: 0.28 to 6.41 mrd
+Specimen-frame axis density: 0.25 to 6.41 mrd
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGROD-10.png"></center>
 
-This distribution runs from about 0.2 to nearly 7 times uniform. The same axes that
+This distribution runs from 0.25 to 6.28 times uniform. The same axes that
 were spread evenly over the crystal are strongly clustered in the specimen frame.
 Loading is defined in this frame, which makes the clustering useful. Texture and a few
 highly deformed grains can also produce maxima; the map below distinguishes those

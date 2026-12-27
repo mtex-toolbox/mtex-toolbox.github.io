@@ -46,7 +46,7 @@ grainsRaw
 # for measurement-level boundary data and use a smoothed copy for shape data.
 
 # %%
-grains = smoothBoundary(grainsRaw, 5)
+grains = smoothBoundary(grainsRaw)
 
 # %% [markdown]
 # ## Export a grain table

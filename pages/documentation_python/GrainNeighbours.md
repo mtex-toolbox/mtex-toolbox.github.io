@@ -47,7 +47,7 @@ CS = ebsd.CS
 
 # reconstruct and smooth the grain outlines
 grains = calcGrains(ebsd, angle=5 * degree)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # compute the mean-orientation colours without printing a colour-key notice
 colorKey = ipfColorKey(grains)
@@ -81,7 +81,7 @@ pairCount
 ```
 
 ```text
-251
+215
 ```
 
 The printed count is the number of unique indexed grain pairs, not the number of
@@ -149,7 +149,7 @@ misorientation (Magnesium → Magnesium)
   antipodal: true
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   210  86.8   150
+  89.7  87.8   271
 ```
 
 Since the pairs form an array, the same calculation handles every pair at once. Explicit
@@ -164,7 +164,7 @@ mori
 
 ```text
 misorientation (Magnesium → Magnesium)
-  size     : 251
+  size     : 215
   antipodal: true
   Bunge Euler angles in degree
   phi1   Phi  phi2
@@ -242,7 +242,7 @@ print(f'pairs: {numPairs}, twin pairs: {numTwinPairs} ({100 * numTwinPairs / num
 ```
 
 ```text
-pairs: 251, twin pairs: 93 (37.1%), pairs in the 85 to 90 bin: 93, twins among them: 83, others: 10
+pairs: 215, twin pairs: 65 (30.2%), pairs in the 85 to 90 bin: 65, twins among them: 56, others: 9
 ```
 
 Of the 251 neighbouring pairs in this map, 93 are within 3 degrees of the twin

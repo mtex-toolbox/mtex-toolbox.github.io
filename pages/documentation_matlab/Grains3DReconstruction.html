@@ -31,7 +31,7 @@ how2plot = plottingConvention.default3D;
 <h2 id="2">Load the voxel data</h2>
 <p> <a href="EBSD3.load.html"><code class="language-plaintext highlighter-rouge">EBSD3.load</code></a> reads the cell data of a DREAM.3D file into an <a href="EBSD3square.EBSD3square.html">EBSD3square</a>, the voxel counterpart of a square grid EBSD map. The voxels form a three-dimensional array, so <code class="language-plaintext highlighter-rouge">ebsd(i,j,k)</code> addresses one of them. Every further scalar array of the file becomes a property.</p>
 {% highlight matlab %}
-fname = fullfile(mtexDataPath,'EBSD','SmallIN100_MeshStats.dream3d');
+fname = mtexdatafile('SmallIN100');
 ebsdImported = EBSD3.load(fname);
 ebsd = ebsdImported
 {% endhighlight %}
@@ -76,7 +76,7 @@ ebsd = EBSD3square (y↑→x)
 {% endhighlight %}
 <p>The summary lists the grains with their volume and mean orientation. The second output is the same voxel data with a <code class="language-plaintext highlighter-rouge">grainId</code> per voxel. Plotting the mean orientation colours every face on the outside of the volume.</p>
 {% highlight matlab %}
-plot(grains,grains.meanOrientation,'edgeAlpha',0.1,'micronbar','off')
+plot(grains,'ipfz','edgeAlpha',0.1,'micronbar','off')
 setCamera(how2plot)
 {% endhighlight %}
 <center class="mtex-figure">

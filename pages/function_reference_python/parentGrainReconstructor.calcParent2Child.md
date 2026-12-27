@@ -68,6 +68,21 @@ threshold and than the quantile of all of them are averaged, three times.
 c2c, the child to child misorientations above 5 degree are fitted by calcParent2Child of
 the misorientations, the iteration of Nyyssönen et al.
 
+Once child grains have been transformed to parent grains, the relationship is refitted to them
+instead: to the misorientations between the child grains and the mean parent orientation of the
+parent grain around them, in turn with these means. Only certain child grains enter, those that
+fit no neighbouring parent grain about as well. With fewer than minCertain of them job.p2c stays
+as it is. Repeat the reconstruction with the new relationship after job.revert().
+
+
+<div class="mx-form" markdown="1">
+
+```python
+job.calcParentFromNeighborEnergy(twin=CSL(3, job.csParent)); job.calcParent2Child()
+```
+
+</div>
+
 Further keywords go to calcParent2Child of the misorientations: local, maxIteration,
 searchResolution, verbose, ...
 
@@ -86,8 +101,9 @@ the old relationship that every new one is closest to.
 | `p2c` | `False` | fit to the parent to child boundaries alone |
 | `c2c` | `False` | fit to the child to child boundaries alone |
 | `threshold` | `None` | the misorientations further than this from the start are left out, 5 degree for the parent to child boundaries |
-| `quantile` | `None` | the share of the misorientations closest to the start that is fitted, 0.5 for the parent to child boundaries |
+| `quantile` | `0.5` | the share of the misorientations closest to the start that is fitted |
 | `useP2C` | `True` | combine the fit to the child to child boundaries with that to the parent to child ones; False keeps the first alone |
+| `minCertain` | `100` | the certain child grains needed to refit to a reconstruction (100) |
 
 ## References
 
@@ -103,5 +119,5 @@ the old relationship that every new one is closest to.
 
 MATLAB's [parentGrainReconstructor.calcParent2Child](parentGrainReconstructor.calcParent2Child.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L674">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L687">source</a></font>
 {% endraw %}

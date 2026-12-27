@@ -139,9 +139,9 @@ gB
 
 ```text
 grainBoundary (y↑→x)
-  size: 139 segments, 23 chains
+  size: 156 segments, 23 chains
   segments   length   mineral 1   mineral 2
-       139  7131 µm  Forsterite  Forsterite
+       156  6541 µm  Forsterite  Forsterite
 ```
 
 ---
@@ -260,7 +260,7 @@ print(f'{numChanged} measurements changed orientation')
 ```
 
 ```text
-274 measurements changed orientation
+225 measurements changed orientation
 ```
 
 Plot the same region again to check the correction spatially.

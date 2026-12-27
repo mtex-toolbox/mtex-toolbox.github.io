@@ -10,7 +10,7 @@ counterpart: laplaceFilter_index.html
 status: Reference
 ---
 {% raw %}
-repeated local averaging, the default. A Laplacian is a low pass filter with gain 1 - lk,
+repeated local averaging. A Laplacian is a low pass filter with gain 1 - lk,
 below one everywhere but at k = 0, so it shrinks every convex region, without bound; and
 the count of iterations is not a physical quantity, the same call on the same sample
 measured at a finer step does something else. The averaging counts the vertex itself with
@@ -28,9 +28,9 @@ the Laplacian and the default of 0.5 is in truth a rate of 0.25
 
 ## Used on
 
-[Grains3DSmoothing](Grains3DSmoothing_py.html)
+[Grains3DSmoothing](Grains3DSmoothing_py.html), [GrainSmoothing](GrainSmoothing_py.html), [GrainSmoothingAdvanced](GrainSmoothingAdvanced_py.html)
 
 MATLAB's [laplaceFilter_index](laplaceFilter_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L147">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L165">source</a></font>
 {% endraw %}

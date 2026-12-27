@@ -101,7 +101,7 @@ inverse variant calculations. [Martensite Variants](MartensiteVariants_py.html) 
 measured OR and assigns variant, packet, and Bain group IDs.
 
 Two complete reconstructions follow. [Parent Beta Phase Reconstruction](TiBetaReconstruction_py.html)
-treats titanium, and [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html)
+treats titanium, and [Parent Austenite Reconstruction](MaParentGrainReconstruction.html)
 treats steel. Start with the material system closest to your own.
 
 [Transformation Texture](TransformationTexture_py.html) asks the forward question: given a
@@ -112,7 +112,7 @@ The remaining pages expose the reconstruction algorithms.
 compatibility. [Triple Point Based Reconstruction](TriplePointBasedReconstruction_py.html)
 uses the stronger constraint where three grains meet.
 [Low Level Reconstruction](LowLevelParentGrainReconstruction_py.html) and
-[Low Level Reconstruction 2](MaParentGrainReconstructionAdvanced_py.html) show the individual
+[Low Level Reconstruction 2](MaParentGrainReconstructionAdvanced.html) show the individual
 steps for cases the automatic workflow handles poorly.
 
 The chapter ends with [Fitting the Orientation Relationship](OrientationRelationshipFit_py.html),

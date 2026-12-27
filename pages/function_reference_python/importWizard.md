@@ -45,18 +45,36 @@ The window, without its event loop.
 
 </div>
 
+<div class="mx-form" markdown="1">
+
+```python
+ebsd = importWizard(scheme='dark')
+```
+
+Dark, whatever the desktop's scheme.
+
+</div>
+
 ## Description
 
 The window blocks until it is closed and returns the map imported, unless a Qt event loop
 runs already, as under IPython's %gui qt, where it returns the window. From a terminal,
 mtex-wizard [path] or python -m mtex.wizard [path] opens the same. It needs PySide6, the
 wizard extra (pip install mtex[wizard]), and on Linux the system libraries of Qt, which it
-names when they are missing. The keywords go to runWizard: show=False keeps the window
-hidden, exec=False returns it without running the event loop.
+names when they are missing. The window takes the desktop's light or dark colours, or those
+scheme names.
 
 ## Input
 
 | `path` | a folder to browse or a file to open, by default the current folder |
+
+## Keywords
+
+| keyword | default | description |
+|---|---|---|
+| `scheme` | `None` | 'light' or 'dark', the colours of the window, by default the desktop's |
+| `show` | `True` | show the window; False keeps it hidden |
+| `exec` | `None` | run the event loop until the window is closed; by default unless one runs already |
 
 ## Output
 
@@ -65,16 +83,6 @@ hidden, exec=False returns it without running the event loop.
 ## See also
 
 [loadEBSD](loadEBSD_ang_py.html), [inspectEBSD](inspectEBSD_py.html), [buildImportWizardScript](buildImportWizardScript_py.html)
-
-## Signature
-
-<div class="mx-form" markdown="1">
-
-```python
-importWizard(path=None, **kwargs)
-```
-
-</div>
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/wizard/__init__.py#L48">source</a></font>
 {% endraw %}

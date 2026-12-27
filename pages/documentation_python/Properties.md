@@ -217,7 +217,7 @@ except ValueError as e:
 ```
 
 ```text
-the property 'nonsense' has 3 entries, the grains 3185
+the property 'nonsense' has 3 entries, the grains 2923
 ```
 
 ## How properties are implemented

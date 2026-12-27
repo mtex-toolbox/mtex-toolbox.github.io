@@ -76,12 +76,12 @@ hold(False)
 # ## The kinds of notIndexed regions
 #
 # `calcGrains` sorts the `notIndexed` regions into these kinds and treats every kind by a
-# rule of its own. The command [`notIndexedKinds`](https://mtex-toolbox.github.io/EBSD.notIndexedKinds.html) returns the
-# kind of every pixel, so we can look at what `calcGrains` saw. We plot the kinds in colour
-# over the indexed pixels in light grey.
+# rule of its own. The command [`classifyNotIndexed`](https://mtex-toolbox.github.io/EBSD.classifyNotIndexed.html) returns
+# the kind of every pixel, so we can look at what `calcGrains` saw. We plot the kinds in
+# colour over the indexed pixels in light grey.
 
 # %%
-kinds, parts = notIndexedKinds(ebsd, angle=15 * degree)
+kinds, parts = classifyNotIndexed(ebsd, angle=15 * degree)
 
 # %%
 names = ['pore', 'pocket', 'crack', 'void', 'speck']

@@ -86,13 +86,12 @@ grains
 
 ```text
 grain2d (y↑→x)
-  size: 211
-  Phase  Grains              Mineral     Color         Symmetry  Crystal reference frame
-  0      1 (259 pixels)      notIndexed
-  1      107 (14093 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  2      32 (1397 pixels)    Enstatite   DarkSeaGreen  mmm       Enstatite
-  3      71 (759 pixels)     Diopside    Goldenrod     12/m1     Diopside
-  boundary segments: 4075, inner: 1, triple points: 248
+  size: 192
+  Phase  Grains             Mineral     Color         Symmetry  Crystal reference frame
+  1      97 (14093 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
+  2      32 (1397 pixels)   Enstatite   DarkSeaGreen  mmm       Enstatite
+  3      63 (759 pixels)    Diopside    Goldenrod     12/m1     Diopside
+  boundary segments: 3956, inner: 1, triple points: 246
 ```
 
 Each grain is one entry of the list, with its own phase, mean orientation, size and
@@ -134,10 +133,10 @@ for threshold in np.array([2, 5, 10, 15]) * degree:
 ```
 
 ```text
- 2 degree threshold: 256 indexed grains
- 5 degree threshold: 227 indexed grains
-10 degree threshold: 210 indexed grains
-15 degree threshold: 208 indexed grains
+ 2 degree threshold: 237 indexed grains
+ 5 degree threshold: 211 indexed grains
+10 degree threshold: 192 indexed grains
+15 degree threshold: 190 indexed grains
 ```
 
 Between 5 and 15 degrees the printed count changes by less than one tenth. It rises
@@ -170,10 +169,10 @@ for alpha in [0, 1, 3.1, 6]:
 ```
 
 ```text
-alpha = 0.0: 1589 grains, 1064 of them notIndexed
-alpha = 1.0:  317 grains,   52 of them notIndexed
-alpha = 3.1:  211 grains,    1 of them notIndexed
-alpha = 6.0:  209 grains,    0 of them notIndexed
+alpha = 0.0:  638 grains,  302 of them notIndexed
+alpha = 1.0:  211 grains,    9 of them notIndexed
+alpha = 3.1:  192 grains,    0 of them notIndexed
+alpha = 6.0:  191 grains,    0 of them notIndexed
 ```
 
 With `alpha = 0` nothing is absorbed. The notIndexed pixels then contribute more than one
@@ -238,9 +237,9 @@ for minPixel in [1, 5, 10]:
 ```
 
 ```text
-minPixel =  1: 210 indexed grains, holding 100.0% of the indexed pixels
-minPixel =  5:  90 indexed grains, holding 99.0% of the indexed pixels
-minPixel = 10:  71 indexed grains, holding 98.2% of the indexed pixels
+minPixel =  1: 192 indexed grains, holding 94.0% of the indexed pixels
+minPixel =  5:  86 indexed grains, holding 93.1% of the indexed pixels
+minPixel = 10:  69 indexed grains, holding 92.4% of the indexed pixels
 ```
 
 More than half of the indexed grains contain fewer than five pixels. Yet together they
@@ -253,13 +252,13 @@ the map. For a quantitative study, report the cutoff and test nearby values.
 Because the boundaries run between measurement points, they follow the measurement grid
 in steps - the staircase effect. This is a property of the reconstruction, not of the
 material. It biases measurements such as boundary length and direction. The command
-`smoothBoundary` first simplifies the staircase, then resamples the boundary at even
-spacing, and finally applies a smoothing filter. With the default filter, its numeric
-argument is the number of Laplacian smoothing iterations.
+`smoothBoundary` first smooths the staircase, never moving the boundary across the centre
+of a pixel next to it, and then merges the straightened segments. An optional second
+argument sets the number of smoothing steps.
 
 ```python
 grains = calcGrains(ebsd, angle=10 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 plot(ebsd, micronbar=False)
 hold(True)
@@ -290,9 +289,9 @@ ebsd[grains[id]]
 
 ```text
 EBSD (y↑→x)
-  size: 1624
+  size: 1630
   Phase  Orientations  Mineral     Color         Symmetry  Crystal reference frame
-  1      1624 (100%)   Forsterite  LightSkyBlue  mmm       Forsterite
+  1      1630 (100%)   Forsterite  LightSkyBlue  mmm       Forsterite
   properties    : bands, bc, bs, error, grainId, mad
   scan unit     : um
   X × Y         : [5350 → 7750] × [3750 → 7000]
@@ -331,7 +330,7 @@ ebsd = mtexdata('EMSphinx')
 # the deformed austenite
 ebsd = ebsd['Iron fcc']
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainReconstruction-13.png"></center>
@@ -343,7 +342,7 @@ smaller region to see what a threshold makes of it.
 region = [40, 30, 80, 60]
 ebsd = ebsd[ebsd.inpolygon(region)]
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainReconstruction-14.png"></center>
@@ -352,9 +351,9 @@ At the usual 10 degree threshold, the reconstruction misses every boundary below
 angle. The figure shows several such low-angle boundaries with no black line on them.
 
 ```python
-grains = smoothBoundary(calcGrains(ebsd, angle=10 * degree, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd, angle=10 * degree, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -368,9 +367,9 @@ in the next figure follow contours of the smooth orientation field rather than p
 grain boundaries.
 
 ```python
-grains = smoothBoundary(calcGrains(ebsd, angle=0.5 * degree, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd, angle=0.5 * degree, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -392,9 +391,9 @@ an unexpected residual misorientation suppresses the coupling between two aggreg
 Larger values return more grains.
 
 ```python
-grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=0.5, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=0.5, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -409,9 +408,9 @@ Raising `cmaha` resolves more of the substructure within those grains, including
 dislocation cells that carry the deformation.
 
 ```python
-grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=1.5, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=1.5, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -427,9 +426,9 @@ coarsened and the scales from which the final grains were read.
 ```python
 ebsd = mtexdata('EMSphinx')['Iron fcc']
 
-grains = smoothBoundary(calcGrains(ebsd, fmc=1.5, minPixel=10, verbose=True), 5)
+grains = smoothBoundary(calcGrains(ebsd, fmc=1.5, minPixel=10, verbose=True))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary)
 hold(False)
@@ -438,29 +437,30 @@ hold(False)
 ```text
 
  fast multiscale clustering of Iron fcc
-   478052 pixels, noise 0.108 degree
+   478052 pixels, noise 0.0826 degree
    cmaha 1.5, cmaha0 0.05, quatmax 5, alpha 0.2, gammaW 10, minPixel 10
 
  scale   aggregates   gradients   pixels read
  ---------------------------------------------
      1       478052           -             -
-     2       189100           0           979
-     3        82866         111          2213
-     4        36302       11719          5678
-     5        16044       12238         11190
-     6         7562        6739         24319
-     7         4069        3574         42784
-     8         2654        2208         68926
-     9         2148        1715         72031
-    10         1972        1540         89716
-    11         1919        1488         85767
-    12         1909        1478         34946
-    13         1907        1476         36056
-    14         1907        1476             0
+     2       477915           0            69
+     3       477889           0            30
+     4       477879           0            33
+     5       477877           1             0
+     6       477877           1             0
 
- 3447 pixels read off at no scale
+ 477920 pixels read off at no scale
+⋮
+     9         2141        1710         72212
+    10         1966        1537         87117
+    11         1913        1485         79905
+    12         1904        1476         56897
+    13         1903        1475         22493
+    14         1903        1475             0
 
- 6553 regions -> 1903 grains, 7017 pixels absorbed into a neighbour, 5 left unassigned
+ 3444 pixels read off at no scale
+
+ 6578 regions -> 1902 grains, 7059 pixels absorbed into a neighbour, 1 left unassigned
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GrainReconstruction-19.png"></center>

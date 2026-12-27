@@ -1,0 +1,99 @@
+---
+title: 'parentGrainReconstructor.calcParentGrainsPixel'
+
+sidebar: function_reference_sidebar
+permalink: parentGrainReconstructor.calcParentGrainsPixel.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>parentGrainReconstructor.calcParentGrainsPixel</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_parentGrainReconstructor__calcParentGrainsPixel.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/@parentGrainReconstructor/calcParentGrainsPixel.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>parent grains from the host and twin domains of the families</p>
+<p>After <a href="parentGrainReconstructor.calcTwinPixels.html">calcTwinPixels</a> every grain of a family is on its host or on one of its twins. Every pixel takes the orientation of that member, and connected pixels with orientations within the angle threshold form a parent grain.</p>
+<p>Pixels whose child orientation fits the orientation relationship worse than <code class="language-plaintext highlighter-rouge">maxFit</code> (<code class="language-plaintext highlighter-rouge">parentEBSD.fit</code>), and parent pixels without orientation, are notIndexed. The closing of <a href="EBSD.calcGrains.html">calcGrains</a> fills them, and its option <code class="language-plaintext highlighter-rouge">straighten</code> draws the boundaries straight through them, so that a twin boundary runs straight along its trace through the pixels the measurement left uncertain.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+[grains,ebsd] = job.calcParentGrainsPixel
+[grains,ebsd] = job.calcParentGrainsPixel('maxFit',3.5*degree,'alpha',12)
+grains = smoothBoundary(grains,curvatureFilter('smoothingLength',4));
+{% endhighlight %}
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>job</tt>
+         </td>
+         <td>
+            <tt><a href="parentGrainReconstructor.parentGrainReconstructor.html">parentGrainReconstructor</a> with families, after calcTwinPixels or calcParentFromRegionEnergy</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>maxFit</tt>
+         </td>
+         <td>
+            <tt>fit to the orientation relationship above which a pixel is notIndexed (default 3.5 degree)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>angle, minPixel, alpha</tt>
+         </td>
+         <td>
+            <tt>of calcGrains (default 1 degree, 10, 12); every other option of calcGrains is passed on, e.g. 'alphaCrack' or 'straighten',false</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>grains</tt>
+         </td>
+         <td>
+            <tt>the parent grains, with grains.familyId and grains.twinId (0 the host, 1-4 its twins, as job.grains.twinId), the orientation of every grain that of its member</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>ebsd</tt>
+         </td>
+         <td>
+            <tt>the parent EBSD of <a href="parentGrainReconstructor.calcParentEBSD.html">calcParentEBSD</a>, with grainId pointing to these grains. Unassigned pixels have grainId 0 and are notIndexed.</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="7">See also</h2>
+<p>
+<a href="parentGrainReconstructor.calcTwinPixels.html">parentGrainReconstructor.calcTwinPixels</a> <a href="parentGrainReconstructor.calcParentEBSD.html">parentGrainReconstructor.calcParentEBSD</a>
+</p>
+</div>
+</body>
+</html>

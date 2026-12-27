@@ -12,8 +12,8 @@ status: Reference
 {% raw %}
 A method of [EBSD](EBSD_index_py.html).
 
-the map with every pixel that carries no measurement filled, the measured ones left as
-they are
+the map with every pixel without an orientation given the one of the nearest measured
+pixel of its own grain; MATLAB's fill
 
 ## Syntax
 
@@ -23,7 +23,7 @@ they are
 ebsd_f = fill(ebsd)
 ```
 
-The holes filled.
+Every pixel without an orientation in the scan.
 
 </div>
 
@@ -33,55 +33,47 @@ The holes filled.
 ebsd_f = fill(ebsd, grains)
 ```
 
-Filled within the grains only.
+Their grains from the outlines.
 
 </div>
 
 <div class="mx-form" markdown="1">
 
 ```python
-ebsd_f = fill(ebsd, halfQuadraticFilter(), extrapolate=True)
+ebsd_f = fill(ebsd, mask)
 ```
 
-Another filter, up to the outer boundary.
+Restricted to the pixels of the mask.
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
+ebsd_f = fill(ebsd, grains, mask)
+```
 
 </div>
 
 ## Description
 
-A hole is filled with the smooth continuation of the orientations around it, by a
-variational filter, l1TVFilter by default; a window filter is refused. Nothing is filled
-across a grain boundary, where the map has grain ids, or a phase boundary. MATLAB fills by
-the nearest neighbour instead.
+A pixel that was not measured and a notIndexed pixel are the same to fill: every pixel
+without an orientation inside the convex hull of the indexed measurements is filled, an
+empty site of the lattice as well. A mask restricts this to its pixels; it names only
+pixels of the map, so the empty sites of a list need gridify first.
 
-The numeric properties are filled by the same solve, the labels (phase, grain id, ...)
-copied from the nearest measured pixel. A pixel the outside reaches without crossing a
-measurement stays empty, unless extrapolate=True. Only pixels on the lattice are filled: a
-gridded map, or the padding gridify adds.
-
-With grains, MATLAB's fill(ebsd, grains), a pixel is filled only from the grain whose
-polygon holds it, which needs the grain ids calcGrains writes into the map:
-
-- a pixel inside no grain becomes notIndexed
-- a pixel its grain's measurements do not reach over the lattice takes the grain's mean
-orientation
-- padding a polygon holds becomes a cell of the map
-
-A pixel counts as measured when it is indexed and has an orientation: the notIndexed pixels
-calcGrains absorbs into a grain, which carry its phase and a NaN orientation, are filled
-from within that grain. The map passed is not changed.
+A filled pixel takes the orientation and the phase of the nearest measured pixel of its
+grain. With grain ids every pixel to fill needs a grain: an empty site takes the grain
+whose outline holds its whole cell if grains are given, else the grain id of the nearest
+pixel. A pixel on a grain boundary, grain id 0, stays or becomes notIndexed, and so do the
+pixels of notIndexed grains. Without grain ids the nearest measured pixel decides. The other
+properties keep what the pixel had. The map passed is not changed.
 
 ## Input
 
 | `ebsd` | EBSD, the map |
-| `F` | EBSDFilter, a variational filter, or grain2d in place of grains |
-
-## Keywords
-
-| keyword | default | description |
-|---|---|---|
-| `grains` | `None` | grain2d of the map: fill a pixel only from the grain whose polygon holds it |
-| `extrapolate` | `False` | fill up to the outer boundary of the map |
+| `grains` | grain2d of the map, the outlines that decide the grain of an empty site; a mask in its place is taken as the mask |
+| `mask` | boolean mask of the pixels of the map filling is restricted to |
 
 ## Output
 
@@ -95,9 +87,7 @@ exist on the grid and have phase zero and NaN rotations; no data file is needed.
 
 ```python
 import numpy as np
-import matplotlib.pyplot as plt
-from mtex import (EBSD, crystalFrame, phaseList, rotation, vector3d, degree,
-                  gridify, fill, plot, mtexColorbar, mtexTitle, newMtexFigure)
+from mtex import EBSD, crystalFrame, phaseList, rotation, vector3d, degree, gridify, fill
 
 x, y = np.meshgrid(np.arange(11), np.arange(11))
 rot = rotation.byAxisAngle(vector3d.Z, (0.3*x + 0.2*y).ravel()*degree)
@@ -107,36 +97,31 @@ phase = np.where(hole, 0, 1)
 ebsd = gridify(EBSD(np.c_[x.ravel(), y.ravel()], rot, phase, phaseList(crystalFrame('m-3m'))))
 filled = fill(ebsd)
 print('Indexed cells before and after:', np.count_nonzero(ebsd.isIndexed), np.count_nonzero(filled.isIndexed))
-measured = ebsd.isIndexed
-change = filled.rotations[measured].angle(ebsd.rotations[measured])/degree
-print('Largest change at measured cells (degrees):', round(float(np.max(change)), 6))
-for data, title in ((ebsd, 'Before filling'), (filled, 'After filling')):
-    newMtexFigure()
-    plot(data, data.rotations.angle()/degree, colorRange=(0, 5), micronbar=False)
-    mtexColorbar(title='Rotation about z (degrees)')
-    mtexTitle(title)
-plt.show()
 ```
 
-Only missing orientations are solved for; the measured orientations stay fixed. The
-default uses a variational continuation, whereas MATLAB fill uses nearest neighbours.
-A gap connected to the outer edge remains empty unless extrapolate=True is requested.
+Every hole cell repeats a measured orientation of its neighbourhood; smooth(ebsd, F)
+turns such a fill into a continuous field.
 
 ```text
 Indexed cells before and after: 112 121
-Largest change at measured cells (degrees): 0.0
 ```
-
-![Example output for EBSD.fill](figures/python_reference/EBSD.fill-01.png)
-
-![Example output for EBSD.fill](figures/python_reference/EBSD.fill-02.png)
 
 
 ## See also
 
 [smooth](smooth_py.html), [interp](interp_py.html), [gridify](gridify_py.html), [calcGrains](EBSD.calcGrains_py.html), [EBSDFilling](EBSDFilling_py.html)
 
+## Signature
+
+<div class="mx-form" markdown="1">
+
+```python
+EBSD.fill(ebsd, grains=None, mask=None)
+```
+
+</div>
+
 MATLAB's [EBSD.fill](EBSD.fill.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/denoising.py#L344">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/denoising.py#L318">source</a></font>
 {% endraw %}

@@ -212,7 +212,7 @@ spatially connected region of EBSD measurements produced by segmentation.
 
 ```python
 grains = calcGrains(ebsd, angle=1.5 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 ```
 
 The segmentation threshold is 1.5 degrees, far below the commonly used 10 degrees. It
@@ -253,7 +253,7 @@ construction follows
 
 ```python
 F = halfQuadraticFilter()
-ebsdS = smooth(ebsd, F, fill=True)
+ebsdS = smooth(ebsd, F, grains)
 indexedS = ebsdS['indexed']
 
 # compare with the same references and saturation scale
@@ -298,7 +298,7 @@ boundary criterion.
 ```python
 plot(largeGrains.boundary, lineWidth=2)
 hold(True)
-plot(ebsd, ebsd.orientations)
+plot(ebsd, ipfDirection=zvector)
 hold(False)
 ```
 

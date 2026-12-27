@@ -46,7 +46,7 @@ ebsdNoisy = ebsd.copy()
 
 # denoise without smoothing across grain boundaries
 F = halfQuadraticFilter()
-ebsd = smooth(ebsd, F, fill=grains)
+ebsd = smooth(ebsd, F, grains)
 
 # %% [markdown]
 # ## Integral method: compute the default WBV

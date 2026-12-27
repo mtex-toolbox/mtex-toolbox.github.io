@@ -1,5 +1,5 @@
 ---
-title: "fibre.symmetrise"
+title: 'fibre.symmetrise'
 
 sidebar: function_reference_sidebar
 permalink: fibre.symmetrise.html
@@ -25,13 +25,29 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>all crystallographically equivalent fibres</p>
-<h2 id="3">Syntax</h2>
+<h2 id="3">Description</h2>
+<p>There is one equivalent fibre for every element g of the crystal point group and s of the specimen point group, about g*h through s*r. An improper element is no orientation: it acts on h as the rotation -g followed by a half turn about an axis normal to g*h, so that the arc keeps its length. In a centrosymmetric crystal the fibre of h||r is therefore that of -h||r too.</p>
+<h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
-[f,l] = symmetrise(f,varargin)
+fS = symmetrise(f)
+[fS,l] = symmetrise(f,'unique')
 {% endhighlight %}
 </div>
-<h2 id="4">Options</h2>
+<h2 id="5">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>f</tt>
+         </td>
+         <td>
+            <tt><a href="fibre.fibre.html">fibre</a></tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="7">Options</h2>
 <p>
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
@@ -39,10 +55,35 @@ To make changes, update the MATLAB code and republish this document.
             <tt>unique</tt>
          </td>
          <td>
-            <tt>return only</tt>
+            <tt>only the distinct fibres, (h,r) and (-h,-r) being one</tt>
          </td>
       </tr>
    </table>
+</p>
+<h2 id="6">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>fS</tt>
+         </td>
+         <td>
+            <tt><a href="fibre.fibre.html">fibre</a></tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>l</tt>
+         </td>
+         <td>
+            <tt>the number of equivalent fibres of every fibre in f</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="8">See also</h2>
+<p>
+<a href="fibre.angle.html">fibre.angle</a> <a href="fibre.multiplicity.html">fibre.multiplicity</a> <a href="vector3d.symmetrise.html">vector3d.symmetrise</a>
 </p>
 </div>
 </body>

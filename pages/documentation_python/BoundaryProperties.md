@@ -56,13 +56,12 @@ grains = calcGrains(ebsd, angle=10 * degree, minPixel=3)
 ## Preserve the segment-to-pixel relation
 
 This page uses `ebsdId` to inspect the pixel pair beside each segment. Boundary
-simplification and refinement change the segment count, and a resampled segment no
-longer lies between one specific pixel pair. The
-[smoothBoundary](grain2d.smoothBoundary_py.html) options `simplify=False` and `refine=False`
-preserve that relation while smoothing.
+simplification changes the segment count, and a merged segment no longer lies between one
+specific pixel pair. The [smoothBoundary](grain2d.smoothBoundary_py.html) option
+`simplify=False` preserves that relation while smoothing.
 
 ```python
-grains = grains.smoothBoundary(5, simplify=False, refine=False)
+grains = grains.smoothBoundary(simplify=False)
 
 # draw the grains and overlay the complete boundary network
 plot(grains, faceColor=[0.9, 0.9, 0.9], micronbar='off')
@@ -91,7 +90,7 @@ gB4
 grainBoundary (y↑→x)
   size: 8 segments, 1 chains
   segments  length  mineral 1  mineral 2
-         8  1.3 µm  Magnesium  Magnesium
+         8  1.9 µm  Magnesium  Magnesium
 ```
 
 The object summary reports eight segments. Its `ebsdId` property is therefore an 8 by 2
@@ -122,7 +121,7 @@ ebsd['id', gB4.ebsdId]
 
 ```text
 EBSD (y↑→x)
-  size: 8 × 2 grid
+  size: 8 × 2
   Phase  Orientations  Mineral    Color         Symmetry  Crystal reference frame
   1      16 (100%)     Magnesium  LightSkyBlue  6/mmm     Magnesium
     Id  Phase            orientation   bc   bs  grainId  mad
@@ -142,9 +141,8 @@ EBSD (y↑→x)
    842      1  (115.3°,15.6°,218.2°)  170  176        9  0.7
    675      1    (4.9°,80.4°,195.2°)  176  196        1  0.5
    842      1  (115.3°,15.6°,218.2°)  170  176        9  0.7
-  scan unit     : um
-  X × Y         : [1.8 → 2.7] × [1.2 → 2.1]
-  square lattice: spacing 0.3
+  scan unit: um
+  X × Y    : [1.8 → 2.7] × [1.2 → 2.1]
 ```
 
 The grain IDs on the two sides reveal the local grain arrangement.
@@ -270,7 +268,7 @@ print(f'fraction near the twin angle {fractionNearTwin:.4f}, median angle {media
 ```
 
 ```text
-fraction near the twin angle 0.5282, median angle 84.2556
+fraction near the twin angle 0.5280, median angle 84.2547
 ```
 
 The high fraction confirms that this specimen is dominated by twin boundaries.
@@ -316,7 +314,7 @@ mtexColorbar(title='axis-to-mean-trace angle (°)')
 
 The flicker is suppressed, so nearby segments on one boundary now carry similar colours.
 The values differ from boundary to boundary, which is the information the flicker was
-hiding. The median angle is 43.2 degrees, and 10.5 percent of the segments lie below 20
+hiding. The median angle is 43.3 degrees, and 10.9 percent of the segments lie below 20
 degrees. The misorientation axes are therefore mostly not aligned with the traces in
 this section.
 
@@ -325,7 +323,7 @@ print(f'median axis-trace angle {np.median(meanAxisTraceAngle):.4f}, fraction be
 ```
 
 ```text
-median axis-trace angle 43.2195, fraction below 20 degrees 0.1054
+median axis-trace angle 43.1714, fraction below 20 degrees 0.1097
 ```
 
 Be careful with what follows from that comparison. A trace is not a plane. It is the one
@@ -382,7 +380,7 @@ totalBoundaryLength
 ```
 
 ```text
-721.7001
+725.3744
 ```
 
 ## Chains and connected components
@@ -422,10 +420,10 @@ print(f'twin segments {len(gBTwin)}, components {numTwinComponents}')
 ```
 
 ```text
-twin segments 1648, components 54
+twin segments 1649, components 55
 ```
 
-The 1648 selected segments form 54 components. A twin lamella crossing a grain is one
+The 1653 selected segments form 54 components. A twin lamella crossing a grain is one
 long component. A few isolated segments that happen to meet the twin criterion form a
 short component, which is why component labels are useful.
 
@@ -461,10 +459,10 @@ mtexColorbar(title='component straightness')
 <center class="mtex-figure"><img class="inline" src="figures/python/BoundaryProperties-22.png"></center>
 
 Straight components are red, while meandering or branched components are blue. The
-values reach 0.97 and have a median of 0.66.
+values reach 0.97 and have a median of 0.65.
 
 Define a large component here as one containing more than 50 segments. The 13 large
-components have a median of 0.48, compared with 0.67 for the rest. A large component in
+components have a median of 0.47, compared with 0.68 for the rest. A large component in
 this map is often several lamellae meeting inside one grain, rather than one long
 straight lamella.
 
@@ -478,7 +476,7 @@ print(f'{np.max(straightness):>10.5f}{np.median(straightness):>10.5f}{np.count_n
 
 ```text
    maximum    median   large   largeMedian   otherMedian
-   0.96667   0.65528      13       0.48004       0.66692
+   0.97041   0.66958      13       0.47341       0.70354
 ```
 
 This descriptor separates single straight lamellae from branched networks, rather than

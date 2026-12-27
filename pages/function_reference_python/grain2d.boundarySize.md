@@ -16,5 +16,5 @@ the number of vertices on the loops of an outline, the holes included
 
 MATLAB's [grain2d.boundarySize](grain2d.boundarySize.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L238">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L287">source</a></font>
 {% endraw %}

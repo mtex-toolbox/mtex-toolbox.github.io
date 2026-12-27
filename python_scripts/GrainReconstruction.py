@@ -187,13 +187,13 @@ for minPixel in [1, 5, 10]:
 # Because the boundaries run between measurement points, they follow the measurement grid
 # in steps - the staircase effect. This is a property of the reconstruction, not of the
 # material. It biases measurements such as boundary length and direction. The command
-# `smoothBoundary` first simplifies the staircase, then resamples the boundary at even
-# spacing, and finally applies a smoothing filter. With the default filter, its numeric
-# argument is the number of Laplacian smoothing iterations.
+# `smoothBoundary` first smooths the staircase, never moving the boundary across the centre
+# of a pixel next to it, and then merges the straightened segments. An optional second
+# argument sets the number of smoothing steps.
 
 # %%
 grains = calcGrains(ebsd, angle=10 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 plot(ebsd, micronbar=False)
 hold(True)
@@ -254,7 +254,7 @@ ebsd = mtexdata('EMSphinx')
 # the deformed austenite
 ebsd = ebsd['Iron fcc']
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 
 # %% [markdown]
 # The colour gradients within the elongated grains show the bent lattice. We zoom into a
@@ -264,16 +264,16 @@ plot(ebsd, ebsd.orientations, ipfDirection=zvector)
 region = [40, 30, 80, 60]
 ebsd = ebsd[ebsd.inpolygon(region)]
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 
 # %% [markdown]
 # At the usual 10 degree threshold, the reconstruction misses every boundary below that
 # angle. The figure shows several such low-angle boundaries with no black line on them.
 
 # %%
-grains = smoothBoundary(calcGrains(ebsd, angle=10 * degree, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd, angle=10 * degree, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -285,9 +285,9 @@ hold(False)
 # grain boundaries.
 
 # %%
-grains = smoothBoundary(calcGrains(ebsd, angle=0.5 * degree, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd, angle=0.5 * degree, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -307,9 +307,9 @@ hold(False)
 # Larger values return more grains.
 
 # %%
-grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=0.5, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=0.5, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -322,9 +322,9 @@ hold(False)
 # dislocation cells that carry the deformation.
 
 # %%
-grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=1.5, minPixel=10), 5)
+grains = smoothBoundary(calcGrains(ebsd.copy(), fmc=1.5, minPixel=10))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -338,9 +338,9 @@ hold(False)
 # %%
 ebsd = mtexdata('EMSphinx')['Iron fcc']
 
-grains = smoothBoundary(calcGrains(ebsd, fmc=1.5, minPixel=10, verbose=True), 5)
+grains = smoothBoundary(calcGrains(ebsd, fmc=1.5, minPixel=10, verbose=True))
 
-plot(ebsd, ebsd.orientations, ipfDirection=zvector)
+plot(ebsd, ipfDirection=zvector)
 hold(True)
 plot(grains.boundary)
 hold(False)

@@ -180,7 +180,7 @@ The script ends with an orientation plot. Unlike the phase map above, this plot 
 that orientations and positions have arrived together as a spatially coherent map.
 
 ```python
-plot(ebsd['Fe(gamma-iron)'], ebsd['Fe(gamma-iron)'].orientations, ipfDirection=zvector)
+plot(ebsd['Fe(gamma-iron)'], ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDImport-6.png"></center>

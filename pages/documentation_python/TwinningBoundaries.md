@@ -47,7 +47,7 @@ ebsd = mtexdata('twins')
 
 # reconstruct and smooth the grains
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=3)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # compute the colours explicitly to keep the published output quiet
 colorKey = ipfColorKey(grains)
@@ -76,10 +76,10 @@ gB
 
 ```text
 grainBoundary (y↑→x)
-  size: 3270 segments, 248 chains
+  size: 1339 segments, 244 chains
   segments  length   mineral 1  mineral 2
-       607  182 µm  notIndexed  Magnesium
-      2663  719 µm   Magnesium  Magnesium
+        44  182 µm  notIndexed  Magnesium
+      1295  725 µm   Magnesium  Magnesium
 ```
 
 Of these segments, some are boundaries against the edge of the scan, where a grain is cut
@@ -97,9 +97,9 @@ gB_MgMg
 
 ```text
 grainBoundary (y↑→x)
-  size: 2663 segments, 216 chains
+  size: 1295 segments, 212 chains
   segments  length  mineral 1  mineral 2
-      2663  719 µm  Magnesium  Magnesium
+      1295  725 µm  Magnesium  Magnesium
 ```
 
 ## Find the Repeated Misorientation
@@ -140,7 +140,7 @@ peakSummary
 ```
 
 ```text
-{'segments': 878, 'percentOfMgMgSegments': 32.970334209538116}
+{'segments': 454, 'percentOfMgMgSegments': 35.05791505791506}
 ```
 
 ## Identify the Relationship
@@ -260,9 +260,9 @@ twinBoundary
 
 ```text
 grainBoundary (y↑→x)
-  size: 1379 segments, 67 chains
+  size: 750 segments, 63 chains
   segments  length  mineral 1  mineral 2
-      1379  358 µm  Magnesium  Magnesium
+       750  365 µm  Magnesium  Magnesium
 ```
 
 ```python
@@ -272,7 +272,7 @@ candidateTracePercent
 ```
 
 ```text
-49.7584
+50.3762
 ```
 
 The two object summaries show how many magnesium-to-magnesium segments pass the test.

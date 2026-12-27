@@ -46,7 +46,7 @@ ebsd = EBSDsquare (y↑→x, row↑→col)
 {% endhighlight %}
 <p>The summary identifies <code class="language-plaintext highlighter-rouge">ebsd</code> as an <a href="EBSDsquare.EBSDsquare.html">EBSDsquare</a>. Its 22879 measurements form a 137 by 167 matrix, with one entry per scan position. Apart from its matrix shape, it behaves like any other <a href="EBSD.EBSD.html">EBSD</a> variable.</p>
 {% highlight matlab %}
-plot(ebsd('Magnesium'),ebsd('Magnesium').orientations)
+plot(ebsd('Magnesium'),'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGrid_01.png" %}
@@ -58,7 +58,7 @@ ebsd.unitCell
 
 {% highlight plaintext %}
 ans = vector3d (y↑→x)
- size: 1 × 4
+ size: 4 × 1
       x     y     z
   -0.15 -0.15     0
   -0.15  0.15     0
@@ -172,7 +172,10 @@ ebsd = EBSD.load([mtexEBSDPath filesep 'eclogite.ctf'],...
 {% endhighlight %}
 
 {% highlight plaintext %}
-Warning: 92 of 613 indexed measurements share a lattice cell with another one,
+Warning: Duplicate data points have been detected and removed.
+ The Triangulation indices are defined with respect to the unique set of points
+ in delaunayTriangulation. 
+Warning: 91 of 613 indexed measurements share a lattice cell with another one,
 so gridding them would drop those measurements. Keeping the data as a list -
 call gridify explicitly if you want the raster anyway. 
  
@@ -247,7 +250,7 @@ ans =
 {% endhighlight %}
 <p>The empty sites complete the rectangle. Row and column ranges can therefore select and plot a rectangular subregion.</p>
 {% highlight matlab %}
-plot(ebsdMg(50:100,5:100),ebsdMg(50:100,5:100).orientations)
+plot(ebsdMg(50:100,5:100),'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGrid_03.png" %}
@@ -310,14 +313,13 @@ ebsd = EBSDhex (y↑→x)
  
  Properties: confidenceindex, fit, imagequality, semsignal, unknown_11, unknown_12, unknown_13, unknown_14, oldId, grainId
  Scan unit : um
- X × Y × Z : [0 → 592] × [0 → 585] × [0 → 0]
+ X × Y × Z : [0 → 593] × [0 → 585] × [0 → 0]
  Normal vector: (0,0,1)
  Hex grid     :136 × 119
 {% endhighlight %}
 
 {% highlight matlab %}
-plot(ebsd(1:20,1:40),ebsd(1:20,1:40).orientations,...
-  'micronbar','off','edgeColor','black')
+plot(ebsd(1:20,1:40),'ipfz','micronbar','off','edgeColor','black')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGrid_05.png" %}
@@ -333,17 +335,17 @@ unitCell = 2.5 * vector3d([-1 -1 1 1].',[-1 1 1 -1].',0);
 ebsdS = ebsd.gridify('unitCell',unitCell)
 
 % visualize the result
-plot(ebsd,ebsd.orientations,'layout',[1,2])
+plot(ebsd,'ipfz','layout',[1,2])
 nextAxis
-plot(ebsdS,ebsdS.orientations)
+plot(ebsdS,'ipfz')
 {% endhighlight %}
 
 {% highlight plaintext %}
 ebsdS = EBSDsquare (y↑→x, row↑→col)
  
  Phase  Orientations     Mineral         Color  Symmetry  Crystal reference frame
-    -1   137 (0.97%)  notIndexed          none                                   
-     0   14023 (99%)      Copper  LightSkyBlue      m-3m                         
+    -1   123 (0.87%)  notIndexed          none                                   
+     0   14037 (99%)      Copper  LightSkyBlue      m-3m                         
  
  Properties: confidenceindex, fit, imagequality, semsignal, unknown_11, unknown_12, unknown_13, unknown_14, oldId, grainId
  Scan unit : um
@@ -363,7 +365,7 @@ unitCell = 0.5*vector3d([-1 -1 1 1].',[-1 1 1 -1].',0);
 % use the small square unit cell for gridify
 ebsdS = ebsd.gridify('unitCell',unitCell)
 
-plot(ebsdS,ebsdS.orientations)
+plot(ebsdS,'ipfz')
 hold on
 plot(grains.boundary,'lineWidth',2)
 hold off
@@ -373,8 +375,8 @@ hold off
 ebsdS = EBSDsquare (y↑→x, row↑→col)
  
  Phase   Orientations     Mineral         Color  Symmetry  Crystal reference frame
-    -1   1311 (0.38%)  notIndexed          none                                   
-     0  346773 (100%)      Copper  LightSkyBlue      m-3m                         
+    -1   1226 (0.35%)  notIndexed          none                                   
+     0  346858 (100%)      Copper  LightSkyBlue      m-3m                         
  
  Properties: confidenceindex, fit, imagequality, semsignal, unknown_11, unknown_12, unknown_13, unknown_14, oldId, grainId
  Scan unit : um
@@ -408,7 +410,7 @@ ebsdR = EBSDhex (y↑→x)
 {% endhighlight %}
 
 {% highlight matlab %}
-plot(ebsdR,ebsdR.orientations)
+plot(ebsdR,'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGrid_08.png" %}
@@ -475,11 +477,7 @@ distort = spatialTransformProjective
 {% highlight matlab %}
 ebsdDistorted = transform(ebsd,distort);
 
-plot(ebsdDistorted('Fo'),ebsdDistorted('Fo').orientations)
-hold on
-plot(ebsdDistorted('En'),ebsdDistorted('En').orientations)
-plot(ebsdDistorted('Di'),ebsdDistorted('Di').orientations)
-hold off
+plot(ebsdDistorted,'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGrid_09.png" %}
@@ -513,14 +511,7 @@ ans =
 {% endhighlight %}
 <p>Drawing each measurement as its unit cell shows the result. The cells form one continuous deformed mesh, with no cell sheared independently of its neighbours. A rigid reconstruction would make the mesh wavy and would give <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> the wrong neighbours.</p>
 {% highlight matlab %}
-plot(ebsdDistorted('Fo'),ebsdDistorted('Fo').orientations,...
-  'unitCell','EdgeColor','black')
-hold on
-plot(ebsdDistorted('En'),ebsdDistorted('En').orientations,...
-  'unitCell','EdgeColor','black')
-plot(ebsdDistorted('Di'),ebsdDistorted('Di').orientations,...
-  'unitCell','EdgeColor','black')
-hold off
+plot(ebsdDistorted('indexed'),'ipfz','unitCell','EdgeColor','black')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDGrid_10.png" %}
@@ -539,13 +530,12 @@ hold off
 grains = grain2d (y↑→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       1       1  notIndexed                    none
      1      15    1943  Forsterite       mmm  LightSkyBlue
      2       3     283   Enstatite       mmm  DarkSeaGreen
      3       6     240    Diopside     12/m1     Goldenrod
  
- boundary segments: 982 (38445 µm)
- inner boundary segments: 26 (1058 µm)
+ boundary segments: 1082 (36030 µm)
+ inner boundary segments: 26 (1144 µm)
  triple points: 22
  
  Properties: meanRotation, GOS

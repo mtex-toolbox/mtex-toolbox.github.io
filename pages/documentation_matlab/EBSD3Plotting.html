@@ -178,7 +178,7 @@ setCamera(plottingConvention.default3D)
 {% highlight matlab %}
 for p = ebsdZ.indexedPhasesId
   ebsdP = ebsdZ(ebsdZ.CSList(p).mineral);
-  plot(ebsdP,ebsdP.orientations,'micronbar','off')
+  plot(ebsdP,'ipfz','micronbar','off')
   hold on
 end
 hold off
@@ -204,16 +204,13 @@ plot(ebsdZ,ebsdZ.prop.Completeness,'micronbar','off')
 mtexTitle('Completeness')
 mtexColorbar
 nextAxis
-quartz = ebsdZ('Quartz');
-ipfKey = ipfColorKey(quartz.CS);
-ipfKey.inversePoleFigureDirection = vector3d.Z;
-plot(quartz,ipfKey.orientation2color(quartz.orientations),'micronbar','off')
+plot(ebsdZ('Quartz'),'ipfz','micronbar','off')
 mtexTitle('Quartz: IPF along specimen z')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="EBSD3Plotting_06.png" %}
 </center>
-<p>The IPF reference is a specimen direction. It stays along \(z\) even when the cutting plane or camera changes. Reuse the same key when comparing orientations on several sections. Interpret completeness using the acquisition method; this simulated example does not establish a cutoff for experimental data.</p>
+<p>The IPF reference is a specimen direction. It stays along \(z\) even when the cutting plane or camera changes. Use the same direction when comparing orientations on several sections. Interpret completeness using the acquisition method; this simulated example does not establish a cutoff for experimental data.</p>
 <h2 id="20">A slice is an ordinary EBSD map</h2>
 <p>Nothing distinguishes the result of <code class="language-plaintext highlighter-rouge">slice</code> from an imported map, so the planar toolchain applies to it directly. Here the section is segmented into grains and the boundaries drawn over the phase map.</p>
 {% highlight matlab %}

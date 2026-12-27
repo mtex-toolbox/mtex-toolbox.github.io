@@ -241,7 +241,7 @@ grainCount
 ```
 
 ```text
-368
+367
 ```
 
 ```python
@@ -267,7 +267,7 @@ sharpAtGrainMeans
 ```
 
 ```text
-5.7919
+5.7936
 ```
 
 The grains carry about six times the average density, which is where the spikes came
@@ -349,7 +349,7 @@ for name, psi in [('KLCV', psiGrain), ('RuleOfThumb', psiThumb), ('magicRule', p
 ```text
 KLCV         selected halfwidth 4.725 degree
 RuleOfThumb  selected halfwidth 14.31 degree
-magicRule    selected halfwidth 15.02 degree
+magicRule    selected halfwidth 15.03 degree
 ```
 
 Cross-validation asks for 4.7 degrees while the two rules ask for about 15, and that
@@ -385,7 +385,7 @@ for name, psi in [('UCV', psiUCV), ('conservative', psiConservative)]:
 
 ```text
 UCV          selected halfwidth 7.488 degree
-conservative selected halfwidth 28.03 degree
+conservative selected halfwidth 26.65 degree
 ```
 
 UCV asks for 9.7 degrees and the conservative rule for 27, and again the spread is the
@@ -414,8 +414,8 @@ for name, f in [('every pixel', odf), ('every grain', odfEqualGrain), ('grain me
 
 ```text
 every pixel            peak 3.727 mrd, distance to the pixel ODF 0
-every grain            peak 2.536 mrd, distance to the pixel ODF 0.1606
-grain means by area    peak 3.976 mrd, distance to the pixel ODF 0.0164
+every grain            peak 2.543 mrd, distance to the pixel ODF 0.1607
+grain means by area    peak 3.974 mrd, distance to the pixel ODF 0.0165
 ```
 
 On a regular scan, one pixel per measurement weights each orientation by the area it
@@ -436,7 +436,7 @@ meanSpread
 ```
 
 ```text
-1.0834
+1.0842
 ```
 
 ---

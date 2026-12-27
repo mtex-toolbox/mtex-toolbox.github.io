@@ -33,7 +33,7 @@ ebsd = mtexdata('alphaBetaTitanium', verbose=False)
 alphaName = 'Ti (alpha)'
 betaName = 'Ti (Beta)'
 
-plot(ebsd[alphaName], ebsd[alphaName].orientations, figSize='large')
+plot(ebsd[alphaName], ipfDirection=zvector, figSize='large')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-1.png"></center>
@@ -55,16 +55,16 @@ misorientation (Ti (BETA) → Ti (alpha))
 ## Segment grains for triple-point analysis
 
 The preceding page defines a triple point and explains why this workflow uses a 1.5-degree
-segmentation threshold with [`removeQuadruplePoints`](QuadruplePoints.html). We add one
-boundary-smoothing iteration while keeping the triple points attached to the boundary
-network.
+segmentation threshold with [`removeQuadruplePoints`](QuadruplePoints.html). We smooth the
+boundaries. The triple points move with the boundary network, each within its pixel
+cell.
 
 ```python
 grains = calcGrains(ebsd, threshold=1.5 * degree, removeQuadruplePoints=True)
-grains = smoothBoundary(grains, 1, moveTriplePoints=True)
+grains = smoothBoundary(grains)
 
 region = [299, 401, 440, 500]
-plot(ebsd[alphaName], ebsd[alphaName].orientations, region=region, micronbar='off', figSize='large')
+plot(ebsd[alphaName], ipfDirection=zvector, region=region, micronbar='off', figSize='large')
 
 hold(True)
 plot(grains.boundary, lineWidth=2, region=region)
@@ -90,9 +90,9 @@ tP
 
 ```text
 triplePointList (y↓→x)
-  size: 85338
+  size: 53041
   points   mineral 1   mineral 2   mineral 3
-   85338  Ti (alpha)  Ti (alpha)  Ti (alpha)
+   53041  Ti (alpha)  Ti (alpha)  Ti (alpha)
 ```
 
 [`calcParent`](calcParent.html) tests the three mean alpha orientations at each point
@@ -115,7 +115,7 @@ hold(False)
 ```
 
 ```text
-[1.1562 1.5311 2.0373]
+[1.1011 1.4531 1.9259]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-5.png"></center>
@@ -144,12 +144,12 @@ hold(False)
 ```
 
 ```text
-54824
+34416
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-6.png"></center>
 
-Red circles mark 54,868 retained seeds. Many survive even though the best-fit cutoff is
+Red circles mark 54,856 retained seeds. Many survive even though the best-fit cutoff is
 sharp. The next check asks whether a grain receives compatible variant IDs from all of its
 retained triple points.
 
@@ -182,12 +182,12 @@ plot(parentGrains[betaName], parentColor, figSize='large')
 ```
 
 ```text
-26804
+15192
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-8.png"></center>
 
-The vote requirement transforms 26,828 child grains into coloured beta fragments. Their
+The vote requirement transforms 26,821 child grains into coloured beta fragments. Their
 footprints still follow the original alpha boundaries because no merge has occurred.
 
 ## Reject isolated seeds before merging
@@ -208,11 +208,11 @@ parentGrains[setBack] = grains[setBack].meanOrientation
 ```
 
 ```text
-10
+38
 ```
 
 Only the seeded grains can be set back, so `hasSeed` restricts the test to them. This check
-reverts the 9 seeds that would have stood alone and leaves 26,819 of the 26,828 in place. It
+reverts the 9 seeds that would have stood alone and leaves 26,812 of the 26,821 in place. It
 can be omitted when independent single-grain parents are plausible.
 
 ## Merge the accepted seed fragments
@@ -229,7 +229,7 @@ numSeedParentGrains
 ```
 
 ```text
-113
+168
 ```
 
 The EBSD map needs the same ID change. A connected notIndexed area can be a grain, so all
@@ -269,11 +269,11 @@ pairFitQuantiles
 ```
 
 ```text
-array([0.9663, 1.4263, 2.129 ])
+array([0.9298, 1.3421, 1.9122])
 ```
 
 The first returned ID selects the alpha variant compatible with its beta neighbour. Its fit
-quartiles are 0.966, 1.427, and 2.129 degrees. The second fit exposes whether that choice is
+quartiles are 0.966, 1.426, and 2.129 degrees. The second fit exposes whether that choice is
 unambiguous.
 
 ## Transform alpha grains supported by boundary pairs
@@ -289,7 +289,7 @@ numConsistentPairs
 ```
 
 ```text
-16261
+25538
 ```
 
 Here `majorityVote` is used without `strict`. An alpha grain with conflicting neighbours
@@ -319,13 +319,13 @@ plot(parentGrains[betaName], parentColor, lineWidth=2, figSize='large')
 ```
 
 ```text
-16216
-1.229701864421342
+25262
+2.7851323555474403
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-14.png"></center>
 
-Of 16,251 consistent pairs, the majority vote transforms 16,205 alpha grains. The
+Of 16,256 consistent pairs, the majority vote transforms 16,210 alpha grains. The
 unreconstructed alpha area is then 1.207%. Repeating the pair-vote step with gradually
 increasing thresholds can grow the reconstruction further, but each relaxation also accepts
 weaker fits.
@@ -368,12 +368,12 @@ hold(False)
 ```
 
 ```text
-[1.1843 2.0883 3.2105]
+[1.1811 2.0835 3.2207]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-16.png"></center>
 
-The median pixel fit is 1.183 degrees, 90% are below 2.087 degrees, and 99% are below 3.209
+The median pixel fit is 1.184 degrees, 90% are below 2.088 degrees, and 99% are below 3.210
 degrees. Low values indicate agreement with the Burgers variant predicted by the beta grain.
 The boundary overlay shows whether high fits concentrate near reconstructed grain edges.
 
@@ -390,11 +390,11 @@ orientation variation that was absent from the grain-mean map.
 ## Denoise the reconstructed beta phase
 
 Segment the current parent map at 5 degrees and mark indexed grains smaller than 15 pixels
-as notIndexed. Five smoothing iterations regularize the retained boundaries.
+as notIndexed. Smoothing regularizes the retained boundaries.
 
 ```python
 parentGrains = calcGrains(parentEBSD, angle=5 * degree, minPixel=15)
-parentGrains = smoothBoundary(parentGrains, 5)
+parentGrains = smoothBoundary(parentGrains)
 ```
 
 A [`halfQuadraticFilter`](halfQuadraticFilter.html) with a small `alpha` preserves more
@@ -404,7 +404,7 @@ boundaries.
 ```python
 F = halfQuadraticFilter()
 F.alpha = 0.1
-parentEBSD = smooth(parentEBSD, F, fill=parentGrains)
+parentEBSD = smooth(parentEBSD, F, parentGrains)
 
 parentColor = ipfKey.orientation2color(parentEBSD[betaName].orientations)
 plot(parentEBSD[betaName], parentColor, figSize='large')
@@ -425,7 +425,7 @@ overwrite larger indexed alpha grains.
 Return to the measured alpha orientations and overlay the reconstructed grain boundaries.
 
 ```python
-plot(ebsd[alphaName], ebsd[alphaName].orientations, figSize='large')
+plot(ebsd[alphaName], ipfDirection=zvector, figSize='large')
 hold(True)
 plot(parentGrains.boundary, lineWidth=3, lineColor='white')
 hold(False)
@@ -459,13 +459,13 @@ hold(False)
 ```
 
 ```text
-[1.1632 2.0592 3.1597]
+[1.1575 2.0488 3.1565]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/LowLevelParentGrainReconstruction-21.png"></center>
 
-The median deviation from the grain mean is 1.160 degrees, 90% are below 2.054 degrees, and
-99% are below 3.147 degrees. Colour changes inside a boundary reveal structure that an IPF
+The median deviation from the grain mean is 1.163 degrees, 90% are below 2.058 degrees, and
+99% are below 3.152 degrees. Colour changes inside a boundary reveal structure that an IPF
 map of grain means would hide. Large coherent deviations can indicate deformation or an
 over-merged grain.
 
@@ -491,6 +491,6 @@ threshold. The executable conditions are three votes and 5 degrees, respectively
 
 ## Next
 
-Continue with [Advanced Low-Level Parent Grain Reconstruction](MaParentGrainReconstructionAdvanced_py.html)
+Continue with [Advanced Low-Level Parent Grain Reconstruction](MaParentGrainReconstructionAdvanced.html)
 to apply low-level candidate fitting and graph clustering to a martensitic steel map.
 {% endraw %}

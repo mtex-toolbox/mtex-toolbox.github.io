@@ -17,5 +17,5 @@ vertices span
 
 MATLAB's [grain2d.diameter](grain2d.diameter.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L263">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/polygon.py#L312">source</a></font>
 {% endraw %}

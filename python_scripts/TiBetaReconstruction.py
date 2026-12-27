@@ -14,7 +14,7 @@ from mtex import *
 ebsd = mtexdata('alphaBetaTitanium', verbose=False)
 
 # plot the measured alpha phase with inverse pole figure colours
-plot(ebsd['Ti (alpha)'], ebsd['Ti (alpha)'].orientations, figSize='large')
+plot(ebsd['Ti (alpha)'], ipfDirection=zvector, figSize='large')
 
 # %% [markdown]
 # The map contains 99.8% alpha titanium and 0.2% beta titanium among its indexed
@@ -245,7 +245,7 @@ hold(False)
 
 # %% [markdown]
 # Low values indicate pixels consistent with the assigned Burgers variant. The median is 1.19
-# degrees, 90% are below 2.10 degrees, and 99% are below 3.58 degrees.
+# degrees, 90% are below 2.11 degrees, and 99% are below 3.67 degrees.
 #
 # The black outlines show whether larger mismatches collect at reconstructed parent
 # boundaries rather than filling a grain interior.
@@ -256,10 +256,10 @@ hold(False)
 # reconstructed beta-grain boundaries.
 
 # %%
-plot(ebsd['Ti (Alpha)'], ebsd['Ti (Alpha)'].orientations, figSize='large')
+plot(ebsd['Ti (Alpha)'], ipfDirection=zvector, figSize='large')
 
 hold(True)
-parentGrains = smoothBoundary(job.parentGrains, 5)
+parentGrains = smoothBoundary(job.parentGrains)
 plot(parentGrains.boundary, lineWidth=3, lineColor='White')
 hold(False)
 
@@ -281,6 +281,6 @@ hold(False)
 #
 # ## Next
 #
-# Continue with [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html) for a
+# Continue with [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html) for a
 # steel workflow that first fits the OR and then combines variant-graph reconstruction with
 # further cleanup strategies.

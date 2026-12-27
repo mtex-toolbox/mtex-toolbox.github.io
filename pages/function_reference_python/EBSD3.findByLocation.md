@@ -107,5 +107,5 @@ Measurements within 30 um: 2
 
 MATLAB's [EBSD3.findByLocation](EBSD3.findByLocation.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/ebsd.py#L432">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/ebsd.py#L449">source</a></font>
 {% endraw %}

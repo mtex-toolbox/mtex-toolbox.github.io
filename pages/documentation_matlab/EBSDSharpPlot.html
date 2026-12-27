@@ -155,7 +155,7 @@ hold off
 <p>A useful reference is each grain's mean orientation. A <b>grain</b> is a phase-homogeneous, spatially connected region of EBSD measurements produced by segmentation. <a href="GrainReconstruction.html">Grain Reconstruction</a> explains that step.</p>
 {% highlight matlab %}
 [grains,ebsd] = calcGrains(ebsd,'angle',1.5*degree,'minPixel',5);
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 {% endhighlight %}
 <p>The segmentation threshold is 1.5 degrees, far below the commonly used 10 degrees. It separates the small changes that this page is intended to reveal. The resulting colours therefore depend on both this segmentation and the grain means; colours in different grains are not absolute orientation colours.</p>
 {% highlight matlab %}
@@ -184,7 +184,7 @@ hold off
 {% highlight matlab %}
 F = l1TVFilter;
 F.alpha = 1.25;
-ebsdS = smooth(ebsd,F,'fill',grains);
+ebsdS = smooth(ebsd,F,grains);
 indexedS = ebsdS('indexed');
 
 % compare with the same references and saturation scale
@@ -218,7 +218,7 @@ ebsd = ebsd(largeGrains);
 close all
 plot(largeGrains.boundary,'linewidth',2)
 hold on
-plot(ebsd,ebsd.orientations)
+plot(ebsd,'ipfz')
 hold off
 {% endhighlight %}
 <center class="mtex-figure">

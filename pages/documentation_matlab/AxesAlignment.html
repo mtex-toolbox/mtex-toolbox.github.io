@@ -164,10 +164,7 @@ cs = crystalSymmetry (⊙c→a)
 {% highlight matlab %}
 mtexdata titanium silent
 
-ipfKey = ipfColorKey(ebsd.orientations);
-ipfColor = ipfKey.orientation2color(ebsd.orientations);
-
-plot(ebsd,ipfColor,'how2plot','y↑→x','refFrame','on','figSize','small')
+plot(ebsd,'ipfz','how2plot','y↑→x','refFrame','on','figSize','small')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="AxesAlignment_08.png" %}
@@ -175,14 +172,14 @@ plot(ebsd,ipfColor,'how2plot','y↑→x','refFrame','on','figSize','small')
 <p>The indicator shows y north and x east, matching the explicit convention. Changing the plotting convention turns the indicator with the map.</p>
 {% highlight matlab %}
 figure
-plot(ebsd,ipfColor,'how2plot','y←↑x','refFrame','on','figSize','small')
+plot(ebsd,'ipfz','how2plot','y←↑x','refFrame','on','figSize','small')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="AxesAlignment_09.png" %}
 </center>
 <p>In the second map y points west and x points north. The colours remain attached to the same measurements while the map and indicator rotate. The indicator can be disabled for one plot with <code class="language-plaintext highlighter-rouge">'refFrame','off'</code> or for the entire session with <code class="language-plaintext highlighter-rouge">setMTEXpref('showRefFrame','off')</code>.</p>
 {% highlight matlab %}
-plot(ebsd,ipfColor,'how2plot','y↑→x','refFrame','off','figSize','small')
+plot(ebsd,'ipfz','how2plot','y↑→x','refFrame','off','figSize','small')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="AxesAlignment_10.png" %}

@@ -149,8 +149,10 @@ plot(ebsd['Forsterite'], ebsd['Forsterite'].orientations, micronbar='off')
 
 Similar colours suggest similar orientations, but a colour patch is not a grain. The
 default IPF-Z key is a projection, so it can hide orientation differences, and a real
-grain may contain a smooth orientation gradient. See [IPF Maps](EBSDIPFMap_py.html) to draw
-and choose the colour key explicitly.
+grain may contain a smooth orientation gradient. The keyword `ipfDirection` alone draws
+this map for every phase at once, each with its own key:
+`plot(ebsd, ipfDirection=zvector)`. See [IPF Maps](EBSDIPFMap_py.html) to draw and choose
+the colour key explicitly.
 
 ## Grain reconstruction
 
@@ -177,18 +179,18 @@ grains
 
 ```text
 grain2d (y↓→x)
-  size: 885
+  size: 863
   Phase  Grains               Mineral     Color         Symmetry  Crystal reference frame
-  0      20 (1381 pixels)     notIndexed
-  1      489 (151487 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  2      209 (25656 pixels)   Enstatite   DarkSeaGreen  mmm       Enstatite
-  3      167 (7419 pixels)    Diopside    Goldenrod     12/m1     Diopside
-  boundary segments: 36193, inner: 190, triple points: 1525
+  0      5 (633 pixels)       notIndexed
+  1      486 (151496 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
+  2      208 (25666 pixels)   Enstatite   DarkSeaGreen  mmm       Enstatite
+  3      164 (7420 pixels)    Diopside    Goldenrod     12/m1     Diopside
+  boundary segments: 36724, inner: 190, triple points: 1505
 ```
 
 ```python
 # smooth only the boundary geometry
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 ```
 
 The returned [grain2d](grain2d.grain2d_py.html) object is a vectorized list of grains. Its
@@ -231,8 +233,8 @@ grains
 grain2d (y↓→x)
   size: 262
   Phase  Grains               Mineral     Color         Symmetry  Crystal reference frame
-  1      262 (142943 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  boundary segments: 25134, inner: 162, triple points: 1333
+  1      262 (142978 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
+  boundary segments: 11182, inner: 108, triple points: 1324
 ```
 
 ```python
@@ -329,10 +331,9 @@ into a function that can be evaluated, integrated, and compared.
 
 ## Technical Details
 
-`calcGrains(ebsd, angle=10*degree, minPixel=5)` gives 20, 489, 209 and 167 notIndexed,
-forsterite, enstatite and diopside grains and 36193 boundary segments where MATLAB has 9,
-489, 208, 167 and 35402: the fragments the second segmentation leaves below minPixel are
-notIndexed grains here, and a small difference in the segmentation remains, as on the
-other forsterite pages. The 262 forsterite grains above 100
-pixels agree, with 142943 pixels for MATLAB's 142951.
+`calcGrains(ebsd, angle=10*degree, minPixel=5)` gives 5, 489, 208 and 167 notIndexed,
+forsterite, enstatite and diopside grains and 35924 boundary segments where MATLAB has 9,
+489, 208, 167 and 35402; a small difference in the segmentation remains, as on the other
+forsterite pages. The 262 forsterite grains above 100 pixels agree, with 142954 pixels for
+MATLAB's 142951.
 {% endraw %}

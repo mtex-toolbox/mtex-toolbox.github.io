@@ -1,0 +1,87 @@
+---
+title: 'EBSD.absorbInteriorPixels'
+
+sidebar: function_reference_sidebar
+permalink: EBSD.absorbInteriorPixels.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>EBSD.absorbInteriorPixels</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_EBSD__absorbInteriorPixels.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/@EBSD/absorbInteriorPixels.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>assign a grainId to pixels at 0 that lie entirely within one grain</p>
+<p>A pixel at 0 whose unit cell, pulled slightly towards its centre, no boundary segment meets takes the grain of a neighbour, sharing an edge or a corner, whose centre no segment separates from its own, and passes it on the same way. Every segment is tested only against the pixels of the lattice cells around it, so nothing is searched.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+grainId = absorbInteriorPixels(ebsd,grains,grainId,lat)
+{% endhighlight %}
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>ebsd</tt>
+         </td>
+         <td>
+            <tt><a href="EBSD.EBSD.html">EBSD</a></tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>grains</tt>
+         </td>
+         <td>
+            <tt><a href="grain2d.grain2d.html">grain2d</a></tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>grainId</tt>
+         </td>
+         <td>
+            <tt>nEbsd × 1 grain id per pixel (0 = unassigned)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>lat</tt>
+         </td>
+         <td>
+            <tt>ebsd.lattice</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Output</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>grainId</tt>
+         </td>
+         <td>
+            <tt>updated grain id per pixel</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+</div>
+</body>
+</html>

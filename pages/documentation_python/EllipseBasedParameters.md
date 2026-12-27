@@ -54,7 +54,7 @@ grains = calcGrains(ebsd, angle=5 * degree, minPixel=10)
 # a grain cut off by the edge of the map has no shape of its own
 grains = grains[~grains.isBoundary]
 
-grains = smoothBoundary(grains['indexed'], 10, moveTriplePoints=True)
+grains = smoothBoundary(grains['indexed'])
 
 # plot the grains
 plot(grains, lineWidth=2)
@@ -211,14 +211,14 @@ longAxisPeakDegree
 ```
 
 ```text
-array([72.2, 89.3])
+array([72.7, 88.4])
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EllipseBasedParameters-9.png"></center>
 
-The printed maxima are 74.2 degrees for forsterite and 78.8 degrees for enstatite. As
-far as the long axes show, the two phases share one fabric rather than each having its
-own.
+The printed maxima are 71.9 degrees for forsterite and 89.5 degrees for enstatite. Both
+lie in the same steep sector, so as far as the long axes show, the two phases share one
+fabric. The enstatite curve rests on fewer grains, and its maximum is less certain.
 
 ## Shortest-caliper distribution
 
@@ -252,12 +252,12 @@ caliperPeakDegree
 ```
 
 ```text
-array([73.9, 85.3])
+array([75.5, 84.5])
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EllipseBasedParameters-10.png"></center>
 
-The printed maximum is 74.3 degrees for forsterite and 82.0 degrees for enstatite. Two
+The printed maximum is 74.7 degrees for forsterite and 81.0 degrees for enstatite. Two
 different definitions of which way a grain points agree on the fabric, which is the
 reassuring outcome.
 
@@ -316,7 +316,7 @@ fofoPeakDegree
 ```
 
 ```text
-82.9000
+82.8000
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EllipseBasedParameters-12.png"></center>
@@ -327,15 +327,17 @@ gridPeakRelativeHeight
 ```
 
 ```text
-0.9300
+0.9900
 ```
 
-The forsterite-forsterite curve peaks at 75 degrees, agreeing with the two measures
-before it. It then stays almost as high all the way to the grid axis at 90 degrees,
-where its density is still 0.97 of the maximum. The grid contributes to this broad
-shoulder: before smoothing, every segment between measurement points is horizontal or
-vertical. Ten smoothing iterations removed most of this artefact, but not all of it.
-Peaks at exactly 0 and 90 degrees are the features to distrust here.
+The forsterite-forsterite and forsterite-enstatite curves rise to narrow spikes at
+exactly 90 and 0 degrees, the grid axes. They come from boundaries that run straight
+along one row or column of pixels for several steps. Smoothing never moves a boundary
+across a measured pixel, so it leaves such a run on the axis. A run of $$n$$ pixels is
+consistent with any direction within about $$1/n$$ radians of the axis, so these spikes
+are the features to distrust. The printed peak of 89.9 degrees is such a spike. Beside
+the spikes, the forsterite-forsterite curve has its broad maximum between about 60 and
+90 degrees, in line with the long axes above.
 
 ## Characteristic shape
 
@@ -360,8 +362,8 @@ plt.legend(['Forsterite', 'Enstatite'], loc='center left', bbox_to_anchor=(1.1, 
 <center class="mtex-figure"><img class="inline" src="figures/python/EllipseBasedParameters-14.png"></center>
 
 The two outlines are elongated the same way, which is the same conclusion the rose
-diagrams reached, now expressed as a shape. Their aspect ratios are 1.3289 for
-forsterite and 1.3394 for enstatite, so the strengths are similar as well.
+diagrams reached, now expressed as a shape. Their aspect ratios are 1.3262 for
+forsterite and 1.3358 for enstatite, so the strengths are similar as well.
 
 ```python
 characteristicAspectRatio = [cshapeF.aspectRatio()[0], cshapeE.aspectRatio()[0]]
@@ -369,7 +371,7 @@ characteristicAspectRatio
 ```
 
 ```text
-[1.3430118925521497, 1.3430008803428453]
+[1.3383578596484917, 1.3499669678958712]
 ```
 
 Whether a difference between two such shapes is more than noise is not something these

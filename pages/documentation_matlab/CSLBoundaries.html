@@ -38,10 +38,10 @@ mtexdata csl silent
 [grains,ebsd] = calcGrains(ebsd);
 
 % grain smoothing
-grains = smoothBoundary(grains,5);
+grains = smoothBoundary(grains);
 
 % plot the reconstructed grains by their mean orientations
-plot(grains,grains.meanOrientation,'ipfDirection',zvector)
+plot(grains,'ipfz')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="CSLBoundaries_01.png" %}
@@ -57,8 +57,7 @@ setColorRange([.5,5])
 
 % make the orientation layer translucent
 hold on
-plot(grains,grains.meanOrientation,'ipfDirection',zvector,...
-  'FaceAlpha',0.4,'linewidth',3)
+plot(grains,'ipfz','FaceAlpha',0.4,'linewidth',3)
 hold off
 {% endhighlight %}
 <center class="mtex-figure">
@@ -91,15 +90,15 @@ hold off
 gB = grainBoundary (y↓→x)
  
  Segments    length  mineral 1  mineral 2
-    17569  16291 µm       iron       iron
+     8451  16495 µm       iron       iron
 sigma3SegmentPercent =
-   42.6831
+   36.8595
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="CSLBoundaries_03.png" %}
 </center>
 <h2 id="6">How much of the network is Sigma 3</h2>
-<p>The summary reports 17,569 iron--iron segments. Of these, 7,499, or 42.7 percent, lie within 3 degrees of \(\Sigma 3\). The gold segments are not scattered randomly: many continue along complete runs from one triple point to the next.</p>
+<p>The summary reports 8,449 iron--iron segments. Of these, 3,112, or 36.8 percent, lie within 3 degrees of \(\Sigma 3\). The gold segments are not scattered randomly: many continue along complete runs from one triple point to the next.</p>
 <p>The tolerance is a choice. The Brandon criterion uses \(15^\circ / \sqrt{\Sigma}\), which is 8.7 degrees for \(\Sigma 3\) and narrows as \(\Sigma\) increases. The 3 degree tolerance above is stricter. Neither tolerance determines the unmeasured boundary-plane inclination.</p>
 <h2 id="7">Triple points where Sigma 3 boundaries meet</h2>
 <p>A triple point is where exactly three boundary segments meet and separate three real grains. Its <code class="language-plaintext highlighter-rouge">boundaryId</code> property gives the three incident segments. The condition below selects points where at least two of them match the \(\Sigma 3\) relationship.</p>
@@ -146,13 +145,13 @@ hold off
 
 {% highlight plaintext %}
 numberOfGrainsBeforeAndAfter =
-   885   415
+   841   407
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="CSLBoundaries_05.png" %}
 </center>
 <h2 id="10">What merging changes</h2>
-<p>The merge reduces 885 reconstructed grains to 415 groups. Many white outlines enclose several coloured grains; those regions were one grain before it twinned.</p>
+<p>The merge reduces 841 reconstructed grains to 407 groups. Many white outlines enclose several coloured grains; those regions were one grain before it twinned.</p>
 <p>Merging records which grains belong together, but it does not identify which child was the original grain. That distinction needs an additional rule, as explained on the merging page.</p>
 <h2 id="11">Compare other low Sigma relationships</h2>
 <p>Other low \(\Sigma\) boundaries can be selected in the same way. This comparison deliberately uses the wider fixed tolerance of 5 degrees for every relationship.</p>
@@ -176,13 +175,13 @@ hold off
 
 {% highlight plaintext %}
 lowSigmaSegmentCounts =
-    26    41   504   187
+    20    22   292   116
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="CSLBoundaries_06.png" %}
 </center>
 <h2 id="12">What the other relationships contribute</h2>
-<p>In the order \(\Sigma 5\), \(\Sigma 7\), \(\Sigma 9\), and \(\Sigma 11\), the output gives 26, 41, 504, and 187 segments. Thus, \(\Sigma 9\) and \(\Sigma 11\) account for 2.9 and 1.1 percent of the network, while \(\Sigma 5\) and \(\Sigma 7\) together contribute fewer than 70 segments.</p>
+<p>In the order \(\Sigma 5\), \(\Sigma 7\), \(\Sigma 9\), and \(\Sigma 11\), the output gives 19, 20, 284, and 109 segments. Thus, \(\Sigma 9\) and \(\Sigma 11\) account for 3.4 and 1.3 percent of the network, while \(\Sigma 5\) and \(\Sigma 7\) together contribute 39 segments.</p>
 <p>These colours occur mainly in short pieces rather than along complete boundaries. The prominence of \(\Sigma 9\) is not accidental: when two different \(\Sigma 3\) twin variants meet, their composition can be a \(\Sigma 9\) relationship.</p>
 <h2 id="13">The misorientations in their fundamental region</h2>
 <p>The preceding tests compare each segment with one ideal relationship. A complementary view plots all boundary misorientations in the symmetry-reduced fundamental region. Grain-exchange symmetry identifies a misorientation with its inverse because a boundary has no preferred side.</p>
@@ -251,11 +250,11 @@ peakAxes = round(axis(peakMori))
 
 {% highlight plaintext %}
 peakMRD =
-   54.1994
-    1.6775
+   47.2582
+    2.0948
 peakAngles =
    59.9957
-   37.6160
+   36.9643
  
 peakAxes = Miller (iron)
  size: 2 × 1
@@ -264,7 +263,7 @@ peakAxes = Miller (iron)
   1 0 1
 {% endhighlight %}
 <h2 id="18">Read the strongest maximum</h2>
-<p>The first maximum is 54.2 multiples of a random distribution (mrd), at 60.0 degrees about a member of the \(\langle 111 \rangle\) family. It is the \(\Sigma 3\) twin relationship.</p>
+<p>The first maximum is 47.2 multiples of a random distribution (mrd), at 60.0 degrees about a member of the \(\langle 111 \rangle\) family. It is the \(\Sigma 3\) twin relationship.</p>
 <h2 id="19">Count segments near an ideal relationship directly</h2>
 <p> <a href="orientation.volume.html"><code class="language-plaintext highlighter-rouge">volume</code></a> gives the fraction of sampled segment misorientations within a chosen radius. It does not require an MDF.</p>
 {% highlight matlab %}
@@ -277,12 +276,12 @@ sigma9WithinTwoDegrees = 100 * ...
 
 {% highlight plaintext %}
 sigma3WithinTwoDegrees =
-   40.7650
+   35.2266
 sigma9WithinTwoDegrees =
-    2.0718
+    2.0944
 {% endhighlight %}
 <h2 id="20">Compare the direct segment fractions</h2>
-<p>Within 2 degrees, 40.76 percent of the segments are \(\Sigma 3\), compared with 2.07 percent for \(\Sigma 9\). These are segment fractions, not equal votes from neighbouring grain pairs.</p>
+<p>Within 2 degrees, 35.69 percent of the segments are \(\Sigma 3\), compared with 2.07 percent for \(\Sigma 9\). These are segment fractions, not equal votes from neighbouring grain pairs.</p>
 <h2 id="21">Evaluate the MDF along low-index axes</h2>
 <p>The density can also be evaluated along paths through misorientation space. The three paths below are rotations about low-index axes. The \(\Sigma 3\) relationship is a 60 degree rotation about \(\langle 111 \rangle\).</p>
 {% highlight matlab %}
@@ -305,7 +304,7 @@ ylabel('mrd');
 {% include inline_image.html file="CSLBoundaries_09.png" %}
 </center>
 <h2 id="22">Read the low-index-axis profiles</h2>
-<p>The [111] curve rises to a sharp peak of 54.2 mrd at 60 degrees. The [101] curve stays below 3.4 mrd, and the [100] curve stays below 1 mrd. One misorientation dominates this material, and it is the twin.</p>
+<p>The [111] curve rises to a sharp peak of 47.2 mrd at 60 degrees. The [101] curve stays below 3.2 mrd, and the [100] curve stays below 1 mrd. One misorientation dominates this material, and it is the twin.</p>
 <h2 id="23">Evaluate the MDF at one misorientation</h2>
 <p>Finally, the MDF can be evaluated at a single misorientation. This asks how common that particular relationship is in this boundary network.</p>
 {% highlight matlab %}
@@ -319,12 +318,12 @@ sigma3MRD = mdf.eval(csl3)
 
 {% highlight plaintext %}
 testMisorientationMRD =
-    1.5507
+    1.8346
 sigma3MRD =
-   54.2051
+   47.2632
 {% endhighlight %}
 <h2 id="24">Compare the two density values</h2>
-<p>The chosen misorientation has density 1.55 mrd, close to the random baseline. The \(\Sigma 3\) relationship has density 54.2 mrd, about 54 times the random baseline.</p>
+<p>The chosen misorientation has density 1.83 mrd, close to the random baseline. The \(\Sigma 3\) relationship has density 47.2 mrd, about 47 times the random baseline.</p>
 <h2 id="25">References</h2>
 <div>
 <ul>

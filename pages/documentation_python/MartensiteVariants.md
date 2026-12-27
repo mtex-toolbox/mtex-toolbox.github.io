@@ -46,7 +46,7 @@ csAus = ebsd['Aus'].CS
 
 # segment and smooth the grains
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=2)
-grains = smoothBoundary(grains, 4)
+grains = smoothBoundary(grains)
 ```
 
 ## Inspect the retained parent phase
@@ -56,7 +56,7 @@ direction. This is inverse pole figure colouring. Retained austenite grains are 
 the grey lines are grain boundaries.
 
 ```python
-plot(ebsd['Fe'], ebsd['Fe'].orientations)
+plot(ebsd['Fe'], ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=2, lineColor='gray')
 plot(grains['Aus'], faceColor='blue', displayName='Austenite')
@@ -77,7 +77,7 @@ plot(ebsd['Aus'].orientations, 'axisAngle')
 ```
 
 ```text
-plot 2000 random orientations out of 32429 given orientations
+plot 2000 random orientations out of 32430 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MartensiteVariants-3.png"></center>
@@ -137,7 +137,7 @@ gcm().drawNow()
 ```
 
 ```text
-  I'm plotting 500 random orientations out of 5225 given orientations
+  I'm plotting 500 random orientations out of 5065 given orientations
   You can specify the number of points by the option "points".
   The option "all" ensures that all data are plotted
 ```
@@ -189,7 +189,7 @@ fitKS
 ```
 
 ```text
-3.9347
+3.9373
 ```
 
 The ideal KS relationship has a mean deviation of 3.93 degrees from the measured rotations.
@@ -216,9 +216,9 @@ fitMean
 misorientation (Austenite → Ferrite, bcc)
   Bunge Euler angles in degree
   phi1   Phi  phi2
-  5.29  44.4   349
-  I'm plotting 500 random orientations out of 5225 given orientations
-2.4904
+   5.3  44.4   349
+  I'm plotting 500 random orientations out of 5065 given orientations
+2.4938
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MartensiteVariants-8.png"></center>
@@ -257,14 +257,13 @@ fitIter
 misorientation (Austenite → Ferrite, bcc)
   (111) || (011)   [1̅10] || [100]
  optimizing parent to child orientation relationship
-  scanning 398 orientations
-  (108.25°,  8.49°,207.88°)  2.587
-  (108.24°,  8.49°,207.89°)  2.587
+  scanning 397 orientations
+  (105.72°,  8.60°,210.31°)  1.907
 misorientation (Austenite → Ferrite, bcc)
   Bunge Euler angles in degree
-  phi1   Phi  phi2
-   108  8.49   208
-2.4920
+  phi1  Phi  phi2
+   106  8.6   210
+2.5268
 ```
 
 The OR computed only from child-to-child misorientations fits the measured parent-to-child
@@ -296,7 +295,7 @@ plotPF(childOri, variantColor, hBcc, markerSize=5)
 ```
 
 ```text
-  I'm plotting 208 random orientations out of 5225 given orientations
+  I'm plotting 208 random orientations out of 5065 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MartensiteVariants-11.png"></center>
@@ -309,7 +308,7 @@ plot(childOri, variantColor, 'axisAngle')
 ```
 
 ```text
-plot 2000 random orientations out of 5225 given orientations
+plot 2000 random orientations out of 5065 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MartensiteVariants-12.png"></center>
@@ -345,7 +344,7 @@ gcm().drawNow()
 ```
 
 ```text
-  I'm plotting 1000 random orientations out of 5225 given orientations
+  I'm plotting 1000 random orientations out of 5065 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MartensiteVariants-13.png"></center>
@@ -395,7 +394,7 @@ gcm().drawNow()
 ```
 
 ```text
-  I'm plotting 1000 random orientations out of 5225 given orientations
+  I'm plotting 1000 random orientations out of 5065 given orientations
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MartensiteVariants-15.png"></center>

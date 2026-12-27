@@ -119,12 +119,12 @@ np.hstack([angle(csl17), angle(csl17, twinning)]) / degree
 #
 # A grain is a phase-homogeneous, spatially connected region of EBSD pixels produced by
 # segmentation. The map is segmented at $5^\circ$, and grains with fewer than five indexed
-# pixels are excluded. Boundary geometry is then smoothed for five iterations before trace
-# lengths are compared.
+# pixels are excluded. Boundary geometry is then smoothed before trace lengths are
+# compared.
 
 # %%
 grains = calcGrains(ebsd, angle=5 * degree, minPixel=5)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 # retain only boundaries between magnesium grains
 gB = grains.boundary['Magnesium', 'Magnesium']
@@ -167,7 +167,7 @@ candidateTracePercent
 # of the magnesium-to-magnesium boundary trace length.
 
 # %%
-plot(grains, grains.meanOrientation, ipfDirection=zvector, micronbar='off')
+plot(grains, ipfDirection=zvector, micronbar='off')
 hold(True)
 plot(gB[isCandidate], lineColor='w', lineWidth=3)
 hold(False)

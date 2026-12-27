@@ -67,5 +67,5 @@ protect.
 
 MATLAB's [grainBoundary.refine](grainBoundary.refine.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L338">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L418">source</a></font>
 {% endraw %}

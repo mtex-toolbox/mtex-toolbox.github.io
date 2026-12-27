@@ -45,6 +45,16 @@ length, label = scaleBar(0.5, 'mm')
 
 </div>
 
+<div class="mx-form" markdown="1">
+
+```python
+length, label = scaleBar(36550.0, 'um', atMost=2000.0)
+```
+
+(2000.0, '2 mm'), no longer than 2 mm.
+
+</div>
+
 ## Description
 
 The fraction of the width is brought to the unit among nm, µm, mm and m that keeps its
@@ -62,6 +72,7 @@ screen and their scanUnit.
 |---|---|---|
 | `unit` | `'um'` | the unit of a width given as a number |
 | `fraction` | `0.1` | the length aimed at, as a fraction of the width |
+| `atMost` | `None` | a length the bar must not exceed; a longer one becomes the largest round length below it |
 
 ## Output
 

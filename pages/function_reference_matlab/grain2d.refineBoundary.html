@@ -1,5 +1,5 @@
 ---
-title: "grain2d.refineBoundary"
+title: 'grain2d.refineBoundary'
 
 sidebar: function_reference_sidebar
 permalink: grain2d.refineBoundary.html
@@ -26,8 +26,7 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>refine grain boundary</p>
 <h2 id="3">Description</h2>
-<p>Resamples the grain boundaries at a constant spacing, so that the vertices are spread evenly along each boundary instead of sitting on the corners of the pixel grid. Junctions stay exactly where they are. This is the step that lets grain2d/smoothBoundary produce a genuinely smooth boundary rather than a finer staircase.</p>
-<p>It is also what keeps a coarsened boundary from collapsing under the smoothing that follows. A simplifyBoundary leaves a curve as a handful of long chords, and a Laplacian run on those few, unevenly spaced vertices cuts the corners off the polygon they form - a circle of 15 pixel radius loses 14% of its area over 25 iterations. Resampling first brings that back to 0.4%.</p>
+<p>Splits every boundary segment into pieces of about length delta. The existing vertices stay where they are, so the boundaries keep their shape and their length. This is what keeps a coarsened boundary from collapsing under the smoothing that follows: a simplifyBoundary leaves a curve as a handful of long chords, and a Laplacian run on those few vertices cuts the corners off the polygon they form.</p>
 <h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}

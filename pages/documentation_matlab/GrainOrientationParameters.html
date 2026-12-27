@@ -80,14 +80,10 @@ mtexdata ferrite silent
 ebsd = ebsd.project2FundamentalRegion;
 
 % smooth only the outlines used in the figures
-grains = smoothBoundary(grains,5);
-
-% use one colour key for the measurement and grain-mean maps
-ipfKey = ipfColorKey(ebsd.CS);
-ebsdColor = ipfKey.orientation2color(ebsd.orientations);
+grains = smoothBoundary(grains);
 
 % plot the measured orientations and reconstructed grain boundaries
-plot(ebsd,ebsdColor)
+plot(ebsd,'ipfz')
 hold on
 plot(grains.boundary,'lineWidth',2)
 hold off
@@ -108,14 +104,13 @@ ori = ebsd(grainSel).orientations
 
 {% highlight plaintext %}
 ori = orientation (Ferrite → y↓→x)
-  size: 1964 × 1
+  size: 1966 × 1
 {% endhighlight %}
 <p>The summary reports how many orientations represent this grain. Their <a href="orientation.mean.html"><code class="language-plaintext highlighter-rouge">mean</code></a> is the symmetry-aware centre of the cloud, not an arithmetic mean of Euler angles.</p>
 <p>
 <code class="language-plaintext highlighter-rouge">calcGrains</code> has already stored this result as <code class="language-plaintext highlighter-rouge">grains.meanOrientation</code>. There is no reason to compute it again.</p>
 {% highlight matlab %}
-meanColor = ipfKey.orientation2color(grains.meanOrientation);
-plot(grains,meanColor,'micronbar','off')
+plot(grains,'ipfz','micronbar','off')
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainOrientationParameters_02.png" %}
@@ -272,10 +267,10 @@ fitStatistics = table(nLarge,nnz(isFibre),...
 
 {% highlight plaintext %}
 fitStatistics =
-  1×6 table
+  1x6 table
     largeGrains    acceptedAxes    corrFitLambda2    corrFitLambda3    minFitDegree    maxFitDegree
     ___________    ____________    ______________    ______________    ____________    ____________
-        161            103            0.92233           0.60797          0.25359          2.1785
+        161            103            0.92261           0.60814          0.25359          2.1785
 {% endhighlight %}
 <p>The table makes the screening reproducible. Of the 161 large grains, 103 pass the ratio threshold. Fit and <code class="language-plaintext highlighter-rouge">lambda(2)</code> correlate at 0.92, whereas fit and <code class="language-plaintext highlighter-rouge">lambda(3)</code> correlate at 0.61. The fit angles range from 0.25 to 2.18 degrees.</p>
 <p>This is expected because fit measures scatter away from the fibre. A grain worth reading a dispersion axis from has large <code class="language-plaintext highlighter-rouge">lambda(3)</code>, small <code class="language-plaintext highlighter-rouge">lambda(2)</code>, and therefore a large ratio.</p>

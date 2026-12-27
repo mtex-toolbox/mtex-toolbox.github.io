@@ -257,8 +257,8 @@ sSAll[id]
 
 ```text
 slipSystem (Nickel)
-   u  v   w  | h  k  l  CRSS
-  -1  0  -1   -1  1  1     1
+   u  v   w  | h   k  l  CRSS
+  -1  0  -1   -1  -1  1     1
 ```
 
 The maximum is $$0.4082$$ for tension along $$[001]$$. If systems have
@@ -349,9 +349,9 @@ ebsd = mtexdata('csl')
 
 ebsd = ebsd[ebsd.inpolygon([0, 0, 200, 50])]
 grains = calcGrains(ebsd)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
-plot(ebsd, ebsd.orientations, micronbar='off')
+plot(ebsd, ipfDirection=zvector, micronbar='off')
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -435,7 +435,7 @@ np.abs(SFCrystal - SFSpecimen).max()
 ```
 
 ```text
-4.9960e-16
+4.4409e-16
 ```
 
 ```python

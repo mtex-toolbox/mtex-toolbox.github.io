@@ -42,8 +42,9 @@ A tolerance of 50 map units.
 
 Douglas-Peucker chain by chain: a straight run collapses into one segment while a corner
 stays. The junctions stay where they are and the polygons are traced again, so the grain
-areas move by at most about epsilon times the perimeter. A grain too small for the
-tolerance is left as it is rather than collapsed.
+areas move by at most about epsilon times the perimeter. A grain of fewer than 14 boundary
+vertices keeps every one of them, and a grain too small for the tolerance is left as it is
+rather than collapsed.
 
 ## Input
 
@@ -54,6 +55,8 @@ tolerance is left as it is rather than collapsed.
 | keyword | default | description |
 |---|---|---|
 | `epsilon` | `None` | the tolerance in the units of the map, by default the median segment length over sqrt(2), how far a staircase strays from the line it approximates |
+| `margin` | `0.0` | how far the pixel centres of the pixel edges stay from the boundary, on their side; 0, the default, checks nothing |
+| `measuredV` | `None` | the vertices the pixel edges were measured at, by default the boundary's |
 
 ## Output
 
@@ -65,5 +68,5 @@ tolerance is left as it is rather than collapsed.
 
 MATLAB's [grain2d.simplifyBoundary](grain2d.simplifyBoundary.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L466">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/boundaryresampling.py#L556">source</a></font>
 {% endraw %}

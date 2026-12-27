@@ -1,0 +1,98 @@
+---
+title: 'gbcVariational'
+
+sidebar: function_reference_sidebar
+permalink: gbcVariational.html
+folder: function_reference
+toc: false
+---
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+    -->
+<title>gbcVariational</title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.source" content="script_gbcVariational.m">
+</head>
+<body>
+<!-- mx-reference-forms -->
+<font size="2"><a href="https://github.com/mtex-toolbox/mtex/blob/develop/EBSDAnalysis/grainBoundaryCriteria/gbcVariational.m">
+    edit page</a></font>
+<div>
+<!--introduction-->
+<!--/introduction-->
+<p>gbcVariational grains as the minimiser of boundary length against orientation jumps</p>
+<p>The grains minimise</p>
+{% highlight matlab %}
+E = length of the boundaries + sum over the uncut pairs of min((s/delta)^2,1/share)
+{% endhighlight %}
+<p>where s is the jump of the orientation between two neighbouring pixels less the slope the parallel pairs on the adjacent grid lines predict, and after an edge preserving smoothing. A boundary is drawn where the jump across it exceeds delta, and it continues through weaker stretches as long as share of the closed boundary jumps by delta. A boundary smeared over several pixels counts once: consecutive jumps along a grid line that turn the same way are summed up and placed on the pair in their middle. A pair on a ridge, where the orientation difference across three pairs of its grid line exceeds that across the three pairs on either side, counts with twice the excess added. A strong boundary that ends within a grain is continued along the ridge of the local misorientation to the next boundary where this lowers E, its length discounted by how far the ridge stands above the gradient on either side.</p>
+<p>Like <a href="gbcFMC.gbcFMC.html">gbcFMC</a> this criterion labels the whole map at once, phase by phase, and reports for every pair whether both pixels got the same label. It works on square and hexagonal grids.</p>
+<h2 id="3">Syntax</h2>
+<div class="mx-form">
+{% highlight matlab %}
+grains = calcGrains(ebsd,'variational',1.5*degree)
+grains = calcGrains(ebsd,'variational',1.5*degree,'share',0.8)
+grains = calcGrains(smooth(ebsd,l1TVFilter),'variational',2*degree)
+gbc = gbcVariational(1.5*degree,'share',0.6)
+{% endhighlight %}
+</div>
+<h2 id="4">Input</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>delta</tt>
+         </td>
+         <td>
+            <tt>jump at which a boundary pays for its length (1.5 degree)</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="5">Options</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>share</tt>
+         </td>
+         <td>
+            <tt>least share of a closed boundary that jumps by delta, within (0.5,1] (0.6)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>minPixel</tt>
+         </td>
+         <td>
+            <tt>a smaller region joins the neighbour it differs least from (1)</tt>
+         </td>
+      </tr>
+      <tr>
+         <td colspan="2">
+            <tt>When to use it</tt>
+         </td>
+      </tr>
+      <tr>
+         <td colspan="2">
+            <tt>* boundaries smeared over one to three pixels, where a threshold finds two boundaries or none * a threshold close to the orientation noise: delta may go down to three noise levels, and one delta serves maps of different noise * grains bent by an orientation gradient, which a threshold cuts into terraces</tt>
+         </td>
+      </tr>
+      <tr>
+         <td colspan="2">
+            <tt>On a map of little noise |'angle'| with |'closeInnerBoundary'| finds more of the low angle boundaries of a subgrain structure. A measured map with orientation noise is best denoised first, by smooth(ebsd,l1TVFilter); the smoothing in here only measures the jumps. The time is that of |'closeInnerBoundary'| on maps of a few hundred grains and several times that on deformed maps, where the regions to split are large.</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="6">See also</h2>
+<p>
+<a href="EBSD.calcGrains.html">EBSD.calcGrains</a> <a href="gbcAngle.html">gbcAngle</a> <a href="gbcFMC.gbcFMC.html">gbcFMC</a> <a href="l1TVFilter.l1TVFilter.html">l1TVFilter</a>
+</p>
+</div>
+</body>
+</html>

@@ -106,14 +106,14 @@ hold off
 grains = grain2d (y↑→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     1     371     578    Andesina        -1  LightSkyBlue
-     2     189    1144      Quartz      -3m1  DarkSeaGreen
-     3      55      58     Biotite     2/m11     Goldenrod
-     4     381    1066  Orthoclase     12/m1    LightCoral
+     1     364     578    Andesina        -1  LightSkyBlue
+     2     182    1144      Quartz      -3m1  DarkSeaGreen
+     3      54      58     Biotite     2/m11     Goldenrod
+     4     363    1066  Orthoclase     12/m1    LightCoral
  
- boundary segments: 4527 (155309 µm)
- inner boundary segments: 1 (45 µm)
- triple points: 1294
+ boundary segments: 5340 (142213 µm)
+ inner boundary segments: 1 (60 µm)
+ triple points: 1317
  
  Properties: meanRotation, GOS
 {% endhighlight %}
@@ -132,9 +132,9 @@ ipfKey = ipfColorKey(quartzEbsd);
 % plot the non-quartz grains as context
 plot(grains({'Andesina','Biotite','Orthoclase'}),'FaceAlpha',0.4)
 
-% add the quartz measurements using one explicit colour key
+% add the quartz measurements coloured by their orientations
 hold on
-plot(quartzEbsd,ipfKey.orientation2color(quartzEbsd.orientations))
+plot(quartzEbsd,'ipfz')
 plot(grains.boundary,'LineColor','black')
 legend off
 hold off
@@ -159,7 +159,7 @@ plot(grains({'Andesina','Biotite','Orthoclase'}),'FaceAlpha',0.4)
 
 % colour each quartz grain by its mean orientation
 hold on
-plot(quartzGrains,ipfKey.orientation2color(quartzGrains.meanOrientation))
+plot(quartzGrains,'ipfz')
 legend off
 hold off
 {% endhighlight %}
@@ -179,26 +179,26 @@ selectedQuartz = grains('Quartz',...
 selectedQuartz = grain2d (y↑→x)
  
  Phase  Grains  Pixels  Mineral  Symmetry         Color
-     2      13     451   Quartz      -3m1  DarkSeaGreen
+     2      13     452   Quartz      -3m1  DarkSeaGreen
  
- boundary segments: 634 (20086 µm)
+ boundary segments: 735 (17910 µm)
  inner boundary segments: 0 (0 µm)
- triple points: 133
+ triple points: 134
  
   Id   Phase   Pixels      meanRotation      GOS
-  78       2       23    (3°,121°,115°)    0.038
- 180       2       12      (3°,148°,3°)    0.029
- 188       2       51    (171°,32°,65°)    0.055
- 235       2       11     (1°,152°,53°)     0.05
- 293       2       37    (1°,121°,113°)    0.025
- 473       2       12    (153°,117°,8°)    0.057
- 533       2       10    (1°,121°,114°)    0.012
- 657       2       17    (2°,121°,117°)    0.016
- 860       2       10   (161°,118°,27°)    0.012
- 886       2       22   (161°,117°,87°)     0.01
- 895       2      203   (165°,112°,44°)    0.018
- 945       2       33   (161°,117°,88°)   0.0093
- 958       2       10     (176°,60°,2°)    0.018
+  73       2       23    (3°,121°,115°)    0.038
+ 168       2       12      (3°,148°,3°)    0.029
+ 176       2       51    (171°,32°,65°)    0.055
+ 222       2       11     (1°,152°,53°)     0.05
+ 279       2       37    (1°,121°,113°)    0.025
+ 450       2       12    (153°,117°,8°)    0.057
+ 506       2       10    (1°,121°,114°)    0.012
+ 612       2       17    (2°,121°,117°)    0.016
+ 802       2       10   (161°,118°,27°)    0.012
+ 826       2       22   (161°,117°,87°)     0.01
+ 883       2       33   (161°,117°,88°)   0.0093
+ 896       2       10     (176°,60°,2°)    0.018
+ 962       2      204   (165°,112°,44°)    0.018
 {% endhighlight %}
 <p>The displayed <a href="grain2d.grain2d.html"><code class="language-plaintext highlighter-rouge">grain2d</code></a> summary reports what the selection retained. Because <code class="language-plaintext highlighter-rouge">calcGrains</code> returned <code class="language-plaintext highlighter-rouge">ebsdRegion</code> with a <code class="language-plaintext highlighter-rouge">grainId</code> property, the selection also leads back to its measurements.</p>
 {% highlight matlab %}
@@ -209,7 +209,7 @@ selectedMeasurements = ebsdRegion(selectedQuartz)
 selectedMeasurements = EBSD (y↑→x)
  
  Phase  Orientations  Mineral         Color  Symmetry  Crystal reference frame
-     2    451 (100%)   Quartz  DarkSeaGreen      -3m1        X||a*, Y||b, Z||c
+     2    452 (100%)   Quartz  DarkSeaGreen      -3m1        X||a*, Y||b, Z||c
  
  Properties: grainId
  Scan unit : um
@@ -255,7 +255,7 @@ hold off
 aoBoundary = grainBoundary (y↑→x)
  
  Segments    length  mineral 1   mineral 2
-     1180  40120 µm   Andesina  Orthoclase
+     1431  37464 µm   Andesina  Orthoclase
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="GrainTutorial_08.png" %}

@@ -47,7 +47,7 @@ plottingConvention.default('y↑→x')
 ebsd = mtexdata('forsterite')
 
 ebsdF = ebsd['Forsterite']
-plot(ebsdF, ebsdF.orientations)
+plot(ebsdF, ipfDirection=zvector)
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/PlottingExport-1.png"></center>
@@ -110,7 +110,7 @@ figure. To obtain a larger or smaller image, create a larger or smaller
 figure with `figSize` before exporting it.
 
 ```python
-plot(ebsdF, ebsdF.orientations, figSize='small')
+plot(ebsdF, ipfDirection=zvector, figSize='small')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/PlottingExport-4.png"></center>

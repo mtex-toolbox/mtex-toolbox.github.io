@@ -22,8 +22,9 @@ as noise.
 
 Random errors appear instead as scatter between nearby measurements. This page reduces
 that scatter while trying to preserve real orientation gradients and abrupt changes
-inside grains. Filling measurements whose phase is `notIndexed` is a different
-operation; see [Filling Missing Data](EBSDFilling_py.html).
+inside grains. `smooth` also fills the `notIndexed` pixels inside the grains, which
+[Filling Missing Data](EBSDFilling_py.html) explains; the option `fill=False` leaves them
+as they are.
 
 The examples assume that you can reconstruct grains and read an orientation map. Those
 steps are introduced in [Grain Reconstruction](GrainReconstruction_py.html) and
@@ -53,14 +54,11 @@ ebsd = mtexdata('twins')
 grains = calcGrains(ebsd, angle=10 * degree, minPixel=5)
 
 # smooth grain boundaries
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
-# consider only indexed data
-ebsd = ebsd['indexed']
-
-# plot the orientation map
-ipfKey = ipfColorKey(ebsd.CS.properGroup())
-plot(ebsd, ipfKey.orientation2color(ebsd.orientations))
+# plot the orientation map of the indexed pixels
+ipfKey = ipfColorKey(ebsd['indexed'].CS.properGroup())
+plot(ebsd['indexed'], ipfKey.orientation2color(ebsd['indexed'].orientations))
 
 # and on top the grain boundaries
 hold(True)
@@ -81,15 +79,15 @@ This colour scheme follows
 
 ```python
 # use the original grain means as reference orientations
-grainMean = grains.selectByGrainId(ebsd.grainId).meanOrientation
-colorKey = axisAngleColorKey(ebsd)
+grainMean = grains.selectByGrainId(ebsd['indexed'].grainId).meanOrientation
+colorKey = axisAngleColorKey(ebsd['indexed'])
 colorKey.oriRef = grainMean
 
 # keep one colour scale for every comparison on this page
-rawDeviation = angle(ebsd.orientations, grainMean)
+rawDeviation = angle(ebsd['indexed'].orientations, grainMean)
 colorKey.maxAngle = np.nanquantile(rawDeviation, 0.8)
 
-plot(ebsd, colorKey.orientation2color(ebsd.orientations))
+plot(ebsd['indexed'], colorKey.orientation2color(ebsd['indexed'].orientations))
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -170,8 +168,9 @@ remaining deviation includes real deformation and should not be driven to zero.
 
 ## The smoothing spline filter
 
-The `splineFilter` is the filter that `smooth` uses when none is supplied. It
-penalizes curvature rather than first-order variation. The result is rounder than the
+The `splineFilter` is the filter MATLAB's `smooth` uses when none is supplied; here the
+default is the total variation filter `l1TVFilter`. The spline penalizes curvature
+rather than first-order variation. The result is rounder than the
 total variation result, but fine subgrain boundaries are smoothed with the noise.
 
 In MATLAB it is the only filter on this page that selects its own regularization
@@ -210,6 +209,47 @@ The printed mean deviation is close to the total variation result, but the spati
 result is not the same: the spline makes the colour fields rounder and removes more of
 the fine internal structure.
 
+## Keeping reliable pixels fixed
+
+Not every measurement is equally noisy. The option `fixed` takes a mask of the pixels
+that keep their orientation; the filter smooths the other pixels towards them. Here the
+quarter of the pixels with the lowest mean angular deviation (MAD) of the band fit,
+the most reliable indexing, is kept as measured. Only pixels with an orientation are
+chosen: the notIndexed pixels `calcGrains` absorbed into a grain count as indexed but
+carry none, and a fixed pixel without one keeps what filling gives it. This option has
+no MATLAB counterpart.
+
+```python
+measured = ebsd.isIndexed & ~ebsd.rotations.isnan()
+reliable = measured & (ebsd.mad <= np.nanquantile(ebsd[measured].mad, 0.25))
+ebsdS = smooth(ebsd, splineFilter(), fixed=reliable)
+
+# the fixed pixels are unchanged
+change = angle(ebsdS[reliable].orientations, ebsd[reliable].orientations)
+print(f'Fixed pixels: {np.count_nonzero(reliable)}, their largest change: {np.max(change) / degree:.2f} degree')
+
+ebsdS = ebsdS['indexed']
+colorKey.oriRef = grains.selectByGrainId(ebsdS.grainId).meanOrientation
+plot(ebsdS, colorKey.orientation2color(ebsdS.orientations))
+
+hold(True)
+plot(grains.boundary, lineWidth=2)
+hold(False)
+
+fixedDeviation = angle(ebsdS.orientations, colorKey.oriRef)
+print(f'Spline with fixed pixels, mean deviation: {np.nanmean(fixedDeviation) / degree:.2f} degree')
+```
+
+```text
+Fixed pixels: 6783, their largest change: 0.00 degree
+Spline with fixed pixels, mean deviation: 0.65 degree
+```
+
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-7.png"></center>
+
+The speckle of the reliable pixels remains, since they are not smoothed, and the rest of
+the map is drawn towards them rather than towards a fully smoothed field.
+
 ## Technical details - further filters
 
 The filters below are retained for comparison and completeness. In practice they are
@@ -238,7 +278,7 @@ plot(grains.boundary, lineWidth=2)
 hold(False)
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-7.png"></center>
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-8.png"></center>
 
 The isolated speckle is weaker, but the extended colour fields have also spread. A
 local mean has no criterion for distinguishing a noisy jump from a real one inside the
@@ -263,7 +303,7 @@ plot(grains.boundary, lineWidth=2)
 hold(False)
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-8.png"></center>
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-9.png"></center>
 
 Compared with the preceding map, the broader patches and weaker narrow features show
 the cost of increasing the neighbourhood.
@@ -294,7 +334,7 @@ plot(grains.boundary, lineWidth=2)
 hold(False)
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-9.png"></center>
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-10.png"></center>
 
 The map breaks into cartoon-like patches with visible steps. This staircase effect is
 what the median does to a gentle orientation gradient.
@@ -323,7 +363,7 @@ plot(grains.boundary, lineWidth=2)
 hold(False)
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-10.png"></center>
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-11.png"></center>
 
 Large rectangular colour patches follow the selected subwindows rather than the smooth
 gradients visible in the raw map.
@@ -354,7 +394,7 @@ plot(grains.boundary, lineWidth=2)
 hold(False)
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-11.png"></center>
+<center class="mtex-figure"><img class="inline" src="figures/python/EBSDDenoising-12.png"></center>
 
 The result is smoother within gradients than the total variation map and sharper at
 internal steps than the spline map. It offers no practical advantage here that

@@ -108,7 +108,7 @@ plot(ebsd, ebsd.bc)
 mtexColorMap('black2white')
 
 hold(True)
-plot(ebsd['Forsterite'], ebsd['Forsterite'].orientations, faceAlpha=0.5)
+plot(ebsd['Forsterite'], ipfDirection=zvector, faceAlpha=0.5)
 hold(False)
 ```
 
@@ -131,7 +131,7 @@ ebsdF = ebsd['Forsterite']
 
 alpha = np.minimum(ebsdF.bc / np.mean(ebsdF.bc), 1)
 
-plot(ebsdF, ebsdF.orientations, faceAlpha=alpha, figSize='large')
+plot(ebsdF, ipfDirection=zvector, faceAlpha=alpha, figSize='large')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/TransparencyDemo-7.png"></center>
@@ -151,13 +151,13 @@ synonym for `faceAlpha`.
 
 ```python
 grains = calcGrains(ebsd, angle=10 * degree)
-grains = smoothBoundary(grains, 5)
+grains = smoothBoundary(grains)
 
 plot(ebsd, ebsd.bc)
 mtexColorMap('black2white')
 
 hold(True)
-plot(grains['Forsterite'], grains['Forsterite'].meanOrientation, faceAlpha=0.5)
+plot(grains['Forsterite'], ipfDirection=zvector, faceAlpha=0.5)
 hold(False)
 ```
 
@@ -200,7 +200,7 @@ np.mean(boundaryAlpha == 1)
 ```
 
 ```text
-0.8172
+0.8511
 ```
 
 ## Look through transparent surfaces
