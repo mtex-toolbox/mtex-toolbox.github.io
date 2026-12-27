@@ -320,16 +320,17 @@ plotSection(ori,ind2color(cId),'markerSize',5,'sigma','sections',4)
 galleryExport('clustering')                             % hide
 
 %% martensite
-%#page GrainGraphBasedReconstruction
+%#page MaParentGrainReconstruction
 %#title Martensite reconstruction
 %#labels Parent grains, Grains
 mtexdata martensite
-job = parentGrainReconstructor(ebsd);
+[grains,ebsd] = calcGrains(ebsd,'angle',3*degree,'minPixel',2);
+job = parentGrainReconstructor(ebsd,grains);
 job.p2c = orientation.KurdjumovSachs(job.csParent,job.csChild);
 job.calcParent2Child;
-job.calcGraph('threshold',2.5*degree,'tolerance',2.5*degree);
-job.clusterGraph;
-job.calcParentFromGraph;
+job.calcParentFromNeighborEnergy('twin',CSL(3,job.csParent));
+job.calcTwinPixels;
+job.mergeSimilar('threshold',2.5*degree,'minPixel',25);
 plot(job.parentGrains,'ipfDirection',zvector)
 galleryExport('martensite','crop',0.9)                             % hide
 
@@ -338,11 +339,11 @@ galleryExport('martensite','crop',0.9)                             % hide
 %#title Parent grain reconstruction
 %#labels Parent grains, Grains
 mtexdata alphaBetaTitanium
-job = parentGrainReconstructor(ebsd);
+[grains,ebsd] = calcGrains(ebsd,'threshold',1.5*degree,'minPixel',2);
+job = parentGrainReconstructor(ebsd,grains);
 job.p2c = orientation.Burgers(job.csParent,job.csChild);
-job.calcVariantGraph('threshold',1.5*degree);
-job.clusterVariantGraph('numIter',3);
-job.calcParentFromVote;
+job.calcParentFromNeighborEnergy;
+job.mergeSimilar('threshold',2.5*degree,'minPixel',25);
 plot(job.parentGrains,'ipfDirection',zvector)
 galleryExport('parents','crop',0.85)                                % hide
 
@@ -492,22 +493,6 @@ legend off                                                             % hide
 setCamera(plottingConvention.default3D)
 axis off                                                               % hide
 galleryExport('volume')                                                 % hide
-
-%% austenite
-%#page MaParentGrainReconstruction
-%#title Reconstructing parent austenite
-%#labels Parent grains, Grains
-mtexdata martensite silent
-job = parentGrainReconstructor(ebsd);
-job.p2c = orientation.KurdjumovSachs(job.csParent,job.csChild);
-job.calcParent2Child;
-job.calcVariantGraph('threshold',3.5*degree,'tolerance',3.5*degree);
-job.clusterVariantGraph('includeSimilar');
-job.calcParentFromVote;
-job.mergeSimilar('threshold',7.5*degree);
-job.mergeInclusions('maxSize',50);
-plot(job.parentGrains,job.parentGrains.meanOrientation)
-galleryExport('austenite','crop',0.85)                                   % hide
 
 %% images
 %#page EBSDMapsAndImages

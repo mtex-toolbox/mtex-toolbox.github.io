@@ -347,24 +347,26 @@ figures:
   - Texture
   code: "cs = <span class=\"k\">crystalSymmetry</span>(<span class=\"s\">'432'</span>);\nodf = 0.7*<span class=\"k\">fibreODF</span>(<span class=\"k\">fibre.gamma</span>(cs),<span class=\"s\">'halfwidth'</span>,10*degree) + ...\n  0.3*<span class=\"k\">unimodalODF</span>(<span class=\"k\">orientation.byEuler</span>(30*degree,10*degree,60*degree,cs));\nori = odf.<span class=\"k\">discreteSample</span>(10000);\n[cId,center] = <span class=\"k\">calcCluster</span>(ori,<span class=\"s\">'method'</span>,<span class=\"s\">'classix'</span>);\n<span class=\"k\">plotSection</span>(ori,<span class=\"k\">ind2color</span>(cId),<span class=\"s\">'markerSize'</span>,5,<span class=\"s\">'sigma'</span>,<span class=\"s\">'sections'</span>,4)"
 - figure: figures/gallery/martensite.png
-  page: GrainGraphBasedReconstruction
+  page: MaParentGrainReconstruction
   title: Martensite reconstruction
   labels:
   - Parent grains
   - Grains
   code: 'mtexdata martensite
 
-    job = <span class="k">parentGrainReconstructor</span>(ebsd);
+    [grains,ebsd] = <span class="k">calcGrains</span>(ebsd,<span class="s">''angle''</span>,3*degree,<span class="s">''minPixel''</span>,2);
+
+    job = <span class="k">parentGrainReconstructor</span>(ebsd,grains);
 
     job.p2c = <span class="k">orientation.KurdjumovSachs</span>(job.csParent,job.csChild);
 
     job.calcParent2Child;
 
-    job.<span class="k">calcGraph</span>(<span class="s">''threshold''</span>,2.5*degree,<span class="s">''tolerance''</span>,2.5*degree);
+    job.<span class="k">calcParentFromNeighborEnergy</span>(<span class="s">''twin''</span>,<span class="k">CSL</span>(3,job.csParent));
 
-    job.clusterGraph;
+    job.calcTwinPixels;
 
-    job.calcParentFromGraph;
+    job.<span class="k">mergeSimilar</span>(<span class="s">''threshold''</span>,2.5*degree,<span class="s">''minPixel''</span>,25);
 
     <span class="k">plot</span>(job.parentGrains,<span class="s">''ipfDirection''</span>,zvector)'
 - figure: figures/gallery/parents.png
@@ -375,15 +377,15 @@ figures:
   - Grains
   code: 'mtexdata alphaBetaTitanium
 
-    job = <span class="k">parentGrainReconstructor</span>(ebsd);
+    [grains,ebsd] = <span class="k">calcGrains</span>(ebsd,<span class="s">''threshold''</span>,1.5*degree,<span class="s">''minPixel''</span>,2);
+
+    job = <span class="k">parentGrainReconstructor</span>(ebsd,grains);
 
     job.p2c = <span class="k">orientation.Burgers</span>(job.csParent,job.csChild);
 
-    job.<span class="k">calcVariantGraph</span>(<span class="s">''threshold''</span>,1.5*degree);
+    job.calcParentFromNeighborEnergy;
 
-    job.<span class="k">clusterVariantGraph</span>(<span class="s">''numIter''</span>,3);
-
-    job.calcParentFromVote;
+    job.<span class="k">mergeSimilar</span>(<span class="s">''threshold''</span>,2.5*degree,<span class="s">''minPixel''</span>,25);
 
     <span class="k">plot</span>(job.parentGrains,<span class="s">''ipfDirection''</span>,zvector)'
 - figure: figures/gallery/polefigures.png
@@ -598,31 +600,6 @@ figures:
     hold off
 
     <span class="k">setCamera</span>(plottingConvention.default3D)'
-- figure: figures/gallery/austenite.png
-  page: MaParentGrainReconstruction
-  title: Reconstructing parent austenite
-  labels:
-  - Parent grains
-  - Grains
-  code: 'mtexdata martensite silent
-
-    job = <span class="k">parentGrainReconstructor</span>(ebsd);
-
-    job.p2c = <span class="k">orientation.KurdjumovSachs</span>(job.csParent,job.csChild);
-
-    job.calcParent2Child;
-
-    job.<span class="k">calcVariantGraph</span>(<span class="s">''threshold''</span>,3.5*degree,<span class="s">''tolerance''</span>,3.5*degree);
-
-    job.<span class="k">clusterVariantGraph</span>(<span class="s">''includeSimilar''</span>);
-
-    job.calcParentFromVote;
-
-    job.<span class="k">mergeSimilar</span>(<span class="s">''threshold''</span>,7.5*degree);
-
-    job.<span class="k">mergeInclusions</span>(<span class="s">''maxSize''</span>,50);
-
-    <span class="k">plot</span>(job.parentGrains,job.parentGrains.meanOrientation)'
 - figure: figures/gallery/images.png
   page: EBSDMapsAndImages
   title: Correlating EBSD and SEM images
