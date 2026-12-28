@@ -178,7 +178,7 @@ largestForsteriteFraction
 0.1184
 ```
 
-The largest forsterite section covers 2.964 mm² and accounts for 11.93 percent of the
+The largest forsterite section covers 2.942 mm² and accounts for 11.84 percent of the
 analysed interior-grain area. The many small grains have not gone away; area weighting
 has changed how much each one counts.
 
@@ -280,7 +280,7 @@ mtexColorbar(title='shape factor')
 
 <center class="mtex-figure"><img class="inline" src="figures/python/ShapeParameters-19.png"></center>
 
-The minimum, median, and maximum are 1.049, 1.202, and 1.678. In the map, the
+The minimum, median, and maximum are 1.049, 1.192, and 1.831. In the map, the
 high-value yellow grains are visibly lobed or elongated, while compact grains are dark
 blue. The measure cannot tell those causes apart: a smooth ellipse and a round grain
 with a frayed boundary can have the same value.
@@ -353,12 +353,11 @@ mtexColorbar(title='paris')
 
 <center class="mtex-figure"><img class="inline" src="figures/python/ShapeParameters-25.png"></center>
 
-The median `paris` is 3.00 percent, its maximum is 45.67, and its correlation with
-`shapeFactor` is 0.553. Among the complete grains, both measures select the same extreme
-grain. In the full plotted map, including truncated edge grains, they select different
-extremes. Their partial agreement is the point: `shapeFactor` counts elongation as a
-departure from a circle, whereas `paris` does not. The changed selection also shows why
-the edge-grain rule belongs in a reported method.
+The median `paris` is 2.96 percent, its maximum is 44.31, and its correlation with
+`shapeFactor` is 0.465. The two measures select different extreme grains, among the
+complete grains and in the full plotted map with its truncated edge grains alike. Their
+partial agreement is the point: `shapeFactor` counts elongation as a departure from a
+circle, whereas `paris` does not.
 
 ## Perimeter-area fractal dimension
 
@@ -399,7 +398,7 @@ plt.plot(fitRadius, np.exp(ab[1] + ab[0] * np.log(fitRadius)), linewidth=3)
 <center class="mtex-figure"><img class="inline" src="figures/python/ShapeParameters-26.png"></center>
 
 The points scatter around the fitted line because individual grains are not scaled
-copies of one shape. The fitted slope, 1.009, is the estimated perimeter-area fractal
+copies of one shape. The fitted slope, 1.079, is the estimated perimeter-area fractal
 dimension.
 
 ```python
@@ -431,9 +430,9 @@ for iter in [0, 5, 25]:
 25 smoothing steps: fractal dimension 1.078
 ```
 
-The pixel staircase gives 1.118 because grid corners add artificial length. Five steps
-give 1.046 and 25 steps 1.002, the value of a smooth curve. The estimate thus measures
-the smoothing as much as the rock. Compare specimens only after matching the pixel
+The pixel staircase gives 1.117 because grid corners add artificial length. Five steps
+give 1.086 and 25 steps 1.078. The estimate thus depends on the smoothing as well as on
+the rock. Compare specimens only after matching the pixel
 resolution, grain-size cutoff, segmentation, and smoothing procedure.
 
 ## Further reading

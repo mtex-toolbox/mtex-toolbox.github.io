@@ -125,8 +125,8 @@ moriMean = mean(mori, robust=True)
 round2Miller(moriMean)
 
 # %% [markdown]
-# The fit is within half a degree. Use those low-index correspondences to define the ideal
-# relationship without the small experimental deviation of the measured mean.
+# The fit is within two thirds of a degree. Use those low-index correspondences to define
+# the ideal relationship without the small experimental deviation of the measured mean.
 
 # %%
 twinning = orientation.map(Miller(1, -1, 0, 1, CS), Miller(1, 0, -1, -1, CS),

@@ -158,7 +158,7 @@ reconstructionError = calcError(pf, odf)
 reconstructionError
 
 # %% [markdown]
-# The four errors range from 0.0412 to 0.0548. They show that this ODF reproduces the
+# The four errors range from 0.0416 to 0.0548. They show that this ODF reproduces the
 # measured pole figures closely after intensity scaling. A small error does not prove that
 # the ODF is unique or physically true. [ODF Reconstruction](https://mtex-toolbox.github.io/PoleFigure2ODF_py.html) covers
 # error measures and solver choices in detail.
@@ -180,7 +180,7 @@ odfMaximum, _ = max(odf, numLocal=1)
 odfMaximum
 
 # %% [markdown]
-# The printed maximum rounds to 1.9 mrd. The sections show broad, modest maxima rather than
+# The printed maximum rounds to 1.8 mrd. The sections show broad, modest maxima rather than
 # sharp isolated peaks, so this ZnCuTi sheet is weakly textured. Continue with
 # [ODF Analysis](https://mtex-toolbox.github.io/ODFAnalysis.html) to choose other views, identify components, and calculate
 # texture-dependent properties.

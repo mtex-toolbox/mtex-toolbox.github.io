@@ -60,11 +60,7 @@ arguments and an inflation power of 1.05 by default. The job is changed in place
 
 ## See also
 
-[mclComponents](mclComponents_py.html), [parentGrainReconstructor.calcGraph](parentGrainReconstructor.calcGraph_py.html), [parentGrainReconstructor.calcParentFromGraph](parentGrainReconstructor.calcParentFromGraph_py.html), [parentGrainReconstructor.mergeByGraph](parentGrainReconstructor.mergeByGraph_py.html), [parentGrainReconstructor.clusterVariantGraph](parentGrainReconstructor.clusterVariantGraph_py.html), [GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
-
-## Used on
-
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
+[mclComponents](mclComponents_py.html), [parentGrainReconstructor.calcGraph](parentGrainReconstructor.calcGraph_py.html), [parentGrainReconstructor.calcParentFromGraph](parentGrainReconstructor.calcParentFromGraph_py.html), [parentGrainReconstructor.mergeByGraph](parentGrainReconstructor.mergeByGraph_py.html), [parentGrainReconstructor.clusterVariantGraph](parentGrainReconstructor.clusterVariantGraph_py.html)
 
 MATLAB's [parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph.html)
 

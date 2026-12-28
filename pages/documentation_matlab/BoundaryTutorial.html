@@ -49,7 +49,7 @@ grains = grain2d (y↑→x)
  Phase  Grains  Pixels    Mineral  Symmetry         Color
      1      95   22833  Magnesium     6/mmm  LightSkyBlue
  
- boundary segments: 1412 (915 µm)
+ boundary segments: 1415 (915 µm)
  inner boundary segments: 2 (0.88 µm)
  triple points: 114
  
@@ -78,10 +78,10 @@ gB = grainBoundary (y↑→x)
  
  Segments  length   mineral 1  mineral 2
        47  182 µm  notIndexed  Magnesium
-     1365  732 µm   Magnesium  Magnesium
+     1368  732 µm   Magnesium  Magnesium
 {% endhighlight %}
 <h2 id="5">Reading the boundary summary</h2>
-<p>The summary reports 1412 segments after smoothing. Of these, 1365 lie between two magnesium grains and 47 form the outer rim, which appears in the <code class="language-plaintext highlighter-rouge">notIndexed</code> row because there is no grain on its other side.</p>
+<p>The summary reports 1415 segments after smoothing. Of these, 1368 lie between two magnesium grains and 47 form the outer rim, which appears in the <code class="language-plaintext highlighter-rouge">notIndexed</code> row because there is no grain on its other side.</p>
 <p>In a general map the same row can also contain boundaries next to <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements. <code class="language-plaintext highlighter-rouge">notIndexed</code> is the phase for measurements whose diffraction patterns could not be indexed.</p>
 <p>The outer-rim segments have no second indexed lattice and therefore no crystallographic misorientation. Two phase names select the segments that do have magnesium on both sides.</p>
 {% highlight matlab %}
@@ -92,7 +92,7 @@ gB_MgMg = gB('Magnesium','Magnesium')
 gB_MgMg = grainBoundary (y↑→x)
  
  Segments  length  mineral 1  mineral 2
-     1365  732 µm  Magnesium  Magnesium
+     1368  732 µm  Magnesium  Magnesium
 {% endhighlight %}
 <h2 id="6">Misorientation angle along the boundary</h2>
 <p>A misorientation is the rotation that carries one crystal lattice onto the other. Crystal symmetry gives many equivalent rotations for the same physical relationship. The <code class="language-plaintext highlighter-rouge">angle</code> property reports the smallest symmetry-equivalent rotation angle, also called the disorientation angle.</p>
@@ -120,9 +120,9 @@ fractionAbove80 = mean(misorientationAngle > 80)
 
 {% highlight plaintext %}
 medianAngle =
-   85.5037
+   85.4996
 fractionAbove80 =
-    0.6366
+    0.6360
 {% endhighlight %}
 <h2 id="9">Reading the segment statistics</h2>
 <p>Segment counts depend on how a traced curve was sampled. For a boundary population it is usually more meaningful to weight every segment by its trace length. The histogram below sums trace length in 2 degree bins.</p>

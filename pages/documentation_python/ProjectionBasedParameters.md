@@ -163,7 +163,7 @@ normal to the *shortest* caliper, `'shortestPerp'`, does not have this problem.
 ```python
 # load two artificial grains, a rectangle and a turned one
 testgrains = mtexdata('testgrains')
-testgrains = smoothBoundary(testgrains['id', [6, 8]])
+testgrains = smoothBoundary(testgrains)['id', [9, 11]]
 
 # compute the longest caliper and the direction normal to the shortest one
 cMax = testgrains.caliper('longest')
@@ -176,7 +176,7 @@ quiver(testgrains, cMax, displayName='longest caliper', lineWidth=3)
 quiver(testgrains, testgrains.longAxis(), displayName='long axis', lineWidth=3)
 quiver(testgrains, cMinPerp, displayName='perp. to shortest', lineWidth=3)
 hold(False)
-plt.legend(loc='center right')
+plt.legend(loc='center left', bbox_to_anchor=(1.02, 0.5))
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/ProjectionBasedParameters-9.png"></center>
@@ -277,7 +277,7 @@ parorMinimum
 array([0.7118, 0.721 ])
 ```
 
-The forsterite and enstatite minima are 0.7141 and 0.7224, a difference of about 0.01.
+The forsterite and enstatite minima are 0.7118 and 0.7210, a difference of about 0.01.
 Both phases therefore have a moderate projection anisotropy of similar strength.
 
 The maximum marks the preferred direction of the longest projection. The normal to the
@@ -313,8 +313,8 @@ harmonicDirectionsEn
 array([87.4528, 88.8566])
 ```
 
-For forsterite the two fitted directions are 70.3 and 74.5 degrees; for enstatite they
-are 87.7 and 88.9 degrees. The two directions of each phase lie within a few degrees, so
+For forsterite the two fitted directions are 70.6 and 74.8 degrees; for enstatite they
+are 87.5 and 88.9 degrees. The two directions of each phase lie within a few degrees, so
 both fabrics are close to orthorhombic in this section. The 17-degree difference between
 the preferred longest projections of the two phases is the more interesting comparison.
 
@@ -388,10 +388,10 @@ for name, mn, d in zip(pairName, surforMinimum, surforLongDirection):
 The four curves differ in both shape and direction. The contact between the two
 pyroxenes, enstatite and diopside, is the roundest, with a minimum at 0.88 of its
 maximum. It is the least anisotropic boundary population in this rock. The most
-anisotropic is the forsterite-diopside contact at 0.70, not the forsterite-forsterite
-boundary at 0.77. What sets the forsterite-forsterite boundary apart is its direction
+anisotropic is the forsterite-diopside contact at 0.69, not the forsterite-forsterite
+boundary at 0.76. What sets the forsterite-forsterite boundary apart is its direction
 rather than its strength: its long direction is 61 degrees, whereas the other three lie
-between 74 and 89 degrees.
+between 74 and 85 degrees.
 
 ## Characteristic shape
 
@@ -437,9 +437,9 @@ characteristicCaliperAngle
 array([76.0429, 79.6947, 86.7325])
 ```
 
-The two single-phase shapes give 77.7 and 82.3 degrees, skewed from a right angle by
-about 12.3 and 7.7 degrees. The mixed forsterite-enstatite shape is nearly symmetric at
-86.3 degrees.
+The two single-phase shapes give 76.0 and 79.7 degrees, skewed from a right angle by
+about 14.0 and 10.3 degrees. The mixed forsterite-enstatite shape is nearly symmetric at
+86.7 degrees.
 
 These values describe this map. Whether a difference between specimens is larger than
 sampling variation requires replicate maps, subdivision, or a justified resampling
@@ -483,8 +483,8 @@ crystallographic relations are the subject.
 
 ## Technical details
 
-MATLAB's grain 515 is the grain of the largest diameter here, since the order of the
-reconstructed grains differs, so the first numbers describe another grain. The
-artificial rectangles come from this port's own `testgrains`. MATLAB's `polarplot` and
+The page measures the grain of the largest diameter where MATLAB's takes its grain 515, so
+the first numbers describe another grain. The artificial rectangles come from this port's
+own `testgrains`. MATLAB's `polarplot` and
 `subplot` are matplotlib's polar axes, its `table` a printed one.
 {% endraw %}

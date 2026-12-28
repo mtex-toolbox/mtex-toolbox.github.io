@@ -131,9 +131,9 @@ print(grains)
 
 ```text
 grain3d (y↑→x)
-  Phase  Grains            Mineral  Color         Symmetry  Crystal reference frame
-  1      1000 (volume 32)  Quartz   LightSkyBlue  321       Quartz
-  boundary faces: 7131
+  Phase  Grains           Mineral  Color         Symmetry  Crystal reference frame
+  1      100 (volume 32)  Quartz   LightSkyBlue  321       Quartz
+  boundary faces: 643
 ```
 
 To prescribe every orientation rather than sample the ODF internally, use
@@ -206,10 +206,10 @@ mtexTitle('normal || (2,2,4)')
 
 ```text
 grain2d (y↑→x)
-  size: 222
-  Phase  Grains            Mineral  Color         Symmetry  Crystal reference frame
-  1      222 (222 pixels)  Quartz   LightSkyBlue  321       Quartz
-  boundary segments: 669, inner: 0, triple points: 393
+  size: 48
+  Phase  Grains          Mineral  Color         Symmetry  Crystal reference frame
+  1      48 (48 pixels)  Quartz   LightSkyBlue  321       Quartz
+  boundary segments: 147, inner: 0, triple points: 72
   properties       : Id3d
 ```
 

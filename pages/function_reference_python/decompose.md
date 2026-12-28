@@ -58,7 +58,7 @@ regions are pores, pockets, cracks or voids (classifyNotIndexed), and each kind 
 radius of its own in place of alpha: by default a pore is filled whole and a crack left open.
 
 The vertices that the cells of neighbouring pixels compute each for themselves are welded
-into one when they lie within tol.
+into one, and so are the two ends of a face shorter than tol, which is dropped.
 
 ## Input
 
@@ -75,7 +75,7 @@ into one when they lie within tol.
 | `alphaCrack` | `0` | the closing radius of the cracks, 0 by default, which leaves them open |
 | `kinds` | `None` | the kind of every pixel, from classifyNotIndexed, edited or not |
 | `criterion` | `None` | the grainBoundaryCriterion the kinds are read with, by default the angle criterion with its default angle |
-| `tol` | `None` | the distance within which two vertices are welded into one, by default a hundredth of the pixel spacing |
+| `tol` | `None` | the length below which a face between two cells is dropped and its ends are one vertex, by default a hundredth of the pixel spacing |
 | `backend` | `None` | 'numba' or 'numpy', the loops of the clipping and the welding; by default the preference 'kernels' |
 
 ## Output
@@ -86,5 +86,5 @@ into one when they lie within tol.
 
 [calcGrains](EBSD.calcGrains_py.html), [classifyNotIndexed](classifyNotIndexed_py.html), [EBSD.gridify](EBSD.gridify_py.html), [GrainReconstruction](GrainReconstruction_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L720">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L731">source</a></font>
 {% endraw %}

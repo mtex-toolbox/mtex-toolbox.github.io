@@ -82,10 +82,6 @@ votes. Votes that are NaN and ids below 1 are left out.
 
 [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcGBVotes](parentGrainReconstructor.calcGBVotes_py.html)
 
-## Used on
-
-[LowLevelParentGrainReconstruction](LowLevelParentGrainReconstruction_py.html)
-
 MATLAB's [majorityVote](majorityVote.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L174">source</a></font>

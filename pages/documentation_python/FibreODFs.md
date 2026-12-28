@@ -222,7 +222,7 @@ meanDistanceDegrees
 ```
 
 ```text
-array([10.4707, 10.4593])
+array([10.4262, 10.4203])
 ```
 
 The eigenvalues returned by the local branch test whether a fibre is a sensible model.
@@ -236,7 +236,7 @@ linearityRatio
 ```
 
 ```text
-87.6831
+89.3069
 ```
 
 Two warnings are essential. First, the fit always returns a fibre even when the data do

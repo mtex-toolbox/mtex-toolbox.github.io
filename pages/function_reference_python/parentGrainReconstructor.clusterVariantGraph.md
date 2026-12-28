@@ -90,11 +90,11 @@ removed unless keepGraph. The job is changed in place.
 
 ## See also
 
-[parentGrainReconstructor.calcVariantGraph](parentGrainReconstructor.calcVariantGraph_py.html), [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
+[parentGrainReconstructor.calcVariantGraph](parentGrainReconstructor.calcVariantGraph_py.html), [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 ## Used on
 
-[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
+[MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 MATLAB's [parentGrainReconstructor.clusterVariantGraph](parentGrainReconstructor.clusterVariantGraph.html)
 

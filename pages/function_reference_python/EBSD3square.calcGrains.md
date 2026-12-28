@@ -88,6 +88,16 @@ Fast multiscale clustering.
 <div class="mx-form" markdown="1">
 
 ```python
+grains = calcGrains(ebsd, variational=1.5*degree, minPixel=10)
+```
+
+Boundary length against orientation jumps.
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
 grains = calcGrains(ebsd, grainId=True)
 ```
 
@@ -150,6 +160,8 @@ ebsd.copy() to keep the map as it was.
 | `removeQuadruplePoints` | `True` | split every point where four pixels of a square grid meet into two triple points a quarter pixel apart, joining the diagonal pair that merges two grains, else the pair the criterion connects more; a point where neither diagonal passes the criterion stays; False keeps them all (map of the plane) |
 | `mcl` | `None` | (p, maxIter), Markov clustering of the links between the pixels before the grains are formed, the inflation power p (1.4 in MATLAB) and the number of iterations (4); with a soft criterion it merges grains a hard threshold would split (map of the plane) |
 | `fmc` | `None` | fast multiscale clustering with the sharpness cmaha, larger giving more grains; gbcFMC as the criterion takes its other parameters (map of the plane) |
+| `variational` | `None` | the grains as the minimiser of boundary length against the orientation jumps of the uncut pairs, the jump delta at which a boundary pays for its length, see gbcVariational (map of the plane) |
+| `share` | `None` | the least share of a closed boundary that jumps by the variational delta, within (0.5, 1], 0.6 by default (map of the plane) |
 | `verbose` | `False` | report the cluster hierarchy of fast multiscale clustering |
 | `backend` | `None` | 'numba' or 'numpy', the loops of the decomposition and the segmentation; by default the preference 'kernels' (map of the plane) |
 | `grainId` | `False` | join the pixels of one grain id stored with the map, ebsd.prop['grainId'] or the voxels' ebsd.grainId, instead of a criterion on the orientations |

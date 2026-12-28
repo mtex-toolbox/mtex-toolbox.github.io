@@ -71,5 +71,5 @@ nearest of them to q is returned, NO_PIXEL when there is none.
 
 [decompose](decompose_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L98">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L99">source</a></font>
 {% endraw %}

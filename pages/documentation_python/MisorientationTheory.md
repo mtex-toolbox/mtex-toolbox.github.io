@@ -553,5 +553,5 @@ The next page explains [Grain Exchange Symmetry](MisorientationGrainExchangeSym_
 whole distribution of misorientations, represented as a density rather than a list, is
 the [Misorientation Distribution Function](MisorientationDistributionFunction_py.html).
 Applying a parent-to-child relationship throughout a map leads to
-[Parent Grain Reconstruction](MaParentGrainReconstruction.html).
+[Parent Grain Reconstruction](MaParentGrainReconstruction_py.html).
 {% endraw %}

@@ -59,7 +59,8 @@ merged grain takes familyId and twinId from its constituent of most pixels.
 With minPixel a merged grain of fewer pixels is noise, as in calcGrains: its child grains are
 removed from the job, their pixels become notIndexed, and the neighbouring grains grow over them
 before they are merged. A parent grain cut in two by a scratch so becomes one again. This draws
-the outlines of all grains anew and has to be the first merge.
+the outlines of all grains anew and has to be the first merge. It takes the keywords of the
+calcGrains the grains are from, alpha above all, half the width of the noise they grow over.
 
 ## Input
 
@@ -71,7 +72,6 @@ the outlines of all grains anew and has to be the first merge.
 |---|---|---|
 | `threshold` | `None` | the misorientation angle up to which grains are merged |
 | `minPixel` | `0` | the minimum number of pixels of a merged grain (0) |
-| `alpha` |  | with minPixel, half the width of the noise the grains grow over (3.1), as every other option of the calcGrains the grains are from |
 
 ## See also
 
@@ -79,9 +79,9 @@ the outlines of all grains anew and has to be the first merge.
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html), [TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MaParentGrainRegion](MaParentGrainRegion_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
 
 MATLAB's [parentGrainReconstructor.mergeSimilar](parentGrainReconstructor.mergeSimilar.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1273">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1275">source</a></font>
 {% endraw %}

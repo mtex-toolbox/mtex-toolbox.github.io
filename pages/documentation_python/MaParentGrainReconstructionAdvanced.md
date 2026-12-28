@@ -1,5 +1,5 @@
 ---
-title: 'Advanced Low-Level Parent Grain Reconstruction'
+title: 'Options of the Neighbour Energy'
 sidebar: documentation_sidebar
 permalink: MaParentGrainReconstructionAdvanced_py.html
 folder: documentation
@@ -14,20 +14,22 @@ status: Checked
 
 <!--introduction-->
 
-This page reconstructs prior austenite from a martensite EBSD map by constructing
-similarity matrices directly. It compares two sources of evidence while holding the data
-and fitted orientation relationship (OR) fixed.
+[Martensite Parent Grain Reconstruction](MaParentGrainReconstruction_py.html) reconstructs
+austenite grains in three calls:
 
-The first matrix scores pairs of neighbouring child grains. The second scores all three
-child grains meeting at a triple point. The preceding
-[Low-Level Parent Phase Reconstruction](LowLevelParentGrainReconstruction_py.html) explains the
-manual parent-candidate and grain-ID operations reused here.
+1. [`calcParentFromNeighborEnergy`](parentGrainReconstructor.calcParentFromNeighborEnergy.html)
+   chooses the parent orientations,
+2. [`calcTwinPixels`](parentGrainReconstructor.calcTwinPixels.html) separates host and twin
+   pixel by pixel,
+3. [`mergeSimilar`](parentGrainReconstructor.mergeSimilar.html) merges the result into parent
+   grains.
+
+This page shows on the same map what the options of the first two do. It closes with the model
+behind the method.
 
 ```python
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.sparse import coo_matrix
-from scipy.special import erf
 
 from mtex import *
 
@@ -35,519 +37,283 @@ plottingConvention.default('y↑→x')
 ebsd = mtexdata('martensite', verbose=False)
 ```
 
-## Segment the measured martensite
+## Set up the job
 
-Every indexed measurement in this map is bcc martensite. The phase list carries an empty fcc
-slot alongside it, and that slot is where the reconstruction writes the austenite it
-recovers.
-
-```python
-csBCC = ebsd.CSList[1]
-csFCC = ebsd.CSList[2]
-
-grains = calcGrains(ebsd, angle=3 * degree, minPixel=5, removeQuadruplePoints=True)
-
-plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
-hold(True)
-plot(grains.boundary, lineWidth=2)
-hold(False)
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-2.png"></center>
-
-The 3-degree segmentation deliberately divides the martensite into many small child grains.
-This executable version retains grains of at least five pixels. The earlier version used two
-pixels, but its two complete low-level graph reconstructions exceeded the page's practical
-runtime budget. Black boundaries inside a coherent colour group are candidates to disappear.
-
-## Fit the parent-to-child orientation relationship
-
-[Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) explains why the OR must
-be fitted for each sample. It also introduces the iterative method of Nyyssönen and
-co-workers. Here the ideal Kurdjumov-Sachs (KS) OR is the initial parent-to-child guess.
+The child grains and the fitted orientation relationship (OR) are those of
+[Martensite Parent Grain Reconstruction](MaParentGrainReconstruction_py.html).
 
 ```python
-KS = orientation.KurdjumovSachs(csFCC, csBCC)
-```
+grains = calcGrains(ebsd, angle=3 * degree, minPixel=2, alpha=12, closeInnerBoundary=True)
+grains = smoothBoundary(grains)
 
-The fit uses a two-column matrix of neighbouring child orientations. Excluding notIndexed
-grains keeps both columns in the martensite phase. Pairs below 5 degrees are removed because
-they provide little information about distinct transformation variants.
-
-```python
-grainPairs = grains['Iron bcc'].neighbors()
-pairOri = grains.selectByGrainId(grainPairs).meanOrientation.reshape(-1, 2)
-grainPairs = grainPairs[angle(pairOri[:, 0], pairOri[:, 1]) >= 5 * degree]
-
-fcc2bcc, boundaryFit = calcParent2Child(grains.selectByGrainId(grainPairs).meanOrientation, KS, fit=True)
-
-changeFromKS = angle(KS, fcc2bcc) / degree
-print(changeFromKS)
-boundaryFitQuantiles = np.nanquantile(boundaryFit / degree, [0.2, 0.4, 0.6, 0.8])
-boundaryFitQuantiles
+job = parentGrainReconstructor(ebsd, grains)
+job.p2c = orientation.KurdjumovSachs(job.csParent, job.csChild)
+job.calcParent2Child()
 ```
 
 ```text
  optimizing parent to child orientation relationship
   scanning 397 orientations
-  ( 82.83°,  8.91°,231.94°)  1.15
-4.404193837941677
-array([1.0031, 1.439 , 2.1303, 4.5711])
+  (100.05°,  8.97°,215.64°)  1.306
 ```
 
-[`calcParent2Child`](calcParent2Child.html) assumes that most retained pairs are
-child-to-child boundaries. It adjusts the OR to reduce their mismatch from theoretical
-child-to-child misorientations. The fitted OR is 3.071 degrees from KS. Its 20th, 40th,
-60th, and 80th fit percentiles are 1.499, 2.034, 2.620, and 4.171 degrees.
+The first reconstruction uses the defaults. It serves as the reference for the options below.
 
 ```python
-plt.close('all')
-plt.hist(boundaryFit / degree, bins=50)
-plt.xlabel('disorientation angle (degrees)')
-plt.ylabel('grain-pair count')
+job.calcParentFromNeighborEnergy()
+print(job)
+
+plot(job.parentGrains, ipfDirection=zvector, boundary=False, figSize='large')
 ```
 
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-5.png"></center>
+```text
+parentGrainReconstructor
 
-The histogram shows the fitted mismatch distribution. Its low-angle mass supplies the
-high-similarity relations used by the first clustering route.
+  phase   mineral         symmetry  grains  area   reconstructed
+  parent  Iron fcc        432       15832   100%   100%         
+  child   Iron bcc (old)  432       41      0.09%               
 
-## Map the boundary evidence
+ OR: (100°,8.97°,216°)
+   p2c fit         : 3.7°, 15°, 20°, 22° (quintiles)
+   c2c fit         : 7.6°, 7.6°, 7.6°, 7.6° (quintiles)
+   closest ideal OR: (1̅1̅1) || (1̅01)   [1̅10] || [010] fit: 1.9°
+```
 
-[`selectByGrainId`](grainBoundary.selectByGrainId.html) maps each retained grain pair to all
-of its boundary segments.
+<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-3.png"></center>
+
+Every child grain is coloured by its parent orientation. The parent grains stand out as areas
+of almost the same colour. Within some of them the colour changes slowly, because the parent
+orientation varies within the grain.
+
+## How well the neighbours agree
+
+The property `agreement` is the share of the boundary of a child grain along which the
+neighbours agree with its parent orientation. It is 1 for a grain whose neighbours all have
+the same parent orientation, and 0 for a grain that stayed a child grain.
 
 ```python
-gB, pairId, _ = grains.boundary.selectByGrainId(grainPairs)
+plot(job.grains, job.grains.prop['agreement'], boundary=False, figSize='large')
+mtexColorbar(title='agreement')
+```
 
-plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
-hold(True)
-plot(gB, lineWidth=3, lineColor='white')
-plot(gB, boundaryFit[pairId] / degree, lineWidth=2)
-hold(False)
+<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-4.png"></center>
 
-mtexColorMap('LaboTeX')
-mtexColorbar(title='fit (degrees)')
-setColorRange([0, 5])
+The agreement is high inside the parent grains. It is lower along their boundaries, since a
+child grain there also faces another parent grain. A low value therefore says that the
+neighbourhood is divided, not that the parent orientation is wrong. Only in the lower left
+corner many grains agree with nearly none of their neighbours. They lie along a scratch, where
+the orientations are badly measured.
+
+## Annealing twins
+
+With the defaults a boundary between a host and its annealing twin counts as a disagreement,
+like any boundary between two parent grains. The option `twin` names the misorientation of the
+twin. A boundary between host and twin then agrees by a quarter, the option `twinWeight`. This
+holds only for a boundary along the trace of the twin plane, up to an angle of 20 degrees, the
+option `traceTolerance`.
+
+[`calcTwinPixels`](parentGrainReconstructor.calcTwinPixels.html) needs a reconstruction with
+this option. It then lets every pixel choose between the host and its twins, and cuts the
+child grains whose pixels choose differently.
+
+```python
+jobT = parentGrainReconstructor(ebsd, grains, job.p2c)
+jobT.calcParentFromNeighborEnergy(twin=CSL(3, job.csParent))
+grainwise = jobT.parentGrains
+
+jobT.calcTwinPixels(alpha=12)
+```
+
+The three maps show the same detail with the defaults, with the option `twin`, and after the
+pixel step.
+
+```python
+detail = [50, 105, 25, 70]
+
+newMtexFigure(layout=(1, 3), figSize='huge')
+plot(job.parentGrains, ipfDirection=zvector, micronbar=False, region=detail)
+mtexTitle('defaults')
+
+nextAxis()
+plot(grainwise, ipfDirection=zvector, micronbar=False, region=detail)
+mtexTitle('with twin')
+
+nextAxis()
+plot(jobT.parentGrains, ipfDirection=zvector, micronbar=False, region=detail)
+mtexTitle('with twin, pixel by pixel')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-6.png"></center>
 
-Low-fit segments are compatible with one austenite parent and may become internal
-boundaries. Large-fit segments join into outlines that are likely to remain as
-reconstructed parent boundaries.
+With the defaults the light green twin is one broad band. With the option `twin` the dark
+green host reappears within the band, but the twin breaks up into single child grains. The
+pixel step turns them into a thin lamella with straight sides.
 
-## Convert boundary fit to similarity
+## Options of the pixel step
 
-A *grain graph* has one node per grain and an edge for every retained neighbour pair. The
-edge value below converts angular fit $$\omega$$ to the probability-like similarity
+The pixel step weighs the misfit of the pixels against the length of the boundary between host
+and twin.
 
-$$P(\omega)=1-\frac{1}{2}\left[1+\mathrm{erf}\left(\frac{2(\omega-t)}{s}\right)\right].$$
+* `scale` widens the misfit that costs nothing, 2 degrees at the default 1. A larger value
+  suits a map with a larger scatter.
+* `traceWeight` is the price of a boundary along the trace of the twin plane relative to one
+  across it, 1/8 by default.
+* `penalty` is the price of a twin that no child grain nearby has. It keeps noisy pixels from
+  opening new twins.
+* `radius` is the distance in pixels over which the misfit is averaged, 2 by default.
 
-The threshold $$t$$ is the fit with similarity one half. The tolerance $$s$$ controls the
-transition width. Earlier text called $$s$$ the Gaussian standard deviation, but the factor
-of two in this explicit model means it is not the standard deviation.
+## The parent field and the variant
+
+A child orientation may stem from 24 parent orientations through the OR, its *candidates*. A
+single child grain misses the OR by a degree or two, and so does the parent orientation
+computed from it. `calcParentFromNeighborEnergy` therefore gives a child grain the *parent
+field* at its place: the mean of the chosen candidates of the grains around it that agree.
+
+With `variant=True` every child grain keeps its chosen candidate itself, exactly in the OR
+with its child orientation.
 
 ```python
-omega = np.linspace(0, 5, 100) * degree
-boundaryThreshold = 2 * degree
-boundaryTolerance = 1.5 * degree
+jobV = parentGrainReconstructor(ebsd, grains, job.p2c)
+jobV.calcParentFromNeighborEnergy(variant=True)
 
+omega = angle(job.parentGrains.meanOrientation, jobV.parentGrains.meanOrientation) / degree
+
+# a line plot must not reuse the map figure - its axes leave no room for labels
 plt.close('all')
-plt.plot(omega / degree, 1 - 0.5 * (1 + erf(2 * (omega - boundaryThreshold) / boundaryTolerance)), linewidth=2)
-plt.xlabel('fit (degrees)')
-plt.ylabel('similarity')
+plt.hist(omega, bins=int(np.sqrt(len(omega))))
+plt.xlabel('angle between parent field and chosen candidate (degrees)')
+plt.ylabel('number of child grains')
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-7.png"></center>
 
-Fits below 2 degrees receive high similarity, while larger fits fall rapidly towards zero.
-The curve makes the consequences of both parameters visible before they are applied to the
-map.
+Most candidates lie one or two degrees from the parent field, some more than three. This is
+the scatter the field removes. It matters for the merge, as the number of parent grains shows:
 
 ```python
-boundaryProbability = 1 - 0.5 * (1 + erf(2 * (boundaryFit - boundaryThreshold) / boundaryTolerance))
-boundaryProbabilityQuantiles = np.nanquantile(boundaryProbability, [0.1, 0.5, 0.9])
-print(boundaryProbabilityQuantiles)
+job.mergeSimilar(threshold=2.5 * degree)
+jobV.mergeSimilar(threshold=2.5 * degree)
 
-boundaryA = coo_matrix((boundaryProbability, (grainPairs[:, 0] - 1, grainPairs[:, 1] - 1)), shape=(len(grains), len(grains))).tocsr()
+numParentGrains = [len(job.parentGrains), len(jobV.parentGrains)]
+numParentGrains
 ```
 
 ```text
-[0.     0.6925 0.9898]
+[309, 2042]
 ```
 
-The 10th, 50th, and 90th similarity percentiles are 0, 0.2899, and 0.9450. The zero-valued
-low tail corresponds to badly fitting pairs that should not bind a component.
+With the parent field a threshold of 2.5 degrees merges almost all child grains of a parent
+grain. With the candidates themselves many of them stay separate, and the threshold has to be
+larger.
 
-## Cluster the boundary graph
+## The tolerance
 
-[`mclComponents`](mclComponents.html) applies Markov clustering to the similarity matrix.
-The inflation power controls cluster granularity. Larger values separate the graph more
-aggressively.
-
-```python
-boundaryInflationPower = 1.6
-boundaryA = mclComponents(boundaryA, boundaryInflationPower)
-```
-
-Each resulting component is a candidate parent footprint. [`merge`](grain2d.merge.html)
-removes boundaries within a component; `grains.parentId` is the component of every grain.
+Two parent orientations agree if their misorientation angle is well below the tolerance `tol`,
+5 degrees by default. It is the one option that may need adjusting to the map. It has to
+exceed the scatter between the child grains of one parent grain, which the job summary lists
+as `c2c fit`.
 
 ```python
-boundaryParentGrains = grains.merge(boundaryA)
-boundaryParentId = grains.parentId
-boundaryParentGrains = smoothBoundary(boundaryParentGrains)
-numBoundaryComponents = len(boundaryParentGrains)
-numBoundaryComponents
+tolerance = np.array([3, 5, 7]) * degree
+medianAgreement = np.zeros(3)
+numParentGrains = np.zeros(3, dtype=int)
+for k in range(3):
+
+  jobS = parentGrainReconstructor(ebsd, grains, job.p2c)
+  jobS.calcParentFromNeighborEnergy(tol=tolerance[k])
+  medianAgreement[k] = np.nanmedian(jobS.grains.prop['agreement'])
+
+  jobS.mergeSimilar(threshold=2.5 * degree, minPixel=25, alpha=12)
+  numParentGrains[k] = len(jobS.parentGrains)
+
+print(medianAgreement)
+print(numParentGrains)
 ```
 
 ```text
-523
+[0.5881 0.7909 0.8781]
+[224 211 206]
 ```
 
-All pixels, including pixels in connected notIndexed grains, need the same old-to-new
-grain-ID mapping. The leading zero preserves pixels that have no grain.
-
-```python
-boundaryParentEBSD = ebsd.copy()
-old2new = np.r_[0, boundaryParentId]
-boundaryParentEBSD.grainId = old2new[ebsd.grainId]
-
-plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
-hold(True)
-plot(boundaryParentGrains.boundary, lineWidth=4, lineColor='white')
-plot(boundaryParentGrains.boundary, lineWidth=2, lineColor='black')
-hold(False)
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-11.png"></center>
-
-The graph produces 722 candidate components, shown by the double outlines. The components
-need not have their final size because similarly oriented neighbours can be merged after
-parent orientations are fitted.
-
-## Fit an austenite orientation to every component
-
-[`calcParent`](calcParent.html) fits one common parent orientation to all martensite grains
-in a component. Pixel counts weight larger child grains more strongly. Components with fewer
-than two child grains are left unassigned, and fits of 5 degrees or more are rejected.
-
-```python
-childGrains = grains['Iron bcc']
-childOri = childGrains.meanOrientation
-childComponentId = boundaryParentId[grains.id2ind(childGrains.id)]
-
-componentOri = orientation.nan(boundaryParentId.max(), fcc2bcc.CS)
-componentFit = np.full(boundaryParentId.max(), np.inf)
-weights = childGrains.numPixel
-
-for k in range(1, boundaryParentId.max() + 1):
-  inComponent = childComponentId == k
-  if np.count_nonzero(inComponent) > 1:
-    componentOri[k - 1], componentFit[k - 1] = calcParent(childOri[inComponent], fcc2bcc, weights=weights[inComponent])
-
-acceptComponent = componentFit < 5 * degree
-numAcceptedComponents = np.count_nonzero(acceptComponent)
-print(numAcceptedComponents)
-
-boundaryParentGrains[acceptComponent] = componentOri[acceptComponent]
-```
-
-```text
-242
-```
-
-## Merge similarly oriented parent components
-
-Accepted components have changed from bcc child phase to fcc parent phase. A 4-degree merge
-combines neighbouring fcc components with similar orientations and returns a second ID
-mapping. Of the 722 components, 373 pass the child-count and 5-degree fit tests.
-
-```python
-numParentsBeforeOrientationMerge = len(boundaryParentGrains['Iron fcc'])
-print(numParentsBeforeOrientationMerge)
-
-merged = boundaryParentGrains.merge(threshold=4 * degree)
-orientationMergeId = boundaryParentGrains.parentId
-boundaryParentGrains = merged
-
-old2new = np.r_[0, orientationMergeId]
-boundaryParentEBSD.grainId = old2new[boundaryParentEBSD.grainId]
-
-numParentsAfterOrientationMerge = len(boundaryParentGrains['Iron fcc'])
-print(numParentsAfterOrientationMerge)
-
-plot(boundaryParentGrains['Iron fcc'], ipfDirection=zvector, figSize='large')
-```
-
-```text
-242
-157
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-13.png"></center>
-
-The orientation merge reduces 373 accepted components to 221 fcc parent grains. Their
-colours identify the reconstructed parent orientations. Neighbours with similar colours have
-coalesced into larger footprints.
-
-## Classify child variants and packets
-
-[Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) defines variants and
-packets. Here [`calcVariantId`](calcVariantId.html) classifies each child against its
-component orientation. For this OR, `packetId` selects the parent {111} plane closest to
-martensite (011).
-
-```python
-variantId, packetId, _, _ = calcVariantId(componentOri[childComponentId - 1], childOri, fcc2bcc)
-
-packetColor = ind2color(packetId - 1)
-plot(childGrains, packetColor, figSize='large')
-
-hold(True)
-plot(boundaryParentGrains.boundary, lineWidth=2)
-
-selectedParentInd = boundaryParentGrains.findByLocation([100, 80])
-selectedParent = boundaryParentGrains[selectedParentInd]
-selectedParentId = selectedParent.id
-print(selectedParentId)
-plot(selectedParent.boundary, lineWidth=2, lineColor='white')
-hold(False)
-```
-
-```text
-[140]
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-14.png"></center>
-
-Equal colours identify child grains in the same packet. Black lines show reconstructed
-parent boundaries, and the white line selects the parent at [100,80]. It is looked up by
-location, because a grain ID depends on the reconstruction details.
-
-## Check the selected parent's variants
-
-Plot the measured child poles inside the selected footprint together with poles from the
-reconstructed parent and all theoretical child variants.
-
-```python
-selectedChildOri = ebsd[boundaryParentEBSD.grainId == selectedParentId].orientations
-plotPF(selectedChildOri, Miller(0, 0, 1, csBCC), markerSize=3)
-
-hold(True)
-selectedParentOri = selectedParent.meanOrientation
-plot(selectedParentOri.symmetrise() * Miller(0, 0, 1, csFCC), markerSize=10, marker='s', markerFaceColor='white',
-     markerEdgeColor='black', lineWidth=2)
-
-selectedChildVariants = variants(fcc2bcc, selectedParentOri)
-plotPF(selectedChildVariants, markerFaceColor='none', lineWidth=2, markerEdgeColor='orange')
-hold(False)
-```
-
-```text
-  I'm plotting 416 random orientations out of 9603 given orientations
-  You can specify the number of points by the option "points".
-  The option "all" ensures that all data are plotted
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-15.png"></center>
-
-Measured child poles should lie near the orange theoretical variants. Agreement tests the
-crystallography inside the selected parent rather than only checking its outline.
-
-## Reconstruct austenite orientations at individual pixels
-
-Select original martensite pixels whose remapped grain is now fcc; the grain ids and the
-phases are read as flat arrays over the gridded map.
-
-```python
-gid = boundaryParentEBSD.grainId.reshape(-1)
-isNowFCC = (boundaryParentGrains.phaseId[np.maximum(1, gid) - 1] == ebsd.name2id('Iron fcc')) & \
-           (boundaryParentEBSD.phaseId.reshape(-1) == ebsd.name2id('Iron bcc'))
-
-parentOri, pixelFit = calcParent(ebsd[isNowFCC].orientations, boundaryParentGrains.selectByGrainId(gid[isNowFCC]).meanOrientation, fcc2bcc)
-boundaryParentEBSD[isNowFCC] = parentOri
-
-pixelFitQuantiles = np.nanquantile(pixelFit / degree, [0.5, 0.9, 0.99])
-print(pixelFitQuantiles)
-
-plot(boundaryParentEBSD['Iron fcc'], ipfDirection=zvector, figSize='large')
-```
-
-```text
-[ 1.9351  3.7387 13.0187]
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-16.png"></center>
-
-The pixel colours preserve variation inside the reconstructed austenite footprints. Blank
-regions are not reconstructed as fcc.
-
-```python
-plot(boundaryParentEBSD[isNowFCC], pixelFit / degree, figSize='large')
-mtexColorMap('LaboTeX')
-mtexColorbar(title='fit (degrees)')
-setColorRange([0, 5])
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-17.png"></center>
-
-The median pixel fit is 2.242 degrees, 90% are below 4.061 degrees, and 99% are below
-11.337 degrees. Low values indicate agreement between a martensite pixel and the variant
-predicted from its austenite grain.
-
-## Denoise and fill missing sites
-
-The preceding [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) executes
-the denoising step in full. The same optional sequence for this manually reconstructed map
-is:
-
-```python
-filledEBSD = boundaryParentEBSD['indexed']
-filledGrains = calcGrains(filledEBSD, angle=3 * degree, minPixel=10)
-filledGrains = smoothBoundary(filledGrains, 20)
-F = halfQuadraticFilter()
-filledEBSD = smooth(filledEBSD['indexed'], F, filledGrains)
-plot(filledEBSD['Iron fcc'], ipfDirection=zvector, figSize='large')
-hold(True)
-plot(filledGrains.boundary, lineWidth=2)
-hold(False)
-```
-
-The outlines constrain the fill, so interpolation does not cross the reconstructed
-boundaries. The filter fills missing and newly removed small-grain sites. Earlier text
-promised to fill all not reconstructed pixels, but larger indexed bcc regions are not missing
-and remain bcc.
-
-## Boundary-graph thresholds
-
-* Initial child-grain segmentation: 3 degrees and at least five pixels. The earlier page
-  parameter was two pixels; lowering `minPixel` restores that finer, more expensive child
-  partition.
-* Neighbour-pair prefilter: at least 5 degrees.
-* Boundary similarity: 2-degree threshold and 1.5-degree tolerance.
-* Boundary graph inflation power: 1.6.
-* Accepted parent-component fit: below 5 degrees and at least two children.
-* Similar-parent merge: below 4 degrees.
-
-## Reconstruct footprints from triple points
-
-Boundary evidence can be misleading when child variants from different parents happen to
-match a theoretical child-to-child misorientation. A triple point tests three distinct child
-grains against one common parent, providing a stronger local constraint.
-[Triple-Point-Based Parent Phase Reconstruction](TriplePointBasedReconstruction_py.html)
-defines a triple point and explains that distinction in detail.
-
-```python
-tP = grains.triplePoints('Iron bcc', 'Iron bcc', 'Iron bcc')
-tPori = grains.selectByGrainId(tP.grainId).meanOrientation.reshape(-1, 3)
-
-_, tripleFit = calcParent(tPori, fcc2bcc, id=True, threshold=5 * degree)
-
-tripleFitQuantiles = np.nanquantile(tripleFit / degree, [0.2, 0.4, 0.6, 0.8])
-print(tripleFitQuantiles)
-
-plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
-hold(True)
-plot(grains.boundary, lineWidth=2)
-plot(tP, tripleFit / degree, markerEdgeColor='k', markerSize=8)
-hold(False)
-
-setColorRange([0, 5])
-mtexColorMap('LaboTeX')
-mtexColorbar(title='triple-point fit (degrees)')
-```
-
-```text
-[1.6906 2.2946 3.3379 7.8254]
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-18.png"></center>
-
-The 20th, 40th, 60th, and 80th triple-point fit percentiles are 2.663, 3.250, 4.030, and
-6.402 degrees. Large-fit points often join into parent outlines. Low-fit points support
-removing all three child boundaries.
-
-## Build and cluster the triple-point similarity matrix
-
-Convert the common-parent fit to similarity with a 3-degree threshold and 2-degree
-tolerance. Every one of the three grain pairs at a triple point receives the same value.
-
-```python
-tripleThreshold = 3 * degree
-tripleTolerance = 2 * degree
-
-tripleProbability = 1 - 0.5 * (1 + erf(2 * (tripleFit - tripleThreshold) / tripleTolerance))
-tripleProbabilityQuantiles = np.nanquantile(tripleProbability, [0.1, 0.5, 0.9])
-print(tripleProbabilityQuantiles)
-
-n = len(grains)
-g = tP.grainId - 1
-tripleA = coo_matrix((tripleProbability, (g[:, 0], g[:, 1])), shape=(n, n)).tocsr()
-tripleA = tripleA.maximum(coo_matrix((tripleProbability, (g[:, 1], g[:, 2])), shape=(n, n)).tocsr())
-tripleA = tripleA.maximum(coo_matrix((tripleProbability, (g[:, 0], g[:, 2])), shape=(n, n)).tocsr())
-
-tripleInflationPower = 1.4
-tripleA = mclComponents(tripleA, tripleInflationPower)
-
-tripleParentGrains = grains.merge(tripleA)
-tripleParentId = grains.parentId
-tripleParentGrains = smoothBoundary(tripleParentGrains)
-numTripleComponents = len(tripleParentGrains)
-print(numTripleComponents)
-
-tripleParentEBSD = ebsd.copy()
-old2new = np.r_[0, tripleParentId]
-tripleParentEBSD.grainId = old2new[ebsd.grainId]
-
-plot(ebsd['Iron bcc'], ipfDirection=zvector, figSize='large')
-hold(True)
-plot(tripleParentGrains.boundary, lineWidth=2)
-hold(False)
-```
-
-```text
-[0.     0.6573 0.9884]
-698
-```
-
-<center class="mtex-figure"><img class="inline" src="figures/python/MaParentGrainReconstructionAdvanced-19.png"></center>
-
-The triple-point probability has 10th, 50th, and 90th percentiles of 0, 0.1980, and 0.8455.
-Clustering produces 803 candidate parent footprints. Their outlines are shown above. At this
-stage they still carry child orientations and phases. Fit their common parent orientations,
-reject weak components, remap the pixels, and merge similar parents with the same sequence
-used above.
-
-## Triple-point graph thresholds
-
-* Common-parent fit pruning inside `calcParent`: 5 degrees.
-* Triple-point similarity: 3-degree threshold and 2-degree tolerance.
-* Triple-point graph inflation power: 1.4.
-
-## Technical Details
-
-The port's `calcParent2Child` gives a first quintile of 1.499 degrees and 3.071 degrees from
-KS, for MATLAB's 1.522 and 3.258, and every count after the fit follows the fitted
-relationship, the small differences amplified by the Markov clustering: 722 boundary
-components for MATLAB's 712, 373 accepted for 377, 221 parent grains after the orientation
-merge for 207, and 803 triple-point components for 690. The pixel fit quantiles, 2.242,
-4.061 and 11.337 degrees, lie above MATLAB's 1.751, 3.539 and 10.332.
+At 3 degrees the tolerance is close to the scatter, and the neighbours agree along a much
+smaller share of the boundary. The agreement always grows with the tolerance, so it does not
+tell which tolerance is best. The number of parent grains changes only a little. A tolerance
+far above the scatter is no improvement either, since it blurs the difference between the
+candidates of a grain, some of which lie only a few degrees apart.
+
+## Retained parent grains
+
+A map may still hold grains of the parent phase. Such a grain takes part with its measured
+orientation as its only candidate, so it pulls the child grains around it towards its own
+orientation. With `retained=False` these grains are left out.
+
+A measured parent grain that no neighbouring child grain fits within 5 degrees is taken as
+wrongly indexed. It becomes notIndexed.
+
+## The model behind the neighbour energy
+
+Let $$P_i$$ be the candidate chosen for the child grain $$i$$. The choice makes the *neighbour
+energy*
+
+$$E = \sum_{i \sim j} \ell_{ij} \left(1 -
+\exp\left(-\frac{\omega(P_i,P_j)^2}{\sigma^2}\right)\right)$$
+
+small. The sum runs over all pairs of neighbouring grains, $$\ell_{ij}$$ is the length of their
+common boundary, $$\omega(P_i,P_j)$$ the misorientation angle of their parent orientations and
+$$\sigma$$ the tolerance. A boundary with an angle far below $$\sigma$$ costs by the square of the
+angle. A boundary far above $$\sigma$$ costs its length, whatever the angle. The energy contains
+no orientation of a parent grain and no assignment of child grains to parent grains. With the
+option `twin` a boundary between a parent orientation and its twin costs three quarters of its
+length where it runs along the trace of the twin plane.
+
+The energy is minimised by mean field annealing. Every candidate $$u$$ of a grain $$i$$ carries a
+weight $$q_i(u)$$, equal for all candidates at the start. In each step the weight becomes
+proportional to $$\exp(\beta s_i(u))$$. The support $$s_i(u)$$ is the share of the boundary of the
+grain along which the candidates of the neighbours agree with $$u$$, counted by their weights.
+The factor $$\beta$$ rises from 1/2 to 64, so the weights sharpen until one candidate per grain
+is left.
+
+The option `depth` lets the support reach beyond the neighbours, along chains of agreeing
+candidates over as many further grains. The option `chain` is the weight of the chains.
+
+The parent field $$u_i$$ is the normalised sum of $$0.1 \, L_i P_i$$ and of
+$$\ell_{ij} \exp(-\omega(P_i,P_j)^2 / \sigma^2) \, u_j$$ over the neighbours $$j$$, with $$L_i$$ the
+boundary length of the grain. The weight 0.1 is the option `ownWeight`. The field is iterated
+ten times, the option `fieldRounds`, and retained parent grains keep their orientation.
+
+With a twin, neighbouring grains whose parent orientations agree or are twins of one host
+orientation form a region. `calcTwinPixels` gives every pixel $$p$$ of a region a member $$x_p$$,
+the host or one of its twins, such that
+
+$$E_{\mathrm{px}} = \sum_p u_p(x_p) + \sum_{p \sim q} w_{pq} V(x_p,x_q)$$
+
+is small. The cost $$u_p$$ is zero up to a misfit of 2 degrees between the pixel and the member
+and grows with the square of the excess. The second sum prices the boundary between host and
+twin. Along the trace of the twin plane it costs an eighth of what it costs across the trace.
+It is zero between two grains whose hosts differ by more than $$\sigma$$. `calcTwinPixels`
+minimises $$E_{\mathrm{px}}$$ by expansion moves.
 
 ## References
 
-* T. Nyyssönen, P. Peura, and V.-T. Kuokkala,
-  [Crystallography, morphology, and martensite transformation of prior austenite in intercritically annealed high-aluminum steel](https://doi.org/10.1007/s11661-018-4904-9),
-  *Metallurgical and Materials Transactions A* 49 (2018), 6426-6441, develops the
-  reconstruction and morphology ideas used by this low-level graph workflow.
-* T. Nyyssönen, M. Isakov, P. Peura, and V.-T. Kuokkala,
-  [Iterative determination of the orientation relationship between austenite and martensite from a large amount of grain pair misorientations](https://doi.org/10.1007/s11661-016-3462-2),
-  *Metallurgical and Materials Transactions A* 47 (2016), 2587-2590, gives the OR-fitting
-  method used here.
+* R. Hielscher, Parent grain reconstruction by energy minimisation, *arXiv* (2026), introduces
+  the neighbour energy, its rule for twins and the pixel step.
+* R. Hielscher, T. Nyyssönen, F. Niessen, and A. A. Gazder,
+  [The variant graph approach to improved parent grain reconstruction](https://doi.org/10.1016/j.mtla.2022.101399),
+  *Materialia* 22 (2022), 101399, introduces the candidates of the child grains as the
+  unknowns of the reconstruction.
+* C. Peterson and B. Söderberg,
+  [A new method for mapping optimization problems onto neural networks](https://doi.org/10.1142/S0129065789000414),
+  *International Journal of Neural Systems* 1 (1989), 3-22, gives mean field annealing for a
+  choice among several states per node, the minimisation used here.
+* Y. Boykov, O. Veksler, and R. Zabih,
+  [Fast approximate energy minimization via graph cuts](https://doi.org/10.1109/34.969114),
+  *IEEE Transactions on Pattern Analysis and Machine Intelligence* 23 (2001), 1222-1239, gives
+  the expansion moves that minimise the pixel step.
 
 ## Next
 
-Continue with [Fitting the Orientation Relationship](OrientationRelationshipFit_py.html) for
-tools that diagnose, refine, and compare OR models beyond this reconstruction-specific fit.
+[Parent Grain Reconstruction by Regions](MaParentGrainRegion_py.html) reconstructs the same map
+by another energy, which fits one host orientation per parent grain and separates its twins in
+a second step. [Parent Grain Reconstruction by the Variant Graph](MaParentGrainVariant_py.html)
+clusters the candidates of the child grains instead.
 {% endraw %}

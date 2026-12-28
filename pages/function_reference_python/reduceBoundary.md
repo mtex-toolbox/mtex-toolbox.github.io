@@ -45,7 +45,7 @@ reduceBoundary(x, *args, **kwargs)
 
 ## Used on
 
-[EBSD3Analysis](EBSD3Analysis_py.html), [Grains3DBoundaries](Grains3DBoundaries_py.html), [Grains3DSmoothing](Grains3DSmoothing_py.html)
+[EBSD3Analysis](EBSD3Analysis_py.html), [Grains3DBoundaries](Grains3DBoundaries_py.html), [Grains3DSmoothing](Grains3DSmoothing_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainRegion](MaParentGrainRegion_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/funcs.py#L136">source</a></font>
 {% endraw %}

@@ -36,7 +36,7 @@ grains
 # %% [markdown]
 # ## See the grains before measuring their boundaries
 #
-# The displayed summary reports 121 magnesium grains. The 15 degree reconstruction
+# The displayed summary reports 95 magnesium grains. The 15 degree reconstruction
 # threshold is an example parameter, not a universal grain definition.
 # [Grain Reconstruction](https://mtex-toolbox.github.io/GrainReconstruction_py.html) explains how to choose and report it.
 #
@@ -72,8 +72,8 @@ gB
 # %% [markdown]
 # ## Reading the boundary summary
 #
-# The summary reports 1420 segments after smoothing. Of these, 1378 lie between two
-# magnesium grains and 42 form the outer rim, which appears in the `notIndexed` row
+# The summary reports 1415 segments after smoothing. Of these, 1368 lie between two
+# magnesium grains and 47 form the outer rim, which appears in the `notIndexed` row
 # because there is no grain on its other side.
 #
 # In a general map the same row can also contain boundaries next to `notIndexed`
@@ -117,7 +117,7 @@ mtexColorbar(title='minimum misorientation angle (degree)')
 # ## Measure the dominant angle population
 #
 # The next two displayed values summarize segments, not whole physical interfaces. The
-# median angle is 85.6 degrees, and 64 percent of the segments have angles above 80
+# median angle is 85.5 degrees, and 64 percent of the segments have angles above 80
 # degrees.
 
 # %%
@@ -209,9 +209,4 @@ plt.title('Magnesium to magnesium boundaries')
 # %% [markdown]
 # ## Technical Details
 #
-# `smoothBoundary` leaves 1420 segments where MATLAB's page quotes 3359 (1378 for 2751
-# between two magnesium grains), the median angle is 85.58 degrees for its 84.7 and the
-# fraction above 80 degrees 0.6422 for its 0.58; the peak bin, 86 to 88 degrees, agrees.
-# MATLAB's page keeps the numbers of its earlier smoothing, which simplified and resampled
-# the staircase and kept more segments. The
-# trace length per bin is one `np.histogram` with `weights=segLength`.
+# The trace length per bin is one `np.histogram` with `weights=segLength`.

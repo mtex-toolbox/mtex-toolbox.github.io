@@ -98,7 +98,7 @@ RGB colours: [[1.    0.01  0.   ]
 
 ## Used on
 
-[CrystalShapes](CrystalShapes_py.html), [EBSD3Plotting](EBSD3Plotting_py.html), [Grains3DProperties](Grains3DProperties_py.html), [EBSD2ODF](EBSD2ODF_py.html), [EBSDDenoising](EBSDDenoising_py.html), [EBSDGROD](EBSDGROD_py.html), [EBSDKAM](EBSDKAM_py.html), [EBSDPlotting](EBSDPlotting_py.html), [EBSDPseudoSymmetry](EBSDPseudoSymmetry_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [EBSDSimulation](EBSDSimulation_py.html), [BoundaryCurvature](BoundaryCurvature_py.html)
+[CrystalShapes](CrystalShapes_py.html), [EBSD3Plotting](EBSD3Plotting_py.html), [Grains3DProperties](Grains3DProperties_py.html), [EBSDDenoising](EBSDDenoising_py.html), [EBSDPlotting](EBSDPlotting_py.html), [EBSDPseudoSymmetry](EBSDPseudoSymmetry_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [EBSDSimulation](EBSDSimulation_py.html), [BoundaryCurvature](BoundaryCurvature_py.html), [BoundaryNormalDistribution](BoundaryNormalDistribution_py.html), [GrainSmoothing](GrainSmoothing_py.html), [GrainSmoothingAdvanced](GrainSmoothingAdvanced_py.html)
 
 MATLAB's [ipfColorKey_index](ipfColorKey_index.html)
 

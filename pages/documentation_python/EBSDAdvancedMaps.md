@@ -141,7 +141,7 @@ spotPercent
 13.7878
 ```
 
-12.1% of the indexed forsterite measurements lie within 20° of the robust mean. Because
+13.8% of the indexed forsterite measurements lie within 20° of the robust mean. Because
 this equally spaced map gives every measurement the same weight, the result is an
 area-weighted measurement fraction, not a bulk specimen volume fraction.
 

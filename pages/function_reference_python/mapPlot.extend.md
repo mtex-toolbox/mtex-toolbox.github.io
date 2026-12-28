@@ -12,7 +12,7 @@ status: Reference
 A method of [mapPlot](mapPlot_index_py.html).
 
 more data drawn into the map widen it, as hold on does in MATLAB, and the scale bar
-follows the new limits
+follows the new limits; a region asked for keeps them
 
 ## Syntax
 
@@ -24,5 +24,5 @@ mapPlot.extend(self, x)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L120">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L121">source</a></font>
 {% endraw %}

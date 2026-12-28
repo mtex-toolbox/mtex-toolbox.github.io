@@ -100,7 +100,7 @@ boundary bulges into grain 1, the grain in the *first* column. Its curvature is
 therefore negative throughout.
 
 This storage convention explains why most convex parts in the first figure are blue,
-while notches and enclosed grains are red. Grain 5 lies inside the hole of the
+while notches and enclosed grains are red. Grain 6 lies inside the hole of the
 ring-shaped grain 3 and is stored the other way around, with the enclosed grain in the
 first column.
 
@@ -121,7 +121,7 @@ turnsBeforeAfterFlip
 array([-1.2054,  1.2054])
 ```
 
-The normalized sums are about -1.16 and 1.16. Reversing the walk changes only the sign.
+The normalized sums are about -1.21 and 1.21. Reversing the walk changes only the sign.
 A smooth simple closed curve has a total turning of $$\pm 2\pi$$; the offset here comes
 from the discrete approximation.
 
@@ -157,7 +157,7 @@ mtexColorbar(title=f'grain-relative curvature in 1/{gB.scanUnit}')
 <center class="mtex-figure"><img class="inline" src="figures/python/BoundaryCurvature-5.png"></center>
 
 The outer boundaries are now predominantly red because they are convex relative to their
-own grains. The boundary of the enclosed grain 5 has turned blue. Seen from the
+own grains. The boundary of the enclosed grain 6 has turned blue. Seen from the
 ring-shaped grain 3, that boundary is concave.
 
 ## Undefined Segments and the Two Smoothing Steps
@@ -190,7 +190,7 @@ chain without moving the boundary. It defaults to 50 passes. Zero requests the
 unsmoothed three-point values.
 
 ```python
-gB = grains['id', 13].boundary
+gB = grains['id', 15].boundary
 
 # a new figure, so the line plot does not inherit the wide map layout
 plt.figure()
@@ -314,11 +314,10 @@ index the list. `gB.scanUnit` carries the unit of the map the grains came from.
 
 MATLAB's `testgrains` is a stored map of forty artificial shapes; this port draws its own
 map of fifteen, so the page follows grain 4 where the MATLAB page follows grain 2, and
-the enclosed grain is 5 inside the ring-shaped 3 rather than 23 and 31; the arc length
-profile is of grain 13 where MATLAB's is of grain 15. The total turning of grain 4 is
-∓1.1617 for MATLAB's ∓1.01 of grain 2, and two of the first hundred segments are
-undefined in both. `testgrains.mat` holds one MATLAB grain object, which the port does
-not read. The enclosed grains 5 and 7 have larger ids than their rings 3 and 2, so the
+the enclosed grain is 6 inside the ring-shaped 3 rather than 23 and 31. The total turning
+of grain 4 is ∓1.2054 for MATLAB's ∓1.0571 of grain 2, and two of the first hundred
+segments are undefined in both. `testgrains.mat` holds one MATLAB grain object, which the
+port does not read. The enclosed grains 6 and 7 have larger ids than their rings 3 and 2, so the
 loop draws them last and the red of their own convex boundaries lies over the blue the
 rings give the same segments; in MATLAB the rings come after the grains they enclose.
 {% endraw %}

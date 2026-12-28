@@ -106,5 +106,5 @@ one per entry of at.
 
 [EBSD.plot](EBSD.plot_py.html), [grain2d.plot](grain2d.plot_py.html), [ipfColors](ipfColors_py.html), [ipfColorKey](ipfColorKey_index_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L249">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L262">source</a></font>
 {% endraw %}

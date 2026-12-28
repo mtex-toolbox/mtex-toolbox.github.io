@@ -51,9 +51,9 @@ The reference direction for rho = 0.
 ## Description
 
 The azimuth starts at the pole of the plotting convention seen from the centre; only where
-the centre is that pole does the reference direction take over. A centre at a vertex or
-on the boundary of the region spreads the part of the turn the region covers over the
-whole turn.
+the centre is that pole or its antipode does the reference direction take over. A centre at
+a vertex or on the boundary of the region spreads the part of the turn the region covers
+over the whole turn.
 
 ## Input
 

@@ -115,9 +115,9 @@ the old relationship that every new one is closest to.
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MaParentGrainRegion](MaParentGrainRegion_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html), [OrientationRelationshipFit](OrientationRelationshipFit_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
 
 MATLAB's [parentGrainReconstructor.calcParent2Child](parentGrainReconstructor.calcParent2Child.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L687">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L688">source</a></font>
 {% endraw %}

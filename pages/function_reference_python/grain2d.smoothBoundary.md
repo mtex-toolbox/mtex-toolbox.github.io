@@ -99,8 +99,9 @@ keeps every one of them.
 
 The pixel edges are those with a nonzero gB.pixelDist, which calcGrains records. Grains built
 otherwise have none; then only the junctions are held within half a step. The outer boundary
-is smoothed as well, its junctions and the vertices on the convex hull of the map staying
-fixed unless moveOuterBoundary=True, so that the map keeps its extent.
+is smoothed as well, its junctions and the vertices on the convex hull of the map, on a
+hexagonal grid its corners, staying fixed unless moveOuterBoundary=True, so that the map
+keeps its extent.
 
 The simplification changes the number of boundary segments, and a merged segment no longer
 lies between one pair of pixels: where gB.ebsdId is read per segment, as calcGBND does,
@@ -117,7 +118,7 @@ or taubinFilter(iter).
 | keyword | default | description |
 |---|---|---|
 | `simplify` | `None` | the tolerance of the simplification in the units of the map, by default d/10 for the pixel spacing d; False leaves it out, MATLAB's 'noSimplify' |
-| `moveOuterBoundary` | `False` | let the junctions of the outer boundary and the vertices on the convex hull of the map move as well |
+| `moveOuterBoundary` | `False` | let the junctions of the outer boundary and the vertices on the convex hull of the map, on a hexagonal grid its corners, move as well |
 
 ## Output
 
@@ -160,5 +161,5 @@ Grains before and after: 15 15
 
 MATLAB's [grain2d.smoothBoundary](grain2d.smoothBoundary.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L421">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L429">source</a></font>
 {% endraw %}

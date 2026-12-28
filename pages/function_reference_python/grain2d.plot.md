@@ -161,5 +161,5 @@ and figSize= the size of a new figure. Other keywords go to the matplotlib artis
 
 MATLAB's [grain2d.plot](grain2d.plot.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L637">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L654">source</a></font>
 {% endraw %}

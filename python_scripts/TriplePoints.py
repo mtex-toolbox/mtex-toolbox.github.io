@@ -250,16 +250,14 @@ mtexColorbar()
 # at reconstruction. [CSL Boundaries](https://mtex-toolbox.github.io/CSLBoundaries_py.html) classifies triple points by the
 # character of their incident boundaries. [Merging Grains](https://mtex-toolbox.github.io/GrainMerge_py.html) then shows how
 # selected boundaries alter the grains and their junction network. For full boundary-plane
-# geometry, continue to [3D EBSD](https://mtex-toolbox.github.io/EBSD3Analysis_py.html). Triple points also supply local
-# orientation evidence in [Triple Point Based Reconstruction](https://mtex-toolbox.github.io/TriplePointBasedReconstruction_py.html)
-# of parent grains.
+# geometry, continue to [3D EBSD](https://mtex-toolbox.github.io/EBSD3Analysis_py.html).
 
 # %% [markdown]
 # ## Technical Details
 #
 # A tuple of phase names in brackets selects triple points, MATLAB's
-# `tP('Forsterite','Forsterite')`. At MATLAB's default of 15 degrees the port finds 69
-# triple points, 15 of them between three forsterite grains, and 138 forsterite boundary
+# `tP('Forsterite','Forsterite')`. At MATLAB's default of 15 degrees the port finds 67
+# triple points, 15 of them between three forsterite grains, and 145 forsterite boundary
 # segments after the smoothing; the not indexed third of this map is closed by the
 # neighbouring grains, and `alpha` does not change the closing here, as
 # [Grain Reconstruction](https://mtex-toolbox.github.io/GrainReconstruction_py.html) says.

@@ -204,7 +204,7 @@ np.max(angle(rot, rotFromCubochoric)) / degree
 ```
 
 ```text
-3.6424e-13
+3.6938e-13
 ```
 
 The displayed maximum is the angular round-trip error in degrees. Its small nonzero value

@@ -73,11 +73,7 @@ small and its second best large, which minFit and maxFit ask for.
 
 ## See also
 
-[parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcGBVotes](parentGrainReconstructor.calcGBVotes_py.html), [TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
-
-## Used on
-
-[TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
+[parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcGBVotes](parentGrainReconstructor.calcGBVotes_py.html)
 
 MATLAB's [parentGrainReconstructor.calcTPVotes](parentGrainReconstructor.calcTPVotes.html)
 

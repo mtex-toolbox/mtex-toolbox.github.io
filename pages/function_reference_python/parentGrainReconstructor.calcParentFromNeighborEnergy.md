@@ -99,8 +99,9 @@ chooses between host and twin pixel by pixel.
 | keyword | default | description |
 |---|---|---|
 | `twin` | `None` | the twin as a misorientation of the parent (default none) |
-| `tolerance` | `5*degree` | sigma (default 5 degree) |
-| `chain, depth` |  | the weight and length of the chains of support (default 1, 0: the neighbours alone) |
+| `tol` | `5*degree` | sigma, MATLAB's tolerance (default 5 degree) |
+| `chain` | `1` | the weight of the chains of support (default 1) |
+| `depth` | `0` | their length (default 0, the neighbours alone) |
 | `twinWeight` | `0.25` | (default 1/4) |
 | `traceTolerance` | `20*degree` | the largest angle between a boundary and the trace of the twin plane (default 20 degree) |
 | `ownWeight` | `0.1` | the weight of the grain's own parent orientation in the field (default 1/10) |
@@ -115,9 +116,17 @@ chooses between host and twin pixel by pixel.
 | `job.familyTwin` | the twin |
 | `job.familyHost, job.familyModel` | with a twin, the regions and members calcTwinPixels starts from |
 
+## References
+
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
+
 ## See also
 
 [parentGrainReconstructor.calcParentFromRegionEnergy](parentGrainReconstructor.calcParentFromRegionEnergy_py.html), [parentGrainReconstructor.calcTwinPixels](parentGrainReconstructor.calcTwinPixels_py.html), [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1141">source</a></font>
+## Used on
+
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html), [OrientationRelationshipFit](OrientationRelationshipFit_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
+
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1140">source</a></font>
 {% endraw %}

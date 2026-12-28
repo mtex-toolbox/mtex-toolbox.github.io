@@ -104,9 +104,9 @@ fits, as MATLAB's code does, not probabilities, as its help says.
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html), [TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
+[MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 MATLAB's [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1067">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1066">source</a></font>
 {% endraw %}

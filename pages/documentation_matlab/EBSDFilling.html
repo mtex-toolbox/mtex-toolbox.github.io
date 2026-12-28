@@ -224,11 +224,11 @@ The submap contains 29.0 percent notIndexed measurements
 <center class="mtex-figure">
 {% include inline_image.html file="EBSDFilling_07.png" %}
 </center>
-<p>The printed fraction is 29.0 percent, and most of that white is speckle inside the grains. Some grains are peppered with it while their neighbours are almost clean, and 48 percent of all white pixels sit more than one 50 micrometre step from any boundary between two indexed grains. The two large white patches are areas that could not be indexed at all, which segmentation kept as notIndexed grains of their own.</p>
+<p>The printed fraction is 29.0 percent, and most of that white is speckle inside the grains. Some grains are peppered with it while their neighbours are almost clean, and 73 percent of all white pixels sit more than one 50 micrometre step from any boundary between two indexed grains. The large white patch is an area that could not be indexed at all, which segmentation kept as a notIndexed grain of its own.</p>
 <p>Each phase is drawn with its own IPF key, so a colour identifies an orientation within a phase and not the phase itself. The figure shows where orientations are missing, not which mineral sits where.</p>
 <p>The white that does follow the black outlines is the case filling must respect. There the interaction volume straddles two crystals, and giving such a position one neighbour's orientation would erase the uncertainty that marks the boundary.</p>
 <h2 id="17">Fill only grain interiors</h2>
-<p>The command <code class="language-plaintext highlighter-rouge">smooth</code> fills every <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel that <code class="language-plaintext highlighter-rouge">calcGrains</code> assigned to an indexed grain. The <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements on grain boundaries belong to no grain, and the two large patches are <code class="language-plaintext highlighter-rouge">notIndexed</code> grains; both remain <code class="language-plaintext highlighter-rouge">notIndexed</code>.</p>
+<p>The command <code class="language-plaintext highlighter-rouge">smooth</code> fills every <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel that <code class="language-plaintext highlighter-rouge">calcGrains</code> assigned to an indexed grain. The <code class="language-plaintext highlighter-rouge">notIndexed</code> measurements on grain boundaries belong to no grain, and the large patch is a <code class="language-plaintext highlighter-rouge">notIndexed</code> grain; both remain <code class="language-plaintext highlighter-rouge">notIndexed</code>.</p>
 {% highlight matlab %}
 F = l1TVFilter;
 F.alpha = 1.25;

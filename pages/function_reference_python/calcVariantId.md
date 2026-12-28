@@ -78,7 +78,7 @@ port always does, with these defaults.
 
 ## Used on
 
-[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MartensiteVariants](MartensiteVariants_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MartensiteVariants](MartensiteVariants_py.html)
 
 MATLAB's [calcVariantId](calcVariantId.html)
 

@@ -96,7 +96,7 @@ boundary.
 ## Members
 
 | [clusterPhase](gbcFMC.clusterPhase_py.html) | FMC on the pixels isP of one phase over the pair list (ip, jp) within them |
-| [evaluate](gbcFMC.evaluate_py.html) | 1 for every pair of pixels i, j that FMC puts into one cluster, 0 otherwise, each indexed phase clustered on its own |
+| [evaluate](gbcFMC.evaluate_py.html) | 1 for every pair of pixels i, j that FMC puts into one cluster, 0 otherwise, each indexed phase clustered on its own over the pixels its pairs reach |
 | [gbcFMC](gbcFMC.gbcFMC_py.html) | the grain boundary criterion of fast multiscale clustering |
 | [setMinPixel](gbcFMC.setMinPixel_py.html) | the same criterion with another smallest region left standing |
 

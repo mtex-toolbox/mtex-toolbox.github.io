@@ -79,9 +79,9 @@ with open(fname) as f:
 
 ```text
    phi1     Phi     phi2
-221.124 130.657  354.392
-27.6632 45.0301  257.977
-210.114 119.853  339.024
+216.368 131.572  115.406
+185.581 146.995  331.612
+ 28.014 43.3759  256.868
 ```
 
 ## Other Conventions and Units
@@ -98,10 +98,10 @@ with open(fname) as f:
 ```
 
 ```text
-  alpha     beta    gamma
-2.28855   2.2804  1.47292
- 5.1952 0.785923  6.07335
-2.09639  2.09184   1.2047
+  alpha     beta   gamma
+2.20554  2.29636 3.58501
+1.66821  2.56555 1.07532
+5.20133 0.757052 6.05399
 ```
 
 The new header and values describe the same orientations in a different convention and
@@ -121,9 +121,9 @@ with open(fname) as f:
 ```
 
 ```text
-           a          b           c           d
-     0.12731     0.3604   -0.834194   -0.397523
-   -0.736014  -0.162781   -0.346604    0.558257
+          a          b          c           d
+  -0.397769   0.580346   0.703546    0.100009
+ -0.0561629   0.280088  -0.916986   -0.278449
 ```
 
 MTEX writes the scalar component first, in the order `a`, `b`, `c`, `d`. Other programs
@@ -149,8 +149,8 @@ with open(fname) as f:
 
 ```text
    phi1     Phi     phi2   angle weight
-221.124 130.657  354.392  66.936   0.01
-27.6632 45.0301  257.977 63.2557   0.01
+216.368 131.572  115.406 62.6202   0.01
+185.581 146.995  331.612 47.0214   0.01
 ```
 
 The preview shows that `angle` and `weight` remain aligned with the Euler angles on each
@@ -179,8 +179,8 @@ texture exported by MTEX
 
 
 B 100
- 221.12  130.66  354.39   0.0100000
-  27.66   45.03  257.98   0.0100000
+ 216.37  131.57  115.41   0.0100000
+ 185.58  147.00  331.61   0.0100000
 ```
 
 The line `B 100` identifies Bunge angles and the 100 orientations. The following rows
@@ -209,8 +209,8 @@ texture exported by MTEX
 
 
 B 100
- 221.12  130.66  354.39   0.0001980
-  27.66   45.03  257.98   0.0003960
+ 216.37  131.57  115.41   0.0001980
+ 185.58  147.00  331.61   0.0003960
 1.0000
 ```
 

@@ -95,7 +95,7 @@ RGB colours: [[1.    0.01  0.   ]
 
 ## Used on
 
-[QuasiCrystals](QuasiCrystals_py.html), [EBSDIPFMap](EBSDIPFMap_py.html), [EBSDPerceptualKey](EBSDPerceptualKey_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [GND](GND_py.html)
+[QuasiCrystals](QuasiCrystals_py.html), [EBSDIPFMap](EBSDIPFMap_py.html), [EBSDPerceptualKey](EBSDPerceptualKey_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html)
 
 MATLAB's [ipfHSVKey_index](ipfHSVKey_index.html)
 

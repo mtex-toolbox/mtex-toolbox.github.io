@@ -36,7 +36,7 @@ orientation.KurdjumovSachs(csG, csA)
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [OrientationRelationshipFit](OrientationRelationshipFit_py.html), [PhaseTransitions](PhaseTransitions_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MaParentGrainRegion](MaParentGrainRegion_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html), [OrientationRelationshipFit](OrientationRelationshipFit_py.html), [PhaseTransitions](PhaseTransitions_py.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/standardorientations.py#L72">source</a></font>
 {% endraw %}

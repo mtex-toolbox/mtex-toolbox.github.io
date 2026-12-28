@@ -100,10 +100,10 @@ the largest phase id.
 
 The pixel counts of the parts add up, the mean orientation is their mean weighted by the
 pixels (MATLAB's calcMeanOrientation, always done here) and GOS their weighted mean. The
-boundary between the parts becomes inner boundary. The merged grains carry the ids of their
-parts as childId, and the grains passed get parentId, the id of the merged grain each went
-into, which MATLAB returns as a second output. MATLAB's merge at a triple point list,
-grains.merge(tP), is not provided.
+boundary between the parts is removed, the inner boundary the parts had stays with the merged
+grain. The merged grains carry the ids of their parts as childId, and the grains passed get
+parentId, the id of the merged grain each went into, which MATLAB returns as a second output.
+MATLAB's merge at a triple point list, grains.merge(tP), is not provided.
 
 ## Input
 
@@ -170,10 +170,6 @@ Total pixel count preserved: True
 ## See also
 
 [grain2d.isInclusion](grain2d.isInclusion_py.html), [grain2d.neighbors](grain2d.neighbors_py.html), [calcGrains](EBSD.calcGrains_py.html), [GrainMerge](GrainMerge_py.html), [parentGrainReconstructor](parentGrainReconstructor_index_py.html)
-
-## Used on
-
-[LowLevelParentGrainReconstruction](LowLevelParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html)
 
 MATLAB's [grain2d.merge](grain2d.merge.html)
 

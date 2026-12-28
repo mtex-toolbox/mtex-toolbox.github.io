@@ -131,5 +131,5 @@ Cached file extension: ctf
 
 MATLAB's [mtexdata](mtexdata.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/sampledata.py#L182">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/sampledata.py#L192">source</a></font>
 {% endraw %}

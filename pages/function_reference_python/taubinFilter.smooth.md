@@ -24,5 +24,5 @@ taubinFilter.smooth(self, V, net, h, project=_keep)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L206">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L215">source</a></font>
 {% endraw %}

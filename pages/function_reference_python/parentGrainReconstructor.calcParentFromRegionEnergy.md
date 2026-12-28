@@ -137,12 +137,17 @@ angle. mergeSimilar merges them into domains.
 
 ## References
 
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
 - H. Isack, Y. Boykov, Energy-based geometric multi-model fitting, International Journal of Computer Vision 97 (2012) 123-147
 - Y. Boykov, O. Veksler, R. Zabih, Fast approximate energy minimization via graph cuts, IEEE Transactions on Pattern Analysis and Machine Intelligence 23 (2001) 1222-1239
 
 ## See also
 
 [parentGrainReconstructor.calcParentFromNeighborEnergy](parentGrainReconstructor.calcParentFromNeighborEnergy_py.html), [parentGrainReconstructor.calcTwinPixels](parentGrainReconstructor.calcTwinPixels_py.html), [parentGrainReconstructor.mergeSimilar](parentGrainReconstructor.mergeSimilar_py.html), [parentGrainReconstructor.calcEnergyReliability](parentGrainReconstructor.calcEnergyReliability_py.html)
+
+## Used on
+
+[MaParentGrainRegion](MaParentGrainRegion_py.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L41">source</a></font>
 {% endraw %}

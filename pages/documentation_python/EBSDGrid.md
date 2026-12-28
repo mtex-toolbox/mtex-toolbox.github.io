@@ -676,9 +676,9 @@ grain2d (y↑→x)
   size: 24
   Phase  Grains            Mineral     Color         Symmetry  Crystal reference frame
   1      15 (1943 pixels)  Forsterite  LightSkyBlue  mmm       Forsterite
-  2      3 (284 pixels)    Enstatite   DarkSeaGreen  mmm       Enstatite
+  2      3 (283 pixels)    Enstatite   DarkSeaGreen  mmm       Enstatite
   3      6 (240 pixels)    Diopside    Goldenrod     12/m1     Diopside
-  boundary segments: 1177, inner: 27, triple points: 23
+  boundary segments: 1160, inner: 26, triple points: 22
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDGrid-35.png"></center>

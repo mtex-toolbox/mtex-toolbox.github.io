@@ -192,7 +192,7 @@ fitKS
 3.9373
 ```
 
-The ideal KS relationship has a mean deviation of 3.93 degrees from the measured rotations.
+The ideal KS relationship has a mean deviation of 3.94 degrees from the measured rotations.
 
 ## Fit the orientation relationship from a known parent
 
@@ -267,7 +267,7 @@ misorientation (Austenite → Ferrite, bcc)
 ```
 
 The OR computed only from child-to-child misorientations fits the measured parent-to-child
-rotations with a mean deviation of 2.49 degrees. It fits about as well as the robust mean.
+rotations with a mean deviation of 2.53 degrees. It fits about as well as the robust mean.
 
 This agreement is the important check before the OR is used for classification.
 
@@ -423,7 +423,6 @@ plot(grains['Fe'], bainColor)
 
 ## Next
 
-Continue with [Parent Beta Reconstruction](TiBetaReconstruction_py.html) to use a fitted
-orientation relationship and variant consistency to recover a parent-grain map when only
-the child phase remains.
+Continue with [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) to recover
+the parent grains of a steel in which only the child phase remains.
 {% endraw %}

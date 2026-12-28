@@ -23,9 +23,5 @@ grain2d.cs2phaseId(self, CS)
 
 </div>
 
-## Used on
-
-[TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
-
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/grains.py#L199">source</a></font>
 {% endraw %}

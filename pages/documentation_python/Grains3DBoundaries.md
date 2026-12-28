@@ -214,7 +214,7 @@ print(boundaryAreaDensity)
 ```
 
 ```text
-0.8950311454765564
+0.8422676432793769
 ```
 
 The unit is inverse length. This value uses all internal contacts and the full
@@ -236,7 +236,7 @@ print(lowAngleAreaFraction)
 ```
 
 ```text
-0.0294110274914688
+0.02921802537286299
 ```
 
 A low-angle fraction alone does not establish a connected boundary path. Connectivity

@@ -413,4 +413,4 @@ plotPF(childVariants, Miller([[1, 0, -1, 0], [1, 1, -2, 0], [0, 0, 0, 1]], CS_He
 # whole distribution of misorientations, represented as a density rather than a list, is
 # the [Misorientation Distribution Function](https://mtex-toolbox.github.io/MisorientationDistributionFunction_py.html).
 # Applying a parent-to-child relationship throughout a map leads to
-# [Parent Grain Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction.html).
+# [Parent Grain Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html).

@@ -97,6 +97,10 @@ point iteration; here the first argument is the smoothing length.
 
 | [l1TVFilter](l1TVFilter.l1TVFilter_py.html) | the total variation filter of the orientations of a map, absolute in the data term and in the differences between neighbours, which smooths noise and keeps sharp steps |
 
+## Used on
+
+[EBSDDenoising](EBSDDenoising_py.html), [EBSDFilling](EBSDFilling_py.html), [EBSDGROD](EBSDGROD_py.html), [EBSDKAM](EBSDKAM_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [GrainReconstructionDeformed](GrainReconstructionDeformed_py.html), [GND](GND_py.html), [WBV](WBV_py.html)
+
 MATLAB's [l1TVFilter_index](l1TVFilter_index.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/filters/variational.py#L88">source</a></font>

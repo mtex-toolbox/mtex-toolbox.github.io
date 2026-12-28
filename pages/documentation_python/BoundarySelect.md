@@ -163,21 +163,22 @@ above.
 ## By grain
 
 A boundary list is also available from the grains it belongs to. This is how to ask for
-the boundary of one grain or of a grain selection. Here `grains[70]` means the 71st
-grain in the current list, not necessarily a grain whose ID is 71;
+the boundary of one grain or of a grain selection. Here `grains[17]` means the 18th
+grain in the current list, not necessarily a grain whose ID is 18;
 [Selecting Grains](SelectingGrains_py.html) explains the distinction between list position
 and grain ID.
 
 ```python
-grains[70].boundary
+grains[17].boundary
 ```
 
 ```text
 grainBoundary (y↑→x)
-  size: 28 segments, 1 chains
+  size: 43 segments, 1 chains
   segments   length   mineral 1  mineral 2
-        21  1552 µm  Forsterite  Enstatite
-         7   560 µm   Enstatite  Enstatite
+        35  3065 µm  Forsterite  Enstatite
+         3   294 µm   Enstatite  Enstatite
+         5   452 µm   Enstatite   Diopside
 ```
 
 ---
@@ -185,7 +186,7 @@ grainBoundary (y↑→x)
 ```python
 plot(ebsd)
 hold(True)
-plot(grains[70].boundary, lineWidth=4, lineColor='DarkBlue')
+plot(grains[17].boundary, lineWidth=4, lineColor='DarkBlue')
 hold(False)
 ```
 
@@ -300,5 +301,6 @@ writes the grain of every measurement into the map it was given, so MATLAB's
 `[grains, ebsd] = calcGrains(ebsd, ...)` is one assignment here; as there, a not indexed
 measurement inside a grain takes its phase without an orientation. The grains are
 numbered along x first where MATLAB numbers them along y first, so MATLAB's `grains(47)`,
-the diopside grain with 23 forsterite and 7 enstatite segments, is `grains[70]` here.
+the enstatite grain with 35 forsterite, 3 enstatite and 5 diopside segments, is
+`grains[17]` here.
 {% endraw %}

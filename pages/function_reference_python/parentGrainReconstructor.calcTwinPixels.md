@@ -20,6 +20,23 @@ calcTwinPixels
 
 ```python
 job.calcParentFromRegionEnergy(twin=CSL(3, job.csParent)); job.calcTwinPixels()
+```
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
+job.calcTwinPixels(alpha=12)
+```
+
+The alpha of calcGrains.
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
 parentEBSD = job.calcParentEBSD()
 grains, parentEBSD = job.calcParentGrainsPixel()
 ```
@@ -48,7 +65,8 @@ expansion moves, one minimal cut over all families per member.
 A child grain whose pixels take different members is cut along them, and every piece takes the
 host of the grain turned to its member as parent orientation. The pieces are the child grains of
 the job from then on, with new ids, in job.grains, job.grainsPrior and job.ebsdPrior, and
-job.revert does not join them. Run it before the grains are merged.
+job.revert does not join them. Run it before the grains are merged. The outlines of all grains are
+drawn anew, so it takes the keywords of the calcGrains the grains are from, alpha above all.
 
 ## Input
 
@@ -62,7 +80,6 @@ job.revert does not join them. Run it before the grains are merged.
 | `penalty` | `0.5` | the cost per pixel of a member that no near child grain carries (0.5) |
 | `traceWeight` | `0.125` | the cost of a host-twin boundary along the trace, relative to lambda (1/8) |
 | `scale` | `1` | the scale k of the misfit after the neighbour energy (1); after the region energy the scale it measured |
-| `alpha` |  | as in the calcGrains the grains are from, since the outlines of all grains are drawn anew (3.1), as every other option of it |
 
 ## Output
 
@@ -72,6 +89,7 @@ job.revert does not join them. Run it before the grains are merged.
 
 ## References
 
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
 - Y. Boykov, O. Veksler, R. Zabih, Fast approximate energy minimization via graph cuts, IEEE Transactions on Pattern Analysis and Machine Intelligence 23 (2001) 1222-1239
 - Y. Boykov, V. Kolmogorov, Computing geodesics and minimal surfaces via graph cuts, ICCV 2003
 
@@ -79,5 +97,9 @@ job.revert does not join them. Run it before the grains are merged.
 
 [parentGrainReconstructor.calcParentFromRegionEnergy](parentGrainReconstructor.calcParentFromRegionEnergy_py.html), [parentGrainReconstructor.calcParentFromNeighborEnergy](parentGrainReconstructor.calcParentFromNeighborEnergy_py.html), [parentGrainReconstructor.calcParentEBSD](parentGrainReconstructor.calcParentEBSD_py.html), [parentGrainReconstructor.calcParentGrainsPixel](parentGrainReconstructor.calcParentGrainsPixel_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L203">source</a></font>
+## Used on
+
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MaParentGrainRegion](MaParentGrainRegion_py.html)
+
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L204">source</a></font>
 {% endraw %}

@@ -171,8 +171,8 @@ round2Miller(moriMean)
 (11̅01̅) || (101̅1)   [01̅11] || [1̅101]  0.63°
 ```
 
-The fit is within half a degree. Use those low-index correspondences to define the ideal
-relationship without the small experimental deviation of the measured mean.
+The fit is within two thirds of a degree. Use those low-index correspondences to define
+the ideal relationship without the small experimental deviation of the measured mean.
 
 ```python
 twinning = orientation.map(Miller(1, -1, 0, 1, CS), Miller(1, 0, -1, -1, CS),

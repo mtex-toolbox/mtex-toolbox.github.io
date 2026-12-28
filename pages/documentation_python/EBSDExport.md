@@ -155,7 +155,7 @@ The HDF5 exporter instead copies the file from which the map was imported and pa
 the changed values into that copy. The output remains in the vendor's layout.
 
     ebsd = EBSD.load('myfile.h5oina')
-    ebsd = smooth(ebsd, halfQuadraticFilter())
+    ebsd = smooth(ebsd, l1TVFilter())
 
     # copy myfile.h5oina and replace its orientations
     export(ebsd, 'denoised.h5oina')

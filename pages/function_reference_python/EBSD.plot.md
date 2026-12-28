@@ -170,5 +170,5 @@ every other keyword goes to the matplotlib artist.
 
 MATLAB's [EBSD.plot](EBSD.plot.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L423">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L439">source</a></font>
 {% endraw %}

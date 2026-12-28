@@ -70,7 +70,7 @@ the indices are told apart.
 
 ## Used on
 
-[OrientationFibre](OrientationFibre_py.html), [OrientationStandard](OrientationStandard_py.html), [ClusterDemo](ClusterDemo_py.html), [DensityEstimation](DensityEstimation_py.html), [RandomSampling](RandomSampling_py.html), [GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MartensiteVariants](MartensiteVariants_py.html), [ParentChildVariants](ParentChildVariants_py.html), [SO3FunConcept](SO3FunConcept_py.html)
+[OrientationFibre](OrientationFibre_py.html), [OrientationStandard](OrientationStandard_py.html), [ClusterDemo](ClusterDemo_py.html), [DensityEstimation](DensityEstimation_py.html), [RandomSampling](RandomSampling_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MartensiteVariants](MartensiteVariants_py.html), [ParentChildVariants](ParentChildVariants_py.html), [SO3FunConcept](SO3FunConcept_py.html)
 
 MATLAB's [ind2color](ind2color.html)
 

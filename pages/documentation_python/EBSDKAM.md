@@ -7,8 +7,7 @@ toc: false
 search: exclude
 lang: python
 counterpart: EBSDKAM.html
-status: Written
-note: 'This page is not yet compared with the MATLAB page.'
+status: Checked
 ---
 {% raw %}
 <font size="2"><a href="python_scripts/EBSDKAM.py" download>download as script</a> · <a href="https://github.com/mtex-toolbox/pymtex/blob/main/docs/pages/EBSDAnalysis/EBSDKAM.py">edit page</a></font>
@@ -57,10 +56,7 @@ grains = calcGrains(ebsd, minPixel=8)
 grains = smoothBoundary(grains)
 
 # plot the indexed orientations and reconstructed grain boundaries
-ebsdIndexed = ebsd['indexed']
-ipfKey = ipfColorKey(ebsdIndexed.CS)
-ipfColor = ipfKey.orientation2color(ebsdIndexed.orientations)
-plot(ebsdIndexed, ipfColor)
+plot(ebsd['indexed'], ipfDirection=zvector)
 hold(True)
 plot(grains.boundary, lineWidth=1.5)
 hold(False)
@@ -98,11 +94,11 @@ Default KAM median: 0.60 degree; maximum: 24.6 degree
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDKAM-4.png"></center>
 
-The median is 0.60°. The colour range makes the network of large values inside the
-grains stand out as red lines. These are abrupt internal orientation changes associated
-with subgrain boundaries and other local dislocation structures. They are more than an
-order of magnitude above the background, so the weaker variation receives little colour
-contrast.
+The median is 0.60° and the maximum is 24.6°. The colour range makes the network of
+large values inside the grains stand out as red lines. These are abrupt internal
+orientation changes associated with subgrain boundaries and other local dislocation
+structures. They are more than an order of magnitude above the background, so the
+weaker variation receives little colour contrast.
 
 Measurements whose phase is `notIndexed` have no usable orientation and therefore no
 KAM. MTEX also excludes a neighbour in a different phase.
@@ -187,8 +183,8 @@ assumptions and alternatives.
 
 ```python
 # choose a total variation filter
-F = halfQuadraticFilter()
-F.alpha = 0.5
+F = l1TVFilter()
+F.alpha = 0.42
 
 # denoise within the reconstructed grains and fill missing lattice sites
 ebsdS = smooth(ebsd, F, grains)
@@ -208,13 +204,13 @@ hold(False)
 ```
 
 ```text
-Denoised first-order KAM median: 0.21 degree
+Denoised first-order KAM median: 0.26 degree
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/EBSDKAM-7.png"></center>
 
 For this example, this is the map to use when examining weak continuous structure. Its
-median is 0.21°, less than half the 0.59° obtained with thresholding alone. The surviving
+median is 0.26°, less than half the 0.59° obtained with thresholding alone. The surviving
 features run continuously through the grains rather than appearing as isolated pixels,
 which is consistent with local deformation structures.
 

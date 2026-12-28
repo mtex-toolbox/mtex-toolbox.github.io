@@ -44,7 +44,7 @@ colour is NaN above thresholdAngle. Without a reference the identity is the refe
 
 ## Used on
 
-[EBSDDenoising](EBSDDenoising_py.html), [EBSDFilling](EBSDFilling_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [Grain_dispersion_axes](Grain_dispersion_axes_py.html), [LowLevelParentGrainReconstruction](LowLevelParentGrainReconstruction_py.html), [GND](GND_py.html)
+[EBSDDenoising](EBSDDenoising_py.html), [EBSDFilling](EBSDFilling_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [Grain_dispersion_axes](Grain_dispersion_axes_py.html), [GND](GND_py.html)
 
 MATLAB's [axisAngleColorKey](axisAngleColorKey.html)
 

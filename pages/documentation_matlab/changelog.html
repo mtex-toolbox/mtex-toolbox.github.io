@@ -100,7 +100,7 @@ job.calcTwinPixels
 parentEBSD = job.calcParentEBSD
 {% endhighlight %}
 <p>
-<a href="MaParentGrainReconstruction.html">Martensite Parent Grain Reconstruction</a> explains the method on a martensite map.</p>
+<a href="MaParentGrainReconstruction.html">Martensite Parent Grain Reconstruction</a> explains the method on a martensite map. This and the next method are introduced in R. Hielscher, Parent grain reconstruction by energy minimisation, <i>arXiv</i> (2026).</p>
 <p>
 <b>Parent grains with one host orientation</b>
 </p>
@@ -136,6 +136,9 @@ job.calcEnergyReliability
 <div>
 <ul>
 <li>Oxford <code class="language-plaintext highlighter-rouge">.h5oina</code> phases stored without a valid space group take their stored Laue class, so titanium maps import as 6/mmm</li>
+<li>HDF5 files with ten or more phases give every pixel its own phase; the phases from the second on were interchanged</li>
+<li>MTEX warns if the header of an Oxford <code class="language-plaintext highlighter-rouge">.h5oina</code> file states an EBSD camera that is turned against the tilt axis of the specimen. The Euler angles of such a file, e.g. <code class="language-plaintext highlighter-rouge">copper29.h5oina</code>, may be turned against the map; see <a href="EBSDVendors.html">EBSD Vendors</a>
+</li>
 <li>EDAX HDF5 maps with unmeasured pixels load as hexagonal maps. <code class="language-plaintext highlighter-rouge">ebsd.opt.unplaced</code> counts the left out pixels</li>
 <li>EMSphInx phases without a material name are named after their master pattern file, e.g. <code class="language-plaintext highlighter-rouge">Fe(alpha-iron)</code>
 </li>
@@ -165,6 +168,10 @@ job.calcEnergyReliability
 <b>Documentation</b>
 </p>
 <p>The help texts of 127 functions and classes have a summary and a Syntax section, and the function reference lists every class.</p>
+<p>
+<b>License</b>
+</p>
+<p>MTEX is now licensed under the GNU General Public License, version 3 or any later version. Earlier releases keep version 2.</p>
 <p>
 <b>Changes that may affect existing scripts</b>
 </p>

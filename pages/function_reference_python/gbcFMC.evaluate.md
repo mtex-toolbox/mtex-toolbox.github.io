@@ -12,7 +12,8 @@ status: Reference
 A method of [gbcFMC](gbcFMC_index_py.html).
 
 1 for every pair of pixels i, j that FMC puts into one cluster, 0 otherwise, each indexed phase
-clustered on its own; the pairs within a not indexed phase are always connected
+clustered on its own over the pixels its pairs reach; the pairs within a not indexed phase are
+always connected
 
 ## Syntax
 
@@ -24,5 +25,5 @@ gbcFMC.evaluate(self, ebsd, i, j)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/criteria/fmc.py#L93">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/criteria/fmc.py#L92">source</a></font>
 {% endraw %}

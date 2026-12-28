@@ -118,5 +118,5 @@ into a map of their own.
 
 [grain2d.plot](grain2d.plot_py.html), [EBSD.plot](EBSD.plot_py.html), [Annotations](Annotations_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L1088">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/plotting/mapplot.py#L1105">source</a></font>
 {% endraw %}

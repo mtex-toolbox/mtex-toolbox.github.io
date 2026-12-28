@@ -54,10 +54,7 @@ crystal direction parallel to specimen $$y$$. The boundaries provide the
 spatial context for the orientation changes used below.
 
 ```python
-ipfKey = ipfHSVKey(ebsd)
-ipfKey.ipfDirection = yvector
-
-plot(ebsd, ipfKey.orientation2color(ebsd.orientations), refFrame='on', figSize='medium')
+plot(ebsd, ipfDirection=yvector, refFrame='on', figSize='medium')
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -87,12 +84,13 @@ hold(False)
 
 <center class="mtex-figure"><img class="inline" src="figures/python/GND-5.png"></center>
 
-The pixel-scale color speckle is the symptom to notice. A
-`halfQuadraticFilter` reduces that noise while the `fill` option uses the
-grain partition to prevent smoothing across grain boundaries.
+The pixel-scale color speckle is the symptom to notice. A `l1TVFilter`
+reduces that noise. It smooths each grain separately, so no orientation is
+carried across a grain boundary.
 
 ```python
-F = halfQuadraticFilter()
+F = l1TVFilter()
+F.alpha = 1.25
 ebsd = smooth(ebsd, F, grains)
 
 axisKey.oriRef = grains['id', ebsd['indexed'].grainId].meanOrientation
@@ -188,9 +186,9 @@ curvatureTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
   *10^-4
-  -0.7806  -5.0575  NaN
-  -0.5592  -5.8777  NaN
-   2.0435  -1.9118  NaN
+  0.6915  -2.1374  NaN
+   1.049  -5.7579  NaN
+  6.5372  -2.1964  NaN
 ```
 
 ```python
@@ -256,9 +254,9 @@ dislocationDensityTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
   *10^-4
-      NaN  -0.5592   2.0435
-  -5.0575      NaN  -1.9118
-      NaN      NaN   6.6583
+      NaN  1.049   6.5372
+  -2.1374    NaN  -2.1964
+      NaN    NaN   5.0664
 ```
 
 This tensor remains incomplete because the map contains no derivative
@@ -342,9 +340,10 @@ alphaFitted[2, 1]
 dislocationDensityTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
-  0  0  0
-  0  0  0
-  0  0  0
+  *10^-4
+   6.2116    1.049   6.5372
+  -2.1374  -0.2378  -2.1964
+   1.4039  -0.3833   5.0664
 ```
 
 ```python
@@ -356,9 +355,9 @@ dislocationDensityTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
   *10^-4
-      NaN  -0.5592   2.0435
-  -5.0575      NaN  -1.9118
-      NaN      NaN   6.6583
+      NaN  1.049   6.5372
+  -2.1374    NaN  -2.1964
+      NaN    NaN   5.0664
 ```
 
 The fitted tensor is complete because the chosen dislocation population
@@ -385,9 +384,10 @@ kappaFitted[2, 1]
 curvatureTensor (y←↑x)
   unit: 1/um
   rank: 2 (3 × 3)
-  0  0  0
-  0  0  0
-  0  0  0
+  *10^-4
+  0.6915  -2.1374   1.4039
+   1.049  -5.7579  -0.3833
+  6.5372  -2.1964  -0.4537
 ```
 
 ```python

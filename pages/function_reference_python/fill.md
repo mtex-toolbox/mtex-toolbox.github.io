@@ -45,7 +45,7 @@ fill(x, *args, **kwargs)
 
 ## Used on
 
-[EBSDFilling](EBSDFilling_py.html)
+[EBSDFilling](EBSDFilling_py.html), [GrainReconstruction](GrainReconstruction_py.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/funcs.py#L136">source</a></font>
 {% endraw %}

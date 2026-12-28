@@ -64,5 +64,9 @@ parentGrainReconstructor.calcEnergyReliability(job)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L351">source</a></font>
+## Used on
+
+[MaParentGrainRegion](MaParentGrainRegion_py.html)
+
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L353">source</a></font>
 {% endraw %}

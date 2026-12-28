@@ -40,10 +40,7 @@ grains = smoothBoundary(grains)
 # spatial context for the orientation changes used below.
 
 # %%
-ipfKey = ipfHSVKey(ebsd)
-ipfKey.ipfDirection = yvector
-
-plot(ebsd, ipfKey.orientation2color(ebsd.orientations), refFrame='on', figSize='medium')
+plot(ebsd, ipfDirection=yvector, refFrame='on', figSize='medium')
 hold(True)
 plot(grains.boundary, lineWidth=2)
 hold(False)
@@ -70,12 +67,13 @@ plot(grains.boundary, lineWidth=2)
 hold(False)
 
 # %% [markdown]
-# The pixel-scale color speckle is the symptom to notice. A
-# `halfQuadraticFilter` reduces that noise while the `fill` option uses the
-# grain partition to prevent smoothing across grain boundaries.
+# The pixel-scale color speckle is the symptom to notice. A `l1TVFilter`
+# reduces that noise. It smooths each grain separately, so no orientation is
+# carried across a grain boundary.
 
 # %%
-F = halfQuadraticFilter()
+F = l1TVFilter()
+F.alpha = 1.25
 ebsd = smooth(ebsd, F, grains)
 
 axisKey.oriRef = grains['id', ebsd['indexed'].grainId].meanOrientation

@@ -62,7 +62,7 @@ graph and the votes are removed; the job is changed in place.
 
 ## See also
 
-[parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [parentGrainReconstructor.calcParentFromGraph](parentGrainReconstructor.calcParentFromGraph_py.html), [calcParent](calcParent_py.html), [GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
+[parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [parentGrainReconstructor.calcParentFromGraph](parentGrainReconstructor.calcParentFromGraph_py.html), [calcParent](calcParent_py.html)
 
 MATLAB's [parentGrainReconstructor.mergeByGraph](parentGrainReconstructor.mergeByGraph.html)
 

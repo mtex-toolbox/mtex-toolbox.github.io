@@ -294,7 +294,7 @@ print([grains.volume.sum(), grainsS.volume.sum()])
 ```
 
 ```text
-[0.097038, 0.09623653655548427]
+[0.097038, 0.09624653947155423]
 ```
 
 The compactness measure responds as it should: the surfaces lost their steps, and the

@@ -27,7 +27,7 @@ grain2d.findByLocation(self, xy)
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 MATLAB's [grain2d.findByLocation](grain2d.findByLocation.html)
 

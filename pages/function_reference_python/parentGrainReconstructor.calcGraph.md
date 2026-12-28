@@ -69,11 +69,7 @@ child boundaries are both used unless one of them is asked for. The job is chang
 
 ## See also
 
-[parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [parentGrainReconstructor.calcGBFit](parentGrainReconstructor.calcGBFit_py.html), [parentGrainReconstructor.calcVariantGraph](parentGrainReconstructor.calcVariantGraph_py.html), [GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
-
-## Used on
-
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
+[parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [parentGrainReconstructor.calcGBFit](parentGrainReconstructor.calcGBFit_py.html), [parentGrainReconstructor.calcVariantGraph](parentGrainReconstructor.calcVariantGraph_py.html)
 
 MATLAB's [parentGrainReconstructor.calcGraph](parentGrainReconstructor.calcGraph.html)
 

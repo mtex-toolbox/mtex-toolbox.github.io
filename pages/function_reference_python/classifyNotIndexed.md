@@ -57,6 +57,7 @@ of the crack.
 | `threshold` | `None` | the same as angle, which it replaces when given |
 | `criterion` | `None` | a grainBoundaryCriterion instead of the angle |
 | `kinds` | `None` | a kind per pixel replacing the computed kind of every part it covers |
+| `minPixel` | `1` | the grains below it are culled first, as calcGrains culls them, which takes a reconstruction; the other keywords of calcGrains go to it |
 
 ## Output
 
@@ -71,5 +72,5 @@ of the crack.
 
 [GrainReconstructionCracks](GrainReconstructionCracks_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/calcgrains.py#L108">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/calcgrains.py#L112">source</a></font>
 {% endraw %}

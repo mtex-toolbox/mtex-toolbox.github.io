@@ -113,7 +113,7 @@ hold(False)
 # %% [markdown]
 # ## How much of the network is Sigma 3
 #
-# The summary reports 8,350 iron--iron segments. Of these, 3,116, or 37.3 percent, lie
+# The summary reports 8,451 iron--iron segments. Of these, 3,115, or 36.9 percent, lie
 # within 3 degrees of $\Sigma 3$. The gold segments are not scattered randomly: many
 # continue along complete runs from one triple point to the next.
 #
@@ -150,7 +150,7 @@ hold(False)
 # %% [markdown]
 # ## What the selected triple points mean
 #
-# The map contains 84 such points. Many mark where a twin lamella ends against another
+# The map contains 83 such points. Many mark where a twin lamella ends against another
 # boundary. Their number is one measure of how strongly twinned a material is, although it
 # does not describe network connectivity by itself.
 
@@ -178,7 +178,7 @@ hold(False)
 # %% [markdown]
 # ## What merging changes
 #
-# The merge reduces 885 reconstructed grains to 413 groups. Many white outlines enclose
+# The merge reduces 841 reconstructed grains to 406 groups. Many white outlines enclose
 # several coloured grains; those regions were one grain before it twinned.
 #
 # Merging records which grains belong together, but it does not identify which child was
@@ -212,9 +212,9 @@ hold(False)
 # %% [markdown]
 # ## What the other relationships contribute
 #
-# In the order $\Sigma 5$, $\Sigma 7$, $\Sigma 9$, and $\Sigma 11$, the output gives 19,
-# 19, 283, and 102 segments. Thus, $\Sigma 9$ and $\Sigma 11$ account for 3.4 and 1.2
-# percent of the network, while $\Sigma 5$ and $\Sigma 7$ together contribute 38 segments.
+# In the order $\Sigma 5$, $\Sigma 7$, $\Sigma 9$, and $\Sigma 11$, the output gives 20,
+# 21, 291, and 112 segments. Thus, $\Sigma 9$ and $\Sigma 11$ account for 3.4 and 1.3
+# percent of the network, while $\Sigma 5$ and $\Sigma 7$ together contribute 41 segments.
 #
 # These colours occur mainly in short pieces rather than along complete boundaries. The
 # prominence of $\Sigma 9$ is not accidental: when two different $\Sigma 3$ twin variants
@@ -329,7 +329,7 @@ peakAxes
 # %% [markdown]
 # ## Read the strongest maximum
 #
-# The first maximum is 47.9 multiples of a random distribution (mrd), at 60.0 degrees about
+# The first maximum is 47.3 multiples of a random distribution (mrd), at 60.0 degrees about
 # a member of the $\langle 111 \rangle$ family. It is the $\Sigma 3$ twin relationship.
 
 # %% [markdown]
@@ -349,7 +349,7 @@ sigma9WithinTwoDegrees
 # %% [markdown]
 # ## Compare the direct segment fractions
 #
-# Within 2 degrees, 35.66 percent of the segments are $\Sigma 3$, compared with 2.07
+# Within 2 degrees, 35.19 percent of the segments are $\Sigma 3$, compared with 2.09
 # percent for $\Sigma 9$. These are segment fractions, not equal votes from neighbouring
 # grain pairs.
 
@@ -377,7 +377,7 @@ plt.ylabel('mrd')
 # %% [markdown]
 # ## Read the low-index-axis profiles
 #
-# The [111] curve rises to a sharp peak of 47.9 mrd at 60 degrees. The [101] curve stays
+# The [111] curve rises to a sharp peak of 47.3 mrd at 60 degrees. The [101] curve stays
 # below 3.3 mrd, and the [100] curve stays below 1 mrd. One misorientation dominates this
 # material, and it is the twin.
 
@@ -401,8 +401,8 @@ sigma3MRD
 # %% [markdown]
 # ## Compare the two density values
 #
-# The chosen misorientation has density 1.80 mrd, close to the random baseline. The
-# $\Sigma 3$ relationship has density 47.9 mrd, about 48 times the random baseline.
+# The chosen misorientation has density 1.83 mrd, close to the random baseline. The
+# $\Sigma 3$ relationship has density 47.3 mrd, about 47 times the random baseline.
 
 # %% [markdown]
 # ## References

@@ -67,10 +67,10 @@ boundaryCounts =
   1x4 table
     grainBoundarySegments    innerBoundarySegments    strictLowAngleSegments    innerSegmentsAboveHighAngle
     _____________________    _____________________    ______________________    ___________________________
-            7931                     19851                    19613                         238
+            7840                     19849                    19611                         238
 {% endhighlight %}
 <h2 id="4">Draw the subgrain-boundary network</h2>
-<p>The table reports 7,838 boundary segments between grains and 19,850 inner boundary segments. Of the latter, 19,612 satisfy the strict low-angle selection and 238 exceed 10 degrees for the topological reason above. Default boundary smoothing merges the segments of the network, so these are post-smoothing segment counts rather than physical lengths.</p>
+<p>The table reports 7,840 boundary segments between grains and 19,849 inner boundary segments. Of the latter, 19,611 satisfy the strict low-angle selection and 238 exceed 10 degrees for the topological reason above. Default boundary smoothing merges the segments of the network, so these are post-smoothing segment counts rather than physical lengths.</p>
 <p>Drawing the inner boundaries with a transparency that follows their misorientation angle keeps the strongest walls visible and lets the weakest fade out.</p>
 {% highlight matlab %}
 % make stronger low-angle boundaries more opaque
@@ -119,7 +119,7 @@ mtexColorbar('title','mrd')
 <center class="mtex-figure">
 {% include inline_image.html file="SubGrainBoundaries_04.png" %}
 </center>
-<p>The colour scale spans about 0.83 to 1.17 multiples of random distribution (mrd), where 1 is uniform. This ferrite analysis therefore resolves no strong preferred crystal-frame rotation axis. Compare the two clear maxima in the forsterite example of <a href="TiltAndTwistBoundaries.html">Tilt and Twist Boundaries</a>. That page also computes the axes in specimen coordinates and compares them with traces.</p>
+<p>The colour scale spans about 0.83 to 1.19 multiples of random distribution (mrd), where 1 is uniform. This ferrite analysis therefore resolves no strong preferred crystal-frame rotation axis. Compare the two clear maxima in the forsterite example of <a href="TiltAndTwistBoundaries.html">Tilt and Twist Boundaries</a>. That page also computes the axes in specimen coordinates and compares them with traces.</p>
 <p>A nearly uniform result is not proof that the physical axes are random. Most boundaries here are only a few degrees across, where small EBSD orientation errors can cause large axis errors. Interpret low-angle axes as a population and check the acquisition precision.</p>
 <h2 id="11">Networks and isolated segments</h2>
 <p>A wall crossing a grain and a few isolated segments above 1 degree have different physical meanings. <code class="language-plaintext highlighter-rouge">componentSize</code> gives each segment the number of segments in its connected group. Here a dataset-specific cutoff of 50 segments separates larger networks from shorter features.</p>

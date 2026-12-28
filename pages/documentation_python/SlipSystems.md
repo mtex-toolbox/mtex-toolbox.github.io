@@ -253,8 +253,8 @@ ori
 ```text
 orientation (Titanium (Alpha) → y↓→x)
   Bunge Euler angles in degree
-  phi1  Phi  phi2
-   238  113   118
+  phi1   Phi  phi2
+   300  56.8   161
 ```
 
 ```python
@@ -264,8 +264,8 @@ sSSpecimen
 
 ```text
 slipSystem (y↓→x)
-     x     y     z   |  x    y      z
-  1.55  2.57  0.08  -0.17  0.1  -0.08
+      x     y      z   |  x      y     z
+  -2.06  1.43  -1.64  -0.15  -0.09  0.12
 ```
 
 ## References

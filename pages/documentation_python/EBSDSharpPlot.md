@@ -252,7 +252,8 @@ construction follows
 [Thomsen et al. (2017)](https://doi.org/10.1016/j.ultramic.2017.06.021).
 
 ```python
-F = halfQuadraticFilter()
+F = l1TVFilter()
+F.alpha = 1.25
 ebsdS = smooth(ebsd, F, grains)
 indexedS = ebsdS['indexed']
 

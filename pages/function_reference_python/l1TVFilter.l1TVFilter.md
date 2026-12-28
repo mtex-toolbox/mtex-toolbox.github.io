@@ -93,6 +93,10 @@ point iteration; here the first argument is the smoothing length.
 
 [smooth](smooth_py.html), [halfQuadraticFilter](halfQuadraticFilter_index_py.html), [splineFilter](splineFilter_index_py.html), [infimalConvolutionFilter](infimalConvolutionFilter_index_py.html), [EBSDDenoising](EBSDDenoising_py.html)
 
+## Used on
+
+[EBSDDenoising](EBSDDenoising_py.html), [EBSDFilling](EBSDFilling_py.html), [EBSDGROD](EBSDGROD_py.html), [EBSDKAM](EBSDKAM_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [GrainReconstructionDeformed](GrainReconstructionDeformed_py.html), [GND](GND_py.html), [WBV](WBV_py.html)
+
 MATLAB's [l1TVFilter.l1TVFilter](l1TVFilter.l1TVFilter.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/filters/variational.py#L88">source</a></font>

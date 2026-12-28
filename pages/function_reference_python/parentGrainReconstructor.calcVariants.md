@@ -28,7 +28,7 @@ parentGrainReconstructor.calcVariants(self, **options)
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
 
 MATLAB's [parentGrainReconstructor.calcVariants](parentGrainReconstructor.calcVariants.html)
 

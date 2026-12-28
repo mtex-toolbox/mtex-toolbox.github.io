@@ -27,9 +27,11 @@ grains, ebsd = job.calcParentGrainsPixel(maxFit=3.5*degree, alpha=12)
 ## Description
 
 After calcTwinPixels every grain of a family is on its host or on one of its twins. Every pixel
-takes the orientation of that member, and connected pixels within the angle form a parent grain. Pixels whose child orientation fits the relationship worse than
-maxFit (the fit of calcParentEBSD), and parent pixels without orientation, are notIndexed; the
-closing of calcGrains fills them, and straighten draws the boundaries straight through them.
+takes the orientation of that member, and connected pixels within the angle form a parent grain.
+Pixels whose child orientation fits the relationship worse than maxFit (the fit of
+calcParentEBSD), and parent pixels without orientation, are notIndexed; the closing of calcGrains
+fills them, and straighten draws the boundaries straight through them. Every other keyword goes
+to calcGrains, such as alphaCrack or straighten.
 
 ## Input
 
@@ -40,7 +42,9 @@ closing of calcGrains fills them, and straighten draws the boundaries straight t
 | keyword | default | description |
 |---|---|---|
 | `maxFit` | `3.5*degree` | the fit to the relationship above which a pixel is notIndexed (3.5 degree) |
-| `angle, minPixel, alpha` |  | of calcGrains (1 degree, 10, 12); every other keyword goes to calcGrains, alphaCrack or straighten say |
+| `angle` | `1*degree` | the threshold angle of calcGrains (1 degree) |
+| `minPixel` | `10` | the smallest grain of calcGrains (10) |
+| `alpha` | `12` | the closing of calcGrains (12) |
 
 ## Output
 
@@ -51,5 +55,5 @@ closing of calcGrains fills them, and straighten draws the boundaries straight t
 
 [parentGrainReconstructor.calcTwinPixels](parentGrainReconstructor.calcTwinPixels_py.html), [parentGrainReconstructor.calcParentEBSD](parentGrainReconstructor.calcParentEBSD_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L397">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/energyreconstruction.py#L399">source</a></font>
 {% endraw %}

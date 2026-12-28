@@ -33,5 +33,5 @@ the site pair of every face, the sites and the lattice
 | [siteIJ](cellComplex.siteIJ_py.html) | the lattice indices of the sites |
 | [unitCell2d](cellComplex.unitCell2d_py.html) | the corners of one lattice cell in the plane's coordinates |
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L51">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/decomposition.py#L52">source</a></font>
 {% endraw %}

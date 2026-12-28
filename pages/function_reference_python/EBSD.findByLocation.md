@@ -103,7 +103,7 @@ Measurements within 30 um: 2
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html)
+[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 MATLAB's [EBSD.findByLocation](EBSD.findByLocation.html)
 

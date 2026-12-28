@@ -9,7 +9,7 @@
 # In parent-phase reconstruction, merging is the second of two distinct steps. The child
 # grains are first transformed to candidate parent orientations and only then merged where
 # those candidates are compatible. See
-# [Grain Graph Based Reconstruction](https://mtex-toolbox.github.io/GrainGraphBasedReconstruction_py.html) for that complete
+# [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html) for that complete
 # workflow.
 #
 # This page uses deformation twins in magnesium. It assumes familiarity with
@@ -72,7 +72,7 @@ plot(twinBoundary, lineColor='w', lineWidth=4, displayName='candidate twin bound
 hold(False)
 
 # %% [markdown]
-# The white traces follow the narrow lamellae. With this boundary sampling, 730 of 1260
+# The white traces follow the narrow lamellae. With this boundary sampling, 750 of 1295
 # magnesium-to-magnesium segments pass the five-degree test. A segment count is not a count
 # of physical twins, and smoothing the same traces can change it. The
 # tolerance is also an analyst choice: these are candidate twin boundaries, not proof of
@@ -100,7 +100,7 @@ plot(mergedGrains.boundary, lineColor='k', lineWidth=2.5, displayName='merged gr
 hold(False)
 
 # %% [markdown]
-# The 91 segmented grains have become 28 merged grains. Black lines are the reconstructed
+# The 89 segmented grains have become 28 merged grains. Black lines are the reconstructed
 # parent-grain outlines. Each white trace that no longer has a black line on it is now
 # internal to one merged grain.
 
@@ -224,7 +224,7 @@ print(f'weighted value higher in {np.count_nonzero(weightedGOS > unweightedGOS)}
       f'maximum increase {np.max(weightedGOS - unweightedGOS) / degree:.5f} degrees')
 
 # %% [markdown]
-# The two parent maps differ in both directions. The weighted value is larger in 14 of the
+# The two parent maps differ in both directions. The weighted value is larger in 15 of the
 # 28 parents, by as much as 0.6 degrees. In those parents the larger children carry the
 # higher GOS values, while small twins pull the unweighted mean down. More generally,
 # orientation spread can depend on grain size, so the weighting rule must be reported.
@@ -298,7 +298,7 @@ hold(False)
 #
 # Continue with [Inferring Twin Boundaries](https://mtex-toolbox.github.io/TwinningBoundaries_py.html) when the twin law
 # must be inferred from the data. For a phase transformation, see
-# [Grain Graph Based Reconstruction](https://mtex-toolbox.github.io/GrainGraphBasedReconstruction_py.html) for the
+# [Parent Austenite Reconstruction](https://mtex-toolbox.github.io/MaParentGrainReconstruction_py.html) for the
 # transform-then-merge workflow.
 
 # %% [markdown]

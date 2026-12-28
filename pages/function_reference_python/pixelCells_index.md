@@ -41,5 +41,5 @@ V = cells.project(V)
 | [arrays](pixelCells.arrays_py.html) | the cells as the compiled smoothing reads them: the vertices, the centres, the face directions, their distances and how far along a face a vertex may go |
 | [project](pixelCells.project_py.html) | the vertices with those outside their cell moved onto its nearest face, as far along it as its corners allow |
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L333">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L342">source</a></font>
 {% endraw %}

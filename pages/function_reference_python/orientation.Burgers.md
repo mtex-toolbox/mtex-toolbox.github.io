@@ -37,7 +37,7 @@ orientation.Burgers(csParent, csChild)
 
 ## Used on
 
-[LowLevelParentGrainReconstruction](LowLevelParentGrainReconstruction_py.html), [ParentChildVariants](ParentChildVariants_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html), [TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
+[ParentChildVariants](ParentChildVariants_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/standardorientations.py#L113">source</a></font>
 {% endraw %}

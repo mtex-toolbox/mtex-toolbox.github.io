@@ -27,10 +27,6 @@ all, a subgrain boundary the filter is to leave alone
 | `maxIter` | maximum iteration count; default 100 |
 | `tol` | angular stopping tolerance in radians; default 0.001*degree |
 
-## Used on
-
-[EBSDDenoising](EBSDDenoising_py.html), [EBSDFilling](EBSDFilling_py.html), [EBSDGROD](EBSDGROD_py.html), [EBSDKAM](EBSDKAM_py.html), [EBSDSharpPlot](EBSDSharpPlot_py.html), [LowLevelParentGrainReconstruction](LowLevelParentGrainReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [GND](GND_py.html), [WBV](WBV_py.html)
-
 MATLAB's [halfQuadraticFilter](halfQuadraticFilter.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/filters/variational.py#L59">source</a></font>

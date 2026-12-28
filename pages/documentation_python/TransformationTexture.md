@@ -213,20 +213,19 @@ meanSampledChildODF = mean(odfBSim)
 meanDirectChildODF = mean(odfB)
 textureIndexSampled = norm(odfBSim) ** 2
 textureIndexDirect = norm(odfB) ** 2
-print(meanSampledChildODF, meanDirectChildODF)
-print(textureIndexSampled, textureIndexDirect)
+print(f"{meanSampledChildODF:.4f} {meanDirectChildODF:.4f}")
+print(f"{textureIndexSampled:.4f} {textureIndexDirect:.4f}")
 ```
 
 ```text
-1.0000000000000002 1.000000000148356
-3.45521221084173 17.450888551586893
+1.0000 1.0000
+3.4552 17.4509
 ```
 
 Both means print as 1.0000, confirming that the ODFs are normalized. The sampled and direct
-texture indices are 3.4814 and 17.4509. The earlier page described it as sharper and more
-detailed; the two texture-index values make that comparison reproducible. `calcDensity`
-selected bandwidth 25, while the direct result retains bandwidth 48. The difference
-therefore includes smoothing as well as Monte Carlo noise; it does not compare two
+texture indices are about 3.5 and 17.45. The directly transformed ODF is by far the sharper
+one. `calcDensity` selected bandwidth 25, while the direct result retains bandwidth 48. The
+difference therefore includes smoothing as well as Monte Carlo noise; it does not compare two
 different physical materials.
 
 ## Model complete variant selection
@@ -267,7 +266,7 @@ required.
 
 ## Next
 
-Continue with [Grain Graph Based Reconstruction](GrainGraphBasedReconstruction_py.html) to
-return to the inverse problem. That page uses shared boundaries to decide which measured
-martensite grains have a common parent.
+[ODF Analysis](ODFAnalysis.html) shows how to describe and compare the parent and the child
+texture further. [Parent Austenite Reconstruction](MaParentGrainReconstruction_py.html) solves
+the inverse problem and recovers the parent grains from a map of their children.
 {% endraw %}

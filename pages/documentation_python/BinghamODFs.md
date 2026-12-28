@@ -128,7 +128,7 @@ odf
 
 ```text
 SO3FunBingham (1 → y↑→x)
-  kappa : [91.325 91.288  5.14   0.   ]
+  kappa : [89.115 89.031  3.123  0.   ]
   weight: 1
 ```
 

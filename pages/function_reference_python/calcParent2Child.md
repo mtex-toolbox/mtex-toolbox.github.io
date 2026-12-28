@@ -115,7 +115,7 @@ misorientations. The progress is reported unless verbose=False.
 
 ## Used on
 
-[MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html), [MartensiteVariants](MartensiteVariants_py.html), [OrientationRelationshipFit](OrientationRelationshipFit_py.html)
+[MartensiteVariants](MartensiteVariants_py.html), [OrientationRelationshipFit](OrientationRelationshipFit_py.html)
 
 MATLAB's [calcParent2Child](calcParent2Child.html)
 

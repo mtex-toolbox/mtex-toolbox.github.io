@@ -193,7 +193,7 @@ plt.legend(loc='best')
 ```
 
 ```text
-[ 0.6447 11.961   2.5389]
+[ 0.6447 11.961   3.3128]
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/Grains3DSmoothing-11.png"></center>
@@ -262,7 +262,7 @@ print(100 * (surfaceArea / surfaceArea[0] - 1))
 ```
 
 ```text
-[  0.     -15.0252 -32.9219 -27.2441]
+[  0.     -15.0252 -32.9219 -31.0261]
 ```
 
 Here the sum counts shared interfaces twice, consistently for all four meshes. For a

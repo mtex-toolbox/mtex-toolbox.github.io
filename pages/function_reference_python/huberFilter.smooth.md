@@ -24,5 +24,5 @@ huberFilter.smooth(self, V, net, h, project=_keep)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L300">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/smoothing/__init__.py#L309">source</a></font>
 {% endraw %}

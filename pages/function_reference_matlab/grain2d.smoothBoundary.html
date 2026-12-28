@@ -45,7 +45,7 @@ To make changes, update the MATLAB code and republish this document.
 </ul>
 </div>
 <p>The pixel edges are those with a nonzero <code class="language-plaintext highlighter-rouge">gB.pixelDist</code>, which <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a> records. Grains built otherwise have none; then only the junctions are held within half a step.</p>
-<p>The outer boundary is smoothed as well, but its junctions and the corners of its convex hull stay fixed unless <code class="language-plaintext highlighter-rouge">moveOuterBoundary</code> is given, so the map keeps its extent.</p>
+<p>The outer boundary is smoothed as well, but its junctions and the vertices on its convex hull stay fixed unless <code class="language-plaintext highlighter-rouge">moveOuterBoundary</code> is given, so the map keeps its extent. The border of a hexagonal grid is a zigzag that touches the hull with its teeth, so there only the corners of the hull stay fixed.</p>
 <p>The second step changes the number of boundary segments. A segment that no longer runs between a specific pair of pixels gets the <code class="language-plaintext highlighter-rouge">gB.ebsdId</code> 0, as the outer boundary has; where the pixel pairs are analysed, switch it off with <code class="language-plaintext highlighter-rouge">'noSimplify'</code> to keep them all.</p>
 <p>Smoothing moves the vertices off the pixel corners, so afterwards no segment is a pixel edge any more. Smoothing a second time then holds only the junctions; for a smoother boundary raise <code class="language-plaintext highlighter-rouge">iter</code> instead.</p>
 <h2 id="4">Syntax</h2>
@@ -117,7 +117,7 @@ grains = smoothBoundary(grains,curvatureFilter('smoothingLength',3))
             <tt>moveOuterBoundary</tt>
          </td>
          <td>
-            <tt>let the junctions and hull corners of the outer boundary move</tt>
+            <tt>let the junctions and hull vertices of the outer boundary move</tt>
          </td>
       </tr>
    </table>

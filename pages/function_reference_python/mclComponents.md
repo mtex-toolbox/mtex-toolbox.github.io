@@ -65,10 +65,6 @@ smaller the clusters; the nonzero pattern of the result joins the nodes of one c
 
 [parentGrainReconstructor.clusterGraph](parentGrainReconstructor.clusterGraph_py.html), [GrainReconstructionMCL](GrainReconstructionMCL_py.html)
 
-## Used on
-
-[MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html)
-
 MATLAB's [mclComponents](mclComponents.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/variantgraph.py#L66">source</a></font>

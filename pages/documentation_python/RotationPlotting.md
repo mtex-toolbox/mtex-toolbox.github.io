@@ -126,7 +126,7 @@ numSmall, empiricalPercent
 ```
 
 ```text
-(32, 6.4)
+(21, 4.2)
 ```
 
 MATLAB's page quotes 20 of 500 rotations, or 4%, for its draw; the count above is this

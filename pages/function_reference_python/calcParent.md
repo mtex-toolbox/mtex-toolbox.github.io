@@ -125,10 +125,6 @@ being the parent.
 
 [calcParent2Child](calcParent2Child_py.html), [orientation.variants](orientation.variants_py.html), [parentGrainReconstructor](parentGrainReconstructor_index_py.html), [calcVariantId](calcVariantId_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
 
-## Used on
-
-[LowLevelParentGrainReconstruction](LowLevelParentGrainReconstruction_py.html), [MaParentGrainReconstructionAdvanced](MaParentGrainReconstructionAdvanced_py.html)
-
 MATLAB's [calcParent](calcParent.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/parent2child.py#L366">source</a></font>

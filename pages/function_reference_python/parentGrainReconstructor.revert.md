@@ -60,7 +60,7 @@ the others stay merged. The votes, the variant graph and the families are droppe
 
 ## See also
 
-[parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
+[parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
 
 ## Signature
 
@@ -74,9 +74,9 @@ parentGrainReconstructor.revert(self, ind=None)
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
+[OrientationRelationshipFit](OrientationRelationshipFit_py.html)
 
 MATLAB's [parentGrainReconstructor.revert](parentGrainReconstructor.revert.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1368">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L1369">source</a></font>
 {% endraw %}

@@ -25,10 +25,6 @@ parentGrainReconstructor.plotGraph(job, **kwargs)
 
 </div>
 
-## Used on
-
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html)
-
 MATLAB's [parentGrainReconstructor.plotGraph](parentGrainReconstructor.plotGraph.html)
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/variantgraph.py#L279">source</a></font>

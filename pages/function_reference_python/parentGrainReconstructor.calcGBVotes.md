@@ -113,13 +113,13 @@ before mergeSimilar or after revert.
 
 ## See also
 
-[parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcTPVotes](parentGrainReconstructor.calcTPVotes_py.html), [parentGrainReconstructor.calcGBFit](parentGrainReconstructor.calcGBFit_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
+[parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcTPVotes](parentGrainReconstructor.calcTPVotes_py.html), [parentGrainReconstructor.calcGBFit](parentGrainReconstructor.calcGBFit_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
 
 ## Used on
 
-[GrainGraphBasedReconstruction](GrainGraphBasedReconstruction_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [TriplePointBasedReconstruction](TriplePointBasedReconstruction_py.html)
+[MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 MATLAB's [parentGrainReconstructor.calcGBVotes](parentGrainReconstructor.calcGBVotes.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L838">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/reconstruction.py#L839">source</a></font>
 {% endraw %}

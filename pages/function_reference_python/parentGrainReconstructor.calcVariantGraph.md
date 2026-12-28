@@ -92,11 +92,11 @@ changed in place; clusterVariantGraph clusters the graph.
 
 ## See also
 
-[parentGrainReconstructor.clusterVariantGraph](parentGrainReconstructor.clusterVariantGraph_py.html), [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcGraph](parentGrainReconstructor.calcGraph_py.html), [MaParentGrainReconstruction](MaParentGrainReconstruction_py.html)
+[parentGrainReconstructor.clusterVariantGraph](parentGrainReconstructor.clusterVariantGraph_py.html), [parentGrainReconstructor.calcParentFromVote](parentGrainReconstructor.calcParentFromVote_py.html), [parentGrainReconstructor.calcGraph](parentGrainReconstructor.calcGraph_py.html), [MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 ## Used on
 
-[MaParentGrainReconstruction](MaParentGrainReconstruction_py.html), [TiBetaReconstruction](TiBetaReconstruction_py.html)
+[MaParentGrainVariant](MaParentGrainVariant_py.html)
 
 MATLAB's [parentGrainReconstructor.calcVariantGraph](parentGrainReconstructor.calcVariantGraph.html)
 
