@@ -62,9 +62,10 @@ if hasNeper
 end
 {% endhighlight %}
 <h2 id="5">Control repeatability and morphology</h2>
-<p>Neper uses the integer <code class="language-plaintext highlighter-rouge">id</code> as the seed for the initial seed positions. Reusing it makes the initial tessellation repeatable. The default is <code class="language-plaintext highlighter-rouge">1</code>.</p>
+<p>Neper uses the integer <code class="language-plaintext highlighter-rouge">id</code> as the seed for the initial seed positions. Reusing it makes the initial tessellation repeatable. The default is <code class="language-plaintext highlighter-rouge">1</code>. The grain orientations are drawn by MATLAB, and <code class="language-plaintext highlighter-rouge">rng</code> makes them repeatable.</p>
 <p>The <code class="language-plaintext highlighter-rouge">morpho</code> string sets the target cell morphology. The default <code class="language-plaintext highlighter-rouge">'graingrowth'</code> is an alias for the lognormal equivalent-diameter and sphericity distributions below. Neper documents further choices under <a href="https://neper.info/doc/neper_t.html#cmdoption-morpho">morphology options</a>.</p>
 {% highlight matlab %}
+rng(1)
 if hasNeper
   neper.id = 529;
   neper.morpho = ...
@@ -93,7 +94,7 @@ grains = grain3d (y↑→x)
  Phase  Grains  Volume  Mineral  Symmetry  Crystal reference frame
      2     100      32   Quartz       321        X||a*, Y||b, Z||c
  
- boundary faces: 623
+ boundary faces: 643
  
  Properties: meanRotation
 {% endhighlight %}
@@ -105,7 +106,7 @@ grains = neper.simulateGrains(ori,'silent');
 <p>The summary confirms that the result is a three-dimensional grain collection. The fallback is an existing example, not a realization of the settings above: it retains its stored geometry and orientations. The ODF controls grain orientations, not a boundary-normal distribution or a constitutive law.</p>
 {% highlight matlab %}
 clf
-plot(grains,grains.meanOrientation,'micronbar','off','edgeAlpha',0.1)
+plot(grains,'ipfz','micronbar','off','edgeAlpha',0.1)
 how2plot = plottingConvention.default3D;
 setCamera(how2plot)
 {% endhighlight %}
@@ -137,13 +138,13 @@ grains1_10 = grains.slice(N(2),A);
 grains224 = grains.slice(N(3),A)
 
 newMtexFigure('layout',[1,3],'figSize','large');
-plot(grains001,grains001.meanOrientation,'micronbar','off');
+plot(grains001,'ipfz','micronbar','off');
 mtexTitle('normal || specimen z')
 nextAxis
-plot(grains1_10,grains1_10.meanOrientation,'micronbar','off');
+plot(grains1_10,'ipfz','micronbar','off');
 mtexTitle('normal || (1,-1,0)')
 nextAxis
-plot(grains224,grains224.meanOrientation,'micronbar','off');
+plot(grains224,'ipfz','micronbar','off');
 mtexTitle('normal || (2,2,4)')
 {% endhighlight %}
 
@@ -151,11 +152,11 @@ mtexTitle('normal || (2,2,4)')
 grains224 = grain2d (y↑→x)
  
  Phase  Grains  Pixels  Mineral  Symmetry      Color
-     2      42      42   Quartz       321  LightBlue
+     2      49      49   Quartz       321  LightBlue
  
- boundary segments: 129 (55 µm)
+ boundary segments: 150 (59 µm)
  inner boundary segments: 0 (0 µm)
- triple points: 61
+ triple points: 72
  
  Properties: meanRotation, Id3d
 {% endhighlight %}
@@ -169,10 +170,9 @@ grains224 = grain2d (y↑→x)
 {% highlight matlab %}
 inPlane = grains.intersected(N(1),A);
 
-plot(grains001,grains001.meanOrientation,'micronbar','off');
+plot(grains001,'ipfz','micronbar','off');
 hold on
-plot(grains(inPlane),grains(inPlane).meanOrientation, ...
-  'faceAlpha',0.55,'edgeAlpha',0.1)
+plot(grains(inPlane),'ipfz','faceAlpha',0.55,'edgeAlpha',0.1)
 hold off
 setCamera(how2plot)
 {% endhighlight %}
