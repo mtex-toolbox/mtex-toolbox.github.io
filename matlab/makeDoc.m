@@ -223,7 +223,8 @@ end
 if doExamples
 
   mtexExFiles = DocFile( fullfile(mtex_path,'..','examples'));
-  mtexExFiles = exclude(mtexExFiles,'JAC-Creuziger');
+  % example_copper needs the external TrueEBSD toolbox, example_copper_2 is its page
+  mtexExFiles = exclude(mtexExFiles,'JAC-Creuziger','example_copper.m');
 
   exOut = fullfile(pwd,'..','pages','examples_matlab');
   exFiles = select(mtexExFiles,restrictTo{:});
