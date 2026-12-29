@@ -147,9 +147,9 @@ g = SO3FunHarmonic (y↑→x → Quartz)
   weight: 1
  
 valueAtR =
-    3.1152
+    3.0134
 inverseValue =
-    3.1152
+    3.0134
 {% endhighlight %}
 <p>The two displayed values agree, which checks the relation \(g(\mathbf{R}^{-1}) = f(\mathbf{R})\) for this orientation.</p>
 <h2 id="11">Global and Local Extrema</h2>
@@ -174,16 +174,16 @@ annotate(maxNodes)
 
 {% highlight plaintext %}
 maxValue =
-  262.2291
-  187.9344
+  262.0941
+  185.7574
  
 maxNodes = orientation (Quartz → y↑→x)
   size: 2 × 1
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  89.7323 44.5573 270.319
-   134.38 35.5039 205.572
+  89.7549 44.5444 270.312
+  132.697 35.6316 205.181
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="SO3FunOperations_06.png" %}
@@ -198,9 +198,9 @@ integralFromSum = sum(SO3F1) / (8*pi^2)
 
 {% highlight plaintext %}
 normalizedIntegral =
-    1.0000
+     1
 integralFromSum =
-    1.0000
+     1
 {% endhighlight %}
 <p>These two values agree because dividing <code class="language-plaintext highlighter-rouge">sum</code> by \(8\pi^2\) gives the same normalization as <code class="language-plaintext highlighter-rouge">mean</code>.</p>
 <p>With this normalized measure, the \(L^2\) norm of a function is</p>
@@ -212,7 +212,7 @@ normFromDefinition = sqrt(mean(abs(SO3F1).^2))
 
 {% highlight plaintext %}
 normFromDefinition =
-    4.0270
+    4.0215
 {% endhighlight %}
 <p>The dedicated <a href="SO3Fun.norm.html"><code class="language-plaintext highlighter-rouge">norm</code></a> command computes the same quantity more efficiently. A small difference between the displayed results comes from the numerical approximations used by the two routes.</p>
 {% highlight matlab %}
@@ -221,7 +221,7 @@ directNorm = norm(SO3F1)
 
 {% highlight plaintext %}
 directNorm =
-    4.0266
+    4.0210
 {% endhighlight %}
 <h2 id="16">Differentiation at One Orientation</h2>
 <p>The gradient at a particular orientation belongs to the tangent space of \(SO(3)\) at that orientation. MTEX represents it by an <a href="SO3TangentVector.SO3TangentVector.html">SO3TangentVector</a>.</p>
@@ -233,8 +233,8 @@ gradientAtR = grad(SO3F1,R)
 gradientAtR = SO3TangentVector (y↑→x)
  intern symmetries: Quartz → y↑→x
  tangentSpace: leftVector
-   x     y     z
-  19 -46.2 -5.75
+     x     y     z
+  15.9   -46 -4.92
 {% endhighlight %}
 <p>Roughly speaking, this tangent vector points in the direction of steepest ascent. Following it through the exponential map produces a new rotation. See <a href="RotationTangentSpace.html">Tangent Space Representation on SO(3)</a> for that construction.</p>
 <h2 id="18">The Gradient Field</h2>

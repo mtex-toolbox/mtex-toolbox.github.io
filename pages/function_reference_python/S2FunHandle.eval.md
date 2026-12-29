@@ -18,7 +18,7 @@ evaluate the callable at unit directions in the function's frame.
 <div class="mx-form" markdown="1">
 
 ```python
-values = f(directions)
+values = f.eval(directions)
 ```
 
 </div>
@@ -43,5 +43,5 @@ S2FunHandle.eval(self, x)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L565">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L568">source</a></font>
 {% endraw %}

@@ -322,7 +322,7 @@ fofoPeakDegree
 <center class="mtex-figure"><img class="inline" src="figures/python/EllipseBasedParameters-12.png"></center>
 
 ```python
-gridPeakRelativeHeight = np.round(float(gbfun_fofo(90 * degree)) / fofoPeakDensity, 2)
+gridPeakRelativeHeight = np.round(float(gbfun_fofo.eval(90 * degree)) / fofoPeakDensity, 2)
 gridPeakRelativeHeight
 ```
 

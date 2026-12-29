@@ -71,5 +71,5 @@ noisy curvature gives noisy densities.
 
 MATLAB's [EBSD3square.calcGND](EBSD3square.calcGND.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/dislocations.py#L89">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/dislocations.py#L99">source</a></font>
 {% endraw %}

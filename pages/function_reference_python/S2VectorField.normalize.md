@@ -26,5 +26,5 @@ S2VectorFieldHarmonic.normalize(self)
 
 MATLAB's [S2VectorField.normalize](S2VectorField.normalize.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L126">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L124">source</a></font>
 {% endraw %}

@@ -74,5 +74,5 @@ degree along the three axes, a field evaluated when asked, as SO3F.grad(ori) is.
 
 MATLAB's [SO3FunComposition.grad](SO3FunComposition.grad.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L113">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L111">source</a></font>
 {% endraw %}

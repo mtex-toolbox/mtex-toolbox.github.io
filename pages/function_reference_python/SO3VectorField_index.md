@@ -174,5 +174,5 @@ frames unless cs and ss are given.
 
 MATLAB's [SO3VectorField_index](SO3VectorField_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L364">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L362">source</a></font>
 {% endraw %}

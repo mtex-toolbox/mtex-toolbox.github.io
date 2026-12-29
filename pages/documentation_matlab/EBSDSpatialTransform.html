@@ -114,7 +114,7 @@ max(norm(T*posA - posB))
 
 {% highlight plaintext %}
 ans =
-   2.8422e-14
+   6.5509e-14
 {% endhighlight %}
 <p>Real correspondences are not this clean. Projective and polynomial fits use Tukey bisquare reweighting, so points that disagree with the consensus lose influence. Here every tenth target point is moved somewhere else.</p>
 {% highlight matlab %}
@@ -128,7 +128,7 @@ max(norm(TBad*posA - posB))
 
 {% highlight plaintext %}
 ans =
-   2.1335e-14
+   9.4063e-14
 {% endhighlight %}
 <p>Other classes match their physical model: a rigid fit takes a weighted mean displacement, an affine uses weighted least squares, drift uses a median displacement per scan line, and a field keeps the samples exactly.</p>
 <p>Where a confidence per pair is available, pass it with <code class="language-plaintext highlighter-rouge">'weights'</code> instead of asking the fit to infer every bad match. Cross-correlation supplies such weights; see <a href="xcfShift.html"><code class="language-plaintext highlighter-rouge">xcfShift</code></a>.</p>
@@ -265,7 +265,7 @@ ans =
 T = spatialTransformShift.fit(pos, pos + u, 'weights', peak);
 {% endhighlight %}
 <p>
-<a href="EBSDMapsAndImages.html">Maps and Images</a> prepares that common geometry. <a href="example_WCCoSmall_2.html">The TrueEBSD example</a> runs the complete chain on real data and checks the residual after correction.</p>
+<a href="EBSDMapsAndImages.html">Maps and Images</a> prepares that common geometry. <a href="EBSDTrueEbsd.html">TrueEBSD Distortion Correction</a> runs the complete chain on real data and checks the residual after correction.</p>
 <h2 id="21">References</h2>
 <div>
 <ul>

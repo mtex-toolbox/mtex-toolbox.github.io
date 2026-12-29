@@ -68,5 +68,5 @@ maximum degree of its harmonic representation.
 
 MATLAB's [SO3DirichletKernel_index](SO3DirichletKernel_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L688">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L685">source</a></font>
 {% endraw %}

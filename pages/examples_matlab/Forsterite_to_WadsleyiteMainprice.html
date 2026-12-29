@@ -1,5 +1,5 @@
 ---
-title: "Forsterite to Wadsleyite Phase Transformation"
+title: 'Forsterite to Wadsleyite Phase Transformation'
 
 sidebar: examples_sidebar
 permalink: Forsterite_to_WadsleyiteMainprice.html
@@ -32,21 +32,21 @@ Wad_CS = crystalSymmetry('222', [5.6978 11.462 8.2571], 'mineral', 'Wadsleyite',
 {% endhighlight %}
 
 {% highlight plaintext %}
-Fo_CS = crystalSymmetry
+Fo_CS = crystalSymmetry (⊙c→a)
  
-  mineral : Forsterite 
-  color   : light green
-  symmetry: 222        
-  elements: 4          
-  a, b, c : 4.8, 10, 6 
+  mineral : Forsterite
+  color   : PaleGreen 
+  symmetry: 222       
+  elements: 4         
+  a, b, c : 4.8, 10, 6
  
  
-Wad_CS = crystalSymmetry
+Wad_CS = crystalSymmetry (⊙c→a)
  
-  mineral : Wadsleyite  
-  color   : light blue  
-  symmetry: 222         
-  elements: 4           
+  mineral : Wadsleyite     
+  color   : MediumSlateBlue
+  symmetry: 222            
+  elements: 4              
   a, b, c : 5.7, 11, 8.3
 {% endhighlight %}
 <h2 id="2">Define Burgers orientation relation between parent and child phases</h2>
@@ -114,12 +114,8 @@ Wad_Child = orientation (Wadsleyite → y↓→x)
      phi1     Phi    phi2
   234.231      90      90
 {% endhighlight %}
-<p>compute all symmetrically possible child orientations - strange angles like 144.231 144.231 0 0 etc - maybe I made a mistake here ? RH: this is incorrect</p>
+<p>compute all symmetrically possible child orientations RH: this is correct - you have to symmetrise the parent and then apply the orientation relation ship to get all possibe variants</p>
 {% highlight matlab %}
-Wad_Child_orientations_Symm = unique(Wad_Child.symmetrise * inv(Fo2Wa))
-
-% RH: this is correct - you have to symmetrise the parent and then apply
-% the orientation relation ship to get all possibe variants
 Wad_Child_orientations = unique(ori_Fo_Parent.symmetrise * inv(Fo2Wa))
 
 % Childs using the function variants
@@ -140,23 +136,8 @@ gB_Child_Child = orientation.byAxisAngle(Miller(0,0,1,Wad_CS,'uvw'),90.0*degree,
 {% endhighlight %}
 
 {% highlight plaintext %}
-Warning: Symmetry missmatch! The following crystal frames seem to be different
-
-  Wadsleyite (222)
-  Forsterite (222)
- 
- 
-Wad_Child_orientations_Symm = orientation (Wadsleyite → y↓→x)
-  size: 2 x 1
- 
-  Bunge Euler angles in degree
-     phi1     Phi    phi2
-  144.231 144.231       0
-  324.231 144.231       0
- 
- 
 Wad_Child_orientations = orientation (Wadsleyite → y↓→x)
-  size: 2 x 1
+  size: 2 × 1
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
@@ -165,7 +146,7 @@ Wad_Child_orientations = orientation (Wadsleyite → y↓→x)
  
  
 Wad_Child_orientations = orientation (Wadsleyite → y↓→x)
-  size: 1 x 2
+  size: 1 × 2
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
@@ -174,7 +155,7 @@ Wad_Child_orientations = orientation (Wadsleyite → y↓→x)
  
  
 Wad_Child_mori = misorientation (Wadsleyite → Wadsleyite)
-  size: 2 x 1
+  size: 2 × 1
  
   Bunge Euler angles in degree
   phi1     Phi    phi2
@@ -205,7 +186,7 @@ ori_Fo_Parent = orientation (Forsterite → y↓→x)
  
  
 ori_Wad_Childs = orientation (Wadsleyite → y↓→x)
-  size: 4 x 1
+  size: 4 × 1
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
@@ -233,7 +214,7 @@ Mis_deltaO
 
 {% highlight plaintext %}
 Mis_deltaO = misorientation (Wadsleyite → Wadsleyite)
-  size: 1 x 12
+  size: 1 × 12
  
   Bunge Euler angles in degree
   phi1     Phi    phi2

@@ -48,6 +48,7 @@ inv(x, *args, **kwargs)
 | [quaternion](quaternion.inv_py.html) | return the multiplicative inverse of each quaternion |
 | [rotation](rotation.inv_py.html) | return the rotation that reverses each input rotation |
 | [SO3FunHarmonic](SO3FunHarmonic.inv_py.html) | form the function evaluated at inverse rotations |
+| [SO3FunMLS](SO3FunMLS.inv_py.html) | the function of the inverse orientations, g(r) = f(inv(r)) |
 | [SO3FunRBF](SO3FunRBF.inv_py.html) | the inverse function f(g^-1), the centres inverted, crystal and specimen sides exchanged |
 | [SO3VectorFieldHarmonic](SO3VectorField.inv_py.html) | the push-forward under R -> R^-1: a left vector v at R becomes the right vector -v at R^-1, so inv(grad f) = grad(inv f) |
 | [spatialTransform](spatialTransform.inv_py.html) | the inverse transform |

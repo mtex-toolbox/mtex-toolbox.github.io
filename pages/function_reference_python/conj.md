@@ -45,7 +45,9 @@ conj(x, *args, **kwargs)
 | [quaternion](quaternion.conj_py.html) | return the quaternion conjugate `a - b*i - c*j - d*k` |
 | [S1FunHarmonic](S1FunHarmonic.conj_py.html) | the complex conjugate function |
 | [S2FunHarmonic](S2FunHarmonic.conj_py.html) | the complex conjugate function |
+| [S2FunMLS](S2FunMLS.conj_py.html) | the complex conjugate |
 | [SO3FunHarmonic](SO3FunHarmonic.conj_py.html) | the complex conjugate function |
+| [SO3FunMLS](SO3FunMLS.conj_py.html) | the complex conjugate |
 
 ## Used on
 

@@ -81,7 +81,7 @@ hold off
 
 {% highlight plaintext %}
 ans =
-    0.0051    0.0194    1.0000
+    0.0059    0.0198    1.0000
 {% endhighlight %}
 <p>Marker area now follows the weight. A large marker represents a direction that carries a larger share of the density.</p>
 {% highlight matlab %}
@@ -151,17 +151,17 @@ comparison =
   5×7 table
     points    densityRandom    densityOptimal    densityWeighted    momentRandom    momentOptimal    momentWeighted
     ______    _____________    ______________    _______________    ____________    _____________    ______________
-      50         6.8615            4.3463             4.1981            2.506           2.1772            2.2611   
-     100         4.7605             2.277             1.8102           1.7279          0.94493            0.8471   
-     200         3.3896            1.5134             1.0458           1.2619          0.53767           0.33713   
-     400         2.4662            1.0468            0.89388          0.89712          0.32497           0.21411   
-     800         1.9053           0.86432             0.8366          0.63588           0.1802          0.092415
+      50         6.8615            3.8642             3.7837            2.506           2.0297            2.1016   
+     100         4.7605             2.343               1.88           1.7279          0.99646           0.92019   
+     200         3.3896            1.5542             1.0748           1.2619          0.56318           0.35648   
+     400         2.4662            1.0681            0.89478          0.89712          0.32896           0.22636   
+     800         1.9053           0.85948            0.82891          0.63588          0.18254          0.090859
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="S2FunSampling_05.png" %}
 </center>
-<p>At every equal point count, an optimized sample recovers the density more accurately than the random sample. Two hundred optimized points have an error of 1.51, compared with 1.76 for 800 random points. At 100 points the weighted optimization reduces the unweighted error from 2.28 to 1.82.</p>
-<p>An earlier result reported that 100 optimized points beat 800 random ones, that weights added 12 percent, and that all curves reached a floor near 1.13. The deterministic table above does not reproduce those values. The optimized curves instead flatten below 1.0, while the random curve is still descending. Their flattening shows that the 5 degree kernel is becoming a limiting source of error for this sharp function.</p>
+<p>At every equal point count, an optimized sample recovers the density more accurately than the random sample. Two hundred optimized points have an error of about 1.6, compared with 1.9 for 800 random points. At 100 points the weighted optimization reduces the unweighted error from about 2.3 to 1.9.</p>
+<p>The optimized curves flatten below 1.0, while the random curve is still descending. Their flattening shows that the 5 degree kernel is becoming a limiting source of error for this sharp function.</p>
 {% highlight matlab %}
 close all
 loglog(M,momRnd,'-o',M,momOpt,'-s',M,momWgt,'-d', ...

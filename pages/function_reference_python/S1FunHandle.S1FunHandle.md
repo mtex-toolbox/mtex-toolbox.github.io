@@ -43,7 +43,7 @@ the callable as an S1FunHarmonic at the stated bandwidth.
 
 ## Output
 
-| `f` | S1FunHandle, evaluated with f(angles) |
+| `f` | S1FunHandle, evaluated with f.eval(angles) |
 
 ## Properties
 
@@ -61,5 +61,5 @@ the callable as an S1FunHarmonic at the stated bandwidth.
 
 MATLAB's [S1FunHandle.S1FunHandle](S1FunHandle.S1FunHandle.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L704">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L696">source</a></font>
 {% endraw %}

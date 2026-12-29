@@ -109,5 +109,5 @@ fun becomes the handle of its evaluation.
 
 MATLAB's [S2FunHandle.S2FunHandle](S2FunHandle.S2FunHandle.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L498">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L513">source</a></font>
 {% endraw %}

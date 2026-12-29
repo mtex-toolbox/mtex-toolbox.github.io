@@ -182,5 +182,5 @@ with an inversion makes the function antipodal.
 
 MATLAB's [S2FunHarmonic_index](S2FunHarmonic_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2fun.py#L71">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2fun.py#L72">source</a></font>
 {% endraw %}

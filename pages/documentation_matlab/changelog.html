@@ -100,7 +100,7 @@ job.calcTwinPixels
 parentEBSD = job.calcParentEBSD
 {% endhighlight %}
 <p>
-<a href="MaParentGrainReconstruction.html">Martensite Parent Grain Reconstruction</a> explains the method on a martensite map. This and the next method are introduced in R. Hielscher, Parent grain reconstruction by energy minimisation, <i>arXiv</i> (2026).</p>
+<a href="MaParentGrainReconstruction.html">Martensite Parent Grain Reconstruction</a> explains the method on a martensite map. This and the next method are introduced in R. Hielscher, <a href="https://arxiv.org/abs/2612.43864">Parent grain reconstruction by energy minimisation</a>, <i>arXiv</i> (2026).</p>
 <p>
 <b>Parent grains with one host orientation</b>
 </p>
@@ -126,6 +126,10 @@ job.calcEnergyReliability
 </div>
 <p>
 <a href="PhaseTransitions.html">Phase Transitions</a> gives the recommended workflow and a table of the methods. The pages behind it treat martensite and titanium with the neighbour energy, and then every method on its own.</p>
+<p>
+<b>Faster moving least squares functions</b>
+</p>
+<p>The evaluation of <code class="language-plaintext highlighter-rouge">S2FunMLS</code> and <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> takes about half the time from degree 4 on. Finding the nearest orientations under a crystal symmetry is much faster as well: an <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> with cubic crystal symmetry is constructed in a fifth of the time, and one of cubic misorientations in seconds rather than minutes.</p>
 <p>
 <b>No toolboxes needed</b>
 </p>
@@ -191,11 +195,18 @@ job.calcEnergyReliability
 <code class="language-plaintext highlighter-rouge">S2FunMLS</code> takes its reference frame from the nodes and has no options <code class="language-plaintext highlighter-rouge">'symmetry'</code>, <code class="language-plaintext highlighter-rouge">'cs'</code>, <code class="language-plaintext highlighter-rouge">'s'</code> or <code class="language-plaintext highlighter-rouge">'ss'</code>. <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> takes the symmetries as positional arguments like the other <code class="language-plaintext highlighter-rouge">SO3Fun</code> constructors, with <code class="language-plaintext highlighter-rouge">'cs'</code> and <code class="language-plaintext highlighter-rouge">'ss'</code> as aliases of <code class="language-plaintext highlighter-rouge">'SRight'</code> and <code class="language-plaintext highlighter-rouge">'SLeft'</code>. The MLS option <code class="language-plaintext highlighter-rouge">'distance'</code> no longer exists</li>
 <li>EMSphInx phases without a material name and DREAM.3D phases carry the names stored in the file instead of <code class="language-plaintext highlighter-rouge">A</code>, <code class="language-plaintext highlighter-rouge">B</code>, ... or <code class="language-plaintext highlighter-rouge">unknown</code>
 </li>
+<li>Oxford <code class="language-plaintext highlighter-rouge">.ctf</code> maps with a tilted acquisition surface, i.e. <code class="language-plaintext highlighter-rouge">AcqE2</code> or <code class="language-plaintext highlighter-rouge">AcqE3</code> other than zero, are imported with that tilt undone, so that they agree with the <code class="language-plaintext highlighter-rouge">.cpr</code> export of the same map. Their pole figures and IPF maps change, misorientations do not. See <a href="EBSDReferenceFrame.html">Reference Frame Alignment</a>
+</li>
+<li>NanoMegas ASTAR <code class="language-plaintext highlighter-rouge">.ang</code> files are read with setting 4, previously 2. This turns their pole figures by 90 degree about z and keeps the IPF colours along z. Pass <code class="language-plaintext highlighter-rouge">'setting',2</code> for the previous alignment</li>
 <li>the DREAM.3D example volume is no longer part of MTEX. <code class="language-plaintext highlighter-rouge">mtexdatafile('SmallIN100')</code> downloads it on first use and returns its path</li>
 <li>the olivine CIF file is <code class="language-plaintext highlighter-rouge">olivine.cif</code>
 </li>
 <li>
 <code class="language-plaintext highlighter-rouge">rotation.fit</code> raises an error when the vectors are given as four arguments instead of two lists</li>
+<li>the misorientation distribution <a href="SO3Fun.calcMDF.html"><code class="language-plaintext highlighter-rouge">calcMDF</code></a> and the M index <a href="SO3Fun.calcMIndex.html"><code class="language-plaintext highlighter-rouge">calcMIndex</code></a> change for ODFs with specimen symmetry that consist of at most 100 radial components, e.g. those of <code class="language-plaintext highlighter-rouge">unimodalODF</code>, as does <code class="language-plaintext highlighter-rouge">conv</code> of two such functions that share a symmetry. ODFs with more components, e.g. computed from pole figures or from many orientations, keep their values</li>
+<li>
+<code class="language-plaintext highlighter-rouge">angle</code> of a harmonic spherical vector field returns an <code class="language-plaintext highlighter-rouge">S2FunHandle</code>, previously an <code class="language-plaintext highlighter-rouge">S2FunHarmonic</code>
+</li>
 </ul>
 </div>
 <p>
@@ -216,14 +227,21 @@ job.calcEnergyReliability
 <li>a hole holding both missing and <code class="language-plaintext highlighter-rouge">notIndexed</code> pixels becomes one <code class="language-plaintext highlighter-rouge">notIndexed</code> grain</li>
 <li>in the map returned by <code class="language-plaintext highlighter-rouge">calcGrains</code> a <code class="language-plaintext highlighter-rouge">notIndexed</code> pixel belongs to a grain only when no boundary passes through it</li>
 <li> <a href="SO3Fun.volume.html"><code class="language-plaintext highlighter-rouge">volume</code></a> about several centres returns the value of each centre also at large radii, and <code class="language-plaintext highlighter-rouge">volume</code> of a misorientation function with grain exchange symmetry no longer runs out of memory</li>
+<li> <a href="EBSD.calcGND.html"><code class="language-plaintext highlighter-rouge">calcGND</code></a> works through a map in blocks of pixels and no longer runs out of memory on large maps</li>
 <li> <a href="SO3Fun.fibreVolume.html"><code class="language-plaintext highlighter-rouge">fibreVolume</code></a> includes the copies of the fibre under the specimen symmetry and counts every orientation once. Previously, it left out the specimen copies and was capped at 1</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcVoronoiVolume</code> of orientations includes the specimen symmetry, the second crystal symmetry of misorientations and grain exchange symmetry. Previously, the cells at the boundary of the fundamental region were far too large. These volumes are used by <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> and, for less than 10000 nodes, by <code class="language-plaintext highlighter-rouge">SO3FunHarmonic.interpolate</code> and <code class="language-plaintext highlighter-rouge">SO3FunRBF.interpolate</code>, whose results change slightly with such symmetries</li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcVoronoiVolume</code> is also right for few orientations, for dense clusters and for symmetric sets of rotations, e.g. rotations and their inverses</li>
+<li>
+<code class="language-plaintext highlighter-rouge">SO3FunHarmonic.quadrature</code> of a harmonic function evaluated at rotated or inverted orientations returns the right function, as does <code class="language-plaintext highlighter-rouge">SO3FunHarmonic</code> of an <code class="language-plaintext highlighter-rouge">SO3FunHandle</code> that was rotated or inverted. Previously, the rotation or the inversion was ignored</li>
 <li>
 <code class="language-plaintext highlighter-rouge">fibre.alpha</code> and <code class="language-plaintext highlighter-rouge">fibre.tau</code> turn about the \(\langle 110\rangle\) direction their end points share. Previously, the end points lay on different symmetric copies of the fibre</li>
 <li> <a href="fibre.angle.html"><code class="language-plaintext highlighter-rouge">angle</code></a> between orientations and a fibre returns one angle per orientation and includes the improper symmetry elements. <code class="language-plaintext highlighter-rouge">symmetrise</code> of a fibre keeps the crystal and specimen symmetry, and <code class="language-plaintext highlighter-rouge">symmetrise(f,'unique')</code> no longer fails</li>
 <li> <a href="fibre.fit.html"><code class="language-plaintext highlighter-rouge">fibre.fit</code></a> accepts an ODF again</li>
 <li>
 <code class="language-plaintext highlighter-rouge">radon</code> of a fibre ODF normalises the specimen direction</li>
-<li>MLS functions: <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> of odd degree with <code class="language-plaintext highlighter-rouge">'centered',false</code>, a misorientation function with grain exchange symmetry, an antipodal <code class="language-plaintext highlighter-rouge">S2FunMLS</code> and <code class="language-plaintext highlighter-rouge">'subsample'</code> with a crystal symmetry return correct values. A function of degree 0 is no longer 0 far from the nodes, and a large antipodal <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> fits in memory</li>
+<li>MLS functions: <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> of odd degree with <code class="language-plaintext highlighter-rouge">'centered',false</code>, a misorientation function with grain exchange symmetry, an antipodal <code class="language-plaintext highlighter-rouge">S2FunMLS</code> and <code class="language-plaintext highlighter-rouge">'subsample'</code> with a crystal symmetry return correct values. A function of degree 0 is no longer 0 far from the nodes, a large antipodal <code class="language-plaintext highlighter-rouge">SO3FunMLS</code> fits in memory, and <code class="language-plaintext highlighter-rouge">S2FunMLS</code> accepts crystal directions</li>
 <li>evaluating an array of <code class="language-plaintext highlighter-rouge">S1FunHarmonic</code> functions returns the right values</li>
 <li>grain boundaries of grains without inner boundaries can be concatenated, and <code class="language-plaintext highlighter-rouge">fillByGrainId</code> runs again</li>
 <li>the compiled MTEX imports HDF5 maps</li>
@@ -233,6 +251,22 @@ job.calcEnergyReliability
 <li>
 <code class="language-plaintext highlighter-rouge">round2Miller</code> keeps the indices within <code class="language-plaintext highlighter-rouge">maxHKL</code>
 </li>
+<li>
+<code class="language-plaintext highlighter-rouge">calcMDF</code> and <code class="language-plaintext highlighter-rouge">calcMIndex</code> of an ODF with few radial components include its specimen symmetry. For a cubic unimodal ODF with a halfwidth of 20 degrees and specimen symmetry mmm the M index is 0.06, previously 0.21. Both work for a uniform ODF as well</li>
+<li>an ODF with a very wide kernel, e.g. <code class="language-plaintext highlighter-rouge">SO3AbelPoissonKernel(0.1)</code>, no longer evaluates to 0</li>
+<li>powers <code class="language-plaintext highlighter-rouge">r.^n</code> of a list of rotations are right, and <code class="language-plaintext highlighter-rouge">-1*r</code> inverts every rotation of a list</li>
+<li>
+<code class="language-plaintext highlighter-rouge">angle</code> of spherical vector fields that are not of unit length returns the angle between the vectors, and triangulated vector fields can be scaled and combined with other fields</li>
+<li>
+<code class="language-plaintext highlighter-rouge">plot(grains,'parent',ax)</code>, <code class="language-plaintext highlighter-rouge">plotHKL</code> and <code class="language-plaintext highlighter-rouge">plotUVW</code> draw into axes outside an MTEX figure, and fibres and tangent vectors can be added to an inverse pole figure</li>
+<li>a plot drawn after <code class="language-plaintext highlighter-rouge">nextAxis</code> no longer covers the plot before it, e.g. with <code class="language-plaintext highlighter-rouge">plotPDF</code>, <code class="language-plaintext highlighter-rouge">plotIPDF</code>, <code class="language-plaintext highlighter-rouge">plotSection</code>, <code class="language-plaintext highlighter-rouge">surf</code> or <code class="language-plaintext highlighter-rouge">plotAngleDistribution</code>
+</li>
+<li>evaluating an <code class="language-plaintext highlighter-rouge">S2FunHarmonic</code> at a <code class="language-plaintext highlighter-rouge">NaN</code> direction returns <code class="language-plaintext highlighter-rouge">NaN</code>. Previously, this could crash MATLAB, also from within <code class="language-plaintext highlighter-rouge">plotSection</code> and <code class="language-plaintext highlighter-rouge">quiverSection</code>
+</li>
+<li>
+<code class="language-plaintext highlighter-rouge">quiverSection</code> of two spherical vector fields works without a polar angle</li>
+<li>
+<code class="language-plaintext highlighter-rouge">quiver(grains,dir)</code> starts arrows in the plane of the map at the grain center for every plotting convention</li>
 <li>zooming a map with widened y-limits no longer fails</li>
 </ul>
 </div>

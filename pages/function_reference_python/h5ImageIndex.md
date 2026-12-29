@@ -72,5 +72,5 @@ files store this index as ebsd.meta['images'].
 
 [h5Image](h5Image_py.html), [loadEBSD](loadEBSD_ang_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/h5.py#L241">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/h5.py#L239">source</a></font>
 {% endraw %}

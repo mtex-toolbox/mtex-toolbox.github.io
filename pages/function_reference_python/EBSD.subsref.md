@@ -26,5 +26,5 @@ a[ind]
 
 MATLAB's [EBSD.subsref](EBSD.subsref.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/ebsd.py#L326">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/ebsd.py#L327">source</a></font>
 {% endraw %}

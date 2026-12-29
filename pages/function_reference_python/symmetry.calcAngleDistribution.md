@@ -129,5 +129,5 @@ MATLAB returns the same two outputs in this order.
 
 MATLAB's [symmetry.calcAngleDistribution](symmetry.calcAngleDistribution.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L365">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L367">source</a></font>
 {% endraw %}

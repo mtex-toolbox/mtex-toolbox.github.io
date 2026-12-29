@@ -1,5 +1,5 @@
 ---
-title: "TSL2pointGroup"
+title: 'TSL2pointGroup'
 
 sidebar: function_reference_sidebar
 permalink: TSL2pointGroup.html
@@ -24,15 +24,17 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <!--/introduction-->
-<p>translate the symmetry entries of an EDAX / TSL file into a point group</p>
+<p>translate the symmetry entries of an EDAX / TSL file into a point group, and back</p>
 <p>EDAX files describe the symmetry of a phase twice. The "Symmetry" code is the one every EDAX format has, but it only distinguishes the 11 Laue groups - it spells out the digits of the corresponding rotation group, e.g. 43 for cubic and 62 for hexagonal. Newer files state in addition the actual point group, either as the numeric id "PointGroupID" / "PGsymID" or as a string like "Hexagonal (D6h) [6/mmm]".</p>
 <p>The point group is used whenever it is available and consistent with the Laue group, otherwise the Laue group is returned.</p>
+<p>Given a crystal symmetry, the two codes an .ang states for it come back: the Laue code, and the point group id where the group is one of the 32.</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 pointGroup = TSL2pointGroup(43)
 pointGroup = TSL2pointGroup(62,126)
 pointGroup = TSL2pointGroup(22,'Orthorhombic (D2h) [mmm]')
+[laueCode,pgId] = TSL2pointGroup(cs)
 {% endhighlight %}
 </div>
 <h2 id="4">Input</h2>
@@ -43,7 +45,7 @@ pointGroup = TSL2pointGroup(22,'Orthorhombic (D2h) [mmm]')
             <tt>sym</tt>
          </td>
          <td>
-            <tt>TSL symmetry code, numeric or char</tt>
+            <tt>TSL symmetry code, numeric or char, or a <a href="crystalSymmetry.crystalSymmetry.html">crystalSymmetry</a></tt>
          </td>
       </tr>
       <tr>
@@ -67,11 +69,27 @@ pointGroup = TSL2pointGroup(22,'Orthorhombic (D2h) [mmm]')
             <tt>point group name as understood by <a href="crystalSymmetry.crystalSymmetry.html">crystalSymmetry</a></tt>
          </td>
       </tr>
+      <tr>
+         <td width="100px">
+            <tt>laueCode</tt>
+         </td>
+         <td>
+            <tt>TSL symmetry code, 1 to 43</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>pgId</tt>
+         </td>
+         <td>
+            <tt>EDAX point group id, 100 to 131, empty for a group EDAX does not number</tt>
+         </td>
+      </tr>
    </table>
 </p>
 <h2 id="6">See also</h2>
 <p>
-<a href="loadEBSD_ang.html">loadEBSD_ang</a> <a href="loadEBSD_osc.html">loadEBSD_osc</a> <a href="loadEBSD_h5.html">loadEBSD_h5</a>
+<a href="loadEBSD_ang.html">loadEBSD_ang</a> <a href="loadEBSD_osc.html">loadEBSD_osc</a> <a href="loadEBSD_h5.html">loadEBSD_h5</a> <a href="exportEBSD_ang.html">exportEBSD_ang</a> <a href="laueGroups.html">laueGroups</a>
 </p>
 </div>
 </body>

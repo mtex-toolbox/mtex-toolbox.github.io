@@ -19,7 +19,7 @@ evaluate the Fourier series at angles in radians.
 <div class="mx-form" markdown="1">
 
 ```python
-values = f(angles)
+values = f.eval(angles)
 values = f.eval(angles)
 ```
 
@@ -47,5 +47,5 @@ S1FunHarmonic.eval(self, x)
 
 MATLAB's [S1FunHarmonic.eval](S1FunHarmonic.eval.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s1fun.py#L234">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s1fun.py#L232">source</a></font>
 {% endraw %}

@@ -92,7 +92,7 @@ which calcGrains writes into it.
 
 ## References
 
-- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv:2612.43864 (2026)
 - R. Hielscher, T. Nyyssönen, F. Niessen, A. A. Gazder, The variant graph approach to improved parent grain reconstruction, Materialia 22 (2022) 101399
 - F. Niessen, T. Nyyssönen, A. A. Gazder, R. Hielscher, Parent grain reconstruction from partially or fully transformed microstructures in MTEX, J. Appl. Cryst. 55 (2022) 180-194
 

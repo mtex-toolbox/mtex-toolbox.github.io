@@ -26,5 +26,5 @@ the negative, the operator -a
 
 MATLAB's [S2VectorFieldHarmonic.uminus](S2VectorFieldHarmonic.uminus.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L156">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L154">source</a></font>
 {% endraw %}

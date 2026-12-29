@@ -71,5 +71,5 @@ SO3VectorFieldHarmonic.div(self, x=None)
 
 MATLAB's [SO3VectorFieldHarmonic.div](SO3VectorFieldHarmonic.div.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L299">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L297">source</a></font>
 {% endraw %}

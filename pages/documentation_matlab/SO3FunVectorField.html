@@ -50,8 +50,8 @@ G.eval(ori)
 ans = SO3TangentVector (y↑→x)
  intern symmetries: Quartz → y↑→x
  tangentSpace: leftVector
-     x    y    z
-  60.5 -106 29.6
+      x       y       z
+  0.257  -0.407 -0.0765
 {% endhighlight %}
 <p>Plot the ODF in sigma sections and draw the gradient arrows on top.</p>
 {% highlight matlab %}
@@ -170,25 +170,25 @@ ans = SO3TangentVector (y↑→x)
  intern symmetries: Quartz → y↑→x
  size: 6 × 1
  tangentSpace: leftVector
-        x        y        z
-  -0.0585   0.0209 -0.00396
-  -0.0585   0.0209 -0.00396
-  -0.0585   0.0209 -0.00396
-  -0.0585   0.0209 -0.00396
-  -0.0585   0.0209 -0.00396
-  -0.0585   0.0209 -0.00396
+        x       y       z
+  -0.0606  0.0195 0.00208
+  -0.0606  0.0195 0.00208
+  -0.0606  0.0195 0.00208
+  -0.0606  0.0195 0.00208
+  -0.0606  0.0195 0.00208
+  -0.0606  0.0195 0.00208
  
 ans = SO3TangentVector (Quartz)
  intern symmetries: Quartz → y↑→x
  size: 6 × 1
  tangentSpace: rightVector
          x        y        z
-   0.00932 -0.00683  -0.0612
-    0.0106 -0.00465   0.0612
-   -0.0106 -0.00465  -0.0612
-  -0.00932 -0.00683   0.0612
-   0.00126   0.0115  -0.0612
-  -0.00126   0.0115   0.0612
+    0.0159 -0.00684  -0.0613
+    0.0139  -0.0103   0.0613
+   -0.0139  -0.0103  -0.0613
+   -0.0159 -0.00684   0.0613
+  -0.00202   0.0172  -0.0613
+   0.00202   0.0172   0.0613
 {% endhighlight %}
 <p>MTEX therefore keeps the original crystal and specimen symmetries in two hidden properties. The symmetry of the internal three-component <a href="SO3Fun.SO3Fun.html">SO3Fun</a> depends on the internal tangent space. The externally visible symmetry depends on the requested tangent space. This is why <code class="language-plaintext highlighter-rouge">G</code> and <code class="language-plaintext highlighter-rouge">GR</code> have different external symmetries even though they describe the same field.</p>
 <h2 id="11">Operations on vector fields</h2>
@@ -278,7 +278,7 @@ round(VF.eval(orientation.byAxisAngle(vector3d(1,2,3),10*degree)))
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans = SO3TangentVector (crystal)
+ans = SO3TangentVector (432)
  intern symmetries: 432 → 432
  tangentSpace: leftVector
   x y z
@@ -405,13 +405,13 @@ WCopper = W.eval(orientation.copper(cs))
 {% endhighlight %}
 
 {% highlight plaintext %}
-WCopper = spinTensor (crystal)
+WCopper = spinTensor (432)
   rank: 2 (3 × 3)
  
  *10^-2
-      0      0  32.15
-      0      0  32.15
- -32.15 -32.15      0
+      0      0  32.14
+      0      0  32.14
+ -32.14 -32.14      0
 {% endhighlight %}
 <h2 id="29">The amount of spin</h2>
 <p>The norm of the spin vector is the angle of local misorientation. Its maximum locates the orientation with the largest predicted rotation.</p>
@@ -423,8 +423,8 @@ WCopper = spinTensor (crystal)
 oriMax = orientation (432 → y↑→x)
  
   Bunge Euler angles in degree
-     phi1     Phi    phi2
-  268.696 45.4283 63.3496
+    phi1     Phi    phi2
+  268.32 45.5794 63.9722
 {% endhighlight %}
 <p>Plot the norm at \(0.5^\circ\) resolution and overlay the more coarsely sampled vector field. The background shows magnitude, the arrows show direction, and the annotation marks <code class="language-plaintext highlighter-rouge">oriMax</code>.</p>
 {% highlight matlab %}

@@ -140,7 +140,7 @@ ss
 # and those names appear in summaries and plots.
 
 # %%
-ss = specimenFrame.rolling('112')
+ss = specimenFrame.rolling.withSymmetry('112')
 ss
 
 # %% [markdown]

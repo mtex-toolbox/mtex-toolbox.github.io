@@ -18,7 +18,7 @@ an even kernel on the circle represented by a finite Fourier series.
 
 ```python
 psi = S1Kernel(fhat)
-values = psi(angles)
+values = psi.eval(angles)
 ```
 
 </div>
@@ -56,5 +56,5 @@ over the circle; choose it as one for a mean-one smoothing kernel.
 
 MATLAB's [S1Kernel_index](S1Kernel_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1334">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1331">source</a></font>
 {% endraw %}

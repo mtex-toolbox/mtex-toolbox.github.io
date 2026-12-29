@@ -54,7 +54,7 @@ odfHarmonic = SO3FunHarmonic (Quartz → y↑→x)
   weight: 1
  
 relativeApproximationError =
-    0.1996
+    0.1975
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="SO3FunQuadrature_01.png" %}
@@ -113,7 +113,7 @@ numberOfCCEvaluations =
 numberOfCCFullGridNodes =
         8700
 CCRecoveryError =
-   3.8991e-08
+   3.9125e-08
 {% endhighlight %}
 <h2 id="7">Compare the two schemes</h2>
 <p>Gauss--Legendre uses fewer nodes in the second Euler angle. It therefore needs about half as many function evaluations as Clenshaw--Curtis at the same bandwidth. The transform itself is slightly more time-consuming, so Gauss--Legendre is most attractive when each external evaluation is expensive.</p>
@@ -139,9 +139,9 @@ numberOfGLEvaluations =
 numberOfGLFullGridNodes =
         4500
 GLRecoveryError =
-   6.8018e-08
+   6.8452e-08
 schemeDifference =
-   4.4563e-08
+   4.4625e-08
 {% endhighlight %}
 <p>For this bandwidth and symmetry, the printed unique-node counts are 4500 for Clenshaw--Curtis and 2400 for Gauss--Legendre. Thus Gauss--Legendre uses 53 percent as many external evaluations. Both recover the reference to the numerical accuracy of the transforms, and their difference is of the same small order.</p>
 <p>Both rules are exact, up to numerical transform accuracy, for rotational harmonic functions whose bandwidth does not exceed the grid bandwidth. They need not return the same truncation of a function containing higher degrees. This distinction is why the example tests exactness with <code class="language-plaintext highlighter-rouge">reference</code> rather than directly with the bandwidth-48 <code class="language-plaintext highlighter-rouge">odf</code>.</p>

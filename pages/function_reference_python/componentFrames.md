@@ -57,5 +57,5 @@ in the right tangent space the other way round. The port's own, no MATLAB counte
 
 [SO3VectorFieldHarmonic](SO3VectorFieldHarmonic_index_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L58">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L59">source</a></font>
 {% endraw %}

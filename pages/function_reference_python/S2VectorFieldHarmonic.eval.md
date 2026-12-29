@@ -12,7 +12,7 @@ status: Reference
 {% raw %}
 A method of [S2VectorFieldHarmonic](S2VectorFieldHarmonic_index_py.html).
 
-the vectors of the field at the directions x, vF(x)
+the vectors of the field at the directions x
 
 ## Syntax
 
@@ -26,5 +26,5 @@ S2VectorFieldHarmonic.eval(self, x)
 
 MATLAB's [S2VectorFieldHarmonic.eval](S2VectorFieldHarmonic.eval.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L340">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L338">source</a></font>
 {% endraw %}

@@ -58,5 +58,5 @@ explicitly; the wrapper does not rescale its values.
 
 MATLAB's [S2KernelHandle_index](S2KernelHandle_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1270">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1267">source</a></font>
 {% endraw %}

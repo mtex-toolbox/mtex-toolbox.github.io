@@ -1,5 +1,5 @@
 ---
-title: "SO3Fun.mean"
+title: 'SO3Fun.mean'
 
 sidebar: function_reference_sidebar
 permalink: SO3Fun.mean.html
@@ -86,7 +86,7 @@ SO3F3 = SO3F2.*A
 {% endhighlight %}
 
 {% highlight plaintext %}
-SO3F1 = SO3FunRBF (Quartz → y↑→x)
+SO3F1 = SO3FunRBF (Quartz → y↓→x)
  
   multimodal components
   kernel: de la Vallee Poussin, halfwidth 5°
@@ -99,7 +99,7 @@ SO3F2 = SO3FunHandle (y↓→x → y↓→x)
  
  
 SO3F3 = SO3FunHandle (y↓→x → y↓→x)
-  size: 2 x 3
+  size: 2 × 3
   eval: @(rot)reshape(SO3F1,[1,size(SO3F1)]).*reshape(SO3F2.eval(rot),[numel(rot),size(SO3F2)])
 {% endhighlight %}
 
@@ -119,12 +119,12 @@ ans =
     0.9998    0.9998    0.9998
  
 ans = SO3FunHandle (y↓→x → y↓→x)
-  size: 2 x 1
+  size: 2 × 1
   eval: @(rot)mean(SO3F.eval(rot),varargin{1}+1)
  
  
 ans = SO3FunHandle (y↓→x → y↓→x)
-  size: 1 x 3
+  size: 1 × 3
   eval: @(rot)mean(SO3F.eval(rot),varargin{1}+1)
 {% endhighlight %}
 </div>

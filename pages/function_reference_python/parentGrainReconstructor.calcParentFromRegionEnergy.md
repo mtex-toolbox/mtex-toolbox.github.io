@@ -137,7 +137,7 @@ angle. mergeSimilar merges them into domains.
 
 ## References
 
-- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv:2612.43864 (2026)
 - H. Isack, Y. Boykov, Energy-based geometric multi-model fitting, International Journal of Computer Vision 97 (2012) 123-147
 - Y. Boykov, O. Veksler, R. Zabih, Fast approximate energy minimization via graph cuts, IEEE Transactions on Pattern Analysis and Machine Intelligence 23 (2001) 1222-1239
 

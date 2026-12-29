@@ -23,5 +23,5 @@ S2VectorFieldHarmonic.component(self, i)
 
 </div>
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L336">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L334">source</a></font>
 {% endraw %}

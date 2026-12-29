@@ -321,7 +321,7 @@ angle(rot, rotFit) / degree
 ```
 
 ```text
-3.3344
+2.4827
 ```
 
 The nonzero error comes from the added perturbations. By default, `rotation.fit` uses

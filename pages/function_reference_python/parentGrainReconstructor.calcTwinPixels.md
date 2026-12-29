@@ -89,7 +89,7 @@ drawn anew, so it takes the keywords of the calcGrains the grains are from, alph
 
 ## References
 
-- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv:2612.43864 (2026)
 - Y. Boykov, O. Veksler, R. Zabih, Fast approximate energy minimization via graph cuts, IEEE Transactions on Pattern Analysis and Machine Intelligence 23 (2001) 1222-1239
 - Y. Boykov, V. Kolmogorov, Computing geodesics and minimal surfaces via graph cuts, ICCV 2003
 

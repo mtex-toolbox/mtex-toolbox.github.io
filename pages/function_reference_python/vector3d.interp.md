@@ -28,10 +28,10 @@ result = v.interp(values, queryDirections, 'nearest')
 
 ## Description
 
-Supply one value per direction. The methods are 'linear', 'harmonic', 'nearest' and
-'inverseDistance'. Without query directions, return a callable spherical function;
-with query directions, return its values there. Additional options are passed to
-the selected interpolation method.
+Supply one value per direction. The methods are 'linear', 'harmonic', 'nearest',
+'inverseDistance' and 'MLS', moving least squares. Without query directions, return a
+spherical function; with query directions, return its values there. Additional
+options are passed to the selected interpolation method.
 
 ## Input
 
@@ -39,7 +39,7 @@ the selected interpolation method.
 
 ## See also
 
-[interpolate](SO3VectorFieldHarmonic.interpolate_py.html), [S2FunTri](S2FunTri_index_py.html), [S2FunHarmonic.interpolate](S2FunHarmonic.interpolate_py.html)
+[interpolate](SO3VectorFieldHarmonic.interpolate_py.html), [S2FunTri](S2FunTri_index_py.html), [S2FunMLS](S2FunMLS_index_py.html), [S2FunHarmonic.interpolate](S2FunHarmonic.interpolate_py.html)
 
 ## Signature
 

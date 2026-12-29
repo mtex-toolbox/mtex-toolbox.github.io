@@ -59,5 +59,5 @@ counterpart.
 
 [SO3FunHarmonic.grad](SO3FunHarmonic.grad_py.html), [div](div_py.html), [curl](curl_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L88">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L89">source</a></font>
 {% endraw %}

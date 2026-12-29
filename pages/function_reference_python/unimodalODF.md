@@ -129,5 +129,5 @@ Mean of the mixture: 1.0
 
 MATLAB's [unimodalODF](unimodalODF.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/rbf.py#L953">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/rbf.py#L947">source</a></font>
 {% endraw %}

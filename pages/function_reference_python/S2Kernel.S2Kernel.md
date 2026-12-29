@@ -18,7 +18,7 @@ a radially symmetric spherical kernel represented by Legendre coefficients.
 
 ```python
 psi = S2Kernel(A)
-values = psi(np.cos(theta))
+values = psi.eval(np.cos(theta))
 ```
 
 </div>
@@ -62,5 +62,5 @@ S2Kernel(A)
 
 MATLAB's [S2Kernel.S2Kernel](S2Kernel.S2Kernel.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L930">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L927">source</a></font>
 {% endraw %}

@@ -105,7 +105,7 @@ y[cond]
 #
 # MTEX also provides two domain-specific selectors. A phase name selects all measurements of
 # that phase, as in `ebsd['Forsterite']`. For spatial data, a position selects the object
-# found there, as in `grains(x, y)`. See [Selecting Grains](https://mtex-toolbox.github.io/SelectingGrains_py.html)
+# found there, as in `grains[x, y]`. See [Selecting Grains](https://mtex-toolbox.github.io/SelectingGrains_py.html)
 # for spatial grain selections.
 #
 # ## References

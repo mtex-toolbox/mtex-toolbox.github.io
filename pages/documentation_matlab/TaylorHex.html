@@ -120,7 +120,7 @@ ori = odf.optimalSample(5000)
 
 {% highlight plaintext %}
 ori = orientation (Mg → TD←RD↑ (222))
-  size: 5280 × 1
+  size: 5000 × 1
 {% endhighlight %}
 <p>Express each strain in each crystal frame and solve the Taylor problem. The columns of <code class="language-plaintext highlighter-rouge">bCold</code> and <code class="language-plaintext highlighter-rouge">bWarm</code> are slip or twin amounts for the symmetrized systems. The spin tensors describe the corresponding lattice rotations.</p>
 {% highlight matlab %}
@@ -138,9 +138,9 @@ meanRotation = [mean(angle(ori,oriCold)),...
 
 {% highlight plaintext %}
 meanRotation =
-    8.3179   15.4162
+    8.0975   15.0601
 {% endhighlight %}
-<p>The mean orientation changes are 8.3179 degrees at room temperature and 15.4162 degrees at 250 degrees Celsius. The larger warm value reflects both its larger imposed strain and its different CRSS ratios.</p>
+<p>The mean orientation changes are about 8 degrees at room temperature and about 15 degrees at 250 degrees Celsius. The larger warm value reflects both its larger imposed strain and its different CRSS ratios.</p>
 <h2 id="13">One-step approximation</h2>
 <p>This page evaluates the spin only at the starting orientations and applies the entire 30 or 70 percent strain in one update. It is therefore an illustrative one-step approximation, especially at the larger strain. <a href="TextureEvolution.html">Texture Evolution</a> shows the more accurate incremental calculation in which orientations are updated repeatedly.</p>
 <h2 id="14">Compare the pole figures</h2>
@@ -179,8 +179,8 @@ familyActivity =
   2×4 table
                         Basal      Prismatic    Pyramidal    CompressionTwin
                        ________    _________    _________    _______________
-    RoomTemperature    0.021981     0.37224      0.29477       2.3338e-10   
-    250DegreesC        0.044826     0.72982      0.84239       4.9066e-11
+    RoomTemperature    0.025203      0.3882      0.28063       1.4301e-10   
+    250DegreesC        0.050352     0.75468       0.8184        3.351e-11
 {% endhighlight %}
 <p>Use a logarithmic scale because the active family totals span several orders of magnitude.</p>
 {% highlight matlab %}

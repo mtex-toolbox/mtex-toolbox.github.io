@@ -87,7 +87,7 @@ A named session frame.
 <div class="mx-form" markdown="1">
 
 ```python
-ss = specimenFrame.rolling('mmm')
+ss = specimenFrame.rolling.withSymmetry('mmm')
 ```
 
 In a sample symmetry.
@@ -130,5 +130,5 @@ symmetry, never about a direction.
 
 MATLAB's [specimenSymmetry.specimenSymmetry](specimenSymmetry.specimenSymmetry.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/frames/__init__.py#L1150">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/frames/__init__.py#L1146">source</a></font>
 {% endraw %}

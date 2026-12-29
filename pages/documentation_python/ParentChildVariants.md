@@ -71,7 +71,7 @@ oriChild
 orientation (Ti (alpha) → y↑→x)
   Bunge Euler angles in degree
   phi1   Phi  phi2
-  97.8  86.5  41.4
+  28.1  98.1   172
 ```
 
 The Burgers OR aligns a hexagonal $$(0001)$$ plane with a cubic $$(110)$$ plane. It also aligns
@@ -188,8 +188,8 @@ orientation (Ti (alpha) → y↑→x)
   size: 2
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   337  84.8  56.6
-  97.8  86.5   221
+   335   139  73.6
+  69.8  52.5   270
 ```
 
 ## Exact and approximate orientation relationships
@@ -260,7 +260,7 @@ np.min(angle(oriParents, oriParent)) / degree
 ```
 
 ```text
-4.2225e-14
+5.3941e-14
 ```
 
 The [`parents`](orientation.parents.html) method returns the same set of OR variants.
@@ -275,12 +275,12 @@ orientation (Ti (beta) → y↑→x)
   size: 6
   Bunge Euler angles in degree
   phi1   Phi  phi2
-   134  56.2   214
-   146  58.7  27.9
-  64.6  65.8   251
-  75.3  61.5  66.7
-  21.6  92.4  80.2
-  12.9  98.5   259
+  29.8  57.6   132
+  29.3  68.1   313
+  26.6   128   312
+  27.2   118   132
+  43.8  8.42   299
+   165   3.3   358
 ```
 
 A single child orientation cannot identify which candidate parent is correct. Parent grain

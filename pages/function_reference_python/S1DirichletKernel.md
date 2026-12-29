@@ -52,5 +52,5 @@ maximum degree of its harmonic representation.
 
 MATLAB's [S1DirichletKernel](S1DirichletKernel.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1519">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1516">source</a></font>
 {% endraw %}

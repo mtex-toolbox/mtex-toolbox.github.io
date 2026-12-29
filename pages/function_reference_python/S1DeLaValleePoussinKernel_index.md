@@ -59,5 +59,5 @@ maximum degree of its harmonic representation.
 
 MATLAB's [S1DeLaValleePoussinKernel_index](S1DeLaValleePoussinKernel_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1472">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1469">source</a></font>
 {% endraw %}

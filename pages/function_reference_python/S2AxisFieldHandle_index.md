@@ -32,5 +32,5 @@ aF = S2AxisFieldHandle(lambda v: ..., cs)
 
 | [eval](S2AxisFieldHandle.eval_py.html) | the axes of the field at the directions, antipodal vectors |
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2axisfield.py#L79">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2axisfield.py#L77">source</a></font>
 {% endraw %}

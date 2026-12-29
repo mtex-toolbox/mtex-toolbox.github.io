@@ -36,7 +36,7 @@ mtexColorbar
 {% endhighlight %}
 
 {% highlight plaintext %}
-pf = PoleFigure (y←↑x)
+pf = PoleFigure (m3̅m → y←↑x)
   crystal symmetry : m-3m
  
   h = (104), r = 679 × 1 points
@@ -104,12 +104,12 @@ fprintf(['Normalized mrd: min %.2f, max %.2f; ',...
 {% endhighlight %}
 
 {% highlight plaintext %}
-Normalized mrd: min 0.03, max 2.15; pole-figure means 1.00 and 1.00
+Normalized mrd: min 0.03, max 2.27; pole-figure means 1.00 and 1.00
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="PoleFigureCorrection_03.png" %}
 </center>
-<p>The pattern has not moved; only the colour scale has changed. Values now run from 0.03 to 2.15 mrd, and both pole figures have mean 1. They can therefore be compared with normalized measurements from another specimen.</p>
+<p>The pattern has not moved; only the colour scale has changed. Values now run from 0.03 to 2.27 mrd, and both pole figures have mean 1. They can therefore be compared with normalized measurements from another specimen.</p>
 <h2 id="9">Incomplete pole figures</h2>
 <p>Direct normalization fails for an incomplete pole figure. The unmeasured part of the sphere also carries pole density, and its contribution is exactly what is unknown.</p>
 <p>One route is to reconstruct an ODF first. The ODF fills in the unmeasured part, and <code class="language-plaintext highlighter-rouge">normalize(pf,odf)</code> determines the scale against recalculated values at the measured directions. ODF reconstruction is explained in <a href="PoleFigure2ODF.html">ODF Reconstruction</a>.</p>
@@ -127,12 +127,12 @@ fprintf('Largest ODF-based scale difference: %.2f percent\n',...
 {% endhighlight %}
 
 {% highlight plaintext %}
-Largest ODF-based scale difference: 0.33 percent
+Largest ODF-based scale difference: 0.02 percent
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="PoleFigureCorrection_04.png" %}
 </center>
-<p>These pole figures are complete, so the direct and ODF-based scales differ by at most 0.33 percent. Their plots are consequently almost indistinguishable. On incomplete data the two procedures need not agree.</p>
+<p>These pole figures are complete, so the direct and ODF-based scales differ by at most 0.02 percent. Their plots are consequently almost indistinguishable. On incomplete data the two procedures need not agree.</p>
 <h2 id="11">Outliers</h2>
 <p>A single bad measurement can distort a reconstruction because the solver has no reason to distrust it. <a href="PoleFigure.isOutlier.html"><code class="language-plaintext highlighter-rouge">isOutlier</code></a> marks values that disagree with the mean of their neighbourhood.</p>
 <p>The default threshold is two standard deviations for each pole figure. Review the flagged points in the measurement context instead of treating the default as an automatic quality criterion.</p>

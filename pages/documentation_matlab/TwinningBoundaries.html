@@ -58,7 +58,7 @@ gB = grainBoundary (y↑→x)
  
  Segments  length   mineral 1  mineral 2
        44  182 µm  notIndexed  Magnesium
-     1294  725 µm   Magnesium  Magnesium
+     1295  725 µm   Magnesium  Magnesium
 {% endhighlight %}
 <p>Of these segments, some are boundaries against the edge of the scan, where a grain is cut off and has no neighbour. MTEX reports the missing neighbour as <code class="language-plaintext highlighter-rouge">notIndexed</code>; this map contains no <code class="language-plaintext highlighter-rouge">notIndexed</code> grains of its own.</p>
 <p>Only segments with magnesium grains on both sides have the same-phase misorientations needed here. The object summary reports their number and total trace length. Segment count is controlled by boundary sampling and is not a count of physical twins.</p>
@@ -70,7 +70,7 @@ gB_MgMg = gB('Magnesium','Magnesium')
 gB_MgMg = grainBoundary (y↑→x)
  
  Segments  length  mineral 1  mineral 2
-     1294  725 µm  Magnesium  Magnesium
+     1295  725 µm  Magnesium  Magnesium
 {% endhighlight %}
 <h2 id="5">Find the Repeated Misorientation</h2>
 <p>Colour each segment by its disorientation angle.</p>
@@ -104,10 +104,10 @@ peakSummary = table(length(mori),100*length(mori)/length(gB_MgMg),...
 
 {% highlight plaintext %}
 peakSummary =
-  1x2 table
+  1×2 table
     segments    percentOfMgMgSegments
     ________    _____________________
-      463              35.781
+      464               35.83
 {% endhighlight %}
 <h2 id="8">Identify the Relationship</h2>
 <p>Angle alone does not identify a misorientation. Plot the peak in the full axis--angle space.</p>
@@ -127,7 +127,7 @@ round2Miller(moriMean)
 
 {% highlight plaintext %}
 plane parallel   direction parallel       fit
-(101̅1) || (11̅01̅)   [11̅01̅] || [011̅1̅]     0.475°
+(101̅1) || (11̅01̅)   [11̅01̅] || [011̅1̅]     0.474°
 {% endhighlight %}
 <p>The fit is within half a degree. Use those low-index correspondences to define the ideal relationship without the small experimental deviation of the measured mean.</p>
 {% highlight matlab %}
@@ -186,9 +186,9 @@ candidateTracePercent = 100 * sum(twinBoundary.segLength) ./ ...
 twinBoundary = grainBoundary (y↑→x)
  
  Segments  length  mineral 1  mineral 2
-      749  365 µm  Magnesium  Magnesium
+      750  365 µm  Magnesium  Magnesium
 candidateTracePercent =
-   50.3758
+   50.3762
 {% endhighlight %}
 <p>The two object summaries show how many magnesium-to-magnesium segments pass the test. They account for about half of the total trace length.</p>
 {% highlight matlab %}

@@ -87,7 +87,7 @@ A named session frame.
 <div class="mx-form" markdown="1">
 
 ```python
-ss = specimenFrame.rolling('mmm')
+ss = specimenFrame.rolling.withSymmetry('mmm')
 ```
 
 In a sample symmetry.
@@ -137,6 +137,7 @@ symmetry, never about a direction.
 | [specimen](specimenFrame.specimen_py.html) | the generic specimen frame X, Y, Z - where an import lands and the session default |
 | [specimenFrame](specimenFrame.specimenFrame_py.html) | the reference frame a sample is expressed in, with the sample symmetry it claims |
 | [specimenSymmetry](specimenSymmetry.specimenSymmetry_py.html) | the reference frame a sample is expressed in, with the sample symmetry it claims |
+| [withSymmetry](specimenFrame.withSymmetry_py.html) | this frame in a sample symmetry, with its axes names and its plotting convention |
 
 ## Used on
 
@@ -144,5 +145,5 @@ symmetry, never about a direction.
 
 MATLAB's [specimenSymmetry_index](specimenSymmetry_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/frames/__init__.py#L1150">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/geometry/frames/__init__.py#L1146">source</a></font>
 {% endraw %}

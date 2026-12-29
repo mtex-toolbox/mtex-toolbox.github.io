@@ -53,5 +53,5 @@ maximum degree of its harmonic representation.
 
 MATLAB's [S2RestrictedDistanceKernel](S2RestrictedDistanceKernel.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1232">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1229">source</a></font>
 {% endraw %}

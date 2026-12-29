@@ -18,7 +18,7 @@ a rotationally symmetric kernel represented by Chebyshev coefficients.
 
 ```python
 psi = SO3Kernel(A)
-values = psi(np.cos(omega/2))
+values = psi.eval(np.cos(omega/2))
 ```
 
 </div>
@@ -78,5 +78,5 @@ unimodalODF or calcDensity for orientation smoothing.
 
 MATLAB's [SO3Kernel_index](SO3Kernel_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L213">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L210">source</a></font>
 {% endraw %}

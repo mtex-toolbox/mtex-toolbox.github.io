@@ -80,7 +80,7 @@ Select one grain by its map coordinates. Indexing the EBSD map with that grain f
 
 ```python
 # select a grain by x and y coordinates
-grainSel = grains(42, 17)
+grainSel = grains[42, 17]
 
 # display all EBSD orientations within the grain
 ori = ebsd[grainSel].orientations

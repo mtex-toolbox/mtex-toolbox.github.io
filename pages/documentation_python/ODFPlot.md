@@ -226,7 +226,7 @@ projectedEuler
 ```
 
 ```text
-array([47.181 , 42.4662, 88.4533])
+array([71.1268, 46.0854, 24.3819])
 ```
 
 All three displayed coordinates lie between $$0^{\circ}$$ and $$90^{\circ}$$. This

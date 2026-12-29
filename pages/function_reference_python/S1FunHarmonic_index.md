@@ -154,5 +154,5 @@ c_{-k} = conj(c_k), which is checked from the coefficients unless real says it.
 
 MATLAB's [S1FunHarmonic_index](S1FunHarmonic_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s1fun.py#L34">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s1fun.py#L35">source</a></font>
 {% endraw %}

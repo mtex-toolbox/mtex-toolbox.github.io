@@ -71,5 +71,5 @@ SO3VectorFieldHarmonic.curl(self, x=None)
 
 MATLAB's [SO3VectorField.curl](SO3VectorField.curl.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L280">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L278">source</a></font>
 {% endraw %}

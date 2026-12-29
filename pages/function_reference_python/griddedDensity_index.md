@@ -17,9 +17,25 @@ a density tabulated on a Cartesian grid and evaluated by cubic interpolation
 
 ```python
 f = griddedDensity((x,), values)
-y = f(queryX)
+```
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
+y = f.eval(queryX)
+```
+
+Or f(queryX).
+
+</div>
+
+<div class="mx-form" markdown="1">
+
+```python
 f = griddedDensity((x, y), values)
-z = f(queryX, queryY)
+z = f.eval(queryX, queryY)
 ```
 
 </div>
@@ -51,6 +67,10 @@ renormalise the supplied samples.
 ## See also
 
 [calcDensity](calcDensity_py.html), [kde1d](kde1d_py.html), kde2d
+
+## Members
+
+| [eval](griddedDensity.eval_py.html) | the density at the coordinates, one array per dimension |
 
 <font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kde.py#L41">source</a></font>
 {% endraw %}

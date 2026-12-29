@@ -38,7 +38,7 @@ rolling frame names the specimen axes rolling direction (RD), transverse directi
 those axes. Here the tension axis is RD.
 
 ```python
-ss = specimenFrame.rolling('orthorhombic')
+ss = specimenFrame.rolling.withSymmetry('orthorhombic')
 ss
 ```
 

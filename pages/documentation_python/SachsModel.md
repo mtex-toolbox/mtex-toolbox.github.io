@@ -145,7 +145,7 @@ MSachs
 ```
 
 ```text
-2.2378
+2.2341
 ```
 
 The result is 2.24 for this random fcc texture, matching the classical random-texture
@@ -166,7 +166,7 @@ np.mean(MTaylor)
 ```
 
 ```text
-3.0748
+3.0668
 ```
 
 The mean Taylor factor is 3.07, again the classical value. The two models bracket the
@@ -189,7 +189,7 @@ np.min(SFmax)
 ```
 
 ```text
-0.2781
+0.2761
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/SachsModel-11.png"></center>

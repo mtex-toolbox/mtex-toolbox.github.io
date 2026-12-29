@@ -69,11 +69,11 @@ ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       15872   100%               
+ child   Iron bcc (old)  432       15871   100%               
  
- OR: (100.4°,8.9°,215.3°)
-   c2c fit: 1.1°, 1.4°, 1.8°, 2.8° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+ OR: (100.6°,9°,215.1°)
+   c2c fit: 1.1°, 1.5°, 1.8°, 2.8° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
 {% endhighlight %}
 <h2 id="3">Build the variant graph</h2>
 <p>A child orientation may stem from 24 parent orientations through the OR, its <b>candidates</b>. The variant graph has one node for every candidate of every child grain. An edge connects two candidates of neighbouring grains that are close to each other, so that both grains may come from the same parent grain.</p>
@@ -88,13 +88,13 @@ ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       15872   100%               
+ child   Iron bcc (old)  432       15871   100%               
  
- OR: (100.4°,8.9°,215.3°)
-   c2c fit: 1.1°, 1.4°, 1.8°, 2.8° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+ OR: (100.6°,9°,215.1°)
+   c2c fit: 1.1°, 1.5°, 1.8°, 2.8° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
  
- variant graph: 1460386 entries
+ variant graph: 1451916 entries
 {% endhighlight %}
 <p>The graph of a large map can be computed in two passes. The first pass, with the option <code class="language-plaintext highlighter-rouge">'mergeSimilar'</code>, treats similar candidates as one, and the second separates them:</p>
 {% highlight matlab %}
@@ -115,13 +115,13 @@ ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       15872   100%               
+ child   Iron bcc (old)  432       15871   100%               
  
- OR: (100.4°,8.9°,215.3°)
-   c2c fit: 1.1°, 1.4°, 1.8°, 2.8° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+ OR: (100.6°,9°,215.1°)
+   c2c fit: 1.1°, 1.5°, 1.8°, 2.8° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
  
- votes: 15872 × 1
+ votes: 15871 × 1
    probabilities: 100%, 99%, 98%, 96% (quintiles)
 {% endhighlight %}
 <p>The result is the table <code class="language-plaintext highlighter-rouge">job.votes</code> with one row for every child grain. <code class="language-plaintext highlighter-rouge">job.votes.prob</code> lists the probabilities of the candidates, the largest first, and <code class="language-plaintext highlighter-rouge">job.votes.parentId</code> tells which candidates they belong to. The map shows the probability of the best candidate.</p>
@@ -144,17 +144,17 @@ plot(job.parentGrains,'ipfz','figSize','large')
 {% highlight plaintext %}
 ans = parentGrainReconstructor
  
- phase   mineral         symmetry  grains  area  reconstructed
- parent  Iron fcc        432       15797   99%   100%         
- child   Iron bcc (old)  432       75      0.6%               
+ phase   mineral         symmetry  grains  area   reconstructed
+ parent  Iron fcc        432       15795   99%    100%         
+ child   Iron bcc (old)  432       76      0.59%               
  
- OR: (100.4°,8.9°,215.3°)
-   p2c fit: 1.5°, 2.4°, 5.8°, 18° (quintiles)
-   c2c fit: 1.4°, 1.8°, 2.9°, 3.8° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+ OR: (100.6°,9°,215.1°)
+   p2c fit: 1.6°, 2.6°, 6°, 19° (quintiles)
+   c2c fit: 1.4°, 1.6°, 2.8°, 3.5° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
  
- votes: 75 × 1
-   probabilities: 5.1%, 0%, 0%, 0% (quintiles)
+ votes: 76 × 1
+   probabilities: 6.1%, 0%, 0%, 0% (quintiles)
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="MaParentGrainVariant_02.png" %}
@@ -175,16 +175,16 @@ plot(job.parentGrains,'ipfz','figSize','large')
 {% highlight plaintext %}
 ans = parentGrainReconstructor
  
- phase   mineral         symmetry  grains  area  reconstructed
- parent  Iron fcc        432       15797   99%   100%         
- child   Iron bcc (old)  432       75      0.6%               
+ phase   mineral         symmetry  grains  area   reconstructed
+ parent  Iron fcc        432       15795   99%    100%         
+ child   Iron bcc (old)  432       76      0.59%               
  
- OR: (100.4°,8.9°,215.3°)
-   p2c fit: 1.5°, 2.4°, 5.8°, 18° (quintiles)
-   c2c fit: 1.4°, 1.8°, 2.9°, 3.8° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+ OR: (100.6°,9°,215.1°)
+   p2c fit: 1.6°, 2.6°, 6°, 19° (quintiles)
+   c2c fit: 1.4°, 1.6°, 2.8°, 3.5° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
  
- votes: 15872 × 1
+ votes: 15871 × 1
    probabilities: 100%, 99%, 87%, 64% (quintiles)
  
  
@@ -192,14 +192,14 @@ ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area    reconstructed
  parent  Iron fcc        432       15830   100%    100%         
- child   Iron bcc (old)  432       42      0.054%               
+ child   Iron bcc (old)  432       41      0.053%               
  
- OR: (100.4°,8.9°,215.3°)
-   p2c fit: 7.1°, 13°, 19°, 24° (quintiles)
-   c2c fit: 1.6°, 3°, 3.1°, 3.8° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+ OR: (100.6°,9°,215.1°)
+   p2c fit: 7.3°, 13°, 19°, 24° (quintiles)
+   c2c fit: 1.5°, 3°, 3°, 3.7° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
  
- votes: 106 × 1
+ votes: 105 × 1
    probabilities: 0%, 0%, 0%, 0% (quintiles)
 {% endhighlight %}
 <center class="mtex-figure">
@@ -259,9 +259,9 @@ medianFit = [median(parentEBSD.fit(:),'omitnan') ...
 
 {% highlight plaintext %}
 numParentGrains =
-   209   213
+   210   212
 medianFit =
-    1.6898    1.6897
+    1.6895    1.6893
 {% endhighlight %}
 
 {% highlight matlab %}
@@ -282,7 +282,7 @@ mtexTitle('neighbour energy')
 <h2 id="21">References</h2>
 <div>
 <ul>
-<li>R. Hielscher, Parent grain reconstruction by energy minimisation, <i>arXiv</i> (2026), introduces the neighbour energy and compares it with the variant graph on 249 maps with a known reference.</li>
+<li>R. Hielscher, <a href="https://arxiv.org/abs/2612.43864">Parent grain reconstruction by energy minimisation</a>, <i>arXiv</i> (2026), introduces the neighbour energy and compares it with the variant graph on 249 maps with a known reference.</li>
 <li>F. Niessen, T. Nyyss&ouml;nen, A. A. Gazder, and R. Hielscher, <a href="https://doi.org/10.1107/S1600576721011560">Parent grain reconstruction from partially or fully transformed microstructures in MTEX</a>, <i>Journal of Applied Crystallography</i> 55 (2022), 180-194, defines the generic MTEX reconstruction framework, the <code class="language-plaintext highlighter-rouge">parentGrainReconstructor</code> class and the transform and merge steps.</li>
 <li>R. Hielscher, T. Nyyss&ouml;nen, F. Niessen, and A. A. Gazder, <a href="https://doi.org/10.1016/j.mtla.2022.101399">The variant graph approach to improved parent grain reconstruction</a>, <i>Materialia</i> 22 (2022), 101399, gives the graph construction and clustering algorithm used here.</li>
 </ul>

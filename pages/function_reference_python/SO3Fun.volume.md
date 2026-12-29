@@ -111,5 +111,5 @@ within the radius.
 
 MATLAB's [SO3Fun.volume](SO3Fun.volume.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L103">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L105">source</a></font>
 {% endraw %}

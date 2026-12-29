@@ -53,13 +53,13 @@ W
 M =
     2.3153
  
-W = spinTensor (crystal)
+W = spinTensor (432)
   rank: 2 (3 × 3)
  
  *10^-4
-      0 -47.11 -68.65
-  47.11      0  24.65
-  68.65 -24.65      0
+      0 -47.48 -69.54
+  47.48      0  24.63
+  69.54 -24.63      0
 {% endhighlight %}
 <p>Applying the negative crystallographic spin updates the orientation. The angle below measures the resulting orientation change.</p>
 {% highlight matlab %}
@@ -69,9 +69,9 @@ rotationAngle = angle(oriSingle,oriNew) ./ degree
 
 {% highlight plaintext %}
 rotationAngle =
-    0.4975
+    0.5027
 {% endhighlight %}
-<p>One percent strain gives a Taylor factor of 2.3153 and rotates this crystal by 0.4975 degrees. Spin depends on orientation, so crystals in a polycrystal follow different paths and this example develops texture.</p>
+<p>One percent strain gives a Taylor factor of 2.3153 and rotates this crystal by 0.5027 degrees. Spin depends on orientation, so crystals in a polycrystal follow different paths and this example develops texture.</p>
 <h2 id="6">Compute an orientation-dependent spin field</h2>
 <p>Solving the Taylor problem separately at every sampled orientation would be slow. When the strain remains in the specimen frame, <code class="language-plaintext highlighter-rouge">calcTaylor</code> returns the Taylor factor and spin as <a href="SO3FunConcept.html">orientation-dependent functions</a>. The expensive field can then be evaluated cheaply at an entire list of orientations.</p>
 <p>Divide the total strain into 60 increments and compute the corresponding spin field once. The Taylor solution is positively homogeneous in strain, so the same incremental field is used at every step.</p>
@@ -148,9 +148,9 @@ ans =
     StrainPercent    TextureIndex
     _____________    ____________
           0             1.0008   
-         20              1.144   
-         40             1.4874   
-         60             1.9036
+         20             1.1465   
+         40             1.4967   
+         60             1.9238
 {% endhighlight %}
 <p>The index rises from 1.0010 initially to 1.1499, 1.4984, and 1.9160. This steady increase quantifies the sharpening seen in the pole figures, although the ODF is not yet extremely concentrated at 60 percent strain.</p>
 {% highlight matlab %}

@@ -1,5 +1,5 @@
 ---
-title: "TrueEBSD when the map and the images are in different frames"
+title: 'TrueEBSD when the map and the images are in different frames'
 
 sidebar: examples_sidebar
 permalink: example_WCCoFrames_2.html
@@ -119,7 +119,7 @@ imgList = mapImage (x↑→y)
 <h2 id="7">Run the workflow</h2>
 <p>From here nothing is different. The sequence is in one frame, so the rest is the ordinary workflow &mdash; see <a href="EBSDTrueEbsd.html">the short page</a> for what each step does.</p>
 {% highlight matlab %}
-job = trueEbsd2(imgList,T);
+job = trueEbsd(imgList,T);
 
 job.pixelSizeMatch
 
@@ -132,7 +132,7 @@ job.calcDistortion('fitErr')
 {% highlight plaintext %}
 using default pixel size of 0.079501 um, minimum from imgList
  
-ans = trueEbsd2 (pixel size matched)
+ans = trueEbsd (pixel size matched)
  
       name          image   distortion  shift, px  residual, px
  1   bcImg      192 × 256  shift-drift          -             -
@@ -144,7 +144,7 @@ ans = trueEbsd2 (pixel size matched)
  common grid: 192 × 256 at 0.08 µm
  
  
-ans = trueEbsd2 (pixel size matched)
+ans = trueEbsd (pixel size matched)
  
       name          image   distortion  shift, px  residual, px
  1   bcImg      192 × 256  shift-drift          -             -
@@ -156,7 +156,7 @@ ans = trueEbsd2 (pixel size matched)
  common grid: 192 × 256 at 0.08 µm
  
  
-ans = trueEbsd2 (pixel size matched)
+ans = trueEbsd (pixel size matched)
  
       name          image   distortion  shift, px  residual, px
  1   bcImg      192 × 256  shift-drift          -             -
@@ -177,38 +177,38 @@ ans = trueEbsd2 (pixel size matched)
     distortion   stage              ROI          shift, px       residual, px
     ──────────── ───────────── ──────── ────────────────── ──────────────────
   ● bcImg
-  │ shift-drift  shift            32 px 4.19 (+0.99,+0.12)
-  │              drift            32 px 3.72 (+0.33,+0.34)
-  │              ↳ residual                                3.36 (+0.26,+0.19)
+  │ shift-drift  shift            32 px 4.19 (-0.12,+0.99)
+  │              drift            32 px 3.72 (-0.34,+0.33)
+  │              ↳ residual                                3.28 (+0.00,-0.15)
   │ ↻ residual over 2 px, retrying with a 64 px ROI
-  │ shift-drift  shift            64 px 3.64 (+2.20,+1.84)
-  │              drift            64 px 2.04 (+0.23,+0.49)
-  │              ↳ residual                                1.53 (+0.07,+0.09)
+  │ shift-drift  shift            64 px 3.64 (-1.84,+2.20)
+  │              drift            64 px 2.04 (-0.49,+0.23)
+  │              ↳ residual                                1.47 (-0.53,+0.11)
   ▼
   ● fsdB3
   │ identity     ·                    · 0.00 (+0.00,+0.00)
-  │              ↳ difference                              1.20 (-0.11,-1.02)
+  │              ↳ difference                              1.20 (+1.02,-0.11)
   ▼
   ● fsdT3
-  │ shift        shift            64 px 3.18 (-2.67,-1.73)
-  │              ↳ residual                                0.33 (+0.12,+0.23)
+  │ shift        shift            64 px 3.18 (+1.73,-2.67)
+  │              ↳ residual                                0.33 (-0.22,+0.12)
   ▼
   ● fsdT1
-  │ tilt         projective       64 px 3.63 (+2.84,-2.25)
-  │              poly11           64 px 0.29 (+0.07,-0.12)
-  │              poly22           64 px 0.29 (+0.07,-0.12)
-  │              ↳ residual                                0.28 (+0.06,-0.12)
+  │ tilt         projective       64 px 3.63 (+2.25,+2.84)
+  │              poly11           64 px 0.30 (+0.12,+0.06)
+  │              poly22           64 px 0.30 (+0.12,+0.06)
+  │              ↳ residual                                0.29 (+0.12,+0.05)
   ▼
   ● fsdT10
 
  
-ans = trueEbsd2 (shifts calculated)
+ans = trueEbsd (shifts calculated)
  
       name          image   distortion           shift, px        residual, px
- 1   bcImg      192 × 256  shift-drift  1.08 (+0.20,+0.08)  1.53 (+0.07,+0.09)
- 2   fsdB3  192 × 256 × 3     identity  0.00 (+0.00,+0.00)  1.20 (-0.11,-1.02)
- 3   fsdT3      192 × 256        shift  3.18 (-2.67,-1.73)  0.33 (+0.12,+0.23)
- 4   fsdT1      192 × 256         tilt  0.35 (+0.16,-0.03)  0.28 (+0.06,-0.12)
+ 1   bcImg      192 × 256  shift-drift  2.04 (-0.49,+0.23)  1.47 (-0.53,+0.11)
+ 2   fsdB3  192 × 256 × 3     identity                   -  1.20 (+1.02,-0.11)
+ 3   fsdT3      192 × 256        shift  3.18 (+1.73,-2.67)  0.33 (-0.22,+0.12)
+ 4   fsdT1      192 × 256         tilt  0.30 (+0.12,+0.06)  0.29 (+0.12,+0.05)
  5  fsdT10      192 × 256                                -                   -
  
  common grid: 192 × 256 at 0.08 µm
@@ -221,13 +221,13 @@ plot(job.undistortedList)
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans = trueEbsd2 (undistorted)
+ans = trueEbsd (undistorted)
  
       name          image   distortion           shift, px        residual, px
- 1   bcImg      192 × 256  shift-drift  1.08 (+0.20,+0.08)  1.53 (+0.07,+0.09)
- 2   fsdB3  192 × 256 × 3     identity  0.00 (+0.00,+0.00)  1.20 (-0.11,-1.02)
- 3   fsdT3      192 × 256        shift  3.18 (-2.67,-1.73)  0.33 (+0.12,+0.23)
- 4   fsdT1      192 × 256         tilt  0.35 (+0.16,-0.03)  0.28 (+0.06,-0.12)
+ 1   bcImg      192 × 256  shift-drift  2.04 (-0.49,+0.23)  1.47 (-0.53,+0.11)
+ 2   fsdB3  192 × 256 × 3     identity                   -  1.20 (+1.02,-0.11)
+ 3   fsdT3      192 × 256        shift  3.18 (+1.73,-2.67)  0.33 (-0.22,+0.12)
+ 4   fsdT1      192 × 256         tilt  0.30 (+0.12,+0.06)  0.29 (+0.12,+0.05)
  5  fsdT10      192 × 256                                -                   -
  
  common grid: 192 × 256 at 0.08 µm
@@ -274,7 +274,7 @@ fprintf('corr(ebsd.bc, aligned image) = %.4f\n', r(1,2));
 {% endhighlight %}
 
 {% highlight plaintext %}
-corr(ebsd.bc, aligned image) = 0.9305
+corr(ebsd.bc, aligned image) = 0.9310
 {% endhighlight %}
 <h2 id="11">Finish</h2>
 <p>Everything this page added to <a href="EBSDTrueEbsd.html">the short workflow</a> was two lines: turning the map's frame until the plots agreed, and one call to <code class="language-plaintext highlighter-rouge">transformReferenceFrame</code> to say so. The sequence, the distortions, the box settings and the result are identical.</p>

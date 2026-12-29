@@ -46,5 +46,5 @@ S2FunTri.mean(self)
 
 MATLAB's [S2FunTri.mean](S2FunTri.mean.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2funtri.py#L109">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2funtri.py#L107">source</a></font>
 {% endraw %}

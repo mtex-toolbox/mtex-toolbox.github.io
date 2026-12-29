@@ -19,7 +19,7 @@ evaluate the callable at orientations in the function's reference frames.
 <div class="mx-form" markdown="1">
 
 ```python
-values = f(ori)
+values = f.eval(ori)
 ```
 
 </div>
@@ -47,5 +47,5 @@ SO3FunHandle.eval(self, x)
 
 MATLAB's [SO3FunHandle.eval](SO3FunHandle.eval.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L278">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L276">source</a></font>
 {% endraw %}

@@ -26,5 +26,5 @@ S2VectorFieldHarmonic.dot(self, x)
 
 MATLAB's [S2VectorField.dot](S2VectorField.dot.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L398">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L396">source</a></font>
 {% endraw %}

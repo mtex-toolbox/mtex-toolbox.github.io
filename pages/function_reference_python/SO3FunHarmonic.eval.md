@@ -19,7 +19,7 @@ evaluate a harmonic orientation function at rotations or orientations.
 <div class="mx-form" markdown="1">
 
 ```python
-values = f(ori)
+values = f.eval(ori)
 values = f.eval(ori)
 ```
 
@@ -55,5 +55,5 @@ SO3FunHarmonic.eval(self, x)
 
 MATLAB's [SO3FunHarmonic.eval](SO3FunHarmonic.eval.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3fun.py#L405">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3fun.py#L403">source</a></font>
 {% endraw %}

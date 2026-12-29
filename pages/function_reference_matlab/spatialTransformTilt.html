@@ -1,5 +1,5 @@
 ---
-title: "spatialTransformTilt"
+title: 'spatialTransformTilt'
 
 sidebar: function_reference_sidebar
 permalink: spatialTransformTilt.html
@@ -26,7 +26,7 @@ To make changes, update the MATLAB code and republish this document.
 <!--/introduction-->
 <p>specimen tilt, fitted in stages against a re-measured residual</p>
 <p>A tilt is a projective distortion, but one pass of correlation cannot resolve it: how well two tiles match depends on how well they already overlap, so a large distortion has to be taken out before the structure underneath it becomes visible. The projective stage removes the bulk, the correlation is run again, and a polynomial takes what is left.</p>
-<p>The class owns WHAT its stages are and how each is fitted. It does not own the loop - re-measuring means going back to the images, and geometry must not depend on registration code. The caller drives:</p>
+<p>The class owns WHAT its stages are. It does not own the loop - re-measuring means going back to the images, and geometry must not depend on registration code. The caller drives:</p>
 {% highlight matlab %}
 T = spatialTransformTilt;
 for s = 1:numel(T.stages)
@@ -92,7 +92,7 @@ T = fitStage(T,s,posA,posB,'weights',w)
 </p>
 <h2 id="7">See also</h2>
 <p>
-<a href="spatialTransform.html">spatialTransform</a> <a href="spatialTransformProjective.html">spatialTransformProjective</a> <a href="spatialTransformPoly.html">spatialTransformPoly</a>
+<a href="spatialTransformComposite.html">spatialTransformComposite</a> <a href="spatialTransformProjective.html">spatialTransformProjective</a> <a href="spatialTransformPoly.html">spatialTransformPoly</a>
 </p>
 </div>
 </body>

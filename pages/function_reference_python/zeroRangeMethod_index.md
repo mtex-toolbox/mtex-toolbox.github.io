@@ -57,11 +57,11 @@ The zero positions of the i-th pole figure.
 
 ## Description
 
-A direction of a pole figure is in its zero range where enough measurements surround it
-and most of them lie below the background. Both are kernel sums over the measured
-directions: their density, which must exceed the threshold, and a sum weighting an
-intensity above the background bg by alpha - 1 and one below it by -1, which must be
-below -0.1 times the density.
+A direction of a pole figure is in its zero range where it was measured, its nearest
+measured direction lying within maxAngle, and most intensities around it lie below the
+background. The latter compares two kernel sums over the measured directions: one
+weighting an intensity above the background bg by alpha - 1 and one below it by -1 must be
+below -0.1 times their density.
 
 An orientation is ruled out when one of its symmetric poles falls into the zero range of
 some pole figure. calcODF(pf, zeroRange=True) drops those orientations from the grid of
@@ -78,7 +78,7 @@ the ansatz functions; calcODF(pf, zeroRange=zrm) uses the method set up here.
 |---|---|---|
 | `halfwidth` |  | the halfwidth of the de la Vallee Poussin smoothing kernel, by default twice the resolution of the pole figures |
 | `kernel` |  | S2Kernel, the smoothing kernel instead |
-| `threshold` |  | the density below which the data says nothing, by default a tenth of the kernel's maximum |
+| `maxAngle` |  | the largest angle to the nearest measured direction that counts as measured, one number or one per pole figure, by default the resolution of each pole figure |
 | `delta` |  | the background as a fraction of the largest intensity, when bg is not given |
 | `bg` |  | the background intensity, one number or one per pole figure |
 | `alpha` |  | the weight of an intensity above the background against one below it |

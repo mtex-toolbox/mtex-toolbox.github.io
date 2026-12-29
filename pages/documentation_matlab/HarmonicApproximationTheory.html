@@ -56,14 +56,14 @@ plot(SO3F1,'sigma')
 {% highlight plaintext %}
 SO3F1 = SO3FunHarmonic (1 → y↓→x)
   bandwidth: 17
-  weight: 0.98
+  weight: 0.99
  
 numberOfSamples =
        10432
 numberOfCoefficients17 =
         7770
 relativeError17 =
-    0.0806
+    0.0763
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="HarmonicApproximationTheory_02.png" %}
@@ -91,7 +91,7 @@ SO3F2 = SO3FunHarmonic (1 → y↓→x)
 numberOfCoefficients32 =
        47905
 relativeError32 =
-    0.0159
+   4.0966e-04
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="HarmonicApproximationTheory_03.png" %}
@@ -124,7 +124,7 @@ SO3F3 = SO3FunHarmonic (1 → y↓→x)
   weight: 0.99
  
 relativeErrorReg =
-    0.0239
+    0.0062
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="HarmonicApproximationTheory_05.png" %}
@@ -181,7 +181,7 @@ mtexColorbar
 {% highlight plaintext %}
 SO3F5 = SO3FunHarmonic (1 → y↓→x)
   bandwidth: 32
-  weight: 0.98
+  weight: 0.99
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="HarmonicApproximationTheory_08.png" %}
@@ -210,10 +210,10 @@ fprintf('tight tol: flag %d, relative residual %.6g, iterations %d\n', ...
 {% endhighlight %}
 
 {% highlight plaintext %}
-default: flag 0, relative residual 0.0521337, iterations 54
+default: flag 0, relative residual 0.0519911, iterations 36
 Warning: Maximum number of iterations reached, result may not have converged to
 the optimum yet. 
-tight tol: flag 1, relative residual 0.0521069, iterations 100
+tight tol: flag 1, relative residual 0.0519726, iterations 100
 {% endhighlight %}
 <p>Compare the flags before comparing the residuals. If the tight-tolerance run stops at 100 iterations, increase <code class="language-plaintext highlighter-rouge">'maxit'</code> deliberately and check whether the fit and validation error materially change.</p>
 <p>Earlier code on this page printed <code class="language-plaintext highlighter-rouge">norm(f.eval(ori)-val)+5e-7*norm(f,2)</code> as the "energy functional". That expression is not the minimized objective: it omits the squared norms, uses a fixed historical \(\lambda\), and does not reproduce the coefficient weights used internally.</p>

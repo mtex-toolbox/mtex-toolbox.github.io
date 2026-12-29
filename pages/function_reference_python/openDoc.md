@@ -40,7 +40,7 @@ The pages of one chapter.
 path = openDoc('EBSDTutorial')
 ```
 
-The page as a script, opened in VS Code.
+The page as a script, opened in the editor.
 
 </div>
 
@@ -87,8 +87,9 @@ The reference page of a method.
 ## Description
 
 A documentation page is written as <Page>.py, a "# %%" line before every section, into the
-current folder, and opened in VS Code, where every section runs on its own; with
-notebook=True it is written as the Jupyter notebook <Page>.ipynb. A file already there is
+current folder, and opened in Spyder when called from its console, else in VS Code, where
+every section runs on its own; with notebook=True it is written as the Jupyter notebook
+<Page>.ipynb, which opens in VS Code. A file already there is
 kept unless overwrite=True. A function, class or method, by its name or itself, opens its
 page of the function reference on the MTEX website.
 
@@ -102,7 +103,7 @@ page of the function reference on the MTEX website.
 |---|---|---|
 | `folder` | `None` | the folder the script is written into, by default the current one |
 | `overwrite` | `False` | write the page again over a file of its name |
-| `edit` | `True` | open the script in VS Code, or the reference page in the browser; False only writes the file or returns the address |
+| `edit` | `True` | open the script in the editor, or the reference page in the browser; False only writes the file or returns the address |
 | `notebook` | `False` | write a Jupyter notebook instead of a script |
 
 ## Output
@@ -113,5 +114,5 @@ page of the function reference on the MTEX website.
 
 [mtexdata](mtexdata_py.html), [Installation](Installation_py.html), [MATLABtoPython](MATLABtoPython_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/opendoc.py#L160">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/io/opendoc.py#L162">source</a></font>
 {% endraw %}

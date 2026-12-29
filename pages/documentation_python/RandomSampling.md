@@ -116,7 +116,7 @@ print(f'L1 error, random sample, 10 degree: {errRandom10:.3f}')
 ```
 
 ```text
-L1 error, random sample, 10 degree: 0.174
+L1 error, random sample, 10 degree: 0.165
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/RandomSampling-6.png"></center>
@@ -137,7 +137,7 @@ print(f'L1 error, random sample, 20 degree: {errRandom20:.3f}')
 ```
 
 ```text
-L1 error, random sample, 20 degree: 0.126
+L1 error, random sample, 20 degree: 0.119
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/RandomSampling-7.png"></center>
@@ -153,8 +153,8 @@ print(f'texture index, random reconstruction: {norm(odf_rec) ** 2:.3f}')
 ```
 
 ```text
-texture index, original ODF: 1.267
-texture index, random reconstruction: 1.069
+texture index, original ODF: 1.468
+texture index, random reconstruction: 1.196
 ```
 
 ## Place an Optimized Sample
@@ -183,7 +183,7 @@ print(f'L1 error, optimized sample, 10 degree: {errOptimal10:.3f}')
 ```
 
 ```text
-L1 error, optimized sample, 10 degree: 0.041
+L1 error, optimized sample, 10 degree: 0.033
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/RandomSampling-10.png"></center>
@@ -199,8 +199,8 @@ print(f'texture index, optimized reconstruction: {norm(odf_rec) ** 2:.3f}')
 ```
 
 ```text
-texture index, original ODF: 1.267
-texture index, optimized reconstruction: 1.185
+texture index, original ODF: 1.468
+texture index, optimized reconstruction: 1.395
 ```
 
 ## Optimizing the Weights Too
@@ -281,8 +281,8 @@ print(f'halfwidth for optimalSample: {np.exp(pHwOpt[1]):.1f} degree * M^{pHwOpt[
 ```
 
 ```text
-halfwidth for discreteSample: 103.6 degree * M^-0.300
-halfwidth for optimalSample: 47.2 degree * M^-0.261
+halfwidth for discreteSample: 60.3 degree * M^-0.194
+halfwidth for optimalSample: 50.0 degree * M^-0.260
 ```
 
 Plot the measured halfwidths with their fitted laws. The circles are the means of five
@@ -319,7 +319,7 @@ print(f'ratio of optimized to random halfwidth: {hwOpt[0] / np.mean(hwRand[0]):.
 ```
 
 ```text
-ratio of optimized to random halfwidth: 0.55 at M = 32 and 0.57 at M = 512
+ratio of optimized to random halfwidth: 0.66 at M = 32 and 0.54 at M = 512
 ```
 
 ## The Asymptotic Halfwidth Rule
@@ -362,8 +362,8 @@ print(f'error for optimalSample: {np.exp(pEOpt[1]):.2f} * M^{pEOpt[0]:.3f}')
 ```
 
 ```text
-error for discreteSample: 0.81 * M^-0.174
-error for optimalSample: 0.79 * M^-0.333
+error for discreteSample: 0.58 * M^-0.166
+error for optimalSample: 0.71 * M^-0.365
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/RandomSampling-16.png"></center>
@@ -382,11 +382,11 @@ for m in M:
 ```
 
 ```text
-32 optimized orientations correspond to 878 random ones
-64 optimized orientations correspond to 3307 random ones
-128 optimized orientations correspond to 12460 random ones
-256 optimized orientations correspond to 46948 random ones
-512 optimized orientations correspond to 176900 random ones
+32 optimized orientations correspond to 642 random ones
+64 optimized orientations correspond to 2954 random ones
+128 optimized orientations correspond to 13578 random ones
+256 optimized orientations correspond to 62421 random ones
+512 optimized orientations correspond to 286961 random ones
 ```
 
 ## Limits of the Comparison

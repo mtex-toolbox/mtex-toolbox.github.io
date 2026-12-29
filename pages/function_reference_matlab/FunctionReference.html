@@ -1,5 +1,5 @@
 ---
-title: "Function Reference"
+title: 'Function Reference'
 
 sidebar: function_reference_sidebar
 permalink: FunctionReference.html
@@ -42,7 +42,7 @@ ebsd = EBSD.load(fileName,'EulerCorrection',rotation.byAxisAngle(xvector,180*deg
 {% endhighlight %}
 
 {% highlight plaintext %}
-ebsd = EBSDsquare (Y1↓→X1, row↓→col)
+ebsd = EBSDsquare (y↓→x, row↓→col)
  
  Phase  Orientations     Mineral         Color  Symmetry  Crystal reference frame
      0   58485 (24%)  notIndexed          none                                   
@@ -52,16 +52,16 @@ ebsd = EBSDsquare (Y1↓→X1, row↓→col)
  
  Properties: bands, bc, bs, error, mad, oldId
  Scan unit : um
- X x Y x Z : [0 → 36550] x [0 → 16750] x [0 → 0]
+ X × Y × Z : [0 → 36550] × [0 → 16750] × [0 → 0]
  Normal vector: (0,0,1)
- Square grid  :336 x 732
+ Square grid  :336 × 732
 {% endhighlight %}
 <p>imports data from the file <code class="language-plaintext highlighter-rouge">fileName.ctf</code> and stores them in the variable <code class="language-plaintext highlighter-rouge">ebsd</code> of type <a href="https://mtex-toolbox.github.io/EBSD.EBSD.html"><code class="language-plaintext highlighter-rouge">EBSD</code></a>.</p>
 <p>Next one can pass the variable <code class="language-plaintext highlighter-rouge">ebsd</code> to different MTEX function. For generating a phase plot is as simple as</p>
 {% highlight matlab %}
 plot(ebsd)
 {% endhighlight %}
-<center>
+<center class="mtex-figure">
 {% include inline_image.html file="FunctionReference_01.png" %}
 </center>
 <p>The grain structure is reconstructed by the command</p>
@@ -70,17 +70,17 @@ grains = calcGrains(ebsd,'minPixel',5)
 {% endhighlight %}
 
 {% highlight plaintext %}
-grains = grain2d (Y1↓→X1)
+grains = grain2d (y↓→x)
  
  Phase  Grains  Pixels     Mineral  Symmetry         Color
-     0       9     824  notIndexed                    none
-     1     442  151520  Forsterite       mmm  LightSkyBlue
-     2     207   25667   Enstatite       mmm  DarkSeaGreen
-     3     166    7421    Diopside     12/m1     Goldenrod
+     0       5     633  notIndexed                    none
+     1     437  151523  Forsterite       mmm  LightSkyBlue
+     2     207   25666   Enstatite       mmm  DarkSeaGreen
+     3     163    7421    Diopside     12/m1     Goldenrod
  
- boundary segments: 34706 (1.6e+06 µm)
- inner boundary segments: 283 (13061 µm)
- triple points: 1416
+ boundary segments: 36009 (1.5e+06 µm)
+ inner boundary segments: 283 (13685 µm)
+ triple points: 1408
  
  Properties: meanRotation, GOS
 {% endhighlight %}
@@ -90,7 +90,7 @@ hold on
 plot(grains.boundary,'linewidth',2)
 hold off
 {% endhighlight %}
-<center>
+<center class="mtex-figure">
 {% include inline_image.html file="FunctionReference_02.png" %}
 </center>
 </div>

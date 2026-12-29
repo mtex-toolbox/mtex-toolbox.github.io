@@ -72,5 +72,5 @@ for max.
 
 MATLAB's [S2Fun.min](S2Fun.min.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L861">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L863">source</a></font>
 {% endraw %}

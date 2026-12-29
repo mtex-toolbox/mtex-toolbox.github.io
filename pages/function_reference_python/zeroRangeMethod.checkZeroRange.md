@@ -39,9 +39,9 @@ The directions the i-th pole figure is zero at.
 
 ## Description
 
-A direction is in the zero range of a pole figure where the kernel density of its
-measured directions exceeds the threshold and the kernel sum, positive at intensities
-above the background and negative below, is negative there.
+A direction is in the zero range of a pole figure where its nearest measured direction lies
+within maxAngle and the kernel sum, positive at intensities above the background and
+negative below, is negative there.
 
 ## Input
 

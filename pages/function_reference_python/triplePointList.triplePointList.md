@@ -19,7 +19,7 @@ grains, their phases, the three boundary segments and the angles between them
 
 ```python
 tP = grains.triplePoints
-tP('Iron bcc', 'Iron bcc', 'Iron bcc')
+tP['Iron bcc', 'Iron bcc', 'Iron bcc']
 ```
 
 </div>

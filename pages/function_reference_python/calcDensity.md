@@ -127,9 +127,9 @@ Estimate a joint density from rows of (x, y) samples.
 ## Description
 
 The estimate replaces the sample cloud with a smooth function. Narrow kernels retain
-finer detail; wider kernels suppress more sampling noise. Use odf(oriQuery),
-sF(vQuery) or f(xQuery) to evaluate it. For a joint density in two dimensions, use
-f(xQuery, yQuery); the coordinate arrays broadcast together.
+finer detail; wider kernels suppress more sampling noise. Use odf.eval(oriQuery),
+sF.eval(vQuery) or f.eval(xQuery) to evaluate it. For a joint density in two dimensions, use
+f.eval(xQuery, yQuery); the coordinate arrays broadcast together.
 
 The input determines the domain and the meaning of the density:
 
@@ -215,8 +215,8 @@ narrow = calcDensity(ori, halfwidth=7.5*degree)
 broad = calcDensity(ori, halfwidth=20*degree)
 phi1 = np.linspace(0, 70, 141)
 probe = orientation.byEuler(phi1*degree, 35*degree, 45*degree, cs)
-plt.plot(phi1, narrow(probe), label='7.5 degrees')
-plt.plot(phi1, broad(probe), label='20 degrees')
+plt.plot(phi1, narrow.eval(probe), label='7.5 degrees')
+plt.plot(phi1, broad.eval(probe), label='20 degrees')
 plt.xlabel('phi1 (degrees), Phi=35 degrees, phi2=45 degrees')
 plt.ylabel('Orientation density (mrd)')
 plt.legend()

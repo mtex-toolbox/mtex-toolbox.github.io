@@ -118,7 +118,7 @@ chooses between host and twin pixel by pixel.
 
 ## References
 
-- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv (2026)
+- R. Hielscher, Parent grain reconstruction by energy minimisation, arXiv:2612.43864 (2026)
 
 ## See also
 

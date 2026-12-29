@@ -187,7 +187,7 @@ remainingSummary
 ```
 
 ```text
-{'minimumDensity': 0.8445511320927687, 'maximumDensity': 1.0909492930881126}
+{'minimumDensity': 0.8445511320927689, 'maximumDensity': 1.0909492930881126}
 ```
 
 The peak lies 5.5 degrees from the nearest tension-twin plane. The remaining
@@ -227,7 +227,7 @@ twinGBCDSummary
 ```
 
 ```text
-{'peakDensity': 1.983232356611097, 'distanceToTwinPlaneDegree': 5.445647151819876}
+{'peakDensity': 1.9832323566110965, 'distanceToTwinPlaneDegree': 5.445647151819876}
 ```
 
 The printed angular distance is 5.4 degrees, against 5.5 degrees for the angle-only
@@ -288,7 +288,7 @@ specimenSummary
 ```
 
 ```text
-{'minimumDensity': 0.6112683632909354, 'maximumDensity': 1.7424354056514937}
+{'minimumDensity': 0.6112683632909357, 'maximumDensity': 1.742435405651492}
 ```
 
 ## The crystal GBND
@@ -317,7 +317,7 @@ crystalSummary
 ```
 
 ```text
-{'minimumDensity': 0.7411072301120321, 'maximumDensity': 2.0042657572622913}
+{'minimumDensity': 0.7411072301120333, 'maximumDensity': 2.0042657572622913}
 ```
 
 ## The GBCD in three dimensions

@@ -299,7 +299,7 @@ numberOfExactNodes =
 Warning: Maximum number of iterations reached, result may not have converged to
 the optimum yet. 
 exactFitTime =
-    0.2638
+    0.3308
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="RBFApproximationTheory_10.png" %}
@@ -314,9 +314,9 @@ minimumExactValue = min(SO3FExact)
 
 {% highlight plaintext %}
 relativeExactResidual =
-    0.0057
+    0.0138
 minimumExactValue =
-   1.4559e-10
+   9.2622e-11
 {% endhighlight %}
 <p>The printed residual checks how closely this run solved the system. Its minimum happens to be positive. That outcome does not create a guarantee: exact interpolation is unconstrained and may become negative even when every supplied value is nonnegative.</p>
 <h2 id="21">Choose a least-squares solver</h2>
@@ -348,7 +348,7 @@ fprintf('tight tol: iterations %d, residual norm %.6g\n', ...
 
 {% highlight plaintext %}
 default: iterations 8, residual norm 0.431711
-tight tol: iterations 41, residual norm 8.62662e-13
+tight tol: iterations 41, residual norm 8.95992e-13
 {% endhighlight %}
 <p>If the second run reaches 100 iterations, it has stopped at <code class="language-plaintext highlighter-rouge">'maxit'</code> rather than satisfying the very small tolerance. Increase the limit only when the additional accuracy matters to validation or interpretation.</p>
 <p>Earlier code labelled <code class="language-plaintext highlighter-rouge">norm(f.eval(ori)-val)</code> as the "energy functional" and added <code class="language-plaintext highlighter-rouge">5e-7*norm(f,2)</code> in the second run. The first expression is only an unscaled residual norm. The added harmonic-style penalty is not part of the RBF solver's objective and must not be reported as such.</p>

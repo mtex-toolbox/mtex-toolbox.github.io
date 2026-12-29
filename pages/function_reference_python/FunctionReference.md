@@ -241,6 +241,7 @@ Every class and function of mtex, by the layer it belongs to; a class page lists
 | [S2FunBingham](S2FunBingham_index_py.html) | an antipodally symmetric Bingham density on the unit sphere |
 | [S2FunHandle](S2FunHandle_index_py.html) | a function on the sphere given by a callable that receives directions |
 | [S2FunHarmonic](S2FunHarmonic_index_py.html) | a function on the sphere by its spherical harmonic series, or a list of such functions |
+| [S2FunMLS](S2FunMLS_index_py.html) | a function on the sphere given by values at scattered directions, evaluated by moving least squares |
 | [S2FunSum](S2FunSum_index_py.html) | a sum of functions on the sphere of different representations: evaluation adds the values, the harmonic form adds the harmonic forms |
 | [S2FunTri](S2FunTri_index_py.html) | interpolate sampled spherical data linearly over a triangulation |
 | [S2GridPlan](S2GridPlan_index_py.html) | the sphere: f(theta, rho) = sum G[m, j] e^{i(m rho - j theta)}, theta a transform of length 4Lg cut to the grid's rows, rho one of the grid's length, real valued for a real function |
@@ -261,6 +262,7 @@ Every class and function of mtex, by the layer it belongs to; a class page lists
 | [SO3FunComposition](SO3FunComposition_index_py.html) | a sum of functions of different representations: evaluation adds the values, the harmonic form adds the harmonic forms |
 | [SO3FunHandle](SO3FunHandle_index_py.html) | a function on SO(3) given by a callable that receives orientations |
 | [SO3FunHarmonic](SO3FunHarmonic_index_py.html) | a function on SO(3) as a series of Wigner functions, symmetric under its crystal and specimen frame |
+| [SO3FunMLS](SO3FunMLS_index_py.html) | a function on SO(3) given by values at scattered orientations, evaluated by moving least squares |
 | [SO3FunRBF](SO3FunRBF_index_py.html) | a function on SO(3) as a sum of radial kernels at centre orientations, plus a constant: a radial basis function ODF |
 | [SO3GaussWeierstrassKernel](SO3GaussWeierstrassKernel_index_py.html) | the Gauss Weierstrass kernel on SO(3), sum_n (2n+1) e^(-n(n+1) kappa) U_2n(t), kappa > 0 |
 | [SO3GridPlan](SO3GridPlan_index_py.html) | the plan of a Wigner series on a Clenshaw-Curtis quadrature grid of SO(3) up to bandwidth L, a sequence of FFTs one axis at a time: plan(fhat) evaluates, plan.adjoint(values, weights) |

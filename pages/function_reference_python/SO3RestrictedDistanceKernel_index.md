@@ -53,5 +53,5 @@ maximum degree of its harmonic representation.
 
 MATLAB's [SO3RestrictedDistanceKernel_index](SO3RestrictedDistanceKernel_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L735">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L732">source</a></font>
 {% endraw %}

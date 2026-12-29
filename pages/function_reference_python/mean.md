@@ -80,6 +80,7 @@ mean(x, *args, **kwargs)
 | [S2FunBingham](S2FunBingham.mean_py.html) | the mean value over the sphere, one: the distribution is normalised |
 | [S2FunHandle](S2FunHandle.mean_py.html) | the mean over the sphere, through the harmonic form |
 | [S2FunHarmonic](S2FunHarmonic.mean_py.html) | the mean over the sphere, int f dS / 4 pi, one per function |
+| [S2FunMLS](S2FunMLS.mean_py.html) | the mean over the sphere, through the harmonic form |
 | [S2FunSum](S2FunSum.mean_py.html) | the sum of the means of the summands |
 | [S2FunTri](S2FunTri.mean_py.html) | estimate the spherical mean using Voronoi areas around the sample vertices |
 | [S2VectorFieldHarmonic](S2VectorFieldHarmonic.mean_py.html) | the mean vector of the field over the sphere, read off the coefficients of degree zero |

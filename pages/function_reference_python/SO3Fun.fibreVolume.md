@@ -80,5 +80,5 @@ times the measure of all tubes is the volume; for the uniform density without ov
 
 MATLAB's [SO3Fun.fibreVolume](SO3Fun.fibreVolume.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L228">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/characteristics.py#L230">source</a></font>
 {% endraw %}

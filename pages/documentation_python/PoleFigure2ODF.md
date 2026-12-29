@@ -103,7 +103,7 @@ SO3FunRBF (Quartz → y↑→x)
 
 The result is an [SO3FunRBF](SO3FunRBF.SO3FunRBF_py.html). It represents the ODF as a
 weighted superposition of unimodal kernel functions on a grid in orientation space. The
-display reports 20,224 grid centres for this reconstruction. The object can be analysed
+display reports 20,040 grid centres for this reconstruction. The object can be analysed
 like any other ODF; continue to [ODF Analysis](ODFAnalysis.html) after validating the
 reconstruction.
 
@@ -136,7 +136,7 @@ rpError
 array([0.812 , 0.8539, 0.3667, 0.3606, 0.6013, 0.6147, 0.4917])
 ```
 
-The seven RP values range from 0.36 to 0.86. Because RP is relative, weak regions can
+The seven RP values range from 0.36 to 0.85. Because RP is relative, weak regions can
 dominate even when their absolute differences are small.
 
 Called without a measure, `calcError` uses a regularised relative error. It divides by
@@ -152,7 +152,7 @@ regularisedError
 array([0.3912, 0.3243, 0.237 , 0.2872, 0.2895, 0.3601, 0.3229])
 ```
 
-The regularised values range from 0.24 to 0.40. They are not smaller RP values; they
+The regularised values range from 0.24 to 0.39. They are not smaller RP values; they
 answer a different question. Compare reconstructions with the same measure and threshold
 throughout. The other available measures are `'l1'` and `'l2'`.
 
@@ -231,13 +231,13 @@ print(f'Default: {defaultTime:.2f} s, peak {defaultPeak:.1f} mrd, mean RP {meanD
 ```
 
 ```text
-Default: 0.83 s, peak 94.4 mrd, mean RP 0.59; 15 degree: 0.12 s, peak 26.3 mrd, mean RP 0.75
+Default: 2.06 s, peak 94.4 mrd, mean RP 0.59; 15 degree: 0.16 s, peak 26.3 mrd, mean RP 0.75
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/PoleFigure2ODF-9.png"></center>
 
 The 15 degree result keeps the main maxima but broadens them. The timing printed above
-shows the speed-up. Its peak is 27.2 mrd instead of 95.2 mrd, and the mean RP error
+shows the speed-up. Its peak is 26.3 mrd instead of 94.4 mrd, and the mean RP error
 rises from 0.59 to 0.75. A coarse grid cannot represent a sharp texture. A finer grid
 costs more time and, once it exceeds the information in the measurements, can give a
 false impression of resolved detail.
@@ -267,18 +267,18 @@ print(f'Zero range: {zeroTime:.2f} s, peak {zeroPeak:.1f} mrd, mean RP {meanZero
 ```
 
 ```text
-Zero range: 0.39 s, peak 106.9 mrd, mean RP 0.51; default: 0.83 s, peak 94.4 mrd, mean RP 0.59
+Zero range: 0.86 s, peak 106.9 mrd, mean RP 0.51; default: 2.06 s, peak 94.4 mrd, mean RP 0.59
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/PoleFigure2ODF-10.png"></center>
 
-On this data set the method does change the reconstruction. The peak rises from 95.2 to
-109.4 mrd and the mean RP error falls from 0.59 to 0.51. The timings printed above show
+On this data set the method does change the reconstruction. The peak rises from 94.4 to
+106.9 mrd and the mean RP error falls from 0.59 to 0.51. The timings printed above show
 that it also runs faster here, because the solver keeps far fewer grid nodes. The
 sharper recalculated maxima are the visible difference to look for. Try the method
 rather than assuming it will help. The
-[zeroRangeMethod](zeroRangeMethod.zeroRangeMethod_py.html) reference lists the threshold
-and smoothing options that decide what counts as zero.
+[zeroRangeMethod](zeroRangeMethod.zeroRangeMethod_py.html) reference lists the options that
+decide which region counts as measured and what counts as zero.
 
 ## Ghost correction
 

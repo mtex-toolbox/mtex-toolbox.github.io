@@ -84,7 +84,7 @@ orientation (Quartz → y↑→x)
    132  34.6   207
 ```
 
-The maximum is 110 multiples of a random distribution (mrd). This is a density, not a
+The maximum is 107 multiples of a random distribution (mrd). This is a density, not a
 percentage of material. The black marker sits in the brightest region of the section
 plot.
 
@@ -114,7 +114,7 @@ annotate(localOri[1:], markerFaceColor='red')
 
 <center class="mtex-figure"><img class="inline" src="figures/python/ODFComponents-9.png"></center>
 
-The three modes reach 110, 47, and 32 mrd. The black marker is the global mode and the
+The three modes reach 107, 48, and 30 mrd. The black marker is the global mode and the
 red markers are the next two. Each lies in a bright neighbourhood; the markers locate
 peaks but do not define the extent of a component.
 
@@ -166,7 +166,7 @@ enrichment
 array([65.6279, 30.673 , 23.0585])
 ```
 
-The enrichments are 67, 31, and 24. Every value in this section depends on `delta`.
+The enrichments are 66, 31, and 23. Every value in this section depends on `delta`.
 Choosing it too large makes neighbouring balls overlap.
 
 ```python
@@ -227,8 +227,8 @@ retainedPercent
 100.0000
 ```
 
-The four modes contain 48, 22, 21, and 7 percent. They sum to 99 percent because nearly
-all positive seed weight reaches a retained mode. By default, very small modes may be
+The four modes contain 48, 22, 22, and 8 percent. They sum to 100 percent because all
+positive seed weight reaches a retained mode. By default, very small modes may be
 discarded; use `exact=True` when retaining them matters.
 
 The open white circles show the modal centres. The leading centres agree with the

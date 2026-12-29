@@ -1,5 +1,5 @@
 ---
-title: "TrueEBSD grain boundary voids in a copper polycrystal"
+title: 'TrueEBSD grain boundary voids in a copper polycrystal'
 
 sidebar: examples_sidebar
 permalink: example_copper_2.html
@@ -33,7 +33,7 @@ toc: false
 </ol>
 </div>
 <p>The alignment half of the workflow is explained step by step in <a href="example_WCCo_2.html">TrueEBSD on a WC-Co composite</a>, and in short form in <a href="EBSDTrueEbsd.html">the under-a-minute page</a> &mdash; read one of those first if you are new to TrueEBSD. This page keeps the alignment brief and spends its time on the voids.</p>
-<p> <a href="trueEbsd2.trueEbsd2.html"><code class="language-plaintext highlighter-rouge">trueEbsd2</code></a> is part of MTEX, so nothing has to be installed alongside it. The filtering below calls <code class="language-plaintext highlighter-rouge">medfilt2</code> and <code class="language-plaintext highlighter-rouge">im2double</code>, so this page does want the Image Processing Toolbox, and the voids analysis calls <code class="language-plaintext highlighter-rouge">calcGrains</code>, which wants Statistics and Machine Learning. Runtime is minutes, not seconds.</p>
+<p> <a href="trueEbsd.trueEbsd.html"><code class="language-plaintext highlighter-rouge">trueEbsd</code></a> is part of MTEX, so nothing has to be installed alongside it. The filtering below calls <code class="language-plaintext highlighter-rouge">medfilt2</code> and <code class="language-plaintext highlighter-rouge">im2double</code>, so this page does want the Image Processing Toolbox, and the voids analysis calls <code class="language-plaintext highlighter-rouge">calcGrains</code>, which wants Statistics and Machine Learning. Runtime is minutes, not seconds.</p>
 <!--/introduction-->
 <h2 id="1">Data Import</h2>
 <p>The data set is a single Oxford Instruments <code class="language-plaintext highlighter-rouge">.h5oina</code> file holding both the EBSD map and the SEM images of the same area. It is 164 MB and is not shipped with MTEX, so it is downloaded on first use from Zenodo: <a href="https://zenodo.org/records/16902083">zenodo.org/records/16902083</a>.</p>
@@ -62,8 +62,17 @@ HDF5 CONFIGURATION LOADED
 'EBSD' and as cleaned up by the vendor software under 'Data Processing'. Both
 are offered as data sets, the cleaned up one first.
 ════════════════════════════════════════════════════════════════════════════════
+Warning: The header states an EBSD camera that is turned by 88.4 degree about
+         the surface normal against the tilt axis of the specimen. Unless the
+         camera was mounted this way, the Euler angles are turned against the
+         map by the same angle. The traces of twin boundaries tell which is
+         true. The orientations are aligned with the map by
+
+         ebsd = rotate(ebsd,rotation.byAxisAngle(zvector,88.4*degree),'keepXY')
+
+         Click here for more information. 
  
-ebsd = EBSDsquare (Y1↓→X1, row↓→col)
+ebsd = EBSDsquare (y↓→x, row↓→col)
  
  Phase  Orientations     Mineral         Color  Symmetry  Crystal reference frame
      0  52244 (9.3%)  notIndexed          none                                   
@@ -74,6 +83,7 @@ ebsd = EBSDsquare (Y1↓→X1, row↓→col)
  X × Y × Z : [0 → 103] × [0 → 55] × [0 → 0]
  Normal vector: (0,0,1)
  Square grid  :547 × 1031
+ cameraAzimuth: 1.5
  dataSet: /1/EBSD
  dataSets: /1/EBSD
 {% endhighlight %}
@@ -103,30 +113,30 @@ semImgs = ebsd.opt.electron_image
 semImgs = 
   struct with fields:
 
-              LowerCentre19: [1280×2048 double]
-              LowerCentre20: [1280×2048 double]
-              LowerCentre21: [1280×2048 double]
-                LowerLeft19: [1280×2048 double]
-                LowerLeft20: [1280×2048 double]
-                LowerLeft21: [1280×2048 double]
-               LowerRight19: [1280×2048 double]
-               LowerRight20: [1280×2048 double]
-               LowerRight21: [1280×2048 double]
-                UpperLeft19: [1280×2048 double]
-                UpperLeft20: [1280×2048 double]
-                UpperLeft21: [1280×2048 double]
-               UpperRight19: [1280×2048 double]
-               UpperRight20: [1280×2048 double]
-               UpperRight21: [1280×2048 double]
-              ABSinner_0deg: [1280×2048 double]
-         CBS_0deg_immersion: [1280×2048 double]
-    CBS_0deg_immersion_20kV: [1280×2048 double]
-                 CBSab_0deg: [1280×2048 double]
-                   ETD_0deg: [1280×2048 double]
-                  ETD_70deg: [1280×2048 double]
-                    T1_0deg: [1280×2048 double]
-          T1_0deg_immersion: [1280×2048 double]
-                   T1_70deg: [1280×2048 double]
+              LowerCentre19: [1280×2048 int16]
+              LowerCentre20: [1280×2048 int16]
+              LowerCentre21: [1280×2048 int16]
+                LowerLeft19: [1280×2048 int16]
+                LowerLeft20: [1280×2048 int16]
+                LowerLeft21: [1280×2048 int16]
+               LowerRight19: [1280×2048 int16]
+               LowerRight20: [1280×2048 int16]
+               LowerRight21: [1280×2048 int16]
+                UpperLeft19: [1280×2048 int16]
+                UpperLeft20: [1280×2048 int16]
+                UpperLeft21: [1280×2048 int16]
+               UpperRight19: [1280×2048 int16]
+               UpperRight20: [1280×2048 int16]
+               UpperRight21: [1280×2048 int16]
+              ABSinner_0deg: [1280×2048 int16]
+         CBS_0deg_immersion: [1280×2048 int16]
+    CBS_0deg_immersion_20kV: [1280×2048 int16]
+                 CBSab_0deg: [1280×2048 int16]
+                   ETD_0deg: [1280×2048 int16]
+                  ETD_70deg: [1280×2048 int16]
+                    T1_0deg: [1280×2048 int16]
+          T1_0deg_immersion: [1280×2048 int16]
+                   T1_70deg: [1280×2048 int16]
                      Header: [1×1 struct]
 {% endhighlight %}
 <p>The backscatter image is filtered two ways, because the two things we need from it respond to opposite treatments. <code class="language-plaintext highlighter-rouge">bse1a</code> is raised to a high power, which pulls the mid greys apart and brings up grain boundary contrast, and is what the registration needs. <code class="language-plaintext highlighter-rouge">bse1b</code> gets a moving median, which preserves the edges of the voids and is what the analysis needs.</p>
@@ -164,7 +174,7 @@ T = [spatialTransformShift + spatialTransformDrift, ...
      spatialTransformTilt, ...
      spatialTransformId];
 
-job = trueEbsd2(imgList,T);
+job = trueEbsd(imgList,T);
 
 % image 4 has no edges of its own worth matching on, so it borrows the
 % previous image's intensities instead
@@ -174,7 +184,7 @@ job
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans = trueEbsd2 (as imported)
+ans = trueEbsd (as imported)
  
      name            image   distortion  shift, px  residual, px
  1  bcImg       547 × 1031  shift-drift          -             -
@@ -183,7 +193,7 @@ ans = trueEbsd2 (as imported)
  4  bse1b      1280 × 2048                       -             -
  
  
-job = trueEbsd2 (as imported)
+job = trueEbsd (as imported)
  
      name            image   distortion  shift, px  residual, px
  1  bcImg       547 × 1031  shift-drift          -             -
@@ -237,9 +247,9 @@ job.calcDistortion('fitErr')
   ▼
   ● fsd1a
   │ tilt         projective      512 px 126.52 (-35.33,+121.35)
-  │              poly11          512 px 2.48 (-0.73,+1.72)
-  │              poly22          512 px 1.56 (+0.15,+0.03)
-  │              ↳ residual                                1.25 (+0.16,+0.01)
+  │              poly11          512 px 3.27 (-0.72,+2.46)
+  │              poly22          512 px 1.54 (+0.25,+0.13)
+  │              ↳ residual                                1.26 (+0.26,+0.01)
   ▼
   ● bse1a
   │ identity     ·                    · 0.00 (+0.00,+0.00)
@@ -248,12 +258,12 @@ job.calcDistortion('fitErr')
   ● bse1b
 
  
-ans = trueEbsd2 (shifts calculated)
+ans = trueEbsd (shifts calculated)
  
      name            image   distortion           shift, px        residual, px
- 1  bcImg      1280 × 2048  shift-drift  1.84 (-0.11,-0.16)  0.85 (-0.05,+0.14)
- 2  fsd1a  1280 × 2048 × 3         tilt  2.45 (-0.16,+0.65)  1.25 (+0.16,+0.01)
- 3  bse1a      1280 × 2048     identity  0.00 (+0.00,+0.00)  0.33 (-0.02,-0.02)
+ 1  bcImg      1280 × 2048  shift-drift  1.42 (-0.06,+1.14)  0.85 (-0.05,+0.14)
+ 2  fsd1a  1280 × 2048 × 3         tilt  1.54 (+0.25,+0.13)  1.26 (+0.26,+0.01)
+ 3  bse1a      1280 × 2048     identity                   -  0.33 (-0.02,-0.02)
  4  bse1b      1280 × 2048                                -                   -
  
  common grid: 1280 × 2048 at 0.05 µm
@@ -266,12 +276,12 @@ plot(job.undistortedList)
 {% endhighlight %}
 
 {% highlight plaintext %}
-ans = trueEbsd2 (undistorted)
+ans = trueEbsd (undistorted)
  
      name            image   distortion           shift, px        residual, px
- 1  bcImg      1280 × 2048  shift-drift  1.84 (-0.11,-0.16)  0.85 (-0.05,+0.14)
- 2  fsd1a  1280 × 2048 × 3         tilt  2.45 (-0.16,+0.65)  1.25 (+0.16,+0.01)
- 3  bse1a      1280 × 2048     identity  0.00 (+0.00,+0.00)  0.33 (-0.02,-0.02)
+ 1  bcImg      1280 × 2048  shift-drift  1.42 (-0.06,+1.14)  0.85 (-0.05,+0.14)
+ 2  fsd1a  1280 × 2048 × 3         tilt  1.54 (+0.25,+0.13)  1.26 (+0.26,+0.01)
+ 3  bse1a      1280 × 2048     identity                   -  0.33 (-0.02,-0.02)
  4  bse1b      1280 × 2048                                -                   -
  
  common grid: 1280 × 2048 at 0.05 µm
@@ -315,17 +325,20 @@ ebsd = trim(job.undistortedList(1).ebsd)
 {% endhighlight %}
 
 {% highlight plaintext %}
-ebsd = EBSDsquare (Y1↓→X1, row↓→col)
+ebsd = EBSDsquare (y↓→x, row↓→col)
  
  Phase   Orientations     Mineral         Color  Symmetry  Crystal reference frame
-     0   326605 (15%)  notIndexed          none                                   
-     1  1856871 (85%)      Copper  LightSkyBlue      m-3m                         
+     0   328705 (15%)  notIndexed          none                                   
+     1  1858955 (85%)      Copper  LightSkyBlue      m-3m                         
  
  Properties: BandContrast, BandSlope, Bands, BeamPositionX, BeamPositionY, DetectorDistance, Error, MeanAngularDeviation, PatternCenterX, PatternCenterY, PatternQuality, oldId, bcImg, fsd1a, bse1a, bse1b
  Scan unit : um
- X × Y × Z : [-103 → -2] × [-54 → 0] × [0 → 0]
+ X × Y × Z : [-52 → 50] × [-22 → 32] × [0 → 0]
  Normal vector: (0,0,1)
- Square grid  :1082 × 2018
+ Square grid  :1083 × 2020
+ cameraAzimuth: 1.5
+ dataSet: /1/EBSD
+ dataSets: /1/EBSD
 {% endhighlight %}
 <p>A void is a hole, so the aligned backscatter image is the only evidence of where it is. Thresholding that image gives a mask, and the mask becomes a phase of its own &mdash; which is what makes the voids available to <a href="EBSD.calcGrains.html"><code class="language-plaintext highlighter-rouge">calcGrains</code></a>, <code class="language-plaintext highlighter-rouge">grains.boundary</code> and every other MTEX tool below.</p>
 <p>The natural phase for a hole is a <b>named</b> not indexed one. A void carries no orientation, and <a href="notIndexed.html"><code class="language-plaintext highlighter-rouge">notIndexed</code></a> takes a name and a colour, so the voids stay selectable as <code class="language-plaintext highlighter-rouge">ebsd('voids')</code> and stay out of <code class="language-plaintext highlighter-rouge">ebsd('indexed')</code> without being given a fake symmetry and a fake identity orientation. Adding a phase means appending it to <code class="language-plaintext highlighter-rouge">ebsd.CSList</code> and <code class="language-plaintext highlighter-rouge">ebsd.phaseMap</code>; after that the pixels are labelled by name.</p>
@@ -343,18 +356,21 @@ ebsd(isVoid) = 'voids'
 {% endhighlight %}
 
 {% highlight plaintext %}
-ebsd = EBSDsquare (Y1↓→X1, row↓→col)
+ebsd = EBSDsquare (y↓→x, row↓→col)
  
  Phase   Orientations     Mineral         Color  Symmetry  Crystal reference frame
-     0   322562 (15%)  notIndexed          none                                   
-     1  1846467 (85%)      Copper  LightSkyBlue      m-3m                         
-     2  14447 (0.66%)       voids      DarkBlue                                   
+     0   324276 (15%)  notIndexed          none                                   
+     1  1848950 (85%)      Copper  LightSkyBlue      m-3m                         
+     2  14434 (0.66%)       voids      DarkBlue                                   
  
  Properties: BandContrast, BandSlope, Bands, BeamPositionX, BeamPositionY, DetectorDistance, Error, MeanAngularDeviation, PatternCenterX, PatternCenterY, PatternQuality, oldId, bcImg, fsd1a, bse1a, bse1b
  Scan unit : um
- X × Y × Z : [-103 → -2] × [-54 → 0] × [0 → 0]
+ X × Y × Z : [-52 → 50] × [-22 → 32] × [0 → 0]
  Normal vector: (0,0,1)
- Square grid  :1082 × 2018
+ Square grid  :1083 × 2020
+ cameraAzimuth: 1.5
+ dataSet: /1/EBSD
+ dataSets: /1/EBSD
 {% endhighlight %}
 <h2 id="16">The voids as objects</h2>
 <p>The mask says which pixels are dark. To speak of <b>a void</b> we need the pixels grouped into connected objects, which is what <code class="language-plaintext highlighter-rouge">calcGrains</code> does for any phase, indexed or not.</p>
@@ -380,19 +396,19 @@ xlabel('void area ({\mu}m^2)'); ylabel('number of voids');
 {% endhighlight %}
 
 {% highlight plaintext %}
-voids = grain2d (Y1↓→X1)
+voids = grain2d (y↓→x)
  
  Phase  Grains  Pixels  Mineral  Symmetry     Color
-     2     531   13555    voids            DarkBlue
+     2     450   12608    voids            DarkBlue
  
- boundary segments: 11856 (597 µm)
+ boundary segments: 10586 (532 µm)
  inner boundary segments: 0 (0 µm)
- triple points: 1584
+ triple points: 1621
  
  Properties: meanRotation, GOS
  
-531 voids, 13555 of the 14447 masked pixels (94 %) belong to one
-void diameter: median 4.5 pixels, 90th percentile 8.6 pixels
+450 voids, 12608 of the 14434 masked pixels (87 %) belong to one
+void diameter: median 4.8 pixels, 90th percentile 8.9 pixels
 {% endhighlight %}
 <center>
 {% include inline_image.html file="example_copper_2_05.png" %}
@@ -412,31 +428,35 @@ isCu = ismember(grainOfPixel,cu.id);
 {% endhighlight %}
 
 {% highlight plaintext %}
-grains = grain2d (Y1↓→X1)
+grains = grain2d (y↓→x)
  
- Phase  Grains   Pixels  Mineral  Symmetry         Color
-     1    2356  1844416   Copper      m-3m  LightSkyBlue
-     2       1      168    voids                DarkBlue
+ Phase  Grains   Pixels     Mineral  Symmetry         Color
+     0       2       60  notIndexed                    none
+     1    2353  1847160      Copper      m-3m  LightSkyBlue
+     2       4      350       voids                DarkBlue
  
- boundary segments: 133961 (7699 µm)
- inner boundary segments: 6 (0.28 µm)
- triple points: 4114
+ boundary segments: 137791 (7303 µm)
+ inner boundary segments: 6 (0.33 µm)
+ triple points: 4153
  
  Properties: meanRotation, GOS
  
  
-ebsd = EBSDsquare (Y1↓→X1, row↓→col)
+ebsd = EBSDsquare (y↓→x, row↓→col)
  
  Phase   Orientations     Mineral         Color  Symmetry  Crystal reference frame
-     0  184827 (8.5%)  notIndexed          none                                   
-     1  1998461 (92%)      Copper  LightSkyBlue      m-3m                         
-     2  188 (0.0086%)       voids      DarkBlue                                   
+     0  208163 (9.5%)  notIndexed          none                                   
+     1  1979135 (90%)      Copper  LightSkyBlue      m-3m                         
+     2   362 (0.017%)       voids      DarkBlue                                   
  
  Properties: BandContrast, BandSlope, Bands, BeamPositionX, BeamPositionY, DetectorDistance, Error, MeanAngularDeviation, PatternCenterX, PatternCenterY, PatternQuality, oldId, bcImg, fsd1a, bse1a, bse1b, grainId
  Scan unit : um
- X × Y × Z : [-103 → -2] × [-54 → 0] × [0 → 0]
+ X × Y × Z : [-52 → 50] × [-22 → 32] × [0 → 0]
  Normal vector: (0,0,1)
- Square grid  :1082 × 2018
+ Square grid  :1083 × 2020
+ cameraAzimuth: 1.5
+ dataSet: /1/EBSD
+ dataSets: /1/EBSD
 {% endhighlight %}
 <p>The voids are still a phase of the map &mdash; <code class="language-plaintext highlighter-rouge">calcGrains</code> assigned them to grains, it did not relabel the pixels &mdash; so they can be drawn straight onto the band contrast in their own phase colour.</p>
 {% highlight matlab %}
@@ -479,8 +499,8 @@ fprintf('%.0f %% of the voids sit on a boundary or a junction\n', ...
 {% endhighlight %}
 
 {% highlight plaintext %}
-531 voids: 223 inside a grain, 202 on a boundary, 106 at a junction
-58 % of the voids sit on a boundary or a junction
+450 voids: 236 inside a grain, 150 on a boundary, 64 at a junction
+48 % of the voids sit on a boundary or a junction
 {% endhighlight %}
 <p>Half of them do &mdash; which means nothing until we know the rate a void of the same size reaches by chance. The grains here are only a few tens of pixels across, so a patch dropped anywhere has a fair chance of straddling a boundary, and the honest control is to drop each void shape at random positions and count grains under it the same way.</p>
 {% highlight matlab %}
@@ -515,7 +535,7 @@ fprintf('measured : %.0f %% on a boundary or junction, %.0f %% at a junction\n',
 
 {% highlight plaintext %}
 at random: 9 % on a boundary or junction, 0 % at a junction
-measured : 58 % on a boundary or junction, 20 % at a junction
+measured : 48 % on a boundary or junction, 14 % at a junction
 {% endhighlight %}
 <h2 id="21">How large does a void have to be?</h2>
 <p>The answer above is a per void yes/no, so it is only as good as the alignment that put the void where it is. The residual local shift left over after each hop of the correction is the natural measure of that, and <code class="language-plaintext highlighter-rouge">'fitErr'</code> kept it in <code class="language-plaintext highlighter-rouge">job.fitError</code>. Summed over the hops that were actually fitted, its 95th percentile is the distance a feature may still be off by.</p>
@@ -523,8 +543,8 @@ measured : 58 % on a boundary or junction, 20 % at a junction
 {% highlight matlab %}
 isFitted = ~arrayfun(@(T) isa(T,'spatialTransformId'), job.T);
 
-resid95 = arrayfun(@(f) ...
-  prctile(hypot(f.xShiftsXcf/f.dx, f.yShiftsXcf/f.dy),95), job.fitError);
+px = job.resizedList(1).dx;
+resid95 = arrayfun(@(f) prctile(norm(f.u)/px,95), job.fitError);
 
 for n = 1:numel(resid95)
   fprintf('  hop %d (%-11s) 95th percentile residual %.2f px%s\n', ...
@@ -536,9 +556,9 @@ fprintf('a feature may be off by up to %.2f pixels\n',sum(resid95(isFitted)));
 
 {% highlight plaintext %}
 hop 1 (shift-drift) 95th percentile residual 2.22 px
-  hop 2 (tilt       ) 95th percentile residual 2.79 px
+  hop 2 (tilt       ) 95th percentile residual 2.71 px
   hop 3 (identity   ) 95th percentile residual 0.85 px - not counted
-a feature may be off by up to 5.01 pixels
+a feature may be off by up to 4.93 pixels
 {% endhighlight %}
 <p>That is of the order of the median void, so the smallest voids are the ones whose site is least certain. Restricting the count to the voids that are clearly larger than the residual is therefore the robustness check this analysis needs &mdash; and it strengthens the result rather than weakening it.</p>
 {% highlight matlab %}
@@ -549,7 +569,7 @@ fprintf('%d voids of at least 20 pixels: %.0f %% on a boundary or junction\n', .
 {% endhighlight %}
 
 {% highlight plaintext %}
-220 voids of at least 20 pixels: 81 % on a boundary or junction
+207 voids of at least 20 pixels: 67 % on a boundary or junction
 {% endhighlight %}
 <h2 id="23">Which boundaries resist voids?</h2>
 <p>The second question. A void that sits on a plain boundary names the two grains it separates, and the misorientation between them is the character of that boundary. Taking every segment between such a pair marks the boundaries that carry a void, so their misorientation distribution can be compared against the distribution over all boundaries &mdash; same quantity, same weighting by segment.</p>
@@ -572,7 +592,7 @@ mtexTitle('The boundaries that carry a void');
 {% endhighlight %}
 
 {% highlight plaintext %}
-5512 of 127747 boundary segments (4.3 %) carry a void
+3441 of 131426 boundary segments (2.6 %) carry a void
 {% endhighlight %}
 <center>
 {% include inline_image.html file="example_copper_2_07.png" %}
@@ -600,7 +620,7 @@ ylabel('Frequency / mrd');
 {% endhighlight %}
 
 {% highlight plaintext %}
-within 3 degree of the sigma-3 twin: 62 % of all boundaries, 31 % of the void boundaries
+within 3 degree of the sigma-3 twin: 62 % of all boundaries, 21 % of the void boundaries
 {% endhighlight %}
 <center>
 {% include inline_image.html file="example_copper_2_08.png" %}

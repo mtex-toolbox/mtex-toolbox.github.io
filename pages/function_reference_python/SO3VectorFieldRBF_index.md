@@ -109,5 +109,5 @@ MATLAB stores the three components as SO3FunRBF; here the weights are one vector
 
 MATLAB's [SO3VectorFieldRBF_index](SO3VectorFieldRBF_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L1012">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L1009">source</a></font>
 {% endraw %}

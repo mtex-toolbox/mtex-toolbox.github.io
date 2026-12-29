@@ -16,5 +16,5 @@ whether f(x)=f(-x), tested from the Fourier coefficients; this is a boolean prop
 
 MATLAB's [S1FunHarmonic.even](S1FunHarmonic.even.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s1fun.py#L206">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s1fun.py#L207">source</a></font>
 {% endraw %}

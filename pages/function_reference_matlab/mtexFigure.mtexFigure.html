@@ -32,20 +32,7 @@ To make changes, update the MATLAB code and republish this document.
 </ul>
 </div>
 <h2 id="3">Description</h2>
-<p>The calculation of the layout is initiated by the command <a href="mtexFigure.drawNow.html">drawNow</a>. This involves calls to the following functions:</p>
-<pre>drawNow
-  |  |
-  V  |
-calcTightInset -&gt; compute width of boundary around each axis
-     |
-     V
-updateLayout
-     |
-     V
-calcPartition -&gt; compute partition (nrows, ncols)
-     |
-     V
-calcAxesSize  -&gt; compute axes size</pre>
+<p>The layout is computed by <a href="mtexFigure.drawNow.html">drawNow</a>, which sizes the figure and hands the rest to <a href="mtexLayout.mtexLayout.html">mtexLayout</a>: measure the decorations, solve every position, write back what moved.</p>
 <p>A mtexFigure may have the following children</p>
 <div>
 <ul>
@@ -211,6 +198,22 @@ newMTEXFigure
             <tt>'auto' or 'user'</tt>
          </td>
       </tr>
+      <tr>
+         <td width="100px">
+            <tt>outerPlotSpacing</tt>
+         </td>
+         <td>
+            <tt>margin around the whole figure</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>selectedAxes</tt>
+         </td>
+         <td>
+            <tt>the axes nextAxis picked</tt>
+         </td>
+      </tr>
    </table>
 </p>
 <h2 id="6">Dependent Class Properties</h2>
@@ -243,14 +246,6 @@ newMTEXFigure
       <tr>
          <td width="100px">
             <tt>axesHeight</tt>
-         </td>
-         <td>
-            <tt/>
-         </td>
-      </tr>
-      <tr>
-         <td width="100px">
-            <tt>outerPlotSpacing</tt>
          </td>
          <td>
             <tt/>

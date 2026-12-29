@@ -58,7 +58,7 @@ calcError(pf,odf_iter,'silent')
 
 {% highlight plaintext %}
 ans =
-    0.2873    0.1828    0.2199    0.1729    0.1586    0.2615    0.2727
+    0.2872    0.1828    0.2202    0.1726    0.1585    0.2615    0.2728
 {% endhighlight %}
 <p>One fit error is reported per pole figure. All seven are smaller than those from the ordinary reconstruction, in places by nearly a factor of two.</p>
 {% highlight matlab %}
@@ -176,12 +176,12 @@ end
 - mean sampling resolution : 14.545455
   error true -- estimated odf   : 0.830589
 - mean sampling resolution : 13.584345
-  error true -- estimated odf   : 0.282092
+  error true -- estimated odf   : 0.282678
 - mean sampling resolution : 9.654143
   error true -- estimated odf   : 0.324115
 - mean sampling resolution : 5.344595
-  error true -- estimated odf   : 0.498815
-- mean sampling resolution : 3.065834
+  error true -- estimated odf   : 0.499890
+- mean sampling resolution : 3.076278
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="PoleFigureRefinement_06.png" %}
@@ -218,7 +218,7 @@ fprintf('  error true -- estimated odf   : %f\n', ...
 {% endhighlight %}
 
 {% highlight plaintext %}
-error true -- estimated odf   : 0.753080
+error true -- estimated odf   : 0.747726
 {% endhighlight %}
 <p>The iterative reconstruction reaches the same target scale through a sequence of wider kernels. Sparse regions inherit the broad distribution established at coarse scale instead of being determined only at the finest scale.</p>
 {% highlight matlab %}
@@ -229,7 +229,7 @@ fprintf('  error true -- iter. est. odf  : %f\n', ...
 {% endhighlight %}
 
 {% highlight plaintext %}
-error true -- iter. est. odf  : 0.173514
+error true -- iter. est. odf  : 0.194007
 {% endhighlight %}
 <p>The errors are 0.75 for the direct reconstruction and 0.17 for the iterative one. The iterative error is less than a quarter of the direct error from the same measurements. The L1 distance below shows how much the two estimated ODFs distribute differently.</p>
 {% highlight matlab %}
@@ -238,7 +238,7 @@ calcError(odf_recalc,odf_recalc_iterative,'l1')
 
 {% highlight plaintext %}
 ans =
-    0.6416
+    0.6269
 {% endhighlight %}
 <p>About a third of the volume is placed differently. On an unevenly sampled measurement, the choice between a direct fine-scale solve and successive refinement is therefore part of the model, not an implementation detail.</p>
 <h2 id="22">Further reading</h2>

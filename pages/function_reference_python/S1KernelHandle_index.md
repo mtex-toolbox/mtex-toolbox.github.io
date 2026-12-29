@@ -55,5 +55,5 @@ explicitly; the wrapper does not rescale its values.
 
 | [bandwidth](S1KernelHandle.bandwidth_py.html) | the degree the coefficients are computed to, the preference maxS1Bandwidth unless given |
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1696">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/kernelfunctions.py#L1693">source</a></font>
 {% endraw %}

@@ -63,7 +63,7 @@ need not be sorted: each Z[i] belongs to a[i]. The fit method returns them in as
 
 ## Output
 
-| `f` | S2FunBingham; evaluate by f(v) or f.eval(v) |
+| `f` | S2FunBingham; evaluate by f.eval(v) |
 
 ## Properties
 

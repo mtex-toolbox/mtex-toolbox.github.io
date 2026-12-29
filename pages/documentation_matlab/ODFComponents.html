@@ -49,15 +49,15 @@ mtexColorbar('title','mrd');
 
 {% highlight plaintext %}
 peakValue =
-  110.3994
+  107.1130
  
 peakOri = orientation (Quartz → y↑→x)
  
   Bunge Euler angles in degree
      phi1     Phi    phi2
-  133.758 34.4328 206.931
+  131.988 34.5288 206.652
 {% endhighlight %}
-<p>The maximum is 110 multiples of a random distribution (mrd). This is a density, not a percentage of material. The black marker sits in the brightest region of the section plot.</p>
+<p>The maximum is 107 multiples of a random distribution (mrd). This is a density, not a percentage of material. The black marker sits in the brightest region of the section plot.</p>
 {% highlight matlab %}
 annotate(peakOri,'MarkerFaceColor','black');
 {% endhighlight %}
@@ -75,14 +75,14 @@ annotate(localOri(2:end),'MarkerFaceColor','red');
 
 {% highlight plaintext %}
 localValue =
-  110.3994
-   47.2245
-   31.9077
+  107.1130
+   48.3438
+   30.7756
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="ODFComponents_03.png" %}
 </center>
-<p>The three modes reach 110, 47, and 32 mrd. The black marker is the global mode and the red markers are the next two. Each lies in a bright neighbourhood; the markers locate peaks but do not define the extent of a component.</p>
+<p>The three modes reach 107, 48, and 31 mrd. The black marker is the global mode and the red markers are the next two. Each lies in a bright neighbourhood; the markers locate peaks but do not define the extent of a component.</p>
 <p>These modes belong to the reconstructed ODF, not directly to the measured pole figures. Resolution, kernel halfwidth, and measurement noise can move or merge weak maxima. Check that a small mode persists under reasonable reconstruction or smoothing choices before assigning it to a physical process. <a href="PoleFigure2ODF.html">ODF Estimation</a> explains those choices.</p>
 <h2 id="8">Volume Inside a Fixed Radius</h2>
 <p>Peak density is not a measure of component importance. A sharp component can reach a large value while occupying little volume. A reproducible alternative is the fraction of material within a stated disorientation angle of the mode. <a href="SO3Fun.volume.html"><code class="language-plaintext highlighter-rouge">volume(odf,ori,delta)</code></a> integrates the ODF over that orientation-space ball.</p>
@@ -93,9 +93,9 @@ ballPercent = 100 * volume(odf,localOri,delta)
 
 {% highlight plaintext %}
 ballPercent =
-   11.3229
-    5.1668
-    4.0250
+   11.0892
+    5.2144
+    3.9353
 {% endhighlight %}
 <p>The three balls contain 11, 5, and 4 percent of the material. Their sum is far below 100 percent because a \(10^\circ\) ball is a small part of orientation space, not because the ODF is missing material. In a uniform texture the same ball would contain</p>
 {% highlight matlab %}
@@ -113,11 +113,11 @@ enrichment = ballPercent ./ uniformPercent
 
 {% highlight plaintext %}
 enrichment =
-   67.0094
-   30.5774
-   23.8202
+   65.6264
+   30.8593
+   23.2895
 {% endhighlight %}
-<p>The enrichments are 67, 31, and 24. Every value in this section depends on <code class="language-plaintext highlighter-rouge">delta</code>. Choosing it too large makes neighbouring balls overlap.</p>
+<p>The enrichments are 66, 31, and 23. Every value in this section depends on <code class="language-plaintext highlighter-rouge">delta</code>. Choosing it too large makes neighbouring balls overlap.</p>
 {% highlight matlab %}
 delta = 40*degree;
 overlapPercent = 100 * volume(odf,localOri,delta)
@@ -126,13 +126,13 @@ overlapTotal = sum(overlapPercent)
 
 {% highlight plaintext %}
 overlapPercent =
-   58.7745
-   35.2044
-   43.0778
+   59.0130
+   34.4328
+   44.3522
 overlapTotal =
-  137.0567
+  137.7979
 {% endhighlight %}
-<p>At \(40^\circ\) the three balls sum to 137 percent. The same orientations are counted in several balls, so the total can exceed 100 percent. These are three separate neighbourhood measurements, not volume fractions of disjoint components.</p>
+<p>At \(40^\circ\) the three balls sum to 138 percent. The same orientations are counted in several balls, so the total can exceed 100 percent. These are three separate neighbourhood measurements, not volume fractions of disjoint components.</p>
 <h2 id="13">A Modal Partition</h2>
 <p>One radius for every component is a strong assumption. Real components need not be spherical, and neighbouring ones can run into each other. <a href="SO3Fun.calcComponents.html"><code class="language-plaintext highlighter-rouge">calcComponents</code></a> instead lets seed orientations climb the ODF gradient and groups seeds that reach the same mode.</p>
 <p>For this radial-basis ODF, the seeds are its kernel centres and their positive weights. For another representation, MTEX uses an equispaced orientation grid. The shares below are accumulated seed weights. They form a useful modal partition, but they are not integrals over uniquely defined geometric boundaries.</p>
@@ -144,14 +144,14 @@ retainedPercent = sum(componentPercent)
 
 {% highlight plaintext %}
 componentPercent =
-   48.4320
-   22.0545
-   21.3252
-    7.2784
+   48.4824
+   22.1434
+   22.0710
+    7.3032
 retainedPercent =
-   99.0901
+  100.0000
 {% endhighlight %}
-<p>The four modes contain 48, 22, 21, and 7 percent. They sum to 99 percent because nearly all positive seed weight reaches a retained mode. By default, very small modes may be discarded; use <code class="language-plaintext highlighter-rouge">'exact'</code> when retaining them matters.</p>
+<p>The four modes contain 48, 22, 22, and 7 percent. They sum to 100 percent because all positive seed weight reaches a retained mode. By default, very small modes may be discarded; use <code class="language-plaintext highlighter-rouge">'exact'</code> when retaining them matters.</p>
 <p>The open white circles show the modal centres. The leading centres agree with the maxima located by <code class="language-plaintext highlighter-rouge">max</code>, while the fourth circle appears because the earlier call requested only three local maxima.</p>
 {% highlight matlab %}
 annotate(componentOri,'MarkerFaceColor','none',...

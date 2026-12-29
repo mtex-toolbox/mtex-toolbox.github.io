@@ -107,8 +107,6 @@ fun becomes the handle of its evaluation.
 
 | [CS](S2FunHandle.CS_py.html) | the frame of the function, MATLAB's sF.CS |
 | [eval](S2FunHandle.eval_py.html) | evaluate the callable at unit directions in the function's frame |
-| [exp](S2FunHandle.exp_py.html) | the pointwise exponential, a handle evaluated when asked |
-| [log](S2FunHandle.log_py.html) | the pointwise logarithm, a handle evaluated when asked |
 | [mean](S2FunHandle.mean_py.html) | the mean over the sphere, through the harmonic form |
 | [rotate](S2FunHandle.rotate_py.html) | the function rotated by r, through the harmonic form |
 | [S2FunHandle](S2FunHandle.S2FunHandle_py.html) | a function on the sphere given by a callable that receives directions |
@@ -120,5 +118,5 @@ fun becomes the handle of its evaluation.
 
 MATLAB's [S2FunHandle_index](S2FunHandle_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L498">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L513">source</a></font>
 {% endraw %}

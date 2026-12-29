@@ -62,7 +62,7 @@ plottingConvention.default('y←↑x')
 ```python
 # cubic crystal symmetry, and orthorhombic specimen symmetry in the rolling frame
 cs = crystalFrame('m-3m')
-ss = specimenFrame.rolling('orthorhombic')
+ss = specimenFrame.rolling.withSymmetry('orthorhombic')
 ```
 
 ## A Representative Selection

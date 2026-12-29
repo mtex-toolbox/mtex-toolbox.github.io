@@ -24,7 +24,7 @@ then the few places where MTEX itself behaves differently.
 | | MATLAB | Python |
 |---|---|---|
 | Start MTEX | `startup_mtex`, once per session | `from mtex import *`, in every script |
-| Editor | the MATLAB desktop | VS Code with the Python and Jupyter extensions |
+| Editor | the MATLAB desktop | Spyder, or VS Code with the Python and Jupyter extensions |
 | Section of a script | `%%`, run with Ctrl+Enter | `# %%`, run with Shift+Enter |
 | Comment | `% text` | `# text` |
 | Suppress output | `;` at the end of a line | not needed, only the last line of a cell prints |
@@ -124,6 +124,7 @@ a phase name, a condition or a list of positions selects.
 | `ebsd('indexed')` | `ebsd['indexed']` |
 | `ebsd('Forsterite')` | `ebsd['Forsterite']` |
 | `grains(grains.grainSize > 100)` | `grains[grains.grainSize > 100]` |
+| `grains(9000, 3500)`, the grain at a position | `grains[9000, 3500]` |
 | `gB('Forsterite', 'Forsterite')` | `gB['Forsterite', 'Forsterite']` |
 
 Positions count from 0, and a range `a:b` stops before `b`. MATLAB's `x(1)` is `x[0]`,

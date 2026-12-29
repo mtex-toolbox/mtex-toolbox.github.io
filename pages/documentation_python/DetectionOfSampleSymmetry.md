@@ -122,7 +122,7 @@ print(f'difference between applied and recovered rotation: {recoveryError:.3f} d
 ```
 
 ```text
-difference between applied and recovered rotation: 0.706 degree
+difference between applied and recovered rotation: 1.208 degree
 ```
 
 <center class="mtex-figure"><img class="inline" src="figures/python/DetectionOfSampleSymmetry-4.png"></center>
@@ -194,8 +194,8 @@ axis offsets from nominal RD, TD, ND: 3.011, 3.118, 0.810 degree
 
 The annotations show the fitted RD, TD, and ND on the uncorrected pole figures. The
 fitted RD and TD share a small in-plane offset, while ND remains close to its nominal
-direction. The correction is $$2.871^\circ$$. The RD, TD, and ND offsets are
-$$2.865^\circ$$, $$2.871^\circ$$, and $$0.187^\circ$$. The signs of twofold axes are
+direction. The correction is about $$3.1^\circ$$. The RD, TD, and ND offsets are about
+$$3.0^\circ$$, $$3.1^\circ$$, and $$0.8^\circ$$. The signs of twofold axes are
 equivalent; they were chosen above only to place each label near its nominal positive
 direction.
 

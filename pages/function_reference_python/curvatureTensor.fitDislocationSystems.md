@@ -15,14 +15,15 @@ the curvature with the least total line energy, one signed density per system, N
 combination of them reproduces it. The curvature is one tensor or a map of them, the systems
 one list for all or, rotated by the orientations of the map, a (pixels, systems) array; both
 in one frame. The factor turns the densities into 1/m^2, from the units of the curvature
-and of the Burgers vectors
+and of the Burgers vectors. known are the indices of the components to fit, by default those
+measured at any pixel
 
 ## Syntax
 
 <div class="mx-form" markdown="1">
 
 ```python
-fitDislocationSystems(kappa, dS)
+fitDislocationSystems(kappa, dS, known=None)
 ```
 
 </div>
@@ -33,5 +34,5 @@ fitDislocationSystems(kappa, dS)
 
 MATLAB's [curvatureTensor.fitDislocationSystems](curvatureTensor.fitDislocationSystems.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/dislocations.py#L51">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/analysis/dislocations.py#L55">source</a></font>
 {% endraw %}

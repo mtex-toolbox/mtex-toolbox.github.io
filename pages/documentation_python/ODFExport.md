@@ -203,8 +203,8 @@ texture exported by MTEX
 
 
 B 5000
-  20.11  122.53   13.04   0.0002000
- 163.31  139.91  351.11   0.0002000
+ 248.01   88.14  122.06   0.0002000
+ 343.93  104.34   40.75   0.0002000
 ```
 
 The `points` option controls the number of orientations and defaults to 10000. More

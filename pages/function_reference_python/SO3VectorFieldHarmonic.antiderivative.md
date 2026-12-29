@@ -93,5 +93,5 @@ SO3VectorFieldHarmonic.antiderivative(self, x=None, **kwargs)
 
 MATLAB's [SO3VectorFieldHarmonic.antiderivative](SO3VectorFieldHarmonic.antiderivative.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L318">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3vectorfield.py#L316">source</a></font>
 {% endraw %}

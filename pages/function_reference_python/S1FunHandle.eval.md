@@ -19,7 +19,7 @@ call the supplied function at numeric angles in radians.
 <div class="mx-form" markdown="1">
 
 ```python
-values = f(angles)
+values = f.eval(angles)
 ```
 
 </div>
@@ -46,5 +46,5 @@ S1FunHandle.eval(self, x)
 
 MATLAB's [S1FunHandle.eval](S1FunHandle.eval.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L737">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L726">source</a></font>
 {% endraw %}

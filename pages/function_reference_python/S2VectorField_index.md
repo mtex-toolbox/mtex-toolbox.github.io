@@ -118,7 +118,7 @@ largest degree.
 | [cross](S2VectorFieldHarmonic.cross_py.html) | F x x = -[x]_x F, on the rows of the coefficients F [x]_x |
 | [dot](S2VectorField.dot_py.html) | the inner product with a constant vector, exact, a function without the group |
 | [dot](S2VectorFieldHarmonic.dot_py.html) | the inner product with a constant vector, exact, a function without the group |
-| [eval](S2VectorFieldHarmonic.eval_py.html) | the vectors of the field at the directions x, vF(x) |
+| [eval](S2VectorFieldHarmonic.eval_py.html) | the vectors of the field at the directions x |
 | [fhat](S2VectorFieldHarmonic.fhat_py.html) | the coefficients of the components in MTEX's basis, one column per component |
 | [interpolate](S2VectorFieldHarmonic.interpolate_py.html) | the least squares fit to vectors at directions |
 | [isclose](S2VectorFieldHarmonic.isclose_py.html) | whether two fields agree in their coefficients up to the relative tolerance rtol |
@@ -154,5 +154,5 @@ largest degree.
 
 MATLAB's [S2VectorField_index](S2VectorField_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L181">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L179">source</a></font>
 {% endraw %}

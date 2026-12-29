@@ -29,7 +29,7 @@ f = S2FunTri(lambda v: v.z**2)
 The value within a spherical triangle is the barycentric interpolation of its three
 vertex values. Duplicate directions are merged and their values averaged. Passing
 a callable samples it on a grid of 1.5 degrees before constructing the triangulation.
-The result can be evaluated with f(queryDirections).
+The result can be evaluated with f.eval(queryDirections).
 
 This representation stores sample values rather than harmonic coefficients. Products,
 powers and pointwise transforms operate at the vertices and interpolate the transformed
@@ -78,5 +78,5 @@ values between them. They can differ from applying the same transform after inte
 
 MATLAB's [S2FunTri_index](S2FunTri_index.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2funtri.py#L24">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2funtri.py#L25">source</a></font>
 {% endraw %}

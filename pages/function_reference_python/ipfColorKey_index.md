@@ -91,6 +91,7 @@ RGB colours: [[1.    0.01  0.   ]
 ## Members
 
 | [crystalDirection](ipfColorKey.crystalDirection_py.html) | the crystal directions along the specimen direction of every orientation |
+| [inversePoleFigureDirection](ipfColorKey.inversePoleFigureDirection_py.html) | the specimen direction used for colouring, also called ipfDirection |
 | [orientation2color](ipfColorKey.orientation2color_py.html) | convert orientations to inverse pole figure RGB colours |
 | [plot](ipfColorKey.plot_py.html) | the direction key drawn on its sector, or with complete=True over the whole sphere |
 | [precompute](ipfColorKey.precompute_py.html) | the direction key evaluated once on a grid of the whole sphere, so that the colours of many orientations are cheap |

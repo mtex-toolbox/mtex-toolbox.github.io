@@ -1,5 +1,5 @@
 ---
-title: "S2Fun.discrepancy"
+title: 'S2Fun.discrepancy'
 
 sidebar: function_reference_sidebar
 permalink: S2Fun.discrepancy.html
@@ -24,21 +24,23 @@ To make changes, update the MATLAB code and republish this document.
 <div>
 <!--introduction-->
 <!--/introduction-->
-<p>kernel discrepancy between a discrete sample and a spherical density</p>
+<p>discrepancy between spherical densities and/or weighted point sets</p>
 <h2 id="3">Description</h2>
-<p>
-<code class="language-plaintext highlighter-rouge">discrepancy</code> measures how well a list of directions \(v_j\) with weights \(c_j\) represents the density function \(f\), by the squared distance</p>
-<p>\[ J(v,c) = \| \mu - f \|_{\psi}^2 = \sum_{n=1}^N \frac{4\pi A_n}{2n+1} \sum_{k=-n}^{n} | \hat{\mu}_n^{k} - \hat{f}_n^{k} |^2, \qquad \mu = \lambda \, \sum_{j=1}^M c_j \, \delta_{v_j}, \quad \lambda = \int_{S^2} f(v) \,dv, \]</p>
-<p>i.e. the functional <a href="S2Fun.optimalSample.html"><code class="language-plaintext highlighter-rouge">optimalSample</code></a> minimizes. Here \(A_n\) are the Legendre coefficients of the <a href="S2RestrictedDistanceKernel.html">restricted distance kernel</a> and \(N\) is the <code class="language-plaintext highlighter-rouge">bandwidth</code> - only the harmonic degrees up to \(N\) are compared, so state the one the sample is meant for.</p>
-<p>Degree 0 is left out. The restricted distance kernel is only conditionally positive definite, its coefficient of degree 0 being negative, and the weights are normalized to sum up to 1, which makes that degree vanish anyway.</p>
-<p>Scaling \(f\) multiplies the result by \(\lambda^2\), hence discrepancies are comparable only between samples of the same function.</p>
-<p>Give the same <code class="language-plaintext highlighter-rouge">bandwidth</code> the sample was optimized for. Above it nothing was optimized, and since a sample gains its accuracy up to <code class="language-plaintext highlighter-rouge">bandwidth</code> partly at the expense of the higher degrees, scoring beyond it ranks two samples by the part neither of them minimized.</p>
+<p>C(m,t) = {x : dot(m,x) &gt;= t}. D_cap is sup <code class="language-plaintext highlighter-rouge">(mu-eta)(C(m,t))</code>. D_2^2 integrates this squared difference against normalized center area dS(m)/(4*pi) and height dt on [-1,1] (angular radius: sin(r) dr), which Stolarsky's identity turns into</p>
+{% highlight matlab %}
+D_2^2(nu) = nu(S^2)^2 - 1/4 integral integral |x-y| dnu(x) dnu(y) .
+{% endhighlight %}
+<p>L2^2 sums squared area-orthonormal harmonic moments through bandwidth L. All three measure a difference in total mass as well, so nothing has to be normalized and two densities that differ only in their integral have a positive discrepancy. Functions keep their own integral through the projection; increase the bandwidth to check convergence. A sample compared with f is scaled to integral(f), and keeps mass one if that integral vanishes; two samples each have mass one. An antipodal point set represents half mass at each +/- point. An even function does not suppress odd moments of a directed sample.</p>
+<p>D_cap uses a finite search: it is a lower-bound approximation for the represented measures, not a certified global maximum. Increase centers and heights to check convergence. info.isExact is false. info.closed=false denotes the open-cap/one-sided limiting value at the reported height. D_2 uses exact chordal distances for atomic terms (quadratic point cost) and harmonic coefficients for continuous terms.</p>
+<p>'kernel' preserves the historical squared, truncated optimalSample objective and its antipodal convention. Its degree zero coefficient is negative, so it drops the mass term and takes two functions of equal integral only. Without the odd-mode projection, it equals four times the squared D_2 of the harmonically projected difference. It is NOT maximum cap discrepancy. 'squared' is redundant for this legacy metric. See tests/S2Discrepancies.md for details.</p>
 <h2 id="4">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
-res = discrepancy(sF,v)
-res = discrepancy(sF,v,'weights',c)
-res = discrepancy(sF,v,'bandwidth',64)
+d = discrepancy(f,g,'metric','D_2')
+d = discrepancy(f,v,'metric','D_cap','numCenters',4097)
+d = discrepancy(f,v,'metric','L2','bandwidth',32)
+d2 = discrepancy(f,v,'metric','L2','bandwidth',32,'squared')
+[d,info] = discrepancy(f,v,'metric','D_cap')
 {% endhighlight %}
 </div>
 <h2 id="5">Input</h2>
@@ -46,10 +48,10 @@ res = discrepancy(sF,v,'bandwidth',64)
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
          <td width="100px">
-            <tt>sF</tt>
+            <tt>f,g</tt>
          </td>
          <td>
-            <tt><a href="S2Fun.S2Fun.html">S2Fun</a></tt>
+            <tt>scalar real <a href="S2Fun.S2Fun.html">S2Fun</a></tt>
          </td>
       </tr>
       <tr>
@@ -57,7 +59,7 @@ res = discrepancy(sF,v,'bandwidth',64)
             <tt>v</tt>
          </td>
          <td>
-            <tt><a href="vector3d.vector3d.html">vector3d</a>, the sampling points</tt>
+            <tt><a href="vector3d.vector3d.html">vector3d</a>, representing a weighted probability measure</tt>
          </td>
       </tr>
    </table>
@@ -67,10 +69,18 @@ res = discrepancy(sF,v,'bandwidth',64)
    <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
       <tr>
          <td width="100px">
+            <tt>metric</tt>
+         </td>
+         <td>
+            <tt>'D_2' (default), 'D_cap', 'L2' (alias 'E_L'), or 'kernel'</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
             <tt>weights</tt>
          </td>
          <td>
-            <tt>weights of the sampling points (default = ones(M,1)/M)</tt>
+            <tt>nonnegative point weights, normalized to sum to one</tt>
          </td>
       </tr>
       <tr>
@@ -78,7 +88,44 @@ res = discrepancy(sF,v,'bandwidth',64)
             <tt>bandwidth</tt>
          </td>
          <td>
-            <tt>harmonic degree to compare up to (default = the bandwidth of sF)</tt>
+            <tt>harmonic projection degree for functions and L2 moments; default max function bandwidth (128 for nonharmonic functions or point/point pairs). D_2 and D_cap retain all atomic mass, including modes above this bandwidth.</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>degreeWeights</tt>
+         </td>
+         <td>
+            <tt>L2 energy weights for degrees 0:L, numeric or function handle of degree; default one. Degree zero weights the difference in total mass.</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>numCenters</tt>
+         </td>
+         <td>
+            <tt>D_cap search centers, default 2049, plus coordinate axes and point supports; use 'centers',vector3d to supply them</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>numHeights</tt>
+         </td>
+         <td>
+            <tt>D_cap uniform height grid size, default 257; all atomic jumps and their one-sided limits are also checked</tt>
+         </td>
+      </tr>
+   </table>
+</p>
+<h2 id="8">Flags</h2>
+<p>
+   <table cellpadding="4" cellspacing="0" class="funcref" width="100%">
+      <tr>
+         <td width="100px">
+            <tt>squared</tt>
+         </td>
+         <td>
+            <tt>return the square of the standard discrepancy</tt>
          </td>
       </tr>
    </table>
@@ -91,14 +138,22 @@ res = discrepancy(sF,v,'bandwidth',64)
             <tt>res</tt>
          </td>
          <td>
-            <tt>double</tt>
+            <tt>discrepancy (square root for D_2 and L2 unless 'squared')</tt>
+         </td>
+      </tr>
+      <tr>
+         <td width="100px">
+            <tt>info</tt>
+         </td>
+         <td>
+            <tt>method and approximation information; for D_cap also a witness cap</tt>
          </td>
       </tr>
    </table>
 </p>
-<h2 id="8">See also</h2>
+<h2 id="9">See also</h2>
 <p>
-<a href="S2Fun.optimalSample.html">S2Fun.optimalSample</a> <a href="S2Fun.discreteSample.html">S2Fun.discreteSample</a> <a href="S2RestrictedDistanceKernel.html">S2RestrictedDistanceKernel</a>
+<a href="vector3d.discrepancy.html">vector3d.discrepancy</a> <a href="S2Fun.optimalSample.html">S2Fun.optimalSample</a>
 </p>
 </div>
 </body>

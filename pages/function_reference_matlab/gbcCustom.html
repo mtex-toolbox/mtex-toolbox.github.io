@@ -1,5 +1,5 @@
 ---
-title: "gbcCustom"
+title: 'gbcCustom'
 
 sidebar: function_reference_sidebar
 permalink: gbcCustom.html
@@ -25,11 +25,12 @@ To make changes, update the MATLAB code and republish this document.
 <!--introduction-->
 <!--/introduction-->
 <p>gbcCustom grain boundary criterion from a custom per-pixel property</p>
-<p>Separates two neighbouring measurements by a grain boundary when a user-supplied property differs by more than a threshold. The property may be numeric (scalar per pixel), a vector3d or a quaternion (then the angle between the two is used).</p>
+<p>Separates two neighbouring measurements by a grain boundary when a user-supplied property differs by more than a threshold. The property may be numeric (scalar per pixel), a vector3d or a quaternion (then the angle between the two is used), or the name of a property of the EBSD data.</p>
 <h2 id="3">Syntax</h2>
 <div class="mx-form">
 {% highlight matlab %}
 criterion = gbcCustom(ebsd.bc,10);
+criterion = gbcCustom('grainId',0.5);
 criterion = gbcCustom(myAxes,5*degree,'antipodal');
 out = criterion.eval(ebsd,i,j);
 {% endhighlight %}
@@ -42,7 +43,7 @@ out = criterion.eval(ebsd,i,j);
             <tt>values</tt>
          </td>
          <td>
-            <tt>per-pixel property, one entry per measurement</tt>
+            <tt>per-pixel property, one entry per measurement, or its name</tt>
          </td>
       </tr>
       <tr>

@@ -190,6 +190,7 @@ ebsd = EBSD.load('map.cpr');
 {% highlight matlab %}
 ebsd = EBSD.load('map.ctf','EulerCorrection',rotation.id);
 {% endhighlight %}
+<p>If a <code class="language-plaintext highlighter-rouge">.ctf</code> file states a tilted acquisition surface, its Euler angles include that tilt, and MTEX undoes it, see <a href="EBSDReferenceFrame.html">Reference Frame Alignment</a>.</p>
 <p>AZtec computes the Euler angles with the orientation of the EBSD camera that is stored in the project. If this orientation is wrong, all Euler angles are turned against the map by the same rotation. An <code class="language-plaintext highlighter-rouge">.h5oina</code> file states the camera, and MTEX warns if it is turned by more than 10&deg; against the tilt axis of the specimen. The traces of twin boundaries, which lie in the twin plane, tell whether the orientations have to be turned.</p>
 <p>An <code class="language-plaintext highlighter-rouge">.h5oina</code> file may hold the raw and the processed version of a map; <a href="EBSDImport.html">Importing EBSD Data</a> shows how to choose between them.</p>
 <h2 id="4">EDAX</h2>
@@ -221,7 +222,7 @@ ebsd = EBSD.load('map.h5');
 {% highlight matlab %}
 ebsd = EBSD.load('map.ang');
 {% endhighlight %}
-<p>As for EDAX <code class="language-plaintext highlighter-rouge">.ang</code> files, the alignment of Euler angles and map is not stored; check the assumed setting 2 against the specimen before relying on directions in the map.</p>
+<p>As for EDAX <code class="language-plaintext highlighter-rouge">.ang</code> files, the alignment of Euler angles and map is not stored; MTEX assumes setting 4. Check it against the specimen before relying on directions in the map.</p>
 <h2 id="8">3D data: Xnovo, DREAM.3D and Neper</h2>
 <p>Volumes measured with Xnovo GrainMapper3D (LabDCT) and voxel data from DREAM.3D are imported as an <a href="EBSD3.EBSD3.html"><code class="language-plaintext highlighter-rouge">EBSD3</code></a> volume, grain meshes from DREAM.3D and tessellations from Neper as <a href="grain3d.grain3d.html"><code class="language-plaintext highlighter-rouge">grain3d</code></a> grains.</p>
 {% highlight matlab %}

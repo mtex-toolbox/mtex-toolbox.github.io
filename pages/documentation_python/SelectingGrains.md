@@ -71,7 +71,7 @@ selection in this port; the same result comes from the grain at a known coordina
 position in the list `id2ind` looks up from its id.
 
 ```python
-indSelected = grains.id2ind(grains(9000, 3500).id)
+indSelected = grains.id2ind(grains[9000, 3500].id)
 
 mouseGrains = grains[indSelected]
 mouseGrains
@@ -100,7 +100,7 @@ selected outline would be gold and `mouseGrains` would contain all of them.
 
 ## By position
 
-The expression `grains(x, y)` returns the grain containing the point `(x, y)` in map
+The expression `grains[x, y]` returns the grain containing the point `(x, y)` in map
 coordinates. It needs neither a figure nor a mouse click.
 
 ```python
@@ -108,7 +108,7 @@ x = 12000
 y = 4000
 
 hold(True)
-plot(grains(x, y).boundary, lineWidth=4, lineColor='blue')
+plot(grains[x, y].boundary, lineWidth=4, lineColor='blue')
 plt.plot(x, y, marker='s', markerfacecolor='k', markersize=10, markeredgecolor='w', label='A')
 hold(False)
 ```

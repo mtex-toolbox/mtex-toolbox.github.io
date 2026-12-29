@@ -24,7 +24,7 @@ from mtex import *
 # those axes. Here the tension axis is RD.
 
 # %%
-ss = specimenFrame.rolling('orthorhombic')
+ss = specimenFrame.rolling.withSymmetry('orthorhombic')
 ss
 
 # %% [markdown]

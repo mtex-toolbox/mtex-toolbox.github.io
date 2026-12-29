@@ -115,5 +115,5 @@ largest degree.
 
 MATLAB's [S2VectorField.S2VectorField](S2VectorField.S2VectorField.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L181">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L179">source</a></font>
 {% endraw %}

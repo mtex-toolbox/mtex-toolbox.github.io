@@ -55,7 +55,7 @@ hold(False)
 # single-grain analysis asks whether its apparent axis survives a quantitative fit.
 
 # %%
-grainSelected = grains(5095, 7803)
+grainSelected = grains[5095, 7803]
 hold(True)
 plot(grainSelected.boundary, lineWidth=3, lineColor='w')
 hold(False)

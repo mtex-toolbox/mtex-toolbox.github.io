@@ -38,5 +38,5 @@ S2VectorFieldHarmonic.angle(self, w)
 
 MATLAB's [S2VectorField.angle](S2VectorField.angle.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L130">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L128">source</a></font>
 {% endraw %}

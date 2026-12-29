@@ -44,7 +44,6 @@ exp(x, *args, **kwargs)
 
 | [orientation](orientation.exp_py.html) | the rotation a tangent vector at this reference points to, exp(ori, v) of MATLAB |
 | [S1FunHarmonic](S1Fun.exp_py.html) | the pointwise exponential, a Fourier series of a smoothing bandwidth, or at the bandwidth given |
-| [S2FunHandle](S2FunHandle.exp_py.html) | the pointwise exponential, a handle evaluated when asked |
 | [S2FunHarmonic](S2FunHarmonic.exp_py.html) | the exponential of the function, expanded by quadrature, or at the bandwidth given |
 | [SO3FunCBF](SO3FunCBF.exp_py.html) | the exponential of the function, pointwise, as a function handle |
 | [SO3FunHarmonic](SO3FunHarmonic.exp_py.html) | the exponential of the function, by quadrature at twice the bandwidth, or at the bandwidth given |

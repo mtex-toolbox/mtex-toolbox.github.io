@@ -31,7 +31,7 @@ f = v.calcDensity(weights=w, antipodal=True)
 The result is an S2FunHarmonic with mean one: a value of two represents twice the
 uniform directional density. The input's crystal symmetry and antipodal state are
 respected. Without a kernel or halfwidth, the smoothing width is selected from the data.
-Evaluate the density with f(queryDirections). All options are those of [`calcDensity`](calcDensity_py.html).
+Evaluate the density with f.eval(queryDirections). All options are those of [`calcDensity`](calcDensity_py.html).
 
 ## See also
 

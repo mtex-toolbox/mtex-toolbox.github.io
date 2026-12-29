@@ -40,7 +40,7 @@ A callable and its frames.
 <div class="mx-form" markdown="1">
 
 ```python
-SO3F = SO3FunHarmonic.quadrature(g, odf(g.nodes()))
+SO3F = SO3FunHarmonic.quadrature(g, odf.eval(g.nodes()))
 ```
 
 Values on a quadratureSO3Grid.
@@ -98,5 +98,5 @@ SO3FunHarmonic.approximate is the same function.
 
 MATLAB's [SO3FunHarmonic.quadrature](SO3FunHarmonic.quadrature.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3fun.py#L255">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/so3fun.py#L256">source</a></font>
 {% endraw %}

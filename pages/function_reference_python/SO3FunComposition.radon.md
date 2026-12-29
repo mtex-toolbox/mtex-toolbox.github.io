@@ -87,5 +87,5 @@ SO3FunHarmonic of the bandwidth first. MATLAB's pdf, ipdf and calcPDF are this f
 
 MATLAB's [SO3FunComposition.radon](SO3FunComposition.radon.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L78">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/handles.py#L76">source</a></font>
 {% endraw %}

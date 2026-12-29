@@ -123,5 +123,5 @@ Each pair contributes two entries: True
 
 MATLAB's [grain2d.neighbors](grain2d.neighbors.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/grains.py#L282">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/maps/grains.py#L278">source</a></font>
 {% endraw %}

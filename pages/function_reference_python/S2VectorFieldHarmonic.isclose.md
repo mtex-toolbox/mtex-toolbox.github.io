@@ -60,5 +60,5 @@ w; a field of another kind is expanded first.
 
 [S2FunHarmonic.isclose](S2FunHarmonic.isclose_py.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L374">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L372">source</a></font>
 {% endraw %}

@@ -58,9 +58,9 @@ fclose(fid);
 
 {% highlight plaintext %}
 phi1      Phi     phi2
-216.671  113.178  233.492
-220.818  139.367  237.496
-217.929  121.963  241.686
+24.8274  55.7594  138.217
+ 36.202  56.5345  247.244
+225.245  134.967  237.782
 {% endhighlight %}
 <h2 id="6">Other Conventions and Units</h2>
 <p>Without an explicit convention, <code class="language-plaintext highlighter-rouge">export</code> follows the session's Euler-angle preference. Any convention described in <a href="RotationDefinition.html">Defining Rotations</a> may be named instead. The next file uses Matthies angles in radians.</p>
@@ -73,10 +73,10 @@ fclose(fid);
 {% endhighlight %}
 
 {% highlight plaintext %}
-alpha      beta     gamma
-2.21083   1.97532     5.646
-2.28321   2.43241   5.71589
-2.23279   2.12866   5.78901
+alpha     beta    gamma
+5.14571 0.973184  3.98314
+5.34423 0.986712  5.88601
+2.36047  2.35561  5.72087
 {% endhighlight %}
 <p>The new header and values describe the same orientations in a different convention and unit. The file does not label the unit, so it must be recorded separately for the receiver.</p>
 <h2 id="8">Exporting Quaternions</h2>
@@ -91,8 +91,8 @@ fclose(fid);
 
 {% highlight plaintext %}
 a          b          c          d
-  0.388809  -0.825764    0.12209   0.389917
-  0.227067  -0.927874   0.136008   0.262664
+ -0.130314  -0.256767   0.390814  -0.874273
+  0.691408   0.126726   0.456315  -0.545594
 {% endhighlight %}
 <p>MTEX writes the scalar component first, in the order <code class="language-plaintext highlighter-rouge">a</code>, <code class="language-plaintext highlighter-rouge">b</code>, <code class="language-plaintext highlighter-rouge">c</code>, <code class="language-plaintext highlighter-rouge">d</code>. Other programs may use another order or sign convention, and a unit quaternion and its negative describe the same rotation. Check the receiver's contract before exchanging quaternion columns.</p>
 <h2 id="10">Exporting Additional Columns</h2>
@@ -110,8 +110,8 @@ fclose(fid);
 
 {% highlight plaintext %}
 phi1      Phi     phi2    angle   weight
-216.671  113.178  233.492  78.1761     0.01
-220.818  139.367  237.496  58.7177     0.01
+24.8274  55.7594  138.217  69.3687     0.01
+ 36.202  56.5345  247.244  70.1895     0.01
 {% endhighlight %}
 <p>The preview shows that <code class="language-plaintext highlighter-rouge">angle</code> and <code class="language-plaintext highlighter-rouge">weight</code> remain aligned with the Euler angles on each row.</p>
 <h2 id="12">The VPSC Format</h2>
@@ -129,8 +129,8 @@ fclose(fid);
 {% highlight plaintext %}
 texture exported by MTEX
 B 100
- 216.67  113.18  233.49   0.0100000
- 220.82  139.37  237.50   0.0100000
+  24.83   55.76  138.22   0.0100000
+  36.20   56.53  247.24   0.0100000
 {% endhighlight %}
 <p>The line <code class="language-plaintext highlighter-rouge">B 100</code> identifies Bunge angles and the 100 orientations. The following rows contain three angles in degree and a uniform weight.</p>
 <h2 id="14">Unequal VPSC Weights</h2>
@@ -150,8 +150,8 @@ writtenWeightSum = sum(vpscData(:,4))
 {% highlight plaintext %}
 texture exported by MTEX
 B 100
- 216.67  113.18  233.49   0.0001980
- 220.82  139.37  237.50   0.0003960
+  24.83   55.76  138.22   0.0001980
+  36.20   56.53  247.24   0.0003960
 writtenWeightSum =
      1
 {% endhighlight %}

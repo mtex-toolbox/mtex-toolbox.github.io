@@ -176,6 +176,7 @@ ORnames = ["KS","NW","GT","Fitted"];
 figure;
 f(3) = newMtexFigure('layout',[2,2],'Name','OR-Fit grain boundary plot');
 fh = figure('Name','OR-Fit histogram');
+axh = axes(fh); hold(axh,'on')
 
 % loop over different ORs
 for ii = 1:length(ORs)
@@ -186,12 +187,7 @@ for ii = 1:length(ORs)
   [fit,c2cPairs] = job.calcGBFit;
 
   % Plot the misfit in histogram
-  figure(fh);
-  hold on
-  histogram(fit./degree,'BinMethod','sqrt');
-  xlabel('Misfit Angle (^{\circ})',"Interpreter","tex");
-  ylabel('Counts');
-  hold off
+  histogram(axh,fit./degree,'BinMethod','sqrt');
 
   % select grain boundary segments by grain ids
   [gB,pairId] = job.grains.boundary.selectByGrainId(c2cPairs);
@@ -213,6 +209,8 @@ end
 
 % Adding labels and titles
 figure(fh);
+xlabel('Misfit Angle (^{\circ})',"Interpreter","tex");
+ylabel('Counts');
 grid on
 legend(ORnames);
 {% endhighlight %}
@@ -235,6 +233,7 @@ quantile = [0.9,0.8,0.9,0.8];
 figure;
 f(4) = newMtexFigure('layout',[2,2],'Name','OR-Fit grain boundary plot');
 fh2 = figure('Name','OR-Fit histogram');
+axh2 = axes(fh2); hold(axh2,'on')
 
 % loop over different parameter sets
 for ii = 1:length(threshold)
@@ -249,12 +248,7 @@ for ii = 1:length(threshold)
   [fit,c2cPairs] = job.calcGBFit;
 
   % Plot misfit distribution in histogram
-  figure(fh2);
-  hold on
-  histogram(fit./degree,'BinMethod','sqrt','facealpha',0.3);
-  xlabel('Misfit Angle (^{\circ})',"Interpreter","tex");
-  ylabel('Counts');
-  hold off
+  histogram(axh2,fit./degree,'BinMethod','sqrt','facealpha',0.3);
 
   % Select grain boundary segments by grain ids
   [gB,pairId] = job.grains.boundary.selectByGrainId(c2cPairs);
@@ -278,6 +272,8 @@ end
 
 % Adding labels
 figure(fh2);
+xlabel('Misfit Angle (^{\circ})',"Interpreter","tex");
+ylabel('Counts');
 grid on
 xlim([0,10])
 legend(append("Thresh.: ",string(threshold),", Quantile: ",string(quantile)));
@@ -457,78 +453,78 @@ ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
+ child   Iron bcc (old)  432       9274    100%               
  
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.7°, 2.1°, 2.6° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.9°, 3° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
  
- variant graph: 431081 entries
- 
- 
-ans = parentGrainReconstructor
- 
- phase   mineral         symmetry  grains  area  reconstructed
- parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
- 
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.6°, 2°, 2.7° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
- 
- variant graph: 431081 entries
+ variant graph: 502460 entries
  
  
 ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
+ child   Iron bcc (old)  432       9274    100%               
  
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.7°, 2°, 2.7° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.8°, 2.9° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
  
- variant graph: 431081 entries
- 
- 
-ans = parentGrainReconstructor
- 
- phase   mineral         symmetry  grains  area  reconstructed
- parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
- 
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.7°, 2°, 2.7° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
- 
- variant graph: 431081 entries
+ variant graph: 502460 entries
  
  
 ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
+ child   Iron bcc (old)  432       9274    100%               
  
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.6°, 2.1°, 2.7° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.9°, 3° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
  
- variant graph: 431081 entries
+ variant graph: 502460 entries
  
  
 ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
+ child   Iron bcc (old)  432       9274    100%               
  
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.6°, 2°, 2.6° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.9°, 3° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
  
- variant graph: 431081 entries
+ variant graph: 502460 entries
+ 
+ 
+ans = parentGrainReconstructor
+ 
+ phase   mineral         symmetry  grains  area  reconstructed
+ parent  Iron fcc        432       0       0%    0%           
+ child   Iron bcc (old)  432       9274    100%               
+ 
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.9°, 3° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
+ 
+ variant graph: 502460 entries
+ 
+ 
+ans = parentGrainReconstructor
+ 
+ phase   mineral         symmetry  grains  area  reconstructed
+ parent  Iron fcc        432       0       0%    0%           
+ child   Iron bcc (old)  432       9274    100%               
+ 
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.9°, 3° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
+ 
+ variant graph: 502460 entries
 {% endhighlight %}
 <center>
 {% include inline_image.html file="ParameterOptimization_11.png" %}
@@ -596,13 +592,13 @@ ans = parentGrainReconstructor
  
  phase   mineral         symmetry  grains  area  reconstructed
  parent  Iron fcc        432       0       0%    0%           
- child   Iron bcc (old)  432       9342    99%                
+ child   Iron bcc (old)  432       9274    100%               
  
- OR: (100.5°,46.6°,258°)
-   c2c fit: 1.2°, 1.7°, 2.1°, 2.7° (quintiles)
-   closest ideal OR: (11̅1̅) || (01̅1̅)   [101] || [100] fit: 2.5°
+ OR: (99.5°,9°,216.2°)
+   c2c fit: 1.1°, 1.4°, 1.9°, 3° (quintiles)
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.8°
  
- variant graph: 431081 entries
+ variant graph: 502460 entries
 {% endhighlight %}
 <center>
 {% include inline_image.html file="ParameterOptimization_12.png" %}

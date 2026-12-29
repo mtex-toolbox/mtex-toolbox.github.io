@@ -150,16 +150,16 @@ directionalResults
 ```
 
 ```text
-array([[ 0.    ,  0.1614,  1.9101],
-       [45.    ,  1.1897,  1.5251],
-       [55.    ,  1.2579,  1.4995],
-       [90.    ,  0.9842,  1.602 ]])
+array([[ 0.    ,  0.1619,  1.9099],
+       [45.    ,  1.1876,  1.5259],
+       [55.    ,  1.257 ,  1.4999],
+       [90.    ,  0.9848,  1.6018]])
 ```
 
-At RD the mean energy is 0.1628 in units of $$10^4$$ J/m$$^3$$, and the predicted $$J_{50}$$
-is 1.9095 T. The sampled maximum occurs at 55 degrees: 1.2566 in the same energy units
-and 1.5 T. Toward TD the energy falls to 0.9833 and the predicted polarization recovers
-to 1.6024 T.
+At RD the mean energy is about 0.16 in units of $$10^4$$ J/m$$^3$$, and the predicted
+$$J_{50}$$ is about 1.91 T. The sampled maximum occurs at 55 degrees: about 1.26 in the
+same energy units and 1.50 T. Toward TD the energy falls to about 0.98 and the predicted
+polarization recovers to about 1.60 T.
 
 ## Plot the directional result
 

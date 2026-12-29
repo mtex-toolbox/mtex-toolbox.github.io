@@ -72,14 +72,14 @@ plot(job.parentGrains,'ipfz','noBoundary','figSize','large')
 {% highlight plaintext %}
 ans = parentGrainReconstructor
  
- phase   mineral         symmetry  grains  area    reconstructed
- parent  Iron fcc        432       15831   100%    100%         
- child   Iron bcc (old)  432       41      0.094%               
+ phase   mineral         symmetry  grains  area  reconstructed
+ parent  Iron fcc        432       15827   100%  100%         
+ child   Iron bcc (old)  432       44      0.1%               
  
- OR: (100.4°,8.9°,215.3°)
-   p2c fit: 2.9°, 14°, 19°, 22° (quintiles)
+ OR: (100.6°,9°,215.1°)
+   p2c fit: 2.6°, 8.9°, 19°, 22° (quintiles)
    c2c fit: 7.6°, 7.6°, 7.6°, 7.6° (quintiles)
-   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 1.9°
+   closest ideal OR: (111̅) || (101̅)   [11̅0] || [01̅0] fit: 2°
 {% endhighlight %}
 <center class="mtex-figure">
 {% include inline_image.html file="MaParentGrainReconstructionAdvanced_01.png" %}
@@ -169,7 +169,7 @@ numParentGrains = [length(job.parentGrains) length(jobV.parentGrains)]
 
 {% highlight plaintext %}
 numParentGrains =
-         311        2023
+         311        2000
 {% endhighlight %}
 <p>With the parent field a threshold of 2.5 degrees merges almost all child grains of a parent grain. With the candidates themselves many of them stay separate, and the threshold has to be larger.</p>
 <h2 id="14">The tolerance</h2>
@@ -193,9 +193,9 @@ numParentGrains
 
 {% highlight plaintext %}
 medianAgreement =
-    0.5888    0.7927    0.8790
+    0.5896    0.7932    0.8796
 numParentGrains =
-   224   213   207
+   224   212   204
 {% endhighlight %}
 <p>At 3 degrees the tolerance is close to the scatter, and the neighbours agree along a much smaller share of the boundary. The agreement always grows with the tolerance, so it does not tell which tolerance is best. The number of parent grains changes only a little. A tolerance far above the scatter is no improvement either, since it blurs the difference between the candidates of a grain, some of which lie only a few degrees apart.</p>
 <h2 id="16">Retained parent grains</h2>
@@ -215,7 +215,7 @@ numParentGrains =
 <h2 id="18">References</h2>
 <div>
 <ul>
-<li>R. Hielscher, Parent grain reconstruction by energy minimisation, <i>arXiv</i> (2026), introduces the neighbour energy, its rule for twins and the pixel step.</li>
+<li>R. Hielscher, <a href="https://arxiv.org/abs/2612.43864">Parent grain reconstruction by energy minimisation</a>, <i>arXiv</i> (2026), introduces the neighbour energy, its rule for twins and the pixel step.</li>
 <li>R. Hielscher, T. Nyyss&ouml;nen, F. Niessen, and A. A. Gazder, <a href="https://doi.org/10.1016/j.mtla.2022.101399">The variant graph approach to improved parent grain reconstruction</a>, <i>Materialia</i> 22 (2022), 101399, introduces the candidates of the child grains as the unknowns of the reconstruction.</li>
 <li>C. Peterson and B. S&ouml;derberg, <a href="https://doi.org/10.1142/S0129065789000414">A new method for mapping optimization problems onto neural networks</a>, <i>International Journal of Neural Systems</i> 1 (1989), 3-22, gives mean field annealing for a choice among several states per node, the minimisation used here.</li>
 <li>Y. Boykov, O. Veksler, and R. Zabih, <a href="https://doi.org/10.1109/34.969114">Fast approximate energy minimization via graph cuts</a>, <i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> 23 (2001), 1222-1239, gives the expansion moves that minimise the pixel step.</li>

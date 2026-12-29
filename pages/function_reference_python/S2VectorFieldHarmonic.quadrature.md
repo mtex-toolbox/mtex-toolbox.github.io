@@ -66,5 +66,5 @@ them by least squares.
 
 MATLAB's [S2VectorFieldHarmonic.quadrature](S2VectorFieldHarmonic.quadrature.html)
 
-<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L289">source</a></font>
+<font size="2"><a href="https://github.com/mtex-toolbox/pymtex/blob/main/mtex/functions/s2vectorfield.py#L287">source</a></font>
 {% endraw %}
