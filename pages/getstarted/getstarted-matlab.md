@@ -6,17 +6,17 @@ keywords: installation, MATLAB, first script, editor, sections, import wizard, w
 layout: prose
 permalink: get-started-matlab
 ---
+{% assign rel = site.data.releases | first %}
 
-You need MATLAB R2022b or newer. No further toolboxes are needed; only the GND
-and Taylor computations use the Optimization Toolbox. Most of MTEX also runs in
+You need MATLAB R2022b or newer and no further toolboxes. Most of MTEX also runs in
 releases back to 2016b, but the import wizard needs R2022b and reading HDF5
 files R2019b.
 
 ## 1. Install MTEX
 
-1. Download [mtex-7.2.0.zip](https://github.com/mtex-toolbox/mtex/releases/download/mtex-7.2.0/mtex-7.2.0.zip)
+1. Download [mtex-{{ rel.version }}.zip](https://github.com/mtex-toolbox/mtex/releases/download/mtex-{{ rel.version }}/mtex-{{ rel.version }}.zip)
    and unzip it into a folder that stays where it is, for instance
-   `Documents/MATLAB/mtex-7.2.0`.
+   `Documents/MATLAB/mtex-{{ rel.version }}`.
 2. Start MATLAB. In the *Current Folder* panel on the left, go to that folder,
    or type its path into the address bar above the panel.
 3. In the *Command Window*, the large panel in the middle, type
